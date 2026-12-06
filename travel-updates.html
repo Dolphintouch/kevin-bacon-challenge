@@ -1,2 +1,57 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Choose your traveller</title><script>const routes={'#uk-adventure':'kevin-4.html#northern-england','#carlisle-christmas':'kevin-4.html#christmas','#norfolk-island':'adventures.html#norfolk-island','#hervey-bay-farewell':'adventures.html#hervey-bay-farewell','#world-stories':'project-story.html#world-stories'};location.replace(routes[location.hash]||'index.html#travellers');</script><link rel="stylesheet" href="kevin-theme.css"></head><body class="atlas-theme"><h1>Travel stories have moved to each traveller’s page</h1><p><a href="index.html#travellers">Meet all six Kevins</a></p><p><a href="kevin-4.html">UK adventures</a> · <a href="adventures.html">Queensland and Norfolk Island</a></p></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Choose your traveller</title><script>const routes={'#uk-adventure':'kevin-4.html#northern-england','#carlisle-christmas':'kevin-4.html#christmas','#norfolk-island':'adventures.html#norfolk-island','#hervey-bay-farewell':'adventures.html#hervey-bay-farewell','#world-stories':'project-story.html#world-stories'};location.replace(routes[location.hash]||'index.html#travellers');</script><link rel="stylesheet" href="kevin-theme.css"><style id="diary-visual-update">
+
+/* Coordinated travel diary edition · December 2026. No gallery content changed. */
+body.atlas-theme.atlas-diary{
+ --diary-accent:#b6e9e8;--diary-second:#e3b7f4;
+ --atlas-gold:#f4d29d;--atlas-teal:#b6e9e8;--atlas-ivory:#fff7e7;
+ color:#e2edf3;
+ background:radial-gradient(ellipse at 82% 12%,#22546b 0,transparent 48%),radial-gradient(ellipse at 12% 70%,#19394b 0,transparent 55%),linear-gradient(145deg,#071625,#102b42 48%,#081925);
+ background-attachment:fixed;
+}
+body.atlas-theme.atlas-diary:before{opacity:.22}
+body.atlas-theme.atlas-diary header:not(.diary-banner){background:linear-gradient(110deg,#091a29,#163747);border-bottom:1px solid #d3b67b77}
+body.atlas-theme.atlas-diary footer{background:#091b2a;border-top:1px solid #d3b67b66;color:#cddde3}
+body.atlas-theme.atlas-diary .diary-banner{
+ position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;
+ min-height:320px;display:flex;flex-direction:column;justify-content:center;
+ padding:clamp(38px,6vw,85px) clamp(20px,4vw,54px);
+ background:radial-gradient(ellipse at 80% 14%,#30708a99,transparent 60%),linear-gradient(110deg,#071a2bdc,#163a52b8),var(--atlas-map) center/cover;
+ border-top:2px solid var(--diary-accent);border-bottom:2px solid var(--diary-second);
+ box-shadow:0 12px 40px #020a1777,inset 0 0 60px #08162444;
+}
+body.atlas-theme.atlas-diary main>.diary-banner{border:1px solid #d5be8a88;border-top:2px solid var(--diary-accent);border-radius:22px;margin-bottom:28px}
+body.atlas-theme.atlas-diary .diary-banner:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 85% 3%,#e7cb8850,transparent 31%),linear-gradient(110deg,transparent 45%,#a8d8dc05 65%,transparent 80%)}
+body.atlas-theme.atlas-diary .diary-banner h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(38px,5.1vw,76px);line-height:1.08;letter-spacing:-.035em;color:#fff5df;text-shadow:0 3px 24px #06121dd9;margin-top:16px;margin-bottom:22px}
+body.atlas-theme.atlas-diary .diary-banner h1 em{color:var(--diary-accent)}
+body.atlas-theme.atlas-diary .diary-banner :is(p,.lead,.intro,.subtitle){color:#f3f7f7;text-shadow:0 2px 7px #001225a8}
+body.atlas-theme.atlas-diary .diary-banner p{max-width:780px}
+body.atlas-theme.atlas-diary .diary-banner :is(.eyebrow,.kicker,.date){color:var(--diary-second);letter-spacing:.13em;font-weight:750}
+body.atlas-theme.atlas-diary .diary-banner .diary-art-note{font:11px/1.5 system-ui,sans-serif;letter-spacing:.045em;color:#e1eaf0;margin:24px 0 0;align-self:flex-end;padding:5px 9px;background:#081928b8;border-radius:5px;text-shadow:none}
+body.atlas-theme.atlas-diary .diary-banner :is(.chip,.pill,.stats span,.status){background:#0b233bdf;color:#f9e7c6;border:1px solid #e2c18c85;border-radius:999px}
+body.atlas-theme.atlas-diary :is(h2,.section-title,.headline){color:#f7d9a4;text-shadow:0 2px 12px #06152677}
+body.atlas-theme.atlas-diary :is(h3,.photo-copy strong){color:var(--diary-accent)}
+body.atlas-theme.atlas-diary :is(.eyebrow,.date,.kicker,.diary-date){color:#f3ce98}
+body.atlas-theme.atlas-diary :is(.card,.photo-card,.diary-card,.panel,.person,.event,.connection,.event-note,.feature,.summary,.journey-step,.step,.callout,.entry,.jp-player,.join-cta,.video-preview){
+ background:linear-gradient(145deg,#1b4156f5,#10283e 65%,#0b2337);
+ border:1px solid #d6bc825c;box-shadow:0 12px 35px #030e1d59;border-radius:14px;
+}
+body.atlas-theme.atlas-diary :is(.card,.photo-card,.diary-card,.panel,.journey-step,.entry) :is(h2,h3,strong){color:#f7ddb1}
+body.atlas-theme.atlas-diary :is(blockquote,.diary-quote,.route){background:linear-gradient(100deg,#21475a,#122c43);border-color:var(--diary-second);color:#f4ebdf;border-radius:4px 10px 10px 4px}
+body.atlas-theme.atlas-diary :is(.btn,.jump,.button,.follow,.christmas-button){background:linear-gradient(135deg,#fff0bd,#eac18a);color:#142c3b;border:1px solid #ffe0a5;box-shadow:0 5px 20px #07142377;font-weight:750;text-decoration:none}
+body.atlas-theme.atlas-diary :is(.btn,.jump,.button,.follow,.christmas-button):hover{background:#fff2d1;color:#112b3e}
+body.atlas-theme.atlas-diary :is(.photo-card,figure,.photo){border-color:#d3b67b7c;box-shadow:0 8px 24px #020a1644}
+body.atlas-theme.atlas-diary .diary-banner .memorial,body.atlas-theme.atlas-diary .diary-banner .years{color:#ffeddb;text-shadow:0 2px 12px #091424}
+body.atlas-theme.atlas-diary .diary-banner .intro{margin-left:auto;margin-right:auto}
+body.atlas-theme.atlas-diary.atlas-diary-redirect{padding:clamp(28px,8vw,100px) 24px;text-align:center;box-sizing:border-box}
+body.atlas-theme.atlas-diary.atlas-diary-redirect h1{font:clamp(34px,6vw,60px)/1.2 Georgia,serif;color:#f5d5a0}
+body.atlas-theme.atlas-diary.atlas-diary-redirect p{font-size:18px;line-height:1.7;max-width:760px;margin:20px auto}
+body.atlas-theme.atlas-diary.atlas-diary-redirect a{display:inline-block;padding:8px 14px;background:#19384c;border:1px solid #d3b67b77;border-radius:10px;margin:4px}
+@media(max-width:650px){
+ body.atlas-theme.atlas-diary{background-attachment:scroll}
+ body.atlas-theme.atlas-diary .diary-banner{min-height:260px;padding:34px 20px;background-position:center!important}
+ body.atlas-theme.atlas-diary .diary-banner h1{font-size:clamp(35px,8.6vw,52px)}
+ body.atlas-theme.atlas-diary .diary-banner .diary-art-note{align-self:flex-start}
+}
+</style>
+</head><body class="atlas-theme atlas-diary atlas-diary-redirect"><h1>Travel stories have moved to each traveller’s page</h1><p><a href="index.html#travellers">Meet all six Kevins</a></p><p><a href="kevin-4.html">UK adventures</a> · <a href="adventures.html">Queensland and Norfolk Island</a></p></body></html>
