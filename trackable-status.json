@@ -1,0 +1,94 @@
+{
+  "checked": "2026-12-16",
+  "travellers": [
+    {
+      "id": "1",
+      "name": "Kevin #1",
+      "subtitle": "The Adventure Begins",
+      "ref": "TBBD905",
+      "state": "awaiting",
+      "place": "Awaiting confirmation",
+      "note": "Mailed overseas; no pickup has been logged.",
+      "date": "2026-10-22",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "2",
+      "name": "Kevin #2",
+      "subtitle": "Around the World",
+      "ref": "TBAYD5H",
+      "state": "cache",
+      "place": "Queensland, Australia",
+      "note": "Listed in a cache; no pickup has been logged.",
+      "date": "2026-10-21",
+      "lat": -22,
+      "lon": 144
+    },
+    {
+      "id": "3",
+      "name": "Kevin #3",
+      "subtitle": "The Queensland traveller",
+      "ref": "TBBD913",
+      "state": "travelling",
+      "place": "Norfolk Island",
+      "note": "Last reported at the Bounty memorial.",
+      "date": "2026-12-11",
+      "lat": -29,
+      "lon": 168,
+      "log": "TL289B5PH"
+    },
+    {
+      "id": "4",
+      "name": "Kevin #4",
+      "subtitle": "The UK traveller",
+      "ref": "TBBD90Z",
+      "state": "travelling",
+      "place": "Blackpool, England",
+      "note": "Spotted at Mini Me by the Sea.",
+      "date": "2026-12-07",
+      "lat": 54,
+      "lon": -3,
+      "log": "TL288QC71"
+    },
+    {
+      "id": "5",
+      "name": "Kevin #5",
+      "subtitle": "The Music Connection",
+      "ref": "TBBD912",
+      "state": "travelling",
+      "place": "Colonial Heights, Virginia, USA",
+      "note": "Visited GeoMobiles!",
+      "date": "2026-12-14",
+      "lat": 37,
+      "lon": -77,
+      "log": "TL28A09QG"
+    },
+    {
+      "id": "6",
+      "name": "Kevin #6",
+      "subtitle": "The Germany traveller",
+      "ref": "TBBD910",
+      "state": "travelling",
+      "place": "Lower Saxony, Germany",
+      "note": "Visited Lieblingsort ❤️2.",
+      "date": "2026-12-13",
+      "lat": 53,
+      "lon": 10,
+      "log": "TL28A2017"
+    },
+    {
+      "id": "N",
+      "name": "Nicole’s Journey",
+      "subtitle": "A traveller in loving memory",
+      "ref": "TBBD914",
+      "state": "travelling",
+      "place": "Massachusetts, USA",
+      "note": "Visited Forever in Our Hearts: A Tribute to My Mom.",
+      "date": "2026-12-12",
+      "lat": 42,
+      "lon": -72,
+      "log": "TL289EZW1"
+    }
+  ]
+}
