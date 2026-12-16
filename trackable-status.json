@@ -89,6 +89,18 @@
       "lat": 42,
       "lon": -72,
       "log": "TL289EZW1"
+    },
+    {
+      "id": "W",
+      "name": "Wings of Kindness",
+      "subtitle": "The dove-and-rainbow traveller",
+      "ref": "TB9XH5B",
+      "state": "cache",
+      "place": "Queensland, Australia",
+      "note": "First drop logged on Geocaching. Ready for its next finder.",
+      "date": "2026-12-16",
+      "lat": -22,
+      "lon": 144
     }
   ]
 }
