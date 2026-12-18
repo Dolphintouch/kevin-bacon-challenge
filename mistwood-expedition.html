@@ -7,7 +7,7 @@
 <style>
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
 </style>
-<script src="wildlife-cues.js?v=1" defer></script>
+<script src="wildlife-cues.js?v=3" defer></script>
 <script src="kevin-six.js?v=1"></script>
 <header><div class="shell"><a href="trail-of-little-wonders.html">← The Trail of Little Wonders</a><span class="badge">✧ Map II · A British woodland adventure</span></div></header>
 <main class="shell">
@@ -107,7 +107,7 @@ function peekNature(j){
  if(kind!=="Wildlife"){scouting++;pending=-1;showNatureReadout(j);return;}
  if(pending===j)return;const area=current,t=++scouting;pending=j;
  const moving=/squirrel/i.test(name)?"run":"fly";
- const cue=moving==="run"?"scurry":/woodpecker|dipper/i.test(name)?"chirp":"flutter";
+ const cue=["dipper","red-squirrel","peregrine"][area];
  moveWildlife({stage:by("scene"),x,y,mode:moving,cue,stillHere:()=>{
   if(t!==scouting)return false;pending=-1;return area===current&&!by("diary").open;
  },finish:()=>showNatureReadout(j)});
