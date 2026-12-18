@@ -282,6 +282,17 @@ body:has(dialog[open]){overflow:hidden}
 .painted-trail{margin-bottom:.85rem}.painted-trail .painted-intro{margin:.22rem 0 .58rem}.painted-trail h2{font-size:clamp(1.38rem,4vw,2rem)}
 #cache-dialog,#album-dialog,#map-dialog{overscroll-behavior:contain;color:var(--ink);background:#191d38;border:1px solid #bd9fca;box-shadow:0 1.2rem 4.5rem #030617bb}
 #cache-dialog,#album-dialog{width:min(57rem,calc(100% - .9rem));max-width:none;max-height:calc(100dvh - .8rem);padding:0;border-radius:1rem;overflow:auto}
+#trail-welcome{width:min(32rem,calc(100% - 1.1rem));max-height:calc(100dvh - 1.1rem);padding:0;overflow:auto;border:1px solid #c7a97b;border-radius:1rem;color:#fbf1df;background:radial-gradient(ellipse at 85% 15%,#3b3b64,#172037 72%);box-shadow:0 24px 86px #080919c9}
+#trail-welcome::backdrop{background:#080b1ae0;backdrop-filter:blur(4px)}
+.trail-welcome-crest{height:clamp(3.6rem,13vh,7.8rem);background:linear-gradient(0deg,#172037,transparent 64%),url("moonlight-painted-glade-owl.webp") center 36%/cover}
+.trail-welcome-card{padding:0 clamp(.95rem,4vw,1.7rem) clamp(1rem,4vw,1.65rem)}
+.trail-welcome-card h2{font:700 clamp(1.55rem,5vw,2.05rem)/1.1 Georgia,serif;color:#ffe0a3;margin:.17rem 0 .55rem}
+.trail-welcome-card h2:focus{outline:none}.trail-welcome-card p{margin:.4rem 0 .75rem}
+#trail-welcome-name{display:block;width:100%;box-sizing:border-box;padding:.62rem .75rem;font:inherit;font-size:16px;min-height:44px;background:#11182a;color:#fff;border:1px solid #b098ce;border-radius:.55rem;margin:.35rem 0 .8rem}
+#trail-welcome .trail-welcome-actions{display:flex;gap:.55rem;flex-wrap:wrap}
+#trail-welcome button{min-height:44px}
+#trail-welcome button:focus-visible,#trail-welcome input:focus-visible{outline:2px solid #f9da99;outline-offset:2px}
+#trail-welcome-status:empty{display:none}
 #album-dialog{width:min(38rem,calc(100% - .9rem))}
 #cache-dialog::backdrop,#album-dialog::backdrop,#map-dialog::backdrop{background:#080a1be0;backdrop-filter:blur(5px)}
 .overlay-head{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:.52rem;padding:.56rem .85rem;background:#1b203be9;border-bottom:1px solid #c9a9d877;backdrop-filter:blur(8px)}
@@ -553,7 +564,7 @@ body:has(dialog[open]){overflow:hidden}
 <div id="scenery" class="scenery"></div><div class="pad">
 <ol class="map" id="route" aria-label="Trail progress"></ol><h2 id="puzzle-title" tabindex="-1"></h2><div class="return-links"><button class="quiet return-map" id="return-map" type="button">Back to map</button> <button class="quiet return-map" id="return-walk" type="button">Back to the trail</button></div><p id="clue"></p><p id="bearing" class="magic-note" hidden></p><ol class="field-step" id="field-step" aria-label="Steps at this cache" hidden></ol><figure class="cache-reveal" id="cache-reveal" hidden></figure><p class="cache-narrative" id="cache-narrative" hidden></p><div class="options" id="choices"></div><p class="status" id="feedback" role="status"></p>
 <button class="quiet" id="hint" type="button">Show a hint</button><button class="continue" id="continue" type="button" hidden>Continue the trail</button>
-</div></section></dialog><dialog id="album-dialog" aria-labelledby="album"><div class="overlay-head"><p>Expedition album &amp; saves</p><button type="button" id="close-album" class="quiet" autofocus>Close album</button></div><aside class="panel pad side" aria-labelledby="album"><h2 id="album">Your enchanted album</h2><div class="album-quick"><button type="button" class="quiet" id="profile-jump">Save under a name</button></div><p class="muted" id="count"></p><div id="cards"></div><details class="trail-pack" id="trail-pack"><summary id="pack-summary">Trail backpack <span id="pack-count" class="pack-count"></span></summary><div id="pack-items"></div><button type="button" class="quiet" id="open-stump-from-pack">Lay out my gear</button><p class="muted" id="pack-help">Pick up and drop travellers in caches you’ve logged. They belong on the trail, not in the swaps.</p><details class="pack-ledger-tog"><summary>Travel Bug journey log</summary><ol class="pack-ledger" id="pack-ledger"></ol></details><p class="muted">Virtual travellers only. This game doesn’t post to Geocaching.com or change the real trackables.</p></details><h3>Field logbook</h3><ol id="logbook"></ol><p class="magic-note" id="stars"></p><section class="journal-entry" aria-label="Nature journal"><button type="button" class="quiet" id="journal-sidebar">Open nature journal</button><p id="journal-overview"></p></section><details class="profile-box" id="profile-box"><summary id="profile-summary">Name this save</summary><form id="profile-form"><label for="geo-name">Geocaching name</label><input id="geo-name" name="geo-name" type="text" list="profile-options" placeholder="Your geocaching name" maxlength="40" autocomplete="off" autocapitalize="none"><datalist id="profile-options"></datalist><p id="profile-guidance">Optional. Names and saves stay in this browser. No account or password needed.</p><button class="cache-action" id="profile-submit" type="submit" disabled>Save under this name</button><p id="profile-status" class="profile-status" role="status"></p></form></details><p class="muted">Your progress saves here automatically. To keep a backup or move to another device, save a progress file.</p><div class="progress-actions"><button type="button" class="quiet" id="save-progress">Save progress file</button><button type="button" class="quiet" id="load-progress">Load progress file</button></div><input type="file" id="progress-file" accept=".json,application/json" hidden><p class="progress-status" id="progress-status" role="status"></p><button class="quiet" type="button" id="reset">Start over</button></aside></dialog></main>
+</div></section></dialog><dialog id="trail-welcome" aria-labelledby="trail-welcome-title" aria-describedby="trail-welcome-note"><div class="trail-welcome-crest" aria-hidden="true"></div><div class="trail-welcome-card"><p class="eyebrow">✦ Firefly Glade</p><h2 id="trail-welcome-title" tabindex="-1" autofocus>Welcome, explorer</h2><p id="trail-welcome-note">Give your adventure a name to keep your finds together in this browser. No Geocaching login or password needed.</p><form id="trail-welcome-form"><label for="trail-welcome-name">Geocaching name or nickname</label><input id="trail-welcome-name" type="text" maxlength="40" autocomplete="off" autocapitalize="none" placeholder="Your explorer name" required><div class="trail-welcome-actions"><button class="cache-action" type="submit" id="trail-welcome-start">Save name and play</button><button class="quiet" type="button" id="trail-welcome-guest">Play as a guest</button></div><p id="trail-welcome-status" class="profile-status" role="status"></p></form><p class="muted"><small>You can name your save later in Album &amp; saves.</small></p></div></dialog><dialog id="album-dialog" aria-labelledby="album"><div class="overlay-head"><p>Expedition album &amp; saves</p><button type="button" id="close-album" class="quiet" autofocus>Close album</button></div><aside class="panel pad side" aria-labelledby="album"><h2 id="album">Your enchanted album</h2><div class="album-quick"><button type="button" class="quiet" id="profile-jump">Save under a name</button></div><p class="muted" id="count"></p><div id="cards"></div><details class="trail-pack" id="trail-pack"><summary id="pack-summary">Trail backpack <span id="pack-count" class="pack-count"></span></summary><div id="pack-items"></div><button type="button" class="quiet" id="open-stump-from-pack">Lay out my gear</button><p class="muted" id="pack-help">Pick up and drop travellers in caches you’ve logged. They belong on the trail, not in the swaps.</p><details class="pack-ledger-tog"><summary>Travel Bug journey log</summary><ol class="pack-ledger" id="pack-ledger"></ol></details><p class="muted">Virtual travellers only. This game doesn’t post to Geocaching.com or change the real trackables.</p></details><h3>Field logbook</h3><ol id="logbook"></ol><p class="magic-note" id="stars"></p><section class="journal-entry" aria-label="Nature journal"><button type="button" class="quiet" id="journal-sidebar">Open nature journal</button><p id="journal-overview"></p></section><details class="profile-box" id="profile-box"><summary id="profile-summary">Name this save</summary><form id="profile-form"><label for="geo-name">Geocaching name</label><input id="geo-name" name="geo-name" type="text" list="profile-options" placeholder="Your geocaching name" maxlength="40" autocomplete="off" autocapitalize="none"><datalist id="profile-options"></datalist><p id="profile-guidance">Optional. Names and saves stay in this browser. No account or password needed.</p><button class="cache-action" id="profile-submit" type="submit" disabled>Save under this name</button><p id="profile-status" class="profile-status" role="status"></p></form></details><p class="muted">Your progress saves here automatically. To keep a backup or move to another device, save a progress file.</p><div class="progress-actions"><button type="button" class="quiet" id="save-progress">Save progress file</button><button type="button" class="quiet" id="load-progress">Load progress file</button></div><input type="file" id="progress-file" accept=".json,application/json" hidden><p class="progress-status" id="progress-status" role="status"></p><button class="quiet" type="button" id="reset">Start over</button></aside></dialog></main>
 <footer><p>These coordinates belong to the game only. No GPS, physical travel or Geocaching.com account is needed.</p><p>Original game by Dolphintouch, inspired by the collectible-card idea in <a href="https://relichunt.cachepie.com/">CachePie’s Relic Hunt</a>.</p></footer>
 <noscript>This trail needs JavaScript enabled to play.</noscript>
 <script>
@@ -625,7 +636,13 @@ const decode=(newRecord,oldRecord)=>{
  if(oldRecord&&Number.isInteger(oldRecord.earned)&&oldRecord.earned>=0&&oldRecord.earned<=3){s.found=[0,1,2].slice(0,oldRecord.earned);s.stars=nums(oldRecord.stars);s.won=oldRecord.step==="won"&&s.found.length===3}
  return s;
 };
-let state=clean();try{state=decode(JSON.parse(localStorage.getItem(nextKey)||'null'),JSON.parse(localStorage.getItem(key)||'null'))}catch{}
+const welcomeKey="dolphintouch-little-wonders-welcome-v1";
+let state=clean(),skipWelcome=false;
+try{
+ const recent=localStorage.getItem(nextKey),old=localStorage.getItem(key);
+ skipWelcome=Boolean(recent||old||localStorage.getItem(welcomeKey)||profiles().length);
+ state=decode(JSON.parse(recent||"null"),JSON.parse(old||"null"));
+}catch{}
 const el=id=>document.getElementById(id);
 function save(){
  try{
@@ -1585,19 +1602,36 @@ function profileView(sync=false){
 }
 el("geo-name").addEventListener("input",profileHint);
 el("profile-jump").addEventListener("click",()=>{el("profile-box").open=true;profileView(true);el("geo-name").focus()});
-el("profile-form").addEventListener("submit",e=>{
- e.preventDefault();
- const name=playerName(el("geo-name").value);if(!name)return;
+el("profile-form").addEventListener("submit",e=>{e.preventDefault();chooseProfile(el("geo-name").value);});
+function chooseProfile(raw){
+ const name=playerName(raw);if(!name)return false;
  const key=playerKey(name),other=Boolean(state.player)&&key!==playerKey(state.player),known=profiles().find(p=>playerKey(p.name)===key),old=state,oldName=state.player;
  if(known&&key!==playerKey(state.player)){
   if(!state.player){try{localStorage.setItem(guestKey,JSON.stringify(state))}catch{}}
   state=decode(known.progress,null);state.player=known.name;
  }else if(other){state=clean();state.player=name;}
  else{state={...state,player:name};}
- if(!save()){state=old;el("profile-status").textContent="This browser couldn’t save that name. Your current progress is unchanged.";return;}
+ if(!save()){state=old;el("profile-status").textContent="This browser couldn’t save that name. Your current progress is unchanged.";return false;}
  render();if(oldName&&playerKey(oldName)!==playerKey(state.player)||known&&old!==state)painted.reset();profileView(true);
  el("profile-status").textContent=known&&key!==playerKey(oldName)?"Resumed "+state.player+".":"Saved as "+state.player+" in this browser.";
-});
+ return true;
+}
+function firstTrailWelcome(){
+ if(skipWelcome||state.player||location.hash!==""||typeof el("trail-welcome").showModal!=="function")return;
+ const welcome=el("trail-welcome"),input=el("trail-welcome-name"),status=el("trail-welcome-status");
+ const proceed=()=>{
+  skipWelcome=true;try{localStorage.setItem(welcomeKey,"1")}catch{}
+  welcome.close();el("painted-title").setAttribute("tabindex","-1");el("painted-title").focus({preventScroll:true});
+ };
+ el("trail-welcome-form").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(!playerName(input.value)){status.textContent="Enter an explorer name, or choose Play as a guest.";input.focus();return;}
+  if(chooseProfile(input.value))proceed();else status.textContent="This browser couldn’t save the name. You can still play as a guest.";
+ });
+ el("trail-welcome-guest").addEventListener("click",proceed);
+ welcome.addEventListener("cancel",e=>{e.preventDefault();proceed();});
+ welcome.showModal();el("trail-welcome-title").focus({preventScroll:true});
+}
 function render(focus=false){
  renderWild();renderPack();profileView();
  lens=null;liveCacheRefresh=null;
@@ -2131,5 +2165,5 @@ const painted=(()=>{
 })();
 
 render();
-if(location.hash==="#album")openAlbum();
+if(location.hash==="#album")openAlbum();else firstTrailWelcome();
 </script></body></html>
