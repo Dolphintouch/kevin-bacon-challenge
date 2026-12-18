@@ -457,6 +457,7 @@ body:has(dialog[open]){overflow:hidden}
 .cachepie-medal{width:100%;height:auto;border:1px solid #e9bf7f;border-radius:50%;background:#1e302e;box-shadow:0 0 1rem #dfb26f52}
 .cachepie-note{background:#10192a6f;border-left:2px solid #deb677;margin:.9rem 0;padding:.7rem .9rem;font-family:Georgia,serif;font-size:1.06rem}
 .cachepie-form{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.cachepie-form a,.cachepie-form button{display:inline-flex;align-items:center;min-height:44px;padding:.42rem .65rem}.cachepie-form a{border:1px solid #b2986c;border-radius:.55rem;color:#ffe2a7}.cachepie-courtesy{font-size:.82rem;color:#e0d9cd;margin:.7rem 0 0}
+#stump-dialog:is(.opening,.closing) #stump-instruction{visibility:hidden}
 </style>
 <style>
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
@@ -1213,7 +1214,7 @@ function animateStumpClose(){
  finishStump();d.scrollTop=0;
  d.classList.add("closing");
  for(const id of ["stump-items","stump-use","stump-journal"])el(id).setAttribute("inert","");
- el("stump-instruction").textContent="Packing your gear and standing the backpack back up…";
+
  stumpCloseTimer=setTimeout(closeStump,2480);
 }
 function showBackpack(cacheIndex=null,selected=""){
@@ -1226,7 +1227,7 @@ function showBackpack(cacheIndex=null,selected=""){
   d.showModal();
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
    d.classList.add("opening");for(const id of ["stump-items","stump-use","stump-journal"])el(id).setAttribute("inert","");
-   el("stump-instruction").textContent="Laying your backpack on its back and opening it…";
+
    el("stump-skip").hidden=false;stumpTimer=setTimeout(()=>finishStump(true),2600);
   }
  }
