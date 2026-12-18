@@ -21,10 +21,10 @@
 <style>
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
 </style>
-<link rel="stylesheet" href="trail-nature-journal.css?v=3"><script src="trail-nature-journal.js?v=2"></script>
+<link rel="stylesheet" href="moonlight-field-kit.css"><link rel="stylesheet" href="trail-nature-journal.css?v=4"><script src="regional-handheld.js?v=1"></script><script src="trail-nature-journal.js?v=2"></script>
 <script src="wildlife-cues.js?v=3" defer></script>
 <script src="kevin-six.js?v=5"></script>
-<body class="regional"><header><div class="shell"><a href="mistwood-expedition.html">← The Mistwood Expedition</a><span class="badge">✧ Map III · An American adventure</span></div></header>
+<body class="regional"><header><div class="shell"><a href="mistwood-expedition.html?v=handheld-wide">← The Mistwood Expedition</a><span class="badge">✧ Map III · An American adventure</span></div></header>
 <main class="shell">
 <div class="row"><div><span class="eyebrow">Beyond the Mistwood cache</span><h1>Kevin’s Starlit American Trail</h1></div><span id="count" class="badge" hidden></span></div>
 <p class="intro">Follow three fictional hides from a moonlit Georgia riverbank through the Carolina Sandhills to a Virginia river bluff. Solve the cache locks and collect three postcards and an optional field-spotter checklist.</p>
@@ -35,13 +35,13 @@
  <button id="regionalMoreToggle" class="regional-more-toggle" type="button" aria-expanded="false" aria-controls="regionalMore">More</button><div id="regionalMore" class="regional-more">
  <button id="book" type="button" disabled>▧ Postcards & save</button>
  <a class="button" href="trail-of-little-wonders.html">✧ Map I</a>
- <a class="button" href="mistwood-expedition.html">✧ Map II</a>
+ <a class="button" href="mistwood-expedition.html?v=handheld-wide">✧ Map II</a>
  <button type="button" data-kevin-passport>✦ Six Kevins passport</button>
  <button type="button" id="regionalLast" disabled>⌕ Last cache</button>
  <button type="button" id="regionalSound" aria-pressed="false" aria-label="Wildlife sound off">Sound off</button><button class="regional-mobile-expand" id="regionalMobileExpand" type="button">Fill screen</button>
  </div></nav>
 <section id="atlasView" aria-label="Expedition map"><div class="atlas"><img src="us-atlas.webp" alt="An imagined map of Georgia’s river valley, the Carolina Sandhills and a Virginia river bluff."><div id="pins"></div></div></section>
-<section id="locked" class="panel" hidden><span class="eyebrow">The American trail is locked</span><h2>Open the final Mistwood cache first</h2><p>You can look over the map and read the diary now. Finish Map II and come back in the same browser with the same explorer name to start playing.</p><a class="button strong" href="mistwood-expedition.html">Return to the Mistwood Expedition</a></section>
+<section id="locked" class="panel" hidden><span class="eyebrow">The American trail is locked</span><h2>Open the final Mistwood cache first</h2><p>You can look over the map and read the diary now. Finish Map II and come back in the same browser with the same explorer name to start playing.</p><a class="button strong" href="mistwood-expedition.html?v=handheld-wide">Return to the Mistwood Expedition</a></section>
 <section id="done" class="panel unlock" hidden><span class="cache-seal" aria-hidden="true">✦</span><h2>Your American trail is complete</h2><p>Three postcards sit safely in your fieldbook. The last light along the James River is shining again.</p><button id="viewSeals" type="button">View my fieldbook</button></section>
 <section id="level" aria-labelledby="location" hidden><div class="row"><div><span id="stageNo" class="eyebrow"></span><h2 id="location" tabindex="-1"></h2></div><span id="gps" class="badge" hidden></span></div><p id="intro"></p><div id="scene" class="scene"><img id="picture" alt=""><span id="fallsPlace" class="falls-place" hidden></span><div id="spots"></div></div><div id="markers" class="toolbar" aria-label="Walk or search this spot"></div><p id="fallsCaption" class="walk-caption" aria-live="polite" hidden></p><p id="fallsClue" class="clue walk-copy" role="status" hidden></p>
 <details class="trail-nature-hints" id="natureHints" hidden><summary>Nature clues</summary><div id="natureOptions" class="toolbar" aria-label="Optional hints for this spot"></div></details>
@@ -50,7 +50,7 @@
 <details class="panel"><summary><strong>The real Kevin #5 journey behind the trail</strong></summary><p>Beastee logged that Kevin #5 had arrived in Augusta, Georgia, on 6 November 2026. The diary records a South Carolina visit on 9 November, followed by later adventures in North Carolina and Virginia. This game is inspired by that route. Its hides and habitats are imaginary, not real stops or directions.</p><p><a href="american-adventure.html">Read the real travel diary and see the photos →</a></p></details><p id="saveNote" class="save-note" hidden></p>
 </main>
  <dialog class="tool-dialog" id="regionalMap" aria-labelledby="regionalMapTitle"><div class="row"><h2 id="regionalMapTitle">Expedition map</h2><button id="regionalMapClose" type="button" autofocus>Close map</button></div></dialog>
- <dialog class="tool-dialog" id="regionalGPS" aria-labelledby="regionalGpsTitle"><div class="row"><h2 id="regionalGpsTitle">Trail GPS</h2><button id="regionalGpsClose" type="button" autofocus>Close GPS</button></div><p id="regionalGpsPlace"></p><div class="gps-face" id="regionalGpsReadout"></div><p class="muted">Game coordinates only. No real-world navigation is needed.</p></dialog>
+ <dialog id="field-gps" aria-labelledby="regionalGpsTitle"><div class="field-head"><h2 id="regionalGpsTitle">Handheld trail GPS</h2><button id="regionalGpsClose" type="button" class="fieldkit-button" autofocus>Close GPS</button></div><div class="gps-casing"><p class="gps-brand" id="regionalGpsBrand"></p><div class="gps-screen"><label for="gps-waypoint">Go to waypoint</label><select id="gps-waypoint"></select><span class="gps-target" id="gps-target"></span><span class="gps-fix-label">Your current fix</span><span class="gps-fix" id="gps-current"></span><div class="gps-compass"><svg class="gps-rose" aria-hidden="true" viewBox="0 0 70 70"><circle cx="35" cy="35" r="30" fill="#c1d69e" stroke="#476049"/><path d="M35 6v7m0 44v7M6 35h7m44 0h7" stroke="#53694d" stroke-width="2"/><g id="gps-arrow" class="gps-arrow"><path d="m35 12 13 38-13-9-13 9z" fill="#27472e" stroke="#173125"/><path d="M35 12v29" stroke="#c6e4a8" opacity=".65"/></g></svg><div><output id="gps-distance" class="gps-distance"></output><span id="gps-bearing" class="gps-bearing"></span><span id="gps-direction" class="gps-bearing"></span></div></div></div><div class="gps-controls"><button id="gps-walk-next" class="fieldkit-button" type="button">Walk toward waypoint</button><button id="gps-search-here" class="fieldkit-button" type="button">Search this waypoint</button></div></div><p class="field-hint">Game coordinates only. This receiver doesn’t use your real location.</p><p id="gps-message" class="field-state" role="status"></p></dialog>
  <dialog id="fallsCache" class="falls-modal" aria-labelledby="fallsCacheTitle"><div class="row"><h2 id="fallsCacheTitle">The trail cache</h2><button id="fallsCacheClose" autofocus type="button">Back to the trail</button></div><button id="walkFieldbook" type="button">Check the fieldbook</button><p id="cacheNote" class="walk-tip"></p></dialog>
 <dialog id="trailJournal" class="trail-journal" aria-labelledby="trailJournalTitle">
  <div class="tj-bar"><h2 id="trailJournalTitle">Nature journal</h2><button id="tj-close" type="button" autofocus>Close journal</button></div>
@@ -224,7 +224,7 @@ function walkTo(stop,focus=true){
  if(f.clue){const [num,x,y,label]=f.clue;action(label,"◇",()=>inspect(num),x,y,num)}
  if(f.hide)action(saves.seals.includes(current)?"Revisit the cache":"Search for the cache","⌕",()=>{rememberRegionalCache();if(!by("fallsCache").open)by("fallsCache").showModal()},...f.hide);
  if(saves.seals.includes(current))action(current===2?"Return to the American atlas":"Continue to "+levels[current+1].name,"",()=>by("next").click());
- drawNature();draw();fitTrailSoon();if(focus){by("fallsCaption").tabIndex=-1;by("fallsCaption").focus({preventScroll:true})}
+ drawNature();draw();if(focus){by("fallsCaption").tabIndex=-1;by("fallsCaption").focus({preventScroll:true})}
  for(const [,k] of f.routes){const preload=new Image();preload.src=trailFile(current,k)}
 }
 by("cachePanel").classList.add("panel");
@@ -254,17 +254,25 @@ function regionalMapOpen(){
  renderAtlas();by("regionalMap").append(by("atlasView"));by("atlasView").hidden=false;
  if(!by("regionalMap").open)by("regionalMap").showModal();
 }
-function showRegionalGps(){
- if(current<0)return;
- set("regionalGpsPlace",levels[current].name+" · "+by("fallsPlace").textContent);
- set("regionalGpsReadout",by("gps").textContent);by("regionalGPS").showModal();
-}
 function setRegionalSound(){by("regionalSound").setAttribute("aria-pressed",String(regionSound));set("regionalSound","Sound "+(regionSound?"on":"off"));by("regionalSound").setAttribute("aria-label","Wildlife sound "+(regionSound?"on":"off"))}
 by("regionalSound").onclick=()=>{regionSound=!regionSound;put("dolphintouch-regional-wildlife-sound",regionSound);setRegionalSound()};
 by("regionalMapClose").onclick=()=>by("regionalMap").close();
 by("regionalMap").addEventListener("close",()=>{if(!allowed)by("locked").before(by("atlasView"))});
-by("regionalGpsClose").onclick=()=>by("regionalGPS").close();
-by("regionalGpsOpen").onclick=by("regionalSceneGps").onclick=showRegionalGps;
+
+const gpsAreas = levels.map((level,i)=>({name:level.name,spots:fieldRoutes[i].spots,cacheKey:3}));
+const gpsGrid = ["B4","D3","F2"];
+function regionalFix(area,key){
+ const k=Object.keys(gpsAreas[area].spots).indexOf(String(key)), target=Object.keys(gpsAreas[area].spots).indexOf(String(gpsAreas[area].cacheKey));
+ const offsets=[[0,-22],[-10,-12],[12,-7],[4,4]], at=offsets[k]||offsets[0], to=offsets[target]||offsets[0];
+ const east=at[0]-to[0],north=at[1]-to[1],x=32*area+east,y=25*area+north;
+ const readout="Atlas "+gpsGrid[area]+" · E "+(50+east)+" · N "+(50+north);
+ return {x,y,readout};
+}
+const handheld=window.RegionalHandheld?.({
+ brand:"STARLIT",grid:gpsGrid,areas:gpsAreas,point:regionalFix,current:()=>({area:current,key:trailStop}),
+ canEnter:unlocked,enter,walk:walkTo,search:()=>{rememberRegionalCache();by("fallsCache").showModal()}
+});
+by("regionalGpsOpen").onclick=by("regionalSceneGps").onclick=()=>handheld?.open();
 by("regionalReturn").onclick=()=>{if(current>=0)walkTo(0)};
 by("regionalLast").onclick=()=>{if(rememberedCache>=0&&unlocked(rememberedCache)){if(current!==rememberedCache)enter(rememberedCache,false);if(!by("fallsCache").open)by("fallsCache").showModal()}};
 function fillRegional(isFull){by("level").classList.toggle("regional-fill",isFull);by("regionalExpand").setAttribute("aria-pressed",String(isFull));set("regionalExpand",isFull?"Exit full view":"Fill screen");
@@ -275,21 +283,7 @@ by("regionalExpand").onclick=()=>{fillRegional(!by("level").classList.contains("
 by("regionalMobileExpand").onclick=()=>{by("regionalMoreToggle").click();by("regionalExpand").click();by("regionalExpand").focus({preventScroll:true})};
 by("regionalMoreToggle").onclick=()=>{const t=by("regionalMoreToggle"),on=t.getAttribute("aria-expanded")!=="true";t.setAttribute("aria-expanded",String(on));by("regionalMore").classList.toggle("is-open",on)};
 document.addEventListener("pointerdown",e=>{if(!by("tools").contains(e.target)&&by("regionalMore").classList.contains("is-open"))by("regionalMoreToggle").click()});
-let fitFrame=0;
-function fitTrailSoon(){
- if(fitFrame)return;
- fitFrame=requestAnimationFrame(()=>{
-  fitFrame=0;const level=by("level"),scene=by("scene");if(level.hidden||level.classList.contains("regional-fill"))return;
-  const top=scene.getBoundingClientRect().top+window.scrollY;
-  const reserve=Math.max(58,Math.min(124,by("markers").getBoundingClientRect().height+18));
-  const height=Math.max(innerWidth<651?112:190,innerHeight-top-reserve);
-  level.style.setProperty("--trail-frame-width",Math.floor(height*1.51)+"px");
- });
-}
-window.addEventListener("resize",fitTrailSoon,{passive:true});
-if(typeof ResizeObserver==="function"){const ro=new ResizeObserver(fitTrailSoon);for(const id of ["tools","markers","intro"])ro.observe(by(id))}
-
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&by("level").classList.contains("regional-fill")&&!document.querySelector("dialog[open]")){fillRegional(false);fitTrailSoon();by("regionalExpand").focus({preventScroll:true})}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&by("level").classList.contains("regional-fill")&&!document.querySelector("dialog[open]")){fillRegional(false);by("regionalExpand").focus({preventScroll:true})}});
 setRegionalSound();
 mapView();refreshRegionalControls();
 if(allowed){by("regionalMap").append(by("atlasView"));enter(Math.min(saves.seals.length,levels.length-1),false);}

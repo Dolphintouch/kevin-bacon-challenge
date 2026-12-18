@@ -22,7 +22,7 @@
 <style>
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
 </style>
-<link rel="stylesheet" href="trail-nature-journal.css?v=3"><script src="trail-nature-journal.js?v=2"></script>
+<link rel="stylesheet" href="moonlight-field-kit.css"><link rel="stylesheet" href="trail-nature-journal.css?v=4"><script src="regional-handheld.js?v=1"></script><script src="trail-nature-journal.js?v=2"></script>
 <script src="wildlife-cues.js?v=3" defer></script>
 <script src="kevin-six.js?v=5"></script>
 <body class="regional"><header><div class="shell"><a href="trail-of-little-wonders.html">← The Trail of Little Wonders</a><span class="badge">✧ Map II · A British woodland adventure</span></div></header>
@@ -36,14 +36,14 @@
  <button id="regionalMoreToggle" class="regional-more-toggle" type="button" aria-expanded="false" aria-controls="regionalMore">More</button><div id="regionalMore" class="regional-more">
  <button id="book" type="button" disabled>▧ Seals & save</button>
  <a class="button" href="trail-of-little-wonders.html">✧ Map I</a>
- <a class="button" href="starlit-american-expedition.html">✧ Map III</a>
+ <a class="button" href="starlit-american-expedition.html?v=handheld-wide">✧ Map III</a>
  <button type="button" data-kevin-passport>✦ Six Kevins passport</button>
  <button type="button" id="regionalLast" disabled>⌕ Last cache</button>
  <button type="button" id="regionalSound" aria-pressed="false" aria-label="Wildlife sound off">Sound off</button><button class="regional-mobile-expand" id="regionalMobileExpand" type="button">Fill screen</button>
  </div></nav>
 <section id="atlasView" aria-label="Expedition map"><div class="atlas"><img src="mistwood-atlas.webp" alt="A silver waterfall, tangled forest roots and a mountaintop observatory connected by trails."><div id="pins"></div></div></section>
 <section id="locked" class="panel" hidden><span class="eyebrow">The mist gate is closed</span><h2>Open the Moonlight Chest first</h2><p>Return to the first expedition and open its final chest. Come back in the same browser and named save to continue here.</p><a class="button strong" href="trail-of-little-wonders.html">Return to the Moonlight Expedition</a></section>
-<section id="done" class="panel unlock" hidden><span class="cache-seal" aria-hidden="true">✦</span><h2>Mistwood cache opened</h2><p>Three seals sit safely in your fieldbook. The observatory’s lantern is shining again.</p><button id="viewSeals" type="button">View my fieldbook</button> <a class="button strong" href="starlit-american-expedition.html">Continue to Map III: USA →</a></section>
+<section id="done" class="panel unlock" hidden><span class="cache-seal" aria-hidden="true">✦</span><h2>Mistwood cache opened</h2><p>Three seals sit safely in your fieldbook. The observatory’s lantern is shining again.</p><button id="viewSeals" type="button">View my fieldbook</button> <a class="button strong" href="starlit-american-expedition.html?v=handheld-wide">Continue to Map III: USA →</a></section>
 <section id="level" aria-labelledby="location" hidden><div class="row"><div><span id="stageNo" class="eyebrow"></span><h2 id="location" tabindex="-1"></h2></div><span id="gps" class="badge" hidden></span></div><p id="intro"></p><div id="scene" class="scene"><img id="picture" alt=""><span id="fallsPlace" class="falls-place" hidden></span><div id="spots"></div></div><div id="markers" class="toolbar" aria-label="Clues in this scene"></div><p id="fallsCaption" class="walk-caption" aria-live="polite" hidden></p><p id="fallsClue" class="clue walk-copy" role="status" hidden></p>
 <details class="trail-nature-hints" id="natureHints" hidden><summary>Nature clues</summary><div id="natureOptions" class="toolbar" aria-label="Optional hints for this spot"></div></details>
 <div class="regional-foot"><button id="regionalSceneGps" type="button">GPS</button><button id="regionalReturn" type="button">Back to trail start</button><button id="regionalExpand" type="button" aria-pressed="false">Fill screen</button></div><div class="panel"><h3>Field clue</h3><p id="readout" class="clue" role="status">Inspect the marked places.</p></div>
@@ -51,7 +51,7 @@
 <p id="saveNote" class="save-note" hidden></p>
 </main>
  <dialog class="tool-dialog" id="regionalMap" aria-labelledby="regionalMapTitle"><div class="row"><h2 id="regionalMapTitle">Expedition map</h2><button id="regionalMapClose" type="button" autofocus>Close map</button></div></dialog>
- <dialog class="tool-dialog" id="regionalGPS" aria-labelledby="regionalGpsTitle"><div class="row"><h2 id="regionalGpsTitle">Trail GPS</h2><button id="regionalGpsClose" type="button" autofocus>Close GPS</button></div><p id="regionalGpsPlace"></p><div class="gps-face" id="regionalGpsReadout"></div><p class="muted">Game coordinates only. No real-world navigation is needed.</p></dialog>
+ <dialog id="field-gps" aria-labelledby="regionalGpsTitle"><div class="field-head"><h2 id="regionalGpsTitle">Handheld trail GPS</h2><button id="regionalGpsClose" type="button" class="fieldkit-button" autofocus>Close GPS</button></div><div class="gps-casing"><p class="gps-brand" id="regionalGpsBrand"></p><div class="gps-screen"><label for="gps-waypoint">Go to waypoint</label><select id="gps-waypoint"></select><span class="gps-target" id="gps-target"></span><span class="gps-fix-label">Your current fix</span><span class="gps-fix" id="gps-current"></span><div class="gps-compass"><svg class="gps-rose" aria-hidden="true" viewBox="0 0 70 70"><circle cx="35" cy="35" r="30" fill="#c1d69e" stroke="#476049"/><path d="M35 6v7m0 44v7M6 35h7m44 0h7" stroke="#53694d" stroke-width="2"/><g id="gps-arrow" class="gps-arrow"><path d="m35 12 13 38-13-9-13 9z" fill="#27472e" stroke="#173125"/><path d="M35 12v29" stroke="#c6e4a8" opacity=".65"/></g></svg><div><output id="gps-distance" class="gps-distance"></output><span id="gps-bearing" class="gps-bearing"></span><span id="gps-direction" class="gps-bearing"></span></div></div></div><div class="gps-controls"><button id="gps-walk-next" class="fieldkit-button" type="button">Walk toward waypoint</button><button id="gps-search-here" class="fieldkit-button" type="button">Search this waypoint</button></div></div><p class="field-hint">Game coordinates only. This receiver doesn’t use your real location.</p><p id="gps-message" class="field-state" role="status"></p></dialog>
  <dialog id="fallsCache" class="falls-modal" aria-labelledby="fallsCacheTitle"><div class="row"><h2 id="fallsCacheTitle">The slate cache</h2><button id="fallsCacheClose" autofocus type="button">Back to the trail</button><button id="walkFieldbook" type="button">Open fieldbook</button></div><p class="walk-tip">Behind the spray, a fitted slab conceals a cache. Its lock follows the river’s journey.</p></dialog>
 <dialog id="trailJournal" class="trail-journal" aria-labelledby="trailJournalTitle">
  <div class="tj-bar"><h2 id="trailJournalTitle">Nature journal</h2><button id="tj-close" type="button" autofocus>Close journal</button></div>
@@ -229,7 +229,7 @@ function walkFalls(key,focus=true){
  if(f.clue){const [num,x,y,label]=f.clue;action(label,"◇",()=>inspect(num),x,y,num)}
  if(saves.seals.includes(current))action(current===2?"Return to the Mistwood map":"Continue to "+levels[current+1].name,"",()=>{if(current===2)mapView(true);else enter(current+1)});
  if(f.cache)action(saves.seals.includes(current)?"Revisit this cache":cacheWalk[current][2],"⌕",()=>{rememberRegionalCache();if(!by("fallsCache").open)by("fallsCache").showModal()},...f.cache);
- drawNature();draw();fitTrailSoon();if(focus){by("fallsCaption").tabIndex=-1;by("fallsCaption").focus({preventScroll:true})}
+ drawNature();draw();if(focus){by("fallsCaption").tabIndex=-1;by("fallsCaption").focus({preventScroll:true})}
  for(const [,k] of f.routes){const preload=new Image();preload.src=fallsFile(k)}
 }
 by("walkFieldbook").onclick=book;
@@ -253,17 +253,25 @@ function regionalMapOpen(){
  renderAtlas();by("regionalMap").append(by("atlasView"));by("atlasView").hidden=false;
  if(!by("regionalMap").open)by("regionalMap").showModal();
 }
-function showRegionalGps(){
- if(current<0)return;
- set("regionalGpsPlace",levels[current].name+" · "+by("fallsPlace").textContent);
- set("regionalGpsReadout",by("gps").textContent);by("regionalGPS").showModal();
-}
 function setRegionalSound(){by("regionalSound").setAttribute("aria-pressed",String(regionSound));set("regionalSound","Sound "+(regionSound?"on":"off"));by("regionalSound").setAttribute("aria-label","Wildlife sound "+(regionSound?"on":"off"))}
 by("regionalSound").onclick=()=>{regionSound=!regionSound;put("dolphintouch-regional-wildlife-sound",regionSound);setRegionalSound()};
 by("regionalMapClose").onclick=()=>by("regionalMap").close();
 by("regionalMap").addEventListener("close",()=>{if(!allowed)by("locked").before(by("atlasView"))});
-by("regionalGpsClose").onclick=()=>by("regionalGPS").close();
-by("regionalGpsOpen").onclick=by("regionalSceneGps").onclick=showRegionalGps;
+
+const gpsAreas = levels.map((level,i)=>({name:level.name,spots:walkScenes[i],cacheKey:["ledge","hollow","skylight"][i]}));
+const gpsGrid = ["B2","D4","F2"];
+function regionalFix(area,key){
+ const k=Object.keys(gpsAreas[area].spots).indexOf(String(key)), target=Object.keys(gpsAreas[area].spots).indexOf(String(gpsAreas[area].cacheKey));
+ const offsets=[[0,-22],[-10,-12],[12,-7],[4,4]], at=offsets[k]||offsets[0], to=offsets[target]||offsets[0];
+ const east=at[0]-to[0],north=at[1]-to[1],x=32*area+east,y=25*area+north;
+ const m=coords[area].match(/N (\d+)° ([\d.]+)′ · W (\d+)° ([\d.]+)′/);const lat=+m[2]+north*60/111320,lon=+m[4]-east*60/(111320*Math.cos((+m[1]+(+m[2])/60)*Math.PI/180));const readout="N "+m[1]+"° "+lat.toFixed(3)+"′ · W "+m[3]+"° "+lon.toFixed(3)+"′";
+ return {x,y,readout};
+}
+const handheld=window.RegionalHandheld?.({
+ brand:"MISTWOOD",grid:gpsGrid,areas:gpsAreas,point:regionalFix,current:()=>({area:current,key:fallsStop}),
+ canEnter:unlocked,enter,walk:walkFalls,search:()=>{rememberRegionalCache();by("fallsCache").showModal()}
+});
+by("regionalGpsOpen").onclick=by("regionalSceneGps").onclick=()=>handheld?.open();
 by("regionalReturn").onclick=()=>{if(current>=0)walkFalls("arrival")};
 by("regionalLast").onclick=()=>{if(rememberedCache>=0&&unlocked(rememberedCache)){if(current!==rememberedCache)enter(rememberedCache,false);if(!by("fallsCache").open)by("fallsCache").showModal()}};
 function fillRegional(isFull){by("level").classList.toggle("regional-fill",isFull);by("regionalExpand").setAttribute("aria-pressed",String(isFull));set("regionalExpand",isFull?"Exit full view":"Fill screen");
@@ -274,21 +282,7 @@ by("regionalExpand").onclick=()=>{fillRegional(!by("level").classList.contains("
 by("regionalMobileExpand").onclick=()=>{by("regionalMoreToggle").click();by("regionalExpand").click();by("regionalExpand").focus({preventScroll:true})};
 by("regionalMoreToggle").onclick=()=>{const t=by("regionalMoreToggle"),on=t.getAttribute("aria-expanded")!=="true";t.setAttribute("aria-expanded",String(on));by("regionalMore").classList.toggle("is-open",on)};
 document.addEventListener("pointerdown",e=>{if(!by("tools").contains(e.target)&&by("regionalMore").classList.contains("is-open"))by("regionalMoreToggle").click()});
-let fitFrame=0;
-function fitTrailSoon(){
- if(fitFrame)return;
- fitFrame=requestAnimationFrame(()=>{
-  fitFrame=0;const level=by("level"),scene=by("scene");if(level.hidden||level.classList.contains("regional-fill"))return;
-  const top=scene.getBoundingClientRect().top+window.scrollY;
-  const reserve=Math.max(58,Math.min(124,by("markers").getBoundingClientRect().height+18));
-  const height=Math.max(innerWidth<651?112:190,innerHeight-top-reserve);
-  level.style.setProperty("--trail-frame-width",Math.floor(height*1.51)+"px");
- });
-}
-window.addEventListener("resize",fitTrailSoon,{passive:true});
-if(typeof ResizeObserver==="function"){const ro=new ResizeObserver(fitTrailSoon);for(const id of ["tools","markers","intro"])ro.observe(by(id))}
-
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&by("level").classList.contains("regional-fill")&&!document.querySelector("dialog[open]")){fillRegional(false);fitTrailSoon();by("regionalExpand").focus({preventScroll:true})}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&by("level").classList.contains("regional-fill")&&!document.querySelector("dialog[open]")){fillRegional(false);by("regionalExpand").focus({preventScroll:true})}});
 setRegionalSound();
 mapView();refreshRegionalControls();
 if(allowed){by("regionalMap").append(by("atlasView"));enter(Math.min(saves.seals.length,levels.length-1),false);}

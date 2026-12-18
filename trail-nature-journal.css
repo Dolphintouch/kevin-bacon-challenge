@@ -121,3 +121,10 @@ body:has(.regional-fill){overflow:hidden}
  .regional main>p.intro{margin:.28rem 0 .38rem}
  .regional #level h2{margin:.1rem 0}
 }
+
+.regional #level:not(.regional-fill) .scene{width:min(100%,67rem)}
+.regional #level.regional-fill .scene{width:min(100%,67rem)}
+.regional .regional-bar #regionalGpsOpen,.regional #regionalSceneGps{color:#e8f5d2;background:#2b3b4f;border-color:#96b297}
+.regional .regional-bar #regionalGpsOpen:hover,.regional #regionalSceneGps:hover{background:#495a5b}
+.regional #field-gps .gps-target{margin-bottom:.3rem}
+.regional #field-gps .gps-brand{color:#f4e5c5}
