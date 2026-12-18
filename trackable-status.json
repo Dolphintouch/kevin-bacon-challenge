@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-18",
+  "checked": "2026-12-19",
   "travellers": [
     {
       "id": "1",
@@ -57,12 +57,12 @@
       "subtitle": "The Music Connection",
       "ref": "TBBD912",
       "state": "travelling",
-      "place": "Virginia, USA",
-      "note": "Visited Small Town Virginia 10 with Beastee; no drop-off logged.",
-      "date": "2026-12-17",
-      "lat": 37,
-      "lon": -77,
-      "log": "TL28ACX9Y"
+      "place": "North Carolina, USA",
+      "note": "Visited Shopping?? with Beastee, who still has Kevin.",
+      "date": "2026-12-18",
+      "lat": 35.5,
+      "lon": -79,
+      "log": "TL28AFY34"
     },
     {
       "id": "6",
