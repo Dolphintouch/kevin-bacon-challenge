@@ -7,30 +7,43 @@
   ridge:[["ridge-lens","Stargazer’s Lens","A smoky violet glass pendant that catches pinpoints of light.","glass"]]
  };
  const gear=[["snorkel-kit","Mask & snorkel","Use it with the flippers from the shore cache.","snorkel"],["flippers-kit","Pair of flippers","Use these with the snorkel at Moonwater Shoreline.","flippers"]];
- const ids=Object.values(loot).flat().map(v=>v[0]);
- const clean=()=>({gear:0,guide:false,logs:[],kept:[]});
+ const gearLoot=Object.values(loot).flat();
+ const ids=gearLoot.map(v=>v[0]), points=[1,3,2,2,3,2,3];
+ const swags=()=>gearLoot.map(([legacy,name,description,art],i)=>({id:i+5,legacy,name,text:description,alt:name,points:points[i],src:icon(art)}));
+ function defaultSwag(log,legacy){
+  return (loot[log]||[]).filter(item=>!legacy.includes(item[0])).map(item=>ids.indexOf(item[0])+5);
+ }
+ function readBonus(data,len){
+  const clean={};
+  for(const k of Object.keys(loot)){
+   const a=data?.[k];if(Array.isArray(a)&&a.length<=loot[k].length&&a.every(i=>Number.isInteger(i)&&i>=0&&i<len))clean[k]=a.slice();
+  }
+  return clean;
+ }
+ const clean=()=>({gear:0,guide:false,dolphin:false,logs:[],kept:[]});
  function checked(x){
   const allow=(v,list)=>Array.isArray(v)?[...new Set(v.filter(i=>list.includes(i)))]:[];
-  return {gear:Number.isInteger(x?.gear)&&x.gear>=0&&x.gear<=3?x.gear:0,guide:x?.guide===true,logs:allow(x?.logs,logIds),kept:allow(x?.kept,ids)};
+  return {gear:Number.isInteger(x?.gear)&&x.gear>=0&&x.gear<=3?x.gear:0,guide:x?.guide===true,dolphin:x?.dolphin===true,logs:allow(x?.logs,logIds),kept:allow(x?.kept,ids)};
  }
  const marine=[
   {where:"coast",view:"coast-reef-kelp",name:"Yellowtail scad",kind:"Wildlife",hint:"Watch the silver school with yellow tails",text:"A silver school turns as one, and for a moment every little yellow tail catches the light.",x:77,y:39,plate:"moonwater-paint-scad.webp",facts:["In coastal waters around southern Australia, including parts of southern Queensland.","Its forked yellow tail is a useful clue. Look for the flash of the whole school as it turns.","https://australian.museum/learn/animals/fishes/yellowtail-scad-trachurus-novaezelandiae/"]},
   {where:"coast",view:"coast-reef-kelp",name:"Eastern blue groper",kind:"Wildlife",hint:"Look for the blue fish among the rocks",text:"A big blue fish noses along the rock, broad lips almost brushing the kelp.",x:21,y:64,plate:"moonwater-paint-groper.webp",facts:["Rocky coastal reefs from southern Queensland to eastern Victoria.","Adult males can be a deep navy or bright cobalt blue. Look for thick lips and heavy scales.","https://australian.museum/learn/animals/fishes/eastern-blue-groper-achoerodus-viridis/"]},
   {where:"coast",view:"coast-reef-dolphin",name:"Bottlenose dolphin",kind:"Wildlife",hint:"Watch the dolphin beyond the channel",text:"A bottlenose dolphin glides past in open water. You stay where you are and watch it go.",x:37,y:43,plate:"moonwater-paint-dolphin.webp",facts:["Indo-Pacific bottlenose dolphins occur in many of Australia’s inshore coastal waters.","Bottlenose dolphins use clicks to sense their surroundings and help find prey.","https://www.dcceew.gov.au/environment/marine/marine-species/cetaceans/whale-dolphins-sound"]},
-  {where:"coast",view:"coast-reef-whale",name:"Humpback whale",kind:"Wildlife",hint:"Look up for the humpback’s long flipper",text:"A broad shadow rises towards the surface. One long pale flipper catches the moonlight before the whale turns out to sea.",x:39,y:28,plate:"moonwater-paint-whale.webp",facts:["Humpbacks migrate along Australia’s east and west coasts between Southern Ocean feeding grounds and warmer breeding waters.","A humpback’s long pectoral flippers are a useful feature to look for.","https://www.dcceew.gov.au/environment/marine/marine-species/cetaceans/whale-and-dolphin-watching"]}
+  {where:"coast",view:"coast-reef-whale",name:"Humpback whale",kind:"Wildlife",hint:"Look up for the humpback’s long flipper",text:"A broad shadow rolls under a moonbeam. One long pale flipper catches the light before the whale glides through the great sea arch.",x:28,y:33,plate:"moonwater-paint-whale.webp",facts:["Humpbacks migrate along Australia’s east and west coasts between Southern Ocean feeding grounds and warmer breeding waters.","A humpback’s long pectoral flippers are a useful feature to look for.","https://www.dcceew.gov.au/environment/marine/marine-species/cetaceans/whale-and-dolphin-watching"]}
  ];
  const scenes={
   "coast-reef-kelp":{title:"Moonwater Kelp Garden",art:"reef-kelp",alt:"A silver school and a large blue fish among moonlit kelp and sandstone.",text:"The surface ripples above you. Look through the kelp, or swim along the open channel.",parent:"coast-shore",steps:[["coast-reef-dolphin","Swim along the open channel",60,52]]},
   "coast-reef-dolphin":{title:"Dolphin Run",art:"reef-dolphin",alt:"A bottlenose dolphin crosses blue water between two rocky reefs.",text:"A dolphin passes beyond the rocks, then the channel opens into deeper blue.",parent:"coast-reef-kelp",steps:[["coast-reef-whale","Look into Moonwater Bay",78,53]]},
-  "coast-reef-whale":{title:"Humpback Passage",art:"reef-whale",alt:"A humpback rises into moonbeams outside a blue-lit cavern entrance.",text:"The humpback stays out in the bay. Watch where its wake catches the light.",parent:"coast-reef-dolphin",steps:[]},
-  "coast-reef-cave":{title:"The Moonpool Cave",art:"reef-cave",alt:"A glowing fictional cavern with a small weatherproof tin on a dry sandstone shelf.",text:"You surface in a little pocket beneath the rock. A brass clasp on the dry shelf catches the light.",parent:"coast-reef-whale",steps:[]}
+  "coast-reef-whale":{title:"Humpback Passage",art:"reef-whale-arch",alt:"A huge moonlit arch opens into a wide blue chamber in the sea cliff.",text:"Follow the humpback with your eyes as it swims into the broad arch below.",parent:"coast-reef-dolphin",steps:[]},
+  "coast-reef-hall":{title:"The Whale’s Sea Arch",art:"reef-whale-hall",alt:"A vast, blue, flooded chamber lies below a smaller opening high in the stone.",text:"The humpback keeps to the lower passage. Near the roof, the dolphin is blowing rings towards a smaller opening.",parent:"coast-reef-whale",steps:[]},
+  "coast-reef-cave":{title:"The Moonpool Cave",art:"reef-cave",alt:"A glowing fictional cavern with a small weatherproof tin on a dry sandstone shelf.",text:"You surface in a little pocket above the whale’s passage. A brass clasp on the dry shelf catches the light.",parent:"coast-reef-hall",steps:[]}
  };
  const meta={
   gear:["Driftwood Gear Cache","A weatherproof case is tucked behind a silver driftwood log. Inside are a mask, snorkel and a pair of flippers.","gear"],
-  kelp:["The Kelpkeeper Micro","A little screw-top capsule sits in a crevice beside the kelp. Inside is a rolled log and a tiny green token.","kelp"],
-  cave:["Moonpool Cave Bonus Cache","The brass clasp lets go. The logbook is dry, and four little treasures gleam inside.","cave"],
-  fern:["Fernlight Letterbox Cache","A small copper box is fitted beneath a root. A fern is stamped into the lid, with a dry logbook and a medallion inside.","fern"],
-  ridge:["Stargazer’s Stone Cache","A loose-looking stone lifts to reveal a weatherproof tin. The old logbook is tucked beside a little violet lens.","ridge"]
+  kelp:["The Kelpkeeper Micro","A little screw-top capsule sits in a crevice beside the kelp. Inside is a rolled log and a compartment for a swap.","kelp"],
+  cave:["Moonpool Cave Bonus Cache","The brass clasp lets go over a dry logbook and a compartment for swaps.","cave"],
+  fern:["Fernlight Letterbox Cache","A small copper box is fitted beneath a root. A fern is stamped into the lid, with room for a logbook and a swap inside.","fern"],
+  ridge:["Stargazer’s Stone Cache","A loose-looking stone lifts to reveal a weatherproof tin. Behind the stone there’s room for a dry little logbook and a swap.","ridge"]
  };
  const closed={
   gear:["A latch catches the moonlight behind the driftwood.","A closed olive gear case behind a driftwood log."],
@@ -49,7 +62,7 @@
  const field={
   gear:["MW-01","Traditional · Small","Look where the dune grass meets driftwood. The case is tucked low, on the dry side."],
   kelp:["MW-02","Traditional · Micro","The kelp fronds hide the opening, but the capsule rests against pale sandstone near the bottom of the scene."],
-  cave:["MW-03","Multi-cache final · Small","Follow the humpback’s wake from open water. Inside the game cave, look for a brass glint on the right."],
+  cave:["MW-03","Multi-cache final · Small","Watch the humpback enter the lower arch, then follow the dolphin’s rings upward. Inside the game cave, look for a brass glint on the right."],
   fern:["LW-01","Traditional · Small","Follow the old root down past the ferns. The lid is the colour of wet bark."],
   ridge:["SR-01","Traditional · Micro","Look for the loose stone at the bend, where the wildflowers meet the bare rock."]
  };
@@ -70,7 +83,7 @@
  function inventory(s){
   return [...gear.filter((_,i)=>Boolean(s.gear&(1<<i))),...Object.values(loot).flat().filter(([id])=>s.kept.includes(id))].map(([k,name,description,art])=>({k:"reef:"+k,name,description,kind:"reef",image:icon(art),gear:k.endsWith("-kit")}));
  }
- function mount({get,save,visit,packChanged,player,refresh}){
+ function mount({get,save,visit,packChanged,player,refresh,trade}){
   const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e};
   const button=(label,on,main=false)=>{const b=el("button",label,main?"cache-action":"quiet");b.type="button";b.onclick=on;return b};
   const pic=(src,alt,cls)=>{const i=el("img",null,cls);i.src=src;i.alt=alt;return i};
@@ -117,19 +130,38 @@
      take.disabled=Boolean(s.gear&(1<<i));label.append(take);row.append(pic(icon(iconKey),""),label);contents.append(row);
     });
    }else if(signed){
-    for(const [id,name,desc,iconKey] of loot[cached]){
-     const row=el("section"),label=el("div");label.append(el("strong",name),el("p",desc));
-     const take=button(s.kept.includes(id)?"✓ In your backpack":"Keep "+name,()=>{
-      const live=get();if(live.kept.includes(id))return;live.kept.push(id);change();
-      draw(name+" is now in your backpack.");
-      Array.from(content.querySelectorAll("button")).find(b=>!b.disabled&&b.textContent.startsWith("Keep "))?.focus({preventScroll:true});
-     });take.disabled=s.kept.includes(id);label.append(take);row.append(pic(icon(iconKey),""),label);contents.append(row);
+    const {takes,offers}=trade.contents(cached);
+    if(!takes.length)contents.append(el("p","Nothing to swap in this cache. Your log is still signed."));
+    else{
+     contents.classList.add("reef-fair-swap");
+     const lead=el("p","Take one item, leave one worth the same or more. Signing the log doesn’t require a swap.");
+     const take=el("select"), offer=el("select");take.id="reef-swap-take";offer.id="reef-swap-offer";
+     const label=(title,select)=>{const l=el("label",title);l.append(select);return l};
+     const option=(value,title,disabled=false)=>{const o=el("option",title);o.value=value;o.disabled=disabled;return o;};
+     take.append(option("","Choose what to take"),...takes.map(x=>option(String(x.slot),x.name+" · "+x.points+" pts")));
+     const hint=el("p",null,"reef-swap-hint");hint.setAttribute("role","status");
+     const preview=el("div",null,"reef-swap-preview");
+     const confirm=button("Confirm swap",()=>{
+      const a=takes.find(x=>String(x.slot)===take.value),b=offers.find(x=>String(x.slot)===offer.value);
+      if(!a||!b)return;
+      const result=trade.commit(cached,a,b);
+      draw(result);close.focus({preventScroll:true});
+     },true);
+     function update(reset=false){
+      const t=takes.find(x=>String(x.slot)===take.value),prev=offer.value;
+      offer.replaceChildren(option("","Choose what to leave"),...offers.map(x=>option(String(x.slot),x.name+" · "+x.points+" pts",!!t&&(x.points<t.points||x.id===t.id))));
+      if(!reset&&Array.from(offer.options).some(o=>o.value===prev&&!o.disabled))offer.value=prev;
+      const o=offers.find(x=>String(x.slot)===offer.value);
+      confirm.disabled=!t||!o||o.points<t.points||o.id===t.id;
+      hint.textContent=t?(offers.some(o=>o.points>=t.points&&o.id!==t.id)?"Leave an item worth at least "+t.points+" points.":"Nothing in your backpack matches this value yet."):"Choose a piece of swag to see what you can leave.";
+      preview.replaceChildren();
+      for(const [prefix,x] of [["Take",t],["Leave",o]])if(x){const b=el("div");b.append(pic(x.src,""),el("span",prefix+" · "+x.name));preview.append(b);}
+     }
+     take.onchange=()=>update(true);offer.onchange=()=>update();update();
+     contents.append(lead,label("Take from this cache",take),label("Leave from your backpack",offer),preview,hint,confirm);
     }
-   }else contents.append(el("p","Sign the logbook to see what you can keep."));
+   }else contents.append(el("p","Sign the logbook to see the swag you can swap."));
    const tail=el("div",null,"reef-cache-actions");tail.append(sign);
-   if(cached==="cave"&&signed&&loot.cave.some(([id])=>!s.kept.includes(id)))tail.append(button("Pack all cave keepsakes",()=>{
-    const live=get();live.kept=[...new Set([...live.kept,...loot.cave.map(([id])=>id)])];change();draw("All four cave keepsakes are in your backpack.");close.focus({preventScroll:true});
-   },true));
    if(cached==="gear"&&s.gear===3)tail.append(button("Put on your gear and snorkel",()=>{refreshGear=false;dialog.close();visit("coast-reef-kelp");},true));
    content.replaceChildren(listing,lead,contents,tail);status.textContent=message||(signed?"Bonus find · does not change the main trail.":"Optional side cache");
   }
@@ -138,7 +170,7 @@
    draw();if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
    content.querySelector("button")?.focus({preventScroll:true});
   }
-  function cancel(stage){clearTimeout(busy);busy=0;stage.querySelectorAll(".reef-wake,.reef-shore-log").forEach(e=>e.remove());stage.removeAttribute("data-underwater");}
+  function cancel(stage){clearTimeout(busy);busy=0;stage.querySelectorAll(".reef-wake,.reef-shore-log,.reef-swimmer").forEach(e=>e.remove());stage.removeAttribute("data-underwater");}
   function controls(at,{stage,foot,marker,control,note}){
    const s=get();
    const find=(key,label,x,y)=>{
@@ -157,26 +189,52 @@
    if(at==="wood-hollow")find("fern","Search the hollow under the fern roots",64,81);
    if(at==="ridge-track")find("ridge","Search the loose stone by the track",88,79);
    if(at==="coast-reef-cave")find("cave","Inspect the Moonpool cave cache",77,54);
-   if(at==="coast-reef-whale"){
-    const reveal=()=>{
-     const enter=()=>visit("coast-reef-cave");
-     marker("Follow the glowing wake to the cave","move",78,78,enter);
-     control("Follow the glowing wake to the cave",true,enter);
-    };
-    if(s.guide)reveal();
-    else {
-     const watch=control("Watch the humpback turn",false,()=>{
-      if(busy)return;watch.disabled=true;
-      const wake=el("div",null,"reef-wake");
-      wake.setAttribute("aria-hidden","true");
-      for(let i=0;i<14;i++){const bubble=el("i");bubble.style.setProperty("--x",(29+i*3.7)+"%");bubble.style.setProperty("--y",(27+i*3.7+Math.sin(i*.61)*3)+"%");bubble.style.setProperty("--delay",(i*.06)+"s");wake.append(bubble)}
-      stage.append(wake);
-      const found=()=>{
-       busy=0;get().guide=true;change();note.textContent="The wake catches the light and points towards a glowing opening. The whale continues out to sea.";reveal();
-      };
-      if(matchMedia("(prefers-reduced-motion: reduce)").matches)found();else busy=setTimeout(found,1050);
-     });
+   const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+   function swimmer(type){
+    const image=pic(type==="whale"?"moonwater-humpback-swimmer.webp":"moonwater-dolphin-swimmer.webp","", "reef-swimmer reef-swimmer-"+type);
+    image.setAttribute("aria-hidden","true");stage.append(image);return image;
+   }
+   function follow(label,x,y,where){const go=()=>visit(where);marker(label,"move",x,y,go);control(label,true,go);}
+   function rings(up){
+    stage.querySelector(".reef-wake")?.remove();
+    const wake=el("div",null,"reef-wake "+(up?"dolphin-rings":"whale-wake"));
+    wake.setAttribute("aria-hidden","true");
+    for(let i=0;i<(up?7:13);i++){
+     const bubble=el("i");bubble.style.setProperty("--x",(up?33+i*7.2:16+i*4.9)+"%");bubble.style.setProperty("--y",(up?70-i*6.2:40+i*2.1)+"%");
+     bubble.style.setProperty("--delay",(i*(up?.13:.10))+"s");wake.append(bubble);
     }
+    stage.append(wake);
+   }
+   if(at==="coast-reef-whale"){
+    const creature=swimmer("whale");
+    const route=()=>follow("Swim into the wide sea arch",79,66,"coast-reef-hall");
+    if(s.guide)route();
+    const watch=control(s.guide?"Replay the humpback’s swim":"Watch the humpback swim into the arch",false,()=>{
+     if(busy)return;watch.disabled=true;
+     creature.classList.remove("is-swimming","has-left");void creature.getBoundingClientRect();rings(false);creature.classList.add("is-swimming");
+     note.textContent="The humpback sweeps its tail and eases through the lower arch.";
+     const found=()=>{busy=0;creature.classList.add("has-left");creature.classList.remove("is-swimming");watch.disabled=false;watch.textContent="Replay the humpback’s swim";
+      if(!get().guide){get().guide=true;change();route();}
+      note.textContent="The humpback disappears into the wide chamber. You can follow through the arch.";
+     };
+     if(still)found();else busy=setTimeout(found,2650);
+    });
+   }
+   if(at==="coast-reef-hall"){
+    const creature=swimmer("dolphin");
+    const route=()=>follow("Follow the bubble rings up to Moonpool Cave",80,27,"coast-reef-cave");
+    const ready=()=>get().dolphin||get().logs.includes("cave");
+    if(ready())route();
+    const watch=control(get().dolphin?"Replay the dolphin’s bubble rings":"Watch the dolphin blow bubble rings",false,()=>{
+     if(busy)return;watch.disabled=true;
+     creature.classList.remove("is-swimming","has-left");void creature.getBoundingClientRect();rings(true);creature.classList.add("is-swimming");
+     note.textContent="The dolphin sends a string of shimmering rings up towards the roof.";
+     const found=()=>{busy=0;creature.classList.add("has-left");creature.classList.remove("is-swimming");watch.disabled=false;watch.textContent="Replay the dolphin’s bubble rings";
+      const already=ready();if(!get().dolphin){get().dolphin=true;change();}if(!already)route();
+      note.textContent="The rings drift through a light-filled opening above the whale’s route. The cache cave is up there.";
+     };
+     if(still)found();else busy=setTimeout(found,1850);
+    });
    }
    if(at.startsWith("coast-reef-"))control("Surface at Moonwater Shoreline",false,()=>visit("coast-shore"));
   }
@@ -191,5 +249,5 @@
   for(const k of s.logs){const li=document.createElement("li");li.textContent="✓ "+field[k][0]+" · "+meta[k][0];list.append(li);}
   host.append(list);
  }
- window.MoonwaterSnorkel={clean,checked,marine,scenes,inventory,mount,writeLog};
+ window.MoonwaterSnorkel={clean,checked,marine,scenes,inventory,mount,writeLog,swags,defaultSwag,readBonus};
 })();

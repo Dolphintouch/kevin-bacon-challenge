@@ -525,7 +525,7 @@ body:has(dialog[open]){overflow:hidden}
 <style>
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
 </style>
-<link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="wildlife-cues.js?v=8" defer></script><script src="wildlife-departure.js?v=1"></script><link rel="stylesheet" href="moonwater-snorkel.css?v=2"><script src="moonwater-snorkel.js?v=2"></script><link rel="preload" as="image" href="moonlight-leather-journal.webp"><link rel="stylesheet" href="moonlight-field-kit.css"><script src="moonlight-field-kit.js?v=6" defer></script><script src="kevin-six.js?v=5"></script><script src="moonlight-scope.js?v=1" defer></script><script src="moonlight-lantern.js?v=2" defer></script>
+<link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="wildlife-cues.js?v=8" defer></script><script src="wildlife-departure.js?v=1"></script><link rel="stylesheet" href="moonwater-snorkel.css?v=3"><script src="moonwater-snorkel.js?v=3"></script><script src="moonwater-tide.js?v=1"></script><link rel="stylesheet" href="moonwater-jigsaw.css?v=1"><script src="moonwater-jigsaw.js?v=1"></script><link rel="preload" as="image" href="moonlight-leather-journal.webp"><link rel="stylesheet" href="moonlight-field-kit.css"><script src="moonlight-field-kit.js?v=6" defer></script><script src="kevin-six.js?v=5"></script><script src="moonlight-scope.js?v=1" defer></script><script src="moonlight-lantern.js?v=2" defer></script>
 <style>
 /* A fixed-format field journal; only the parchment leaves scroll. */
 #journal-dialog[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr);box-sizing:border-box;block-size:min(48rem,calc(100vh - 1rem));block-size:min(48rem,calc(100dvh - 1rem));overflow:hidden;overscroll-behavior:contain}
@@ -587,7 +587,11 @@ const tbSpecs=[
  {name:"Wings of Kindness",home:2,goals:[1,3],wish:"Visit Lanternwood and the Moonlight Chest. Leave Wings in each cache so the journey is recorded.",colour:"#c5f2e4"}
 ];
 const cacheNames=[...listings.map(x=>x.label),"Moonlight Chest"];
-const slotItems=["Sea-glass shell","Pressed fern","Moonstone pebble","Star charm","Campfire charm"];
+const reefSwag=window.MoonwaterSnorkel?.swags()||[];
+const slotItems=["Sea-glass shell","Pressed fern","Moonstone pebble","Star charm","Campfire charm",...reefSwag.map(x=>x.name)];
+const swapPoints=[1,1,2,2,3,...reefSwag.map(x=>x.points)];
+const worth=i=>swapPoints[i]||0;
+const isFairSwap=(offer,want)=>offer!==want&&worth(offer)>=worth(want)&&worth(want)>0;
 const packTime=v=>Number.isSafeInteger(v)&&v>0?v:0;
 const stops=a=>[...new Set((Array.isArray(a)?a:[]).filter(x=>Number.isInteger(x)&&x>=0&&x<4))];
 const cleanTag=i=>({loc:tbSpecs[i].home,from:tbSpecs[i].home,visits:[],log:[],stamp:0});
@@ -601,13 +605,13 @@ function readTags(a,won){
   return d;
  });
 }
-const cleanSwaps=()=>({items:[4,0,1,2,3],stamp:0,puzzleStash:[]});
+const cleanSwaps=()=>({items:[4,0,1,2,3],stamp:0,puzzleStash:[],bonus:{}});
 function readSwaps(v){
  const valid=v&&Array.isArray(v.items)&&v.items.length===5&&v.items.every(n=>Number.isInteger(n)&&n>=0&&n<slotItems.length);
  if(!valid)return cleanSwaps();
  const stash=Array.isArray(v.puzzleStash)?v.puzzleStash.filter(n=>Number.isInteger(n)&&n>=0&&n<slotItems.length).slice(0,12):[];
  if(!Array.isArray(v.puzzleStash)&&new Set(v.items).size!==5)return cleanSwaps();
- return {items:v.items.slice(),stamp:packTime(v.stamp),puzzleStash:stash};
+ return {items:v.items.slice(),stamp:packTime(v.stamp),puzzleStash:stash,bonus:window.MoonwaterSnorkel?.readBonus(v.bonus,slotItems.length)||{}};
 }
 const profileKey="dolphintouch-little-wonders-players-v1";
 const guestKey="dolphintouch-little-wonders-unnamed-backup";
@@ -617,7 +621,7 @@ function profiles(){
  try{const a=JSON.parse(localStorage.getItem(profileKey)||"[]");if(!Array.isArray(a))return [];return a.filter(v=>v&&playerName(v.name)&&v.progress&&typeof v.progress==="object").slice(0,20);}
  catch{return []}
 }
-const reefBlank=()=>({gear:0,guide:false,logs:[],kept:[]});
+const reefBlank=()=>({gear:0,guide:false,dolphin:false,logs:[],kept:[]});
 const clean=()=>({reef:reefBlank(),player:"",tags:tbSpecs.map((_,i)=>cleanTag(i)),swaps:cleanSwaps(),role:roles[0],found:[],stars:[],wild:[],nature:[],paintings:[],marks:[[],[],[]],seal:[],grove:false,stop:null,phase:"map",won:false});
 const nums=a=>[...new Set((Array.isArray(a)?a:[]).filter(n=>n===0||n===1||n===2))];
 const validNature=a=>[...new Set((Array.isArray(a)?a:[]).filter(n=>Number.isInteger(n)&&n>=0&&n<36))];
@@ -1286,7 +1290,7 @@ el("progress-file").addEventListener("change",async e=>{
   if(raw?.game!=="the-trail-of-little-wonders"||raw.version!==1||!Array.isArray(raw.progress?.found))throw new Error("Invalid file");
   const incoming=decode(raw.progress,null),prior=state.found.length;
   state.found=nums([...state.found,...incoming.found]);state.stars=nums([...state.stars,...incoming.stars]);state.wild=[...new Set([...state.wild,...incoming.wild])];state.nature=validNature([...state.nature,...incoming.nature]);state.paintings=validPaintings([...state.paintings,...incoming.paintings],state);state.marks=state.marks.map((a,i)=>nums([...a,...incoming.marks[i]]));
-  state.reef={gear:state.reef.gear|incoming.reef.gear,guide:state.reef.guide||incoming.reef.guide,logs:[...new Set([...state.reef.logs,...incoming.reef.logs])],kept:[...new Set([...state.reef.kept,...incoming.reef.kept])]};
+  state.reef={gear:state.reef.gear|incoming.reef.gear,guide:state.reef.guide||incoming.reef.guide,dolphin:state.reef.dolphin||incoming.reef.dolphin,logs:[...new Set([...state.reef.logs,...incoming.reef.logs])],kept:[...new Set([...state.reef.kept,...incoming.reef.kept])]};
   state.won=(state.won||incoming.won)&&state.found.length===3;state.grove=state.won&&(state.grove||incoming.grove);
   state.tags=readTags(state.tags.map((tag,i)=>incoming.tags[i].stamp>tag.stamp?incoming.tags[i]:tag),state.won);
   if(incoming.swaps.stamp>state.swaps.stamp)state.swaps=incoming.swaps;
@@ -1404,10 +1408,31 @@ const swapArt=[
  {file:"fern",alt:"A delicate green fern frond pressed inside a clear resin tile.",text:"A little pressed fern held inside a clear tile."},
  {file:"moonstone",alt:"A smooth violet-blue moonstone pebble with a pale sheen.",text:"The blue sheen shifts across the pebble when it catches the light."},
  {file:"star",alt:"A small antique-gold five-point star with a hanging loop.",text:"A little brass star etched like a keepsake from the ridge."},
- {file:"campfire",alt:"An amber flame charm with small crossed logs and a loop.",text:"A miniature campfire with a warm amber flame."}
+ {file:"campfire",alt:"An amber flame charm with small crossed logs and a loop.",text:"A miniature campfire with a warm amber flame."},
+ ...reefSwag
 ];
+const swapImage=i=>swapArt[i].src||"moonlight-item-"+swapArt[i].file+".webp";
+function bonusOffer(key){
+ const g=state.swaps,stock=g.bonus[key]??window.MoonwaterSnorkel.defaultSwag(key,state.reef.kept);
+ const item=(id,slot)=>({id,slot,name:slotItems[id],points:worth(id),src:swapImage(id)});
+ return {takes:stock.map(item),offers:[item(g.items[0],-1),...g.puzzleStash.map(item)]};
+}
+function bonusExchange(key,want,offer){
+ if(!state.reef.logs.includes(key))return "Sign the log before swapping.";
+ const current=bonusOffer(key),a=current.takes.find(o=>o.slot===want.slot),b=current.offers.find(o=>o.slot===offer.slot);
+ if(!a||!b||a.id!==want.id||b.id!==offer.id)return "The contents changed. Choose your items again.";
+ if(!isFairSwap(b.id,a.id))return "Choose a different item worth the same or more.";
+ const prev=state.swaps,g=readSwaps(prev);
+ g.bonus[key]=current.takes.map((x,i)=>i===a.slot?b.id:x.id);
+ if(b.slot===-1)g.items[0]=a.id;else g.puzzleStash[b.slot]=a.id;
+ g.stamp=Math.max(Date.now(),prev.stamp+1);
+ state.swaps=g;
+ if(!save()){state.swaps=prev;save();return "The browser couldn’t save the swap. Neither item was traded.";}
+ renderPack();
+ return "You took the "+a.name+" and left the "+b.name+".";
+}
 function itemLook(kind,i){
- const data=(kind==="tag"?tagArt:swapArt)[i],name=kind==="tag"?tbSpecs[i].name:slotItems[i],src="moonlight-item-"+data.file+".webp";
+ const data=(kind==="tag"?tagArt:swapArt)[i],name=kind==="tag"?tbSpecs[i].name:slotItems[i],src=kind==="tag"?"moonlight-item-"+data.file+".webp":swapImage(i);
  const b=button("",()=>{
   const d=el("item-dialog"),im=el("item-picture");el("item-title").textContent=name;el("item-description").textContent=data.text;
   el("item-type").textContent=kind==="tag"?"Virtual Travel Bug · Move it on":"Ordinary swap · Trade one for one";
@@ -1480,9 +1505,9 @@ function useTrailSwag(index){
 function renderStump(message="",focusControls=false){
  const slots=el("stump-items"),panel=el("stump-use"),cache=stumpCache,here=cache!==null&&availablePack(cache);
  const carried=state.tags.flatMap((t,i)=>t.loc===-1?[{k:"tag:"+i,kind:"tag",i,name:tbSpecs[i].name,image:"moonlight-item-"+tagArt[i].file+".webp"}]:[]);
- const item=state.swaps.items[0];carried.push({k:"swap",kind:"swap",i:item,name:slotItems[item],image:"moonlight-item-"+swapArt[item].file+".webp"});
+ const item=state.swaps.items[0];carried.push({k:"swap",kind:"swap",i:item,name:slotItems[item],image:swapImage(item)});
  for(const i of state.found)carried.push({k:"card:"+i,kind:"card",i,name:trails[i].name,image:"moonlight-keepsake-"+keepsakeFiles[i]+".webp"});
- state.swaps.puzzleStash.forEach((i,j)=>carried.push({k:"prize:"+j,kind:"prize",i,j,name:slotItems[i],image:"moonlight-item-"+swapArt[i].file+".webp"}));
+ state.swaps.puzzleStash.forEach((i,j)=>carried.push({k:"prize:"+j,kind:"prize",i,j,name:slotItems[i],image:swapImage(i)}));
  if(state.nature.includes(kangarooIndex))carried.push({k:"kangaroo-charm",kind:"charm",name:kangarooCharmName,image:kangarooCharmArt});
  carried.push(...(window.MoonwaterSnorkel?.inventory(state.reef)||[]));
  const selected=carried.find(x=>x.k===stumpSelected);if(!selected)stumpSelected="";
@@ -1507,7 +1532,7 @@ function renderStump(message="",focusControls=false){
   return places.length;
  }
  if(selected.kind==="prize"){
-  desc.textContent=swapArt[selected.i].text+" This is in your swap pocket. Carry it as your active swap if you want to trade it at a cache.";
+  desc.textContent=swapArt[selected.i].text+" · "+worth(selected.i)+" points. This is in your swap pocket. Carry it as your active swap if you want to trade it at a cache.";
   control("Carry this as your swap item",()=>{const m=useTrailSwag(selected.j);if(m){stumpSelected="swap";renderStump(m,true);}},true);
  }else if(selected.kind==="reef"){
   desc.textContent=selected.description;
@@ -1526,8 +1551,13 @@ function renderStump(message="",focusControls=false){
   }
   const pic=itemLook("tag",selected.i);pic.className="quiet";pic.replaceChildren(element("span","View item picture"));actions.appendChild(pic);
  }else{
-  desc.textContent=swapArt[selected.i].text;
-  if(here)control("Swap for "+slotItems[state.swaps.items[cache+1]],()=>{const m=swapAt(cache);if(m){renderStump(m);el("stump-status").focus({preventScroll:true});}},true);
+  desc.textContent=swapArt[selected.i].text+" · "+worth(selected.i)+" points.";
+  if(here){
+   const want=state.swaps.items[cache+1],ok=isFairSwap(selected.i,want);
+   const trade=control("Swap for "+slotItems[want]+" · "+worth(want)+" pts",()=>{const m=swapAt(cache);if(m){renderStump(m);el("stump-status").focus({preventScroll:true});}},true);
+   trade.disabled=!ok;
+   if(!ok)desc.textContent+=" Choose a different item worth at least "+worth(want)+" points to leave.";
+  }
   else if(!offerPlaces(()=>true))desc.textContent+=" Find and log a cache to trade it.";
   const pic=itemLook("swap",selected.i);pic.className="quiet";pic.replaceChildren(element("span","View item picture"));actions.appendChild(pic);
  }
@@ -1590,6 +1620,7 @@ function moveTag(j,i,action){
 function swapAt(i){
  if(!availablePack(i))return "";
  const g=state.swaps,ours=g.items[0],theirs=g.items[i+1];
+ if(!isFairSwap(ours,theirs))return "";
  g.items[0]=theirs;g.items[i+1]=ours;g.stamp=Math.max(Date.now(),g.stamp+1);save();renderPack();
  if(packDialog().open&&liveCacheRefresh)liveCacheRefresh();
  return "You took the "+slotItems[theirs]+" and left the "+slotItems[ours]+".";
@@ -1612,8 +1643,9 @@ function showCacheContents(i,opts){
   });
   const row=element("div",""),copy=element("div","");row.className="cache-track";copy.className="track-copy";
   const mine=slotItems[state.swaps.items[0]],found=slotItems[state.swaps.items[i+1]],b=button("Swap "+mine+" for "+found,()=>{const m=swapAt(i);if(m){refresh(m);status.focus({preventScroll:true})}});
-  b.className="quiet";const offer=element("div",""),offered=element("span","");offer.className="swap-offer";offered.append(element("small","In your backpack"),element("strong",mine));offer.append(itemLook("swap",state.swaps.items[0]),offered);
-  copy.append(element("strong","Swap: "+found),offer,b);row.append(itemLook("swap",state.swaps.items[i+1]),copy);items.appendChild(row);
+  b.className="quiet";b.disabled=!isFairSwap(state.swaps.items[0],state.swaps.items[i+1]);
+  const offer=element("div",""),offered=element("span","");offer.className="swap-offer";offered.append(element("small","In your backpack · "+worth(state.swaps.items[0])+" pts"),element("strong",mine));offer.append(itemLook("swap",state.swaps.items[0]),offered);
+  copy.append(element("strong","Swap: "+found+" · "+worth(state.swaps.items[i+1])+" pts"),offer,b);if(b.disabled)copy.append(element("p","Leave a different item worth the same or more. Choose one in your backpack."));row.append(itemLook("swap",state.swaps.items[i+1]),copy);items.appendChild(row);
   status.textContent=message;
  };
  const jump=button("Open backpack here",()=>showBackpack(i));jump.className="quiet";jump.id="pack-from-cache";
@@ -2101,13 +2133,13 @@ const painted=(()=>{
    "ridge-ledge":{title:"Starlight Viewfinder Ledge",art:"ridge-ledge",alt:"An old brass telescope watches the aurora sweep over the valley.",parent:"ridge",text:"The valley opens below you. Check the flat rocks and the old viewing platform.",telescope:true,zone:2,steps:[["ridge-track","Return to the wildflower track",29,70]]},
    moonheart:{title:"Moonheart Grove",art:"moonheart",alt:"Ancient ghost gums ring a still pool with a lantern beside the water.",text:"You found the hidden grove. There’s one last little light to kindle."}
  };
- let at="glade",oldBearing=0,encounterTurn=0,encounterPending=false,owlLeft=false,tideKnown=false,tideTimer=0;
+ let at="glade",oldBearing=0,encounterTurn=0,encounterPending=false,owlLeft=false,tideKnown=false,tideCancel=null;
  const emptyGlade=new Image();emptyGlade.src="moonlight-painted-glade-empty.webp";
- const gpsPos={glade:[0,-9],crossing:[0,6],coast:[-21,11],"coast-pools":[-23,9],"coast-shore":[-26,13],"coast-cove":[-31,15],"coast-shelf":[-19,12],"coast-reef-kelp":[-28,8],"coast-reef-dolphin":[-30,5],"coast-reef-whale":[-33,3],"coast-reef-cave":[-34,0],wood:[0,24],"wood-bank":[-3,22],"wood-hollow":[-6,31],"wood-bridge":[1,25],ridge:[22,18],"ridge-track":[20,15],"ridge-ledge":[24,19],moonheart:[0,43]};
+ const gpsPos={glade:[0,-9],crossing:[0,6],coast:[-21,11],"coast-pools":[-23,9],"coast-shore":[-26,13],"coast-cove":[-31,15],"coast-shelf":[-19,12],"coast-reef-kelp":[-28,8],"coast-reef-dolphin":[-30,5],"coast-reef-whale":[-33,3],"coast-reef-hall":[-35,1],"coast-reef-cave":[-34,0],wood:[0,24],"wood-bank":[-3,22],"wood-hollow":[-6,31],"wood-bridge":[1,25],ridge:[22,18],"ridge-track":[20,15],"ridge-ledge":[24,19],moonheart:[0,43]};
  const gpsKeys=["coast","wood","ridge","moonheart"];
  const img=el("painted-img"),stage=el("painted-stage"),foot=el("painted-foot"),markers=el("painted-beacons"),note=el("painted-note"),dialog=el("painted-dialog"),expand=el("painted-expand");
- const reef=window.MoonwaterSnorkel?.mount({get:()=>state.reef,save,visit:key=>go(key),packChanged:renderPack,player:()=>state.player,refresh:()=>go(at,false)});
- function close(restore=true){encounterTurn++;encounterPending=false;reef?.cancel(stage);window.TrailWildlifeDeparture?.cancel(stage);if(dialog.open)dialog.close();el("painted-home").appendChild(el("painted-inner"));expand.textContent="Fill screen";if(restore)expand.focus()}
+ const reef=window.MoonwaterSnorkel?.mount({get:()=>state.reef,save,visit:key=>go(key),packChanged:renderPack,player:()=>state.player,refresh:()=>go(at,false),trade:{contents:bonusOffer,commit:bonusExchange}});
+ function close(restore=true){encounterTurn++;encounterPending=false;reef?.cancel(stage);tideCancel?.();tideCancel=null;window.TrailWildlifeDeparture?.cancel(stage);if(dialog.open)dialog.close();el("painted-home").appendChild(el("painted-inner"));expand.textContent="Fill screen";if(restore)expand.focus()}
  function makeMarker(text,kind,x,y,callback){
   const b=button(kind==="observe"?"✧":kind==="search"?"⌕":"↑",callback);b.className="painted-marker";b.type="button";b.dataset.kind=kind;b.title=text;b.setAttribute("aria-label",text);b.style.left=x+"%";b.style.top=y+"%";markers.appendChild(b);return b;
  }
@@ -2151,10 +2183,11 @@ const painted=(()=>{
  function go(key,focus=true){
   if(!nodes[key]||(key==="moonheart"&&!state.won))return;
   if(key.startsWith("coast-reef-")&&state.reef.gear!==3)return;
-  if(key==="coast-reef-cave"&&!state.reef.guide)return;
+  if(key==="coast-reef-hall"&&!state.reef.guide)return;
+  if(key==="coast-reef-cave"&&!state.reef.dolphin&&!state.reef.logs.includes("cave"))return;
   reef?.cancel(stage);
   encounterTurn++;encounterPending=false;window.TrailWildlifeDeparture?.cancel(stage);
-  clearTimeout(tideTimer);tideTimer=0;stage.querySelector(".tide-trace")?.remove();
+  tideCancel?.();tideCancel=null;
   stage.querySelector(".moonheart-map")?.remove();
   if(key!==at){const from=gpsPos[at],to=gpsPos[key];oldBearing=Math.atan2(to[0]-from[0],to[1]-from[1]);}at=key;
   window.setTrailSoundScene?.(key.startsWith("coast")?"coast":key==="moonheart"?"moonheart":"wood");const n=nodes[key];lastTrailMode="painted";if(walking.active())walking.pause();
@@ -2203,18 +2236,17 @@ const painted=(()=>{
    const pin=makeMarker(label,"observe",x,y,watch);pin.classList.add("animal-hit");control(label,false,watch);
   }
   if(at==="coast-shore"){
-   const enter=()=>go("coast-cove");
-   const addRoute=()=>{makeMarker("Follow the blue trail","move",63,42,enter);control("Follow the blue trail",true,enter);};
-   if(tideKnown||state.nature.includes(27))addRoute();
-   else{
+   const enter=()=>go("coast-cove"), label="Follow the exposed sand to the cove";
+   const addRoute=()=>{makeMarker(label,"move",63,42,enter);control(label,true,enter);};
+   if(tideKnown||state.nature.includes(27)){
+    tideCancel=window.MoonwaterTide?.settle({stage,img})||null;
+    addRoute();
+   }else{
     const watch=control("Watch the tide",false,()=>{
      watch.disabled=true;
-     const trace=document.createElementNS("http://www.w3.org/2000/svg","svg");
-     trace.setAttribute("class","tide-trace");trace.setAttribute("aria-hidden","true");trace.setAttribute("viewBox","0 0 600 400");trace.setAttribute("preserveAspectRatio","none");
-     trace.innerHTML='<path class="tide-foam" d="M-20 302Q76 285 144 260T243 225Q325 200 327 175T252 143" fill="none" stroke="#daffff" stroke-width="9" stroke-linecap="round"/><path class="tide-path" pathLength="1" d="M285 369Q221 314 254 281T311 226Q347 197 377 160" fill="none" stroke="#b8ffff" style="filter:drop-shadow(0 0 5px #34bedc)" stroke-width="3.7" stroke-linecap="round"/><g class="tide-sparks" fill="#e5ffff">'+[[285,369],[253,331],[249,295],[276,259],[311,226],[344,192],[377,160]].map(([x,y],i)=>sparkle(x,y,i%2===0?4:2.5,"#d9fffa")).join("")+'</g>';
-     stage.append(trace);
-     const expose=()=>{if(at!=="coast-shore")return;tideKnown=true;note.textContent="The water slips back, leaving a blue trail around the headland.";addRoute();};
-     if(matchMedia("(prefers-reduced-motion: reduce)").matches)expose();else tideTimer=setTimeout(expose,2280);
+     const expose=()=>{if(at!=="coast-shore"||tideKnown)return;tideKnown=true;note.textContent="Foam pulls back, leaving a ribbon of wet sand around the rocks.";addRoute();};
+     tideCancel=window.MoonwaterTide?.play({stage,img,onReveal:expose})||null;
+     if(!window.MoonwaterTide)expose();
     });
    }
   }
@@ -2235,6 +2267,12 @@ const painted=(()=>{
   if(at!=="glade"){const previous=n.parent||(at==="crossing"?"glade":"crossing");control(n.parent?"Back to "+nodes[previous].title:"Take the path back",false,()=>go(previous));}
   paintNature(at);wildlifeMeter(at);
   reef?.controls(at,{stage,foot,marker:makeMarker,control,note});
+  if(at==="coast-reef-cave"&&window.openMoonwaterJigsaw){
+   control("Put together the whale picture",false,()=>{
+    const name=playerKey(state.player),slot=nextKey+":moonwater-jigsaw:"+encodeURIComponent(name);
+    window.openMoonwaterJigsaw({slot,art:"moonwater-paint-whale.webp",award:()=>playerKey(state.player)===name&&awardTrailSwag(2)});
+   });
+  }
   window.MoonlightLantern?.mount({site:at,stage,controls:foot,observe:()=>openSighting("nature",29,()=>{note.textContent="Lanternwood night moth added to your nature journal.";}),isLogged:()=>state.nature.includes(29)});
   if(focus){stage.tabIndex=-1;stage.focus({preventScroll:true});if(stage.getBoundingClientRect().bottom<innerHeight*.22)stage.scrollIntoView({block:"start"});}
  }

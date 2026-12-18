@@ -1,6 +1,6 @@
 
 "use strict";
-window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewards,soundAllowed}){
+window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewards,soundAllowed,bonusItems=[]}){
  const q=id=>document.getElementById(id),storage=slot+":cache-kit-v1";
  const kits={
   uk:[["Oak-leaf token","Dipper charm","Bluebell bookmark","Little brass star"],["Water Seal","Root Seal","Star Seal"]],
@@ -9,9 +9,27 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
 
  const [tokens,rewards]=kits[chapter];
  const tiers=chapter==="uk"?[2,3,1,3]:[2,1,2,3];
- const value=token=>tiers[tokens.indexOf(token)]||0;
+ const bonusSpecs=new Map();
+ for(const row of (Array.isArray(bonusItems)?bonusItems:[])){
+  if(!row||!/^[a-z][a-z0-9-]{0,63}$/.test(row.key)||bonusSpecs.has(row.key)||
+   typeof row.name!=="string"||!row.name.trim()||tokens.includes(row.name)||
+   [...bonusSpecs.values()].some(x=>x.name===row.name)||!Number.isSafeInteger(row.points)||row.points<1||
+   typeof row.art!=="string"||!/^(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.(?:webp|png|jpe?g|svg)$/.test(row.art))continue;
+  bonusSpecs.set(row.key,{key:row.key,name:row.name,points:row.points,art:row.art,initial:row.initial});
+ }
+ const machineKey=token=>token?.startsWith?.("bonus:")?token.slice(6):null;
+ const known=token=>typeof token==="string"&&(tokens.includes(token)||bonusSpecs.has(machineKey(token)));
+ const meta=token=>{
+  const i=tokens.indexOf(token);
+  if(i>=0)return {key:token,name:token,points:tiers[i],art:"regional-pack-"+chapter+"-"+i+".webp"};
+  const spec=bonusSpecs.get(machineKey(token));
+  if(!spec)return null;
+  const {key,name,points,art}=spec;return {key,name,points,art};
+ };
+ const nameOf=token=>meta(token)?.name||"Unknown item";
+ const value=token=>meta(token)?.points||0;
  const valueText=token=>value(token)+" "+(value(token)===1?"point":"points");
- const named=token=>token+" · "+valueText(token);
+ const named=token=>nameOf(token)+" · "+valueText(token);
  let data;
 
  try{data=JSON.parse(localStorage.getItem(storage)||"null")}catch{}
@@ -19,15 +37,24 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
  const logs=[0,1,2].map(i=>typeof data?.logs?.[i]==="string"?data.logs[i].slice(0,40):"");
 
  const legacy=Array.isArray(data?.items)&&data.items.length===4&&new Set(data.items).size===4&&data.items.every(t=>tokens.includes(t))?data.items.slice():tokens.slice();
- const valid=(row,n)=>Array.isArray(row)&&row.length===n&&row.every(t=>tokens.includes(t));
+ const valid=(row,n)=>Array.isArray(row)&&row.length===n&&Array.from(row).every(known);
+ const validPack=row=>Array.isArray(row)&&row.length>=3&&row.length<=6&&Array.from(row).every(known);
  const extras=chapter==="uk"?[2,0,1]:[2,3,1];
- const packItems=Array.isArray(data?.stock?.pack)&&data.stock.pack.length>=3&&data.stock.pack.length<=6&&data.stock.pack.every(t=>tokens.includes(t))?data.stock.pack.slice():[
+ const packItems=validPack(data?.stock?.pack)?data.stock.pack.slice():[
    legacy[0],...[1,2,3].filter(v=>v!==value(legacy[0])).map(v=>tokens[tiers.indexOf(v)])
  ];
  const caches=[0,1,2].map(i=>valid(data?.stock?.caches?.[i],2)?data.stock.caches[i].slice():[
    legacy[i+1],tokens[extras[i]]===legacy[i+1]?tokens[(extras[i]+1)%tokens.length]:tokens[extras[i]]
  ]);
 
+ const bonusStock=Object.create(null);
+ function loadBonus(saved){
+  for(const [key,spec] of bonusSpecs){
+   const initial=tokens.includes(spec.initial)?spec.initial:(bonusSpecs.has(spec.initial)?"bonus:"+spec.initial:"bonus:"+key);
+   bonusStock[key]=known(saved?.[key])?saved[key]:initial;
+  }
+ }
+ loadBonus(data?.stock?.bonus);
  const charmSpecs={fox:{name:"Fox Den charm",where:"A keepsake from watching red fox kits in Glassroot Hollow."},
    firefly:{name:"Firefly Lantern charm",where:"A keepsake from the lights at Firefly Overlook."}};
  const nativeCharm=chapter==="uk"?"fox":"firefly";
@@ -35,7 +62,47 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
  const charms=new Set(Array.isArray(data?.charms)?data.charms.filter(k=>k===nativeCharm):[]);
  let shown=-1;
 
- function persist(){try{localStorage.setItem(storage,JSON.stringify({opened,logs,items:legacy,charms:[...charms],swagLevels:[...swagLevels],stock:{pack:packItems,caches}}));return true}catch{return false}}
+ function persist(){try{localStorage.setItem(storage,JSON.stringify({opened,logs,items:legacy,charms:[...charms],swagLevels:[...swagLevels],stock:{pack:packItems,caches,bonus:bonusStock}}));return true}catch{return false}}
+ function refresh(){
+  let saved;
+  try{saved=JSON.parse(localStorage.getItem(storage)||"null")}catch{return false}
+  if(!saved)return true;
+  for(const i of [0,1,2]){
+   if(Array.isArray(saved.opened)&&saved.opened.includes(i)&&!opened.includes(i))opened.push(i);
+   if(typeof saved.logs?.[i]==="string")logs[i]=saved.logs[i].slice(0,40);
+   if(valid(saved.stock?.caches?.[i],2))caches[i]=saved.stock.caches[i].slice();
+  }
+  if(validPack(saved.stock?.pack))packItems.splice(0,packItems.length,...saved.stock.pack);
+  if(Array.isArray(saved.swagLevels))for(const i of saved.swagLevels)if(Number.isInteger(i)&&i>=0&&i<3)swagLevels.add(i);
+  if(Array.isArray(saved.charms)&&saved.charms.includes(nativeCharm))charms.add(nativeCharm);
+  loadBonus(saved.stock?.bonus);
+  return true;
+ }
+ function bonusContents(key){
+  if(!bonusSpecs.has(key)||!refresh())return null;
+  const wanted=bonusStock[key];
+  return {
+   item:meta(wanted),
+   offers:packItems.flatMap((t,index)=>t!==wanted&&value(t)>=value(wanted)?[{index,...meta(t)}]:[])
+  };
+ }
+ function tradeBonus(key,index,expectedName,expectedOfferName){
+  const fail=reason=>({ok:false,reason});
+  if(!bonusSpecs.has(key))return fail("That cache could not be found.");
+  if(!refresh())return fail("This browser couldn’t read the saved backpack.");
+  const wanted=bonusStock[key],offered=itemAt(packItems,index);
+  if(nameOf(wanted)!==expectedName)return fail("The cache contents changed. Check what’s inside and choose again.");
+  if(!offered||(expectedOfferName!==undefined&&nameOf(offered)!==expectedOfferName))return fail("Your backpack changed. Choose what to leave again.");
+  if(wanted===offered)return fail("Choose a different item to leave.");
+  if(value(offered)<value(wanted))return fail("Leave an item worth the same number of points or more.");
+  packItems[index]=wanted;bonusStock[key]=offered;
+  if(!persist()){
+   packItems[index]=offered;bonusStock[key]=wanted;
+   return fail("This browser couldn’t save the swap. Nothing was moved.");
+  }
+  if(dlg.open)displayPack();
+  return {ok:true,received:nameOf(wanted),left:nameOf(offered)};
+ }
 
  function el(tag,copy,cls){const n=document.createElement(tag);if(copy)n.textContent=copy;if(cls)n.className=cls;return n}
  function button(name,fn,cls){const n=el("button",name,cls);n.type="button";n.onclick=fn;return n}
@@ -52,7 +119,7 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
    a.loop=false;a.volume=.42;a.currentTime=0;void a.play().catch(()=>{});
   }catch{}
  }
- function tokenArt(token){return "regional-pack-"+chapter+"-"+tokens.indexOf(token)+".webp"}
+ function tokenArt(token){return meta(token)?.art}
 
  function itemAt(list,index){return Number.isInteger(index)&&index>=0&&index<list.length?list[index]:null}
  function swapForm(i,{given=null,onDone}){
@@ -64,13 +131,14 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
    list.forEach((item,j)=>{const o=el("option",named(item));o.value=j;input.append(o)});
    input.value=Number.isInteger(initial)?String(initial):"";wrap.append(input);pairs.append(wrap);return input;
   }
-  const give=pick("Leave from your backpack","Choose what to leave",packItems,given);
-  const take=pick("Take from the cache","Choose what to take",caches[i]);
+  const giveSnapshot=packItems.slice(),takeSnapshot=caches[i].slice();
+  const give=pick("Leave from your backpack","Choose what to leave",giveSnapshot,given);
+  const take=pick("Take from the cache","Choose what to take",takeSnapshot);
   const compare=el("p",null,"fair-swap-result");compare.setAttribute("role","status");
   const confirm=el("button","Confirm swap","strong");confirm.type="submit";
   const read=input=>input.value===""?null:Number(input.value);
   function examine(){
-    const g=read(give),t=read(take),offered=itemAt(packItems,g),wanted=itemAt(caches[i],t);
+    const g=read(give),t=read(take),offered=itemAt(giveSnapshot,g),wanted=itemAt(takeSnapshot,t);
     const full=!!(offered&&wanted),fair=full&&value(offered)>=value(wanted)&&offered!==wanted;
     confirm.disabled=!fair;compare.dataset.fair=String(fair);
     if(!full)compare.textContent="Choose one item on each side.";
@@ -82,9 +150,15 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
   give.onchange=take.onchange=examine;
   form.onsubmit=event=>{
    event.preventDefault();const {g,t,offered,wanted,fair}=examine();if(!fair)return;
+   if(!refresh()||itemAt(packItems,g)!==offered||itemAt(caches[i],t)!==wanted){
+    onDone("The items changed. Check what’s here and choose again.",g);return;
+   }
    packItems[g]=wanted;caches[i][t]=offered;
-   const okay=persist();
-   onDone("You took "+wanted+" and left "+offered+"."+(okay?"":" This browser couldn’t save the swap."),g);
+   if(!persist()){
+    packItems[g]=offered;caches[i][t]=wanted;
+    onDone("This browser couldn’t save the swap. Nothing was moved.",g);return;
+   }
+   onDone("You took "+nameOf(wanted)+" and left "+nameOf(offered)+".",g);
   };
   form.append(advice,pairs,compare,confirm);examine();return form;
  }
@@ -100,7 +174,7 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
   items.style.setProperty("--stump-cols",Math.min(displayed.length,4));items.style.setProperty("--stump-cols-phone",Math.min(displayed.length,3));
   items.replaceChildren(...displayed.map((t,i)=>{
    const b=button("",()=>{selected=t.key;displayPack("",true)});
-   b.dataset.kind=t.kind;b.dataset.piece=t.key;b.setAttribute("aria-label","Select "+t.name);b.setAttribute("aria-pressed",String(t.key===selected));
+   b.dataset.kind=t.kind;b.dataset.piece=t.key;b.setAttribute("aria-label","Select "+(t.kind==="swap"?nameOf(t.name):t.name));b.setAttribute("aria-pressed",String(t.key===selected));
    b.style.setProperty("--piece-delay",(.10+i*.078)+"s");b.style.setProperty("--piece-x",(-3-i*.8)+"rem");b.style.setProperty("--gather-delay",(Math.max(0,displayed.length-1-i)*.035)+"s");b.style.setProperty("--gather-x",(-4-i*1.4)+"rem");
    b.append(image(t.img),el("span",t.kind==="swap"?named(t.name):t.name,"piece-label"));return b;
   }));
@@ -108,7 +182,7 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
   if(pages>1){const nav=el("nav",null,"stump-use-actions"),prev=button("‹ Earlier gear",()=>{packPage--;selected="";displayPack();panel.querySelector("button:not(:disabled)")?.focus({preventScroll:true})}),next=button("More gear ›",()=>{packPage++;selected="";displayPack();panel.querySelector("button:not(:disabled)")?.focus({preventScroll:true})});prev.disabled=packPage===0;next.disabled=packPage>=pages-1;nav.setAttribute("aria-label","Backpack pages");nav.append(prev,el("span","Gear page "+(packPage+1)+" / "+pages),next);panel.append(nav)}
   const pick=pieces.find(t=>t.key===selected);
   if(!pick){panel.append(el("p","Your trail gear is laid out on the stump."));return}
-  const title=el("h3",pick.name);
+  const title=el("h3",pick.kind==="swap"?nameOf(pick.name):pick.name);
   panel.append(image(pick.img,"item-closeup"),title);
   const realCache=atCache>=0&&q("fallsCache").open;
   if(pick.kind==="swap"){
@@ -133,6 +207,7 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
  }
  function pack(cache=-1){
   if(dlg.open)return;
+  refresh();
   atCache=Number.isInteger(cache)?cache:-1;selected="";packPage=0;
   if(!photo.getAttribute("src"))photo.src=photo.dataset.src;
   displayPack();dlg.showModal();dlg.scrollTop=0;
@@ -157,6 +232,7 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
   if(next?.open)next.addEventListener("close",()=>{if(dlg.open)journal.focus({preventScroll:true})},{once:true});
  };
  function draw(i,signed){
+  refresh();
   const host=q("regionalCacheInside"),open=opened.includes(i)||signed;
   host.hidden=!open;
   if(!open){host.replaceChildren();shown=-1;return}
@@ -178,7 +254,7 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
    const sign=el("button","Sign logbook","strong");sign.type="submit";row.append(label,input,sign);
    row.onsubmit=event=>{
      event.preventDefault();const name=input.value.trim().slice(0,40);if(!name){input.focus();return}
-     logs[i]=name;persist();onSign(i);draw(i,true);q("next")?.focus();
+     refresh();logs[i]=name;persist();onSign(i);draw(i,true);q("next")?.focus();
    };log.append(row);
   }
   inv.append(log);
@@ -197,10 +273,12 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
 
  }
  return {
-  isOpen(i){return opened.includes(i)},
-  open(i){if(!opened.includes(i)){opened.push(i);persist()}},
-  awardSwag(index,level){if(!Number.isInteger(index)||!tokens[index]||!Number.isInteger(level)||level<0||level>2)return false;if(swagLevels.has(level))return true;if(packItems.length>=6)return false;packItems.push(tokens[index]);swagLevels.add(level);persist();return true},
-  keepCharm(k){if(k!==nativeCharm||charms.has(k))return false;charms.add(k);persist();return true},
+  isOpen(i){refresh();return opened.includes(i)},
+  open(i){refresh();if(!opened.includes(i)){opened.push(i);persist()}},
+  bonusContents,
+  tradeBonus,
+  awardSwag(index,level){if(!Number.isInteger(index)||!tokens[index]||!Number.isInteger(level)||level<0||level>2)return false;if(!refresh())return false;if(swagLevels.has(level))return true;if(packItems.length>=6)return false;packItems.push(tokens[index]);swagLevels.add(level);if(persist())return true;packItems.pop();swagLevels.delete(level);return false},
+  keepCharm(k){if(k!==nativeCharm||!refresh()||charms.has(k))return false;charms.add(k);if(persist())return true;charms.delete(k);return false},
   draw,
  };
 };
