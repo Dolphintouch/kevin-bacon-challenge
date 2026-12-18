@@ -457,7 +457,11 @@ body:has(dialog[open]){overflow:hidden}
 .cachepie-medal{width:100%;height:auto;border:1px solid #e9bf7f;border-radius:50%;background:#1e302e;box-shadow:0 0 1rem #dfb26f52}
 .cachepie-note{background:#10192a6f;border-left:2px solid #deb677;margin:.9rem 0;padding:.7rem .9rem;font-family:Georgia,serif;font-size:1.06rem}
 .cachepie-form{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.cachepie-form a,.cachepie-form button{display:inline-flex;align-items:center;min-height:44px;padding:.42rem .65rem}.cachepie-form a{border:1px solid #b2986c;border-radius:.55rem;color:#ffe2a7}.cachepie-courtesy{font-size:.82rem;color:#e0d9cd;margin:.7rem 0 0}
-</style><link rel="preload" as="image" href="moonlight-leather-journal.webp"><link rel="stylesheet" href="moonlight-field-kit.css"><script src="moonlight-field-kit.js" defer></script><script src="kevin-six.js?v=1"></script>
+</style>
+<style>
+.wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
+</style>
+<script src="wildlife-cues.js?v=1" defer></script><link rel="preload" as="image" href="moonlight-leather-journal.webp"><link rel="stylesheet" href="moonlight-field-kit.css"><script src="moonlight-field-kit.js" defer></script><script src="kevin-six.js?v=1"></script>
 </head>
 <body><header><a href="./">Dolphintouch · Kevin Bacon Challenge</a><span class="badge">Moonlight expedition</span></header>
 <main><div class="hero"><span class="eyebrow">An enchanted geocaching role-play game</span><h1>The Trail of Little Wonders</h1><p>Choose a role, pick a waypoint and search for a hide. Answer the question inside, sign the logbook, and keep the card you uncover.</p></div><nav class="trail-toolbar" aria-label="Expedition tools"><button type="button" class="quiet" id="map-jump"><span class="tool-sigil" aria-hidden="true">◇</span> Map</button><button type="button" class="quiet" id="pack-jump"><span class="tool-sigil" aria-hidden="true">▣</span> Backpack</button><button type="button" class="quiet" id="journal-jump"><span class="tool-sigil" aria-hidden="true">✧</span> Nature journal</button><button type="button" class="quiet" id="album-jump"><span class="tool-sigil" aria-hidden="true">♧</span> Album &amp; saves</button><a class="quiet chapter-gate" href="mistwood-expedition.html"><span class="tool-sigil" aria-hidden="true">✺</span> Map II</a><a class="quiet chapter-gate" href="starlit-american-expedition.html"><span class="tool-sigil" aria-hidden="true">✦</span> Map III</a><button type="button" class="quiet" data-kevin-passport><span aria-hidden="true">✦</span> Six Kevins passport</button><button type="button" class="quiet" id="last-cache" hidden><span class="tool-sigil" aria-hidden="true">⌕</span> Last cache</button></nav>
@@ -839,6 +843,35 @@ el("skip-jacket").addEventListener("click",()=>jacketTimer?finishJacket():startJ
 el("journal-dialog").addEventListener("close",()=>{if(!el("journal-dialog").open)finishJacket(false);});
 function showWildlife(){
  const dialog=el("journal-dialog"),entry=el("book-sighting");entry.hidden=true;entry.replaceChildren();dialog.setAttribute("data-entry","false");el("wild-checklist").open=true;turnBook(0,false);openBook(el("book-next"));
+}
+
+function moveWildlife({stage,x,y,mode,cue,sprite,stillHere,finish}){
+ window.WildlifeCue?.play(cue);
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches||!stage||typeof stage.animate!=="function"){if(stillHere())finish();return;}
+ let actor=sprite;
+ if(!actor){
+  actor=document.createElementNS("http://www.w3.org/2000/svg","svg");actor.setAttribute("viewBox","0 0 64 42");actor.setAttribute("aria-hidden","true");actor.classList.add("wild-departure-echo");actor.style.left=x+"%";actor.style.top=y+"%";
+  const wing="M32 26Q27 9 6 6L1 0Q2 17 24 27L20 35 32 31 44 35 40 27Q62 17 63 0L58 6Q37 9 32 26Z";
+  const paw="M4 31q5-9 13-9l6-5 14 1 9-5 6 2 4-6 2 9 5 6-10 4-4 7-7 2v-6l-16 1-6 7h-7l3-8Q9 35 4 31Z";
+  const ripple="M6 30c6-7 12-6 21-6-4-3-1-10 4-11q5 0 5 10c12 0 20 3 22 7-7 7-45 7-52 0Zm2 6c12 6 39 6 49 0l-3 3c-9 5-35 5-44 0Z";
+  const p=document.createElementNS(actor.namespaceURI,"path");p.setAttribute("fill","currentColor");p.setAttribute("d",mode==="fly"?wing:mode==="swim"?ripple:mode==="drift"?"M32 6l3 13 13 2-13 3-3 13-3-13-13-3 13-2Z":paw);actor.appendChild(p);stage.appendChild(actor);
+ }
+ const synthetic=actor!==sprite, base=synthetic?"translate(-50%,-50%)":(getComputedStyle(actor).transform==="none"?"":getComputedStyle(actor).transform);
+ const dx=(x>59?-1:1)*(mode==="drift"?39:mode==="swim"?55:110),dy=mode==="fly"?-110:mode==="drift"?-24:mode==="swim"?36:14;
+ const a=actor.animate([{transform:base||"none",opacity:1},{transform:"translate("+dx*.42+"px,"+((mode==="run"?-15:dy*.38))+"px) "+base+" scale(.88)",opacity:.96,offset:.45},{transform:"translate("+dx+"px,"+dy+"px) "+base+" scale(.40)",opacity:0}],{duration:mode==="fly"?670:610,easing:"cubic-bezier(.22,.56,.36,1)",fill:"forwards"});
+ setTimeout(()=>{
+  if(synthetic)actor.remove();else a.cancel();
+  if(stillHere())finish();
+ },mode==="fly"?680:620);
+}
+
+function aussieMotion(kind,i,record){
+ if(kind==="wild")return [["fly","owl"],["run","rustle"],["swim","splash"],["run","scurry"]][i];
+ if(record.kind!=="Wildlife")return null;
+ if(/firefl/i.test(record.name))return ["drift","flutter"];
+ if(/glider|moth/.test(record.name.toLowerCase()))return ["fly","flutter"];
+ if(/crab|sea star/.test(record.name.toLowerCase()))return ["run","scurry"];
+ return ["run",/frog/.test(record.name.toLowerCase())?"chirp":"scurry"];
 }
 function openSighting(kind,i,afterLog=()=>{}){
  const record=kind==="wild"?fauna[i]:natureBook[i];if(!record)return;
@@ -1502,7 +1535,11 @@ const walking=(()=>{
  {x:-24.1,z:11,y:.13,span:2.65,t:"#8bf9ed"},
  {x:20,z:15.4,y:.49,span:2.1,t:"#ecc5ff"}];
  const glints=Array.from({length:124},(_,j)=>({x:Math.sin(j*2.399)*7+(j%4===0?-17:j%7===0?18:0),z:-5+j*.39+(j%4)*.45,y:.19+(j*11%22)*.08,k:j*.73,c:j%5===0?"#9affdf":j%7===0?"#e1baff":"#ffe5a0"}));
- observe.addEventListener("click",()=>{if(observed<0)return;const i=observed;openSighting("wild",i,()=>{caption.textContent=fauna[i].name+" added to your nature journal.";if(i===observed)observe.textContent=fauna[i].name+" · noted";});});
+ let freeEncounter=0,freePending=false;
+ observe.addEventListener("click",()=>{
+  if(!active||observed<0||freePending||observe.hidden)return;const i=observed,[mode,cue]=aussieMotion("wild",i,fauna[i]),t=++freeEncounter;freePending=true;
+  moveWildlife({stage:walkWindow,x:53,y:46,mode,cue,stillHere:()=>{freePending=false;return t===freeEncounter&&active&&observed===i&&!document.querySelector("dialog[open]")},finish:()=>openSighting("wild",i,()=>{caption.textContent=fauna[i].name+" added to your nature journal.";if(i===observed)observe.textContent=fauna[i].name+" · noted";})});
+ });
  function viewPoint(x,y,z,w,h){
   const dx=x-px,dz=z-pz,dy=y-1.65,sn=Math.sin(yaw),cs=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch);
   const f=dx*sn+dz*cs,d=dy*sp+f*cp;if(d<.85)return null;
@@ -1764,22 +1801,32 @@ const painted=(()=>{
    "ridge-ledge":{title:"Starlight Viewfinder Ledge",art:"ridge-ledge",alt:"An old brass telescope watches the aurora sweep over the valley.",parent:"ridge",text:"The valley opens below you. Check the flat rocks and the old viewing platform.",moment:["Look through the viewfinder","Lower the viewfinder","Through the lens, a ribbon of aurora brushes the far peaks.",55,32,"scope"],zone:2,steps:[["ridge-track","Return to the wildflower track",29,70]]},
    moonheart:{title:"Moonheart Grove",art:"moonheart",alt:"Ancient ghost gums ring a still pool with a lantern beside the water.",text:"You found the hidden grove. There’s one last little light to kindle."}
  };
- let at="glade",oldBearing=0;
+ let at="glade",oldBearing=0,encounterTurn=0,encounterPending=false;
  const gpsPos={glade:[0,-9],crossing:[0,6],coast:[-21,11],"coast-pools":[-23,9],"coast-shore":[-26,13],"coast-shelf":[-19,12],wood:[0,24],"wood-bank":[-3,22],"wood-bridge":[1,25],ridge:[22,18],"ridge-track":[20,15],"ridge-ledge":[24,19],moonheart:[0,43]};
  const gpsKeys=["coast","wood","ridge","moonheart"];
  const img=el("painted-img"),stage=el("painted-stage"),foot=el("painted-foot"),markers=el("painted-beacons"),note=el("painted-note"),dialog=el("painted-dialog"),expand=el("painted-expand");
- function close(restore=true){if(dialog.open)dialog.close();el("painted-home").appendChild(el("painted-inner"));expand.textContent="Fill screen";if(restore)expand.focus()}
+ function close(restore=true){encounterTurn++;encounterPending=false;if(dialog.open)dialog.close();el("painted-home").appendChild(el("painted-inner"));expand.textContent="Fill screen";if(restore)expand.focus()}
  function makeMarker(text,kind,x,y,callback){
   const b=button(kind==="observe"?"✧":kind==="search"?"⌕":"↑",callback);b.className="painted-marker";b.type="button";b.dataset.kind=kind;b.title=text;b.setAttribute("aria-label",text);b.style.left=x+"%";b.style.top=y+"%";markers.appendChild(b);return b;
  }
  function control(text,primary,fn){const b=button(text,fn);b.className=primary?"cache-action":"quiet";foot.appendChild(b);return b;}
+ function encounter(spec,marker,x,y,sprite,finish){
+  if(!spec){encounterTurn++;encounterPending=false;finish();return;}
+  if(encounterPending||el("journal-dialog").open)return;
+  const [mode,cue]=spec,visit=++encounterTurn;encounterPending=true;
+  moveWildlife({stage,x,y,mode,cue,sprite,stillHere:()=>{
+   if(visit!==encounterTurn)return false;
+   encounterPending=false;
+   return marker.isConnected&&!Array.from(document.querySelectorAll("dialog[open]")).some(d=>d!==dialog);
+  },finish});
+ }
  function showNature(i,marker){
   const rec=natureBook[i];
-  openSighting("nature",i,()=>{
+  encounter(aussieMotion("nature",i,rec),marker,rec.x,rec.y,stage.querySelector('[data-nature-sprite="'+i+'"]'),()=>openSighting("nature",i,()=>{
    if(marker){marker.dataset.logged="true";marker.textContent="✓";marker.setAttribute("aria-label","Revisit "+rec.name)}
    const here=natureBook.map((q,j)=>(q.view||q.where)===(rec.view||rec.where)?j:-1).filter(j=>j>=0);el("nature-summary").textContent="Nature clues · "+here.filter(j=>state.nature.includes(j)).length+"/"+here.length+" logged here";
    note.textContent=rec.name+" added to your nature journal.";wildlifeMeter(rec.where);
-  });
+  }));
  }
  function paintNature(key){
   const d=el("nature-hints"),clues=el("nature-clues");d.open=false;clues.replaceChildren();
@@ -1787,7 +1834,7 @@ const painted=(()=>{
   const set=natureBook.map((rec,i)=>[rec,i]).filter(([rec])=>(rec.view||rec.where)===key);
   el("nature-summary").textContent="Nature clues · "+set.filter(([,i])=>state.nature.includes(i)).length+"/"+set.length+" logged here";
   for(const [rec,i] of set){
-   if(rec.art){const a=element("img","");a.className="nature-creature";a.src="moonlight-nature-"+rec.art+".webp";a.alt="";a.setAttribute("aria-hidden","true");a.style.left=rec.x+"%";a.style.top=rec.y+"%";a.style.width=rec.size+"%";stage.appendChild(a);}
+   if(rec.art){const a=element("img","");a.className="nature-creature";a.dataset.natureSprite=i;a.src="moonlight-nature-"+rec.art+".webp";a.alt="";a.setAttribute("aria-hidden","true");a.style.left=rec.x+"%";a.style.top=rec.y+"%";a.style.width=rec.size+"%";stage.appendChild(a);}
    const named=state.nature.includes(i),b=makeMarker(named?"Revisit "+rec.name:rec.hint,"nature",rec.x,rec.y,()=>showNature(i,b));
    b.textContent=named?"✓":"✦";b.dataset.logged=String(named);if(rec.art)b.classList.add("animal-hit");
    const access=button(rec.hint,()=>showNature(i,b));access.className="quiet";clues.appendChild(access);
@@ -1801,6 +1848,7 @@ const painted=(()=>{
  }
  function go(key,focus=true){
   if(!nodes[key]||(key==="moonheart"&&!state.won))return;
+  encounterTurn++;encounterPending=false;
   stage.querySelector(".moonheart-map")?.remove();
   if(key!==at){const from=gpsPos[at],to=gpsPos[key];oldBearing=Math.atan2(to[0]-from[0],to[1]-from[1]);}at=key;
   window.setTrailSoundScene?.(key.startsWith("coast")?"coast":key==="moonheart"?"moonheart":"wood");const n=nodes[key];lastTrailMode="painted";if(walking.active())walking.pause();
@@ -1821,8 +1869,8 @@ const painted=(()=>{
   }
   if(n.wild){
    const [j,x,y]=n.wild,label="Observe "+fauna[j].name;
-   const watch=()=>openSighting("wild",j,()=>{wildlifeMeter(at);note.textContent=fauna[j].name+" added to your nature journal.";});
-   makeMarker(label,"observe",x,y,watch).classList.add("animal-hit");control(label,false,watch);
+   const watch=()=>encounter(aussieMotion("wild",j,fauna[j]),pin,x,y,null,()=>openSighting("wild",j,()=>{wildlifeMeter(at);note.textContent=fauna[j].name+" added to your nature journal.";}));
+   const pin=makeMarker(label,"observe",x,y,watch);pin.classList.add("animal-hit");control(label,false,watch);
   }
   if(at==="crossing"){
    const meet=()=>{const guest=el("cachepie-dialog");if(!guest.open)guest.showModal();};
