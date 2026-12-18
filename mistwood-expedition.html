@@ -22,24 +22,36 @@
 <style>
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
 </style>
-<link rel="stylesheet" href="trail-nature-journal.css?v=1"><script src="trail-nature-journal.js?v=1"></script>
+<link rel="stylesheet" href="trail-nature-journal.css?v=2"><script src="trail-nature-journal.js?v=2"></script>
 <script src="wildlife-cues.js?v=3" defer></script>
 <script src="kevin-six.js?v=5"></script>
-<header><div class="shell"><a href="trail-of-little-wonders.html">← The Trail of Little Wonders</a><span class="badge">✧ Map II · A British woodland adventure</span></div></header>
+<body class="regional"><header><div class="shell"><a href="trail-of-little-wonders.html">← The Trail of Little Wonders</a><span class="badge">✧ Map II · A British woodland adventure</span></div></header>
 <main class="shell">
 <div class="row"><div><span class="eyebrow">Beyond the Moonlight Chest</span><h1>The Mistwood Expedition</h1></div><span id="count" class="badge" hidden></span></div>
 <p class="intro">Cross into a magical landscape inspired by England’s Lake District. Follow a beck through oakwoods and up into the fells. Solve three cache locks and discover the British wildlife and plants along the way.</p>
-<div class="toolbar" aria-label="Collectibles"><button type="button" class="quiet" data-kevin-passport><span aria-hidden="true">✦</span> Six Kevins passport</button></div><nav id="tools" class="toolbar" aria-label="Expedition tools" hidden><button id="map" type="button">Expedition map</button><button id="book" type="button">Cache fieldbook</button><button id="natureJournalOpen" type="button">✦ Nature journal</button></nav>
+<nav id="tools" class="toolbar regional-bar" aria-label="Expedition tools">
+ <button id="map" type="button" aria-label="Expedition map">◇ Map</button>
+ <button id="regionalGpsOpen" type="button" disabled>GPS</button>
+ <button id="natureJournalOpen" type="button" disabled>✦ Nature journal</button>
+ <button id="book" type="button" disabled>▧ Seals & save</button>
+ <a class="button" href="trail-of-little-wonders.html">✧ Map I · Australia</a>
+ <a class="button" href="starlit-american-expedition.html">✧ Map III · USA</a>
+ <button type="button" data-kevin-passport>✦ Six Kevins passport</button>
+ <button type="button" id="regionalLast" disabled>⌕ Last cache</button>
+ <button type="button" id="regionalSound" aria-pressed="false">Wildlife sound off</button>
+ </nav>
 <section id="atlasView" aria-label="Expedition map"><div class="atlas"><img src="mistwood-atlas.webp" alt="A silver waterfall, tangled forest roots and a mountaintop observatory connected by trails."><div id="pins"></div></div></section>
 <section id="locked" class="panel" hidden><span class="eyebrow">The mist gate is closed</span><h2>Open the Moonlight Chest first</h2><p>Return to the first expedition and open its final chest. Come back in the same browser and named save to continue here.</p><a class="button strong" href="trail-of-little-wonders.html">Return to the Moonlight Expedition</a></section>
 <section id="done" class="panel unlock" hidden><span class="cache-seal" aria-hidden="true">✦</span><h2>Mistwood cache opened</h2><p>Three seals sit safely in your fieldbook. The observatory’s lantern is shining again.</p><button id="viewSeals" type="button">View my fieldbook</button> <a class="button strong" href="starlit-american-expedition.html">Continue to Map III: USA →</a></section>
-<section id="level" aria-labelledby="location" hidden><div class="row"><div><span id="stageNo" class="eyebrow"></span><h2 id="location" tabindex="-1"></h2></div><span id="gps" class="badge"></span></div><p id="intro"></p><div id="scene" class="scene"><img id="picture" alt=""><span id="fallsPlace" class="falls-place" hidden></span><div id="spots"></div></div><div id="markers" class="toolbar" aria-label="Clues in this scene"></div><p id="fallsCaption" class="walk-caption" aria-live="polite" hidden></p><p id="fallsClue" class="clue walk-copy" role="status" hidden></p>
+<section id="level" aria-labelledby="location" hidden><div class="row"><div><span id="stageNo" class="eyebrow"></span><h2 id="location" tabindex="-1"></h2></div><span id="gps" class="badge" hidden></span></div><p id="intro"></p><div id="scene" class="scene"><img id="picture" alt=""><span id="fallsPlace" class="falls-place" hidden></span><div id="spots"></div></div><div id="markers" class="toolbar" aria-label="Clues in this scene"></div><p id="fallsCaption" class="walk-caption" aria-live="polite" hidden></p><p id="fallsClue" class="clue walk-copy" role="status" hidden></p>
 <details class="trail-nature-hints" id="natureHints" hidden><summary>Nature clues</summary><div id="natureOptions" class="toolbar" aria-label="Optional hints for this spot"></div></details>
-<div class="panel"><h3>Field clue</h3><p id="readout" class="clue" role="status">Inspect the marked places.</p></div>
+<div class="regional-foot"><button id="regionalSceneGps" type="button">GPS</button><button id="regionalReturn" type="button">Back to trail start</button><button id="regionalExpand" type="button" aria-pressed="false">Fill screen</button></div><div class="panel"><h3>Field clue</h3><p id="readout" class="clue" role="status">Inspect the marked places.</p></div>
 <i id="lockHome" hidden></i><section id="cachePanel" class="panel" aria-labelledby="lockTitle"><h3 id="lockTitle">Cache lock</h3><p id="rule"></p><div id="challenge" hidden><p class="compact muted">Your sequence</p><ol id="sequence" class="order" aria-label="Selected sequence"></ol><div id="keys" class="choices" aria-label="Lock symbols"></div><div class="toolbar"><button id="undo" type="button">Undo</button><button id="clear" type="button">Clear</button><button id="try" type="button" class="strong">Try the lock</button><button id="hint" type="button">Hint</button></div></div><p id="status" class="status" role="status"></p><div id="six-kevin-reward" hidden></div><button id="next" type="button" class="strong" hidden></button></section></section>
 <p id="saveNote" class="save-note" hidden></p>
 </main>
-<dialog id="fallsCache" class="falls-modal" aria-labelledby="fallsCacheTitle"><div class="row"><h2 id="fallsCacheTitle">The slate cache</h2><button id="fallsCacheClose" autofocus type="button">Back to the trail</button><button id="walkFieldbook" type="button">Open fieldbook</button></div><p class="walk-tip">Behind the spray, a fitted slab conceals a cache. Its lock follows the river’s journey.</p></dialog>
+ <dialog class="tool-dialog" id="regionalMap" aria-labelledby="regionalMapTitle"><div class="row"><h2 id="regionalMapTitle">Expedition map</h2><button id="regionalMapClose" type="button" autofocus>Close map</button></div></dialog>
+ <dialog class="tool-dialog" id="regionalGPS" aria-labelledby="regionalGpsTitle"><div class="row"><h2 id="regionalGpsTitle">Trail GPS</h2><button id="regionalGpsClose" type="button" autofocus>Close GPS</button></div><p id="regionalGpsPlace"></p><div class="gps-face" id="regionalGpsReadout"></div><p class="muted">Game coordinates only. No real-world navigation is needed.</p></dialog>
+ <dialog id="fallsCache" class="falls-modal" aria-labelledby="fallsCacheTitle"><div class="row"><h2 id="fallsCacheTitle">The slate cache</h2><button id="fallsCacheClose" autofocus type="button">Back to the trail</button><button id="walkFieldbook" type="button">Open fieldbook</button></div><p class="walk-tip">Behind the spray, a fitted slab conceals a cache. Its lock follows the river’s journey.</p></dialog>
 <dialog id="trailJournal" class="trail-journal" aria-labelledby="trailJournalTitle">
  <div class="tj-bar"><h2 id="trailJournalTitle">Nature journal</h2><button id="tj-close" type="button" autofocus>Close journal</button></div>
  <nav id="tj-controls" class="tj-controls" aria-label="Journal pages"><button id="tj-prev" type="button">‹ Back</button><button id="tj-index-button" type="button">Contents</button><output id="tj-count" aria-live="polite"></output><button id="tj-next" type="button">Next ›</button></nav>
@@ -59,7 +71,7 @@ const coords=["N 54° 31.338′ · W 003° 06.936′","N 54° 31.329′ · W 003
 const nature=[[["Boulder in the beck",41,55,"White-throated dipper","Look for a dark little bird with a bright white bib on a rock in the fast water.","Wildlife"],["Fern-covered bank",14,59,"Wood sorrel","Three heart-shaped leaflets sit together low on the shaded woodland floor.","Plant"],["Slate beside the spray",83,56,"Silver-veined slate","A pale vein cuts diagonally through the dark, rain-washed rock.","Stone"],["Shallow eddy",56,82,"Circles in the beck","Ripples fan out from a loose leaf caught just outside the fast water.","Water"]],[["Old oak branch",33,27,"Red squirrel","A russet tail curls over the branch; look for the squirrel’s tufted ears.","Wildlife"],["Woodland floor",59,76,"English bluebell","The nodding, violet-blue bells hang on one side of the stalk.","Plant"],["Soft mud by the roots",40,83,"Deer tracks","Two halves of each hoofprint show in the mud between the roots.","Tracks"],["Wood under the oak",12,84,"Turkey tail bracket fungus","Thin, overlapping fans stripe the damp wood in browns and creams.","Fungi"]],[["High crag",19,34,"Peregrine falcon","Look for pointed wings and a dark moustache-like stripe on this cliff hunter.","Wildlife"],["Purple fell slope",68,74,"Common heather","Look for masses of tiny purple blooms on a low, wiry shrub.","Plant"],["Exposed rock edge",87,52,"Map lichen","Greenish patches and dark edges look like miniature islands on the exposed rock.","Lichen"],["Open sky above the fell",49,13,"A sweep of stars","Far from the lanterns, a wash of faint stars stretches over the fell.","Sky"]]];
 
 function moveWildlife({stage,x,y,mode,cue,sprite,stillHere,finish}){
- window.WildlifeCue?.play(cue);
+ if(regionSound)window.WildlifeCue?.play(cue);
  if(matchMedia("(prefers-reduced-motion: reduce)").matches||!stage||typeof stage.animate!=="function"){if(stillHere())finish();return;}
  let actor=sprite;
  if(!actor){
@@ -95,14 +107,17 @@ const set=(id,txt)=>by(id).textContent=txt;
 function btn(label,fn){const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=fn;return b}
 function save(){set("saveNote",(put(slot,saves)?(player?"Progress saved as "+player+" in this browser.":"Progress saved in this browser."):"Progress is available for this visit, but the browser couldn’t save it."))}
 function announce(area){if(typeof window!=="undefined"&&typeof CustomEvent==="function")window.dispatchEvent(new CustomEvent("mistwood:scene",{detail:{area,name:levels[area]?.name||"Expedition map",coordinates:coords[area]||null}}))}
-function mapView(focus=false){resetFalls();scouting++;pending=-1;current=-1;announce("atlas");by("level").hidden=true;by("atlasView").hidden=false;by("locked").hidden=allowed;by("done").hidden=!allowed||saves.seals.length<3;by("tools").hidden=!allowed;by("count").hidden=!allowed;set("count",saves.seals.length+" / 3 seals · "+observedCount()+" / "+natureTotal+" nature finds");by("saveNote").hidden=!allowed;
+function mapView(focus=false){resetFalls();scouting++;pending=-1;current=-1;fillRegional(false);refreshRegionalControls();announce("atlas");by("level").hidden=true;by("atlasView").hidden=false;by("locked").hidden=allowed;by("done").hidden=!allowed||saves.seals.length<3;by("count").hidden=!allowed;set("count",saves.seals.length+" / 3 seals · "+observedCount()+" / "+natureTotal+" nature finds");by("saveNote").hidden=!allowed;
+ renderAtlas();if(focus)by("done").querySelector("button")?.focus();
+}
+function renderAtlas(){
  const list=by("pins");list.replaceChildren();
  levels.forEach((l,i)=>{const found=saves.seals.includes(i),b=btn("",()=>enter(i));b.className="route";b.style.setProperty("--x",l.xy[0]+"%");b.style.setProperty("--y",l.xy[1]+"%");b.disabled=!unlocked(i);b.append(document.createTextNode(l.name));b.title="Virtual GPS · "+coords[i];const mini=document.createElement("small");mini.textContent=(found?"✓ Seal logged":unlocked(i)?"Start level "+(i+1):"Locked")+" · Grid "+["B2","D4","F2"][i];b.append(mini);list.append(b)});
- if(focus)list.querySelector("button:not(:disabled)")?.focus();
+
 }
-function enter(i){
- if(!unlocked(i))return;resetFalls();scouting++;pending=-1;current=i;sequence=[];attempts=0;by("atlasView").hidden=true;by("done").hidden=true;by("level").hidden=false;const a=levels[i];set("gps","Virtual GPS · "+coords[i]);announce(i);set("stageNo","Level "+(i+1)+" of 3");set("location",a.name);set("intro",a.intro);set("rule",a.rule);set("readout","Inspect each marked place to collect its clue.");set("status","");set("count",saves.seals.length+" / 3 seals · "+observedCount()+" / "+natureTotal+" nature finds");
- startFalls(i);by("location").focus();
+function enter(i,focus=true){
+ if(!unlocked(i))return;if(by("regionalMap").open)by("regionalMap").close();resetFalls();scouting++;pending=-1;current=i;sequence=[];attempts=0;by("atlasView").hidden=true;by("done").hidden=true;by("level").hidden=false;const a=levels[i];set("gps","Virtual GPS · "+coords[i]);announce(i);set("stageNo","Level "+(i+1)+" of 3");set("location",a.name);set("intro",a.intro);set("rule",a.rule);set("readout","Inspect each marked place to collect its clue.");set("status","");set("count",saves.seals.length+" / 3 seals · "+observedCount()+" / "+natureTotal+" nature finds");
+ startFalls(i);if(focus)by("location").focus();refreshRegionalControls();
 }
 function drawNature(){
  if(current<0)return;
@@ -163,7 +178,7 @@ function sightingCopy(host,scene,j){
 }
 
 function book(){const notes=by("notes");notes.replaceChildren();set("fieldCount","Your cache clues and seals. Nature finds live in the Nature journal.");levels.forEach((l,i)=>{const h=document.createElement("h3");h.textContent=l.name;notes.append(h);const ul=document.createElement("ul");const item=t=>{const e=document.createElement("li");e.textContent=t;ul.append(e)};for(const j of saves.clues[i])item(l.clues[j][0]+": "+l.clues[j][3]);if(saves.seals.includes(i))item(l.seal+" · "+l.mark);if(!ul.childElementCount)item("No clues collected here yet.");notes.append(ul);});if(!by("diary").open)by("diary").showModal()}
-by("map").onclick=()=>mapView(true);by("book").onclick=by("viewSeals").onclick=book;by("bookClose").onclick=()=>by("diary").close();by("undo").onclick=()=>{sequence.pop();set("status","");draw();if(by("undo").disabled)by("keys").querySelector("button:not(:disabled)")?.focus()};by("clear").onclick=()=>{sequence=[];set("status","");draw();by("keys").querySelector("button:not(:disabled)")?.focus()};by("try").onclick=attempt;by("hint").onclick=()=>{if(current>=0)set("status",levels[current].hint)};by("next").onclick=()=>{if(current===2)mapView(true);else enter(current+1)};
+by("map").onclick=regionalMapOpen;by("book").onclick=by("viewSeals").onclick=book;by("bookClose").onclick=()=>by("diary").close();by("undo").onclick=()=>{sequence.pop();set("status","");draw();if(by("undo").disabled)by("keys").querySelector("button:not(:disabled)")?.focus()};by("clear").onclick=()=>{sequence=[];set("status","");draw();by("keys").querySelector("button:not(:disabled)")?.focus()};by("try").onclick=attempt;by("hint").onclick=()=>{if(current>=0)set("status",levels[current].hint)};by("next").onclick=()=>{if(current===2)mapView(true);else enter(current+1)};
 
 const fallsWalk={
  arrival:{title:"Stepping-stone crossing",caption:"The beck divides around the stepping stones. A path winds upstream through the ferns; another follows the pool.",alt:"Slate stepping stones cross a clear beck below distant waterfalls.",routes:[["Follow the fern bank","bank",36,68],["Walk down to the quiet pool","pool",79,73]],nature:{}},
@@ -212,7 +227,7 @@ function walkFalls(key,focus=true){
  f.routes.forEach(([label,k,x,y])=>action(label,"↑",()=>walkFalls(k),x,y));
  if(f.clue){const [num,x,y,label]=f.clue;action(label,"◇",()=>inspect(num),x,y,num)}
  if(saves.seals.includes(current))action(current===2?"Return to the Mistwood map":"Continue to "+levels[current+1].name,"",()=>{if(current===2)mapView(true);else enter(current+1)});
- if(f.cache)action(saves.seals.includes(current)?"Revisit this cache":cacheWalk[current][2],"⌕",()=>{if(!by("fallsCache").open)by("fallsCache").showModal()},...f.cache);
+ if(f.cache)action(saves.seals.includes(current)?"Revisit this cache":cacheWalk[current][2],"⌕",()=>{rememberRegionalCache();if(!by("fallsCache").open)by("fallsCache").showModal()},...f.cache);
  drawNature();draw();if(focus){by("fallsCaption").tabIndex=-1;by("fallsCaption").focus({preventScroll:true})}
  for(const [,k] of f.routes){const preload=new Image();preload.src=fallsFile(k)}
 }
@@ -224,8 +239,39 @@ const trailJournal=window.TrailJournal?.({
  places:levels.map(l=>l.name),records:nature,isLogged:(area,j)=>saves.nature[area].includes(j),
  onLog:(area,j)=>{if(area!==current||!unlocked(area)||saves.nature[area].includes(j))return;saves.nature[area].push(j);save();drawNature()},
  where:(area,j)=>{const found=Object.entries(walkScenes[area]).find(([,e])=>e.nature?.[j]);return found?{file:"mistwood-walk-"+["","hollow-","stars-"][area]+found[0]+".webp",title:found[1].title}:null;},
+ paintUrl:(area,j)=>"trail-journal-uk-"+area+"-"+j+".webp",paintSlot:slot+":watercolours",
  facts:sightingCopy,onClose:(area,j)=>area===current?by("spots").querySelector('[data-walk-nature="'+j+'"]'):null
 });
-mapView();
+
+let rememberedCache=saves.seals.at(-1)??-1,regionSound=get("dolphintouch-regional-wildlife-sound")===true;
+function rememberRegionalCache(){rememberedCache=current;refreshRegionalControls()}
+function refreshRegionalControls(){
+ by("regionalGpsOpen").disabled=current<0;by("natureJournalOpen").disabled=!allowed;by("book").disabled=!allowed;by("regionalLast").disabled=rememberedCache<0;
+}
+function regionalMapOpen(){
+ renderAtlas();by("regionalMap").append(by("atlasView"));by("atlasView").hidden=false;
+ if(!by("regionalMap").open)by("regionalMap").showModal();
+}
+function showRegionalGps(){
+ if(current<0)return;
+ set("regionalGpsPlace",levels[current].name+" · "+by("fallsPlace").textContent);
+ set("regionalGpsReadout",by("gps").textContent);by("regionalGPS").showModal();
+}
+function setRegionalSound(){by("regionalSound").setAttribute("aria-pressed",String(regionSound));set("regionalSound","Wildlife sound "+(regionSound?"on":"off"))}
+by("regionalSound").onclick=()=>{regionSound=!regionSound;put("dolphintouch-regional-wildlife-sound",regionSound);setRegionalSound()};
+by("regionalMapClose").onclick=()=>by("regionalMap").close();
+by("regionalMap").addEventListener("close",()=>{if(!allowed)by("locked").before(by("atlasView"))});
+by("regionalGpsClose").onclick=()=>by("regionalGPS").close();
+by("regionalGpsOpen").onclick=by("regionalSceneGps").onclick=showRegionalGps;
+by("regionalReturn").onclick=()=>{if(current>=0)walkFalls("arrival")};
+by("regionalLast").onclick=()=>{if(rememberedCache>=0&&unlocked(rememberedCache)){if(current!==rememberedCache)enter(rememberedCache,false);if(!by("fallsCache").open)by("fallsCache").showModal()}};
+function fillRegional(isFull){by("level").classList.toggle("regional-fill",isFull);by("regionalExpand").setAttribute("aria-pressed",String(isFull));set("regionalExpand",isFull?"Exit full view":"Fill screen");
+ if(isFull)by("level").scrollTop=0;
+}
+by("regionalExpand").onclick=()=>fillRegional(!by("level").classList.contains("regional-fill"));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&by("level").classList.contains("regional-fill")&&!document.querySelector("dialog[open]")){fillRegional(false);by("regionalExpand").focus()}});
+setRegionalSound();
+mapView();refreshRegionalControls();
+if(allowed){by("regionalMap").append(by("atlasView"));enter(Math.min(saves.seals.length,levels.length-1),false);}
 if(allowed)set("saveNote",player?"Playing as "+player+". Your Mistwood progress saves in this browser.":"Your Mistwood progress saves in this browser.");
 </script></html>
