@@ -310,3 +310,17 @@ body:has(.regional-fill){overflow:hidden}
 .regional .scene .hotspot.falcon-spot{font-size:.95rem;text-indent:1.65rem;text-shadow:0 0 7px #ebfac0,0 0 2px #293047}
 
 .regional #regionalBackpack .stump-head h2{color:#f5d99c}
+
+.fair-swap-form{display:grid;gap:.36rem;margin:.3rem 0 .55rem}
+.fair-swap-form>.strong{justify-self:start}
+.fair-swap-rule,.fair-swap-result{font-size:.86rem}
+.fair-swap-result[data-fair=true]{color:#bfeacb}
+.fair-swap-result[data-fair=false]{color:#ffe5b4}
+.fair-swap-choices{display:grid;grid-template-columns:1fr 1fr;gap:.42rem}
+.fair-swap-choices label{display:grid;gap:.22rem;min-width:0;font-size:.82rem;font-weight:700;color:#ffeac5}
+.fair-swap-choices select{display:block;min-width:0;width:100%;min-height:44px;padding:.28rem .38rem;border:1px solid #9b8bb6;border-radius:.44rem;background:#252f48;color:#fff2d6;font:600 .86rem system-ui}
+.fair-swap-actions{margin:.3rem 0}
+#regionalBackpack .stump-scene[data-rows="2"] .stump-items{bottom:10%;row-gap:.2rem}
+#regionalBackpack .stump-scene[data-rows="2"] .stump-items button img{width:clamp(37px,8vw,72px);height:clamp(34px,6vw,70px)}
+@media(max-width:620px){.fair-swap-choices{grid-template-columns:1fr}}
+@media(max-width:560px){#regionalBackpack .stump-scene[data-rows="2"] .stump-items{left:26%;bottom:6%}#regionalBackpack .stump-scene[data-rows="2"] .piece-label{font-size:.64rem;padding:.16rem .2rem}}

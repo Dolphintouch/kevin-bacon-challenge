@@ -6,13 +6,30 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
   uk:[["Oak-leaf token","Dipper charm","Bluebell bookmark","Little brass star"],["Water Seal","Root Seal","Star Seal"]],
   us:[["Wooden compass token","Cypress-leaf token","Pinecone charm","Dogwood pin"],["River Postcard","Sandhills Postcard","Virginia Postcard"]]
  };
- const [tokens,rewards]=kits[chapter];let data;
+
+ const [tokens,rewards]=kits[chapter];
+ const tiers=chapter==="uk"?[2,3,1,3]:[2,1,2,3];
+ const value=token=>tiers[tokens.indexOf(token)]||0;
+ const valueText=token=>value(token)+" "+(value(token)===1?"point":"points");
+ const named=token=>token+" · "+valueText(token);
+ let data;
+
  try{data=JSON.parse(localStorage.getItem(storage)||"null")}catch{}
  const opened=[0,1,2].filter(i=>Array.isArray(data?.opened)&&data.opened.includes(i));
  const logs=[0,1,2].map(i=>typeof data?.logs?.[i]==="string"?data.logs[i].slice(0,40):"");
- const bag=Array.isArray(data?.items)&&data.items.length===4&&new Set(data.items).size===4&&data.items.every(t=>tokens.includes(t))?data.items.slice():tokens.slice();
+
+ const legacy=Array.isArray(data?.items)&&data.items.length===4&&new Set(data.items).size===4&&data.items.every(t=>tokens.includes(t))?data.items.slice():tokens.slice();
+ const valid=(row,n)=>Array.isArray(row)&&row.length===n&&row.every(t=>tokens.includes(t));
+ const extras=chapter==="uk"?[2,0,1]:[2,3,1];
+ const packItems=valid(data?.stock?.pack,3)?data.stock.pack.slice():[
+   legacy[0],...[1,2,3].filter(v=>v!==value(legacy[0])).map(v=>tokens[tiers.indexOf(v)])
+ ];
+ const caches=[0,1,2].map(i=>valid(data?.stock?.caches?.[i],2)?data.stock.caches[i].slice():[
+   legacy[i+1],tokens[extras[i]]===legacy[i+1]?tokens[(extras[i]+1)%tokens.length]:tokens[extras[i]]
+ ]);
  let shown=-1;
- function persist(){try{localStorage.setItem(storage,JSON.stringify({opened,logs,items:bag}));return true}catch{return false}}
+ function persist(){try{localStorage.setItem(storage,JSON.stringify({opened,logs,items:legacy,stock:{pack:packItems,caches}}));return true}catch{return false}}
+
  function el(tag,copy,cls){const n=document.createElement(tag);if(copy)n.textContent=copy;if(cls)n.className=cls;return n}
  function button(name,fn,cls){const n=el("button",name,cls);n.type="button";n.onclick=fn;return n}
 
@@ -29,12 +46,44 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
   }catch{}
  }
  function tokenArt(token){return "regional-pack-"+chapter+"-"+tokens.indexOf(token)+".webp"}
- function exchange(i){
-  [bag[0],bag[i+1]]=[bag[i+1],bag[0]];
-  return "You took "+bag[0]+" and left "+bag[i+1]+"."+(persist()?"":" This browser couldn’t save the swap.");
+
+ function itemAt(list,index){return Number.isInteger(index)&&index>=0&&index<list.length?list[index]:null}
+ function swapForm(i,{given=null,onDone}){
+  const form=el("form",null,"fair-swap-form"),pairs=el("div",null,"fair-swap-choices");
+  const advice=el("p","Leave an item worth the same or more than the one you take. Points are just for this game.","fair-swap-rule");
+  function pick(label,placeholder,list,initial){
+   const wrap=el("label",label),input=el("select");
+   const blank=el("option",placeholder);blank.value="";input.append(blank);
+   list.forEach((item,j)=>{const o=el("option",named(item));o.value=j;input.append(o)});
+   input.value=Number.isInteger(initial)?String(initial):"";wrap.append(input);pairs.append(wrap);return input;
+  }
+  const give=pick("Leave from your backpack","Choose what to leave",packItems,given);
+  const take=pick("Take from the cache","Choose what to take",caches[i]);
+  const compare=el("p",null,"fair-swap-result");compare.setAttribute("role","status");
+  const confirm=el("button","Confirm swap","strong");confirm.type="submit";
+  const read=input=>input.value===""?null:Number(input.value);
+  function examine(){
+    const g=read(give),t=read(take),offered=itemAt(packItems,g),wanted=itemAt(caches[i],t);
+    const full=!!(offered&&wanted),fair=full&&value(offered)>=value(wanted)&&offered!==wanted;
+    confirm.disabled=!fair;compare.dataset.fair=String(fair);
+    if(!full)compare.textContent="Choose one item on each side.";
+    else if(offered===wanted)compare.textContent="Those are the same item. Choose a different one.";
+    else if(!fair)compare.textContent="Too low: "+valueText(offered)+" offered; "+valueText(wanted)+" needed. Pick a higher-value item to leave.";
+    else compare.textContent="Leave "+valueText(offered)+" and take "+valueText(wanted)+". This swap is allowed.";
+    return {g,t,offered,wanted,fair};
+  }
+  give.onchange=take.onchange=examine;
+  form.onsubmit=event=>{
+   event.preventDefault();const {g,t,offered,wanted,fair}=examine();if(!fair)return;
+   packItems[g]=wanted;caches[i][t]=offered;
+   const okay=persist();
+   onDone("You took "+wanted+" and left "+offered+"."+(okay?"":" This browser couldn’t save the swap."),g);
+  };
+  form.append(advice,pairs,compare,confirm);examine();return form;
  }
+
  function displayPack(message="",focusPiece=false){
-  const pieces=[{key:"swap",kind:"swap",name:bag[0],img:tokenArt(bag[0])},
+  const pieces=[...packItems.map((name,i)=>({key:"swap:"+i,kind:"swap",name,img:tokenArt(name),index:i})),
     ...(carriedRewards?.()||[]).map(i=>({key:"reward:"+i,kind:"card",name:rewards[i],img:"regional-cache-"+chapter+"-"+i+".webp",area:i}))];
   function image(src,cl){const n=el("img",null,cl);n.alt="";n.src=src;n.decoding="async";return n}
   scene.dataset.rows=String(Math.ceil(pieces.length/3));
@@ -43,7 +92,7 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
    const b=button("",()=>{selected=t.key;displayPack("",true)});
    b.dataset.kind=t.kind;b.dataset.piece=t.key;b.setAttribute("aria-label","Select "+t.name);b.setAttribute("aria-pressed",String(t.key===selected));
    b.style.setProperty("--piece-delay",(.10+i*.078)+"s");b.style.setProperty("--piece-x",(-3-i*.8)+"rem");b.style.setProperty("--gather-delay",(Math.max(0,pieces.length-1-i)*.035)+"s");b.style.setProperty("--gather-x",(-4-i*1.4)+"rem");
-   b.append(image(t.img),el("span",t.name,"piece-label"));return b;
+   b.append(image(t.img),el("span",t.kind==="swap"?named(t.name):t.name,"piece-label"));return b;
   }));
   panel.replaceChildren();
   const pick=pieces.find(t=>t.key===selected);
@@ -52,12 +101,12 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
   panel.append(image(pick.img,"item-closeup"),title);
   const realCache=atCache>=0&&q("fallsCache").open;
   if(pick.kind==="swap"){
-   panel.append(el("p",realCache?"In the cache: "+bag[atCache+1]+".":"Bring this to an open cache to swap it."));
-   if(realCache){const actions=el("div",null,"stump-use-actions");
-    actions.append(button("Swap items",()=>{
-      const notice=exchange(atCache);draw(atCache,(carriedRewards?.()||[]).includes(atCache));displayPack(notice,true);
-    },"strong"),button("Leave it",()=>{displayPack("You left "+bag[atCache+1]+" for the next explorer.",true)}));panel.append(actions);
-   }
+
+   panel.append(el("p",valueText(pick.name)+(realCache?" · Choose what to take from this cache.":" · Bring it to an open cache to swap it.")));
+   if(realCache){panel.append(swapForm(atCache,{given:pick.index,onDone:(notice,i)=>{
+     selected="swap:"+i;draw(atCache,(carriedRewards?.()||[]).includes(atCache));displayPack(notice,true);
+   }}),button("Leave items as they are",()=>displayPack("You left the cache items where they were.",true)));}
+
   }else panel.append(el("p","A keepsake from "+records[pick.area]+". This one stays with you."));
   if(message){const p=el("p",message,"stump-context");p.setAttribute("role","status");panel.append(p)}
   if(focusPiece)items.querySelector('[data-piece="'+selected+'"]')?.focus({preventScroll:true});
@@ -123,13 +172,18 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
   }
   inv.append(log);
   const swap=el("section",null,"cache-swap");swap.append(el("h4","Swap or leave"));
-  const tray=el("p"),pocket=el("p"),status=el("p",null,"cache-swap-status");status.setAttribute("role","status");
-  function contents(){tray.textContent="In the cache: "+bag[i+1];pocket.textContent="In your backpack: "+bag[0]}
-  contents();
-  const options=el("div",null,"choices");
-  const trade=button("Swap items",()=>{status.textContent=exchange(i);contents()});
-  options.append(trade,button("Leave it",()=>{status.textContent="You left "+bag[i+1]+" for the next explorer."}),button("Open backpack",()=>pack(i)));
-  swap.append(tray,pocket,options,status);inv.append(swap);
+
+  function showChoices(message=""){
+   const old=swap.querySelector(".fair-swap-body");if(old)old.remove();
+   const body=el("div",null,"fair-swap-body");
+   const feedback=el("p",message,"cache-swap-status");feedback.setAttribute("role","status");feedback.tabIndex=-1;
+   const options=el("div",null,"choices fair-swap-actions");
+   options.append(button("Leave items as they are",()=>{feedback.textContent="You left the cache items where they were."}),button("Open backpack",()=>pack(i)));
+   body.append(swapForm(i,{onDone:note=>{showChoices(note);swap.querySelector(".cache-swap-status")?.focus({preventScroll:true})}}),options,feedback);
+   swap.append(body);
+  }
+  showChoices();inv.append(swap);
+
  }
  return {
   isOpen(i){return opened.includes(i)},
