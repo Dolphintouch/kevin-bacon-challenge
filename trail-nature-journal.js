@@ -1,6 +1,6 @@
 
 "use strict";
-window.TrailJournal=function({title,atlas,places,records,isLogged,onLog,where,facts,onClose,paintUrl,paintSlot}){
+window.TrailJournal=function({title,atlas,places,records,isLogged,onLog,where,facts,onClose,paintUrl,paintSlot,required=[],activeArea=()=>0,rewardLabel=()=>null}){
  const q=id=>document.getElementById(id), dialog=q("trailJournal"), stage=q("tj-stage"), prev=q("tj-prev"),next=q("tj-next"),index=q("tj-index-button"),nav=q("tj-controls");
  const all=records.flatMap((list,area)=>list.map((rec,j)=>({area,j,rec,key:area+":"+j})));
  const saved=()=>all.filter(e=>isLogged(e.area,e.j));
@@ -72,6 +72,8 @@ window.TrailJournal=function({title,atlas,places,records,isLogged,onLog,where,fa
   const leftHead=tag("h3",fieldSpotter?"Field spotter checklist":"Sightings checklist");
   if(view==="index")leftHead.dataset.tjFocus="";
   left.append(leftHead);
+  const goalArea=picked?.area??activeArea(),goals=required[goalArea]||[];
+  if(goals.length){const box=tag("section",null,"tj-goal-note");box.append(tag("strong","Required finds · "+places[goalArea]));const ul=tag("ul");for(const j of goals){const rec=records[goalArea][j];ul.append(tag("li",(isLogged(goalArea,j)?"✓ ":"○ ")+rec[3]+" · "+rec[0]));}box.append(ul);left.append(box);}
   const checklist=all.filter(e=>fieldSpotter||e.rec[5]==="Wildlife"),
     observed=checklist.filter(e=>isLogged(e.area,e.j)).length;
   left.append(tag("p",observed+" / "+checklist.length+(fieldSpotter?" nature finds logged":" wildlife sightings logged"),"tj-tally"));
@@ -93,7 +95,7 @@ window.TrailJournal=function({title,atlas,places,records,isLogged,onLog,where,fa
   if(view==="index"){
    prev.textContent="‹ Front cover";next.textContent=list.length?"Next ›":"Back cover ›";q("tj-count").textContent="Pages 1–2 · "+list.length+" / "+all.length+" finds";
    right.append(tag("h3","How to use this journal"));
-   right.append(tag("p","Tap a creature or a nature sparkle to open its journal entry. Log any two finds per level to try the cache lock. You can paint those finds and as many extras as you like."));
+   right.append(tag("p","Tap a creature or a nature sparkle to open its journal entry. The checklist names the two specific finds you need for the level. Everything else is optional and can still be painted."));
    right.append(tag("p","Turn the page to browse the notes and watercolours you’ve collected."));
    if(list.length){
     const bar=tag("div",null,"tj-filter");bar.setAttribute("role","group");bar.setAttribute("aria-label","Filter field notes");
@@ -112,6 +114,7 @@ window.TrailJournal=function({title,atlas,places,records,isLogged,onLog,where,fa
    const e=picked;right.append(tag("h3","Nature field notes"));
    const card=tag("article",null,"tj-sighting");
    card.append(tag("span",places[e.area]+" · "+e.rec[5],"tj-kicker"));
+   if((required[e.area]||[]).includes(e.j))card.append(tag("p","Required find for this level","tj-required-mark"));
    const h=tag("h4",e.rec[3]);h.dataset.tjFocus="";card.append(h);
    if(watercolours.has(e.key)){
     const art=tag("img",null,"tj-painted-entry");art.src=paintUrl(e.area,e.j);art.alt="Watercolour of "+e.rec[3];
@@ -121,7 +124,7 @@ window.TrailJournal=function({title,atlas,places,records,isLogged,onLog,where,fa
    const location=where(e.area,e.j);if(location)card.append(tag("span",location.title,"tj-kicker"));
    const actions=tag("div",null,"tj-entry-actions");
    if(pos<0){actions.append(button("Log this find",()=>{if(!isLogged(e.area,e.j))onLog(e.area,e.j);if(isLogged(e.area,e.j))change("entry",e,false)},"tj-log"))}
-   else {const stamp=tag("p","Recorded in your journal.","tj-stamp");stamp.setAttribute("role","status");actions.append(stamp,button(watercolours.has(e.key)?"Replay the brush":"Paint this find",()=>change("painting",e,false),"tj-log"))}
+   else {const stamp=tag("p","Recorded in your journal.","tj-stamp");stamp.setAttribute("role","status");actions.append(stamp,button(watercolours.has(e.key)?"Replay the brush":"Paint this find",()=>change("painting",e,false),"tj-log"));const prize=rewardLabel(e.area,e.j);if(prize)actions.append(tag("p",prize,"tj-stamp"))}
    card.append(actions);right.append(card);
   }
   stage.append(spread);

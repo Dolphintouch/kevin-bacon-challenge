@@ -324,3 +324,44 @@ body:has(.regional-fill){overflow:hidden}
 #regionalBackpack .stump-scene[data-rows="2"] .stump-items button img{width:clamp(37px,8vw,72px);height:clamp(34px,6vw,70px)}
 @media(max-width:620px){.fair-swap-choices{grid-template-columns:1fr}}
 @media(max-width:560px){#regionalBackpack .stump-scene[data-rows="2"] .stump-items{left:26%;bottom:6%}#regionalBackpack .stump-scene[data-rows="2"] .piece-label{font-size:.64rem;padding:.16rem .2rem}}
+
+.trail-goal-block .trail-nature-goal{margin-bottom:.18rem}
+.trail-goal-block details{width:fit-content;margin:0 0 .45rem;color:#d6ebbf;font-size:.86rem}
+.trail-goal-block summary{min-height:39px;align-content:center;cursor:pointer}
+.trail-goal-block ul{margin:.15rem 0 .55rem;padding-left:1.1rem}
+.tj-goal-note{padding:.5rem .55rem;margin:.3rem 0 .54rem;border:1px solid #8c9f6a;background:#edf0ce;border-radius:.43rem;color:#304e36}
+.tj-goal-note ul{padding-left:1rem;margin:.3rem 0 .13rem}
+.tj-goal-note li{margin:.23rem 0;font-size:.87rem}
+.trail-journal .tj-sighting .tj-required-mark{color:#365537;font-size:.78rem;font-weight:750}
+.walking-falls .scene .hotspot.nature[data-grade="3"][data-logged="false"][data-required="true"]{font-size:1rem;color:#e5f6cd;text-shadow:0 0 3px #14271b,0 0 8px #cdec9c}
+.walking-falls .scene .hotspot.nature[data-grade="1"][data-logged="false"][data-required="true"]{color:#fff6d1;text-shadow:0 0 3px #14271b,0 0 11px #ffed87}
+
+.regional #level .scene[data-fit-art=true]{aspect-ratio:var(--art-ratio,1.51)}
+.regional #level .scene[data-fit-art=true] #picture{object-fit:fill}
+
+.trail-moment-button{color:#ffe5ae;border-color:#c5a66da6;background:#312944}
+.trail-moment-live{color:#eddcc0;font-size:.89rem;align-self:center}
+.trail-moment-live:empty{display:none}
+.trail-moment-layer{position:absolute;inset:0;overflow:hidden;z-index:1;pointer-events:none;isolation:isolate}
+.trail-moment-layer .tm-light{position:absolute;left:calc(var(--tm-x) + var(--start-x));top:calc(var(--tm-y) + var(--start-y));display:block;width:4px;height:4px;border-radius:50%;background:#ffed99;box-shadow:0 0 8px 2px #ffd478;animation:tm-drift 5s calc(-.57s * var(--n)) ease-in-out infinite alternate}
+.trail-moment-layer.tm-mist::before{content:"";position:absolute;inset:15% auto auto 3%;width:67%;height:68%;background:radial-gradient(ellipse at 30% 50%,#e6f4ff6b,transparent 57%);animation:tm-mist 6s ease-in-out infinite alternate;mix-blend-mode:screen}
+.trail-moment-layer.tm-mist .tm-light{width:3px;height:3px;background:#e6fbff;box-shadow:0 0 7px 1px #c0dfff}
+.trail-moment-layer.tm-pollen .tm-light{background:#ffdbf9;box-shadow:0 0 7px 2px #d3a0ff;animation-duration:7s}
+.trail-moment-layer.tm-fireflies .tm-light:nth-child(3n){background:#deff9f;box-shadow:0 0 9px 2px #c8f05c}
+.tm-sky-trace{position:absolute;left:var(--tm-x);top:var(--tm-y);width:min(51%,29rem);height:auto;transform:translate(-50%,-50%);filter:drop-shadow(0 0 5px #ffe5b0)}
+.tm-sky-trace path{fill:none;stroke:#ffebae;stroke-width:1.1;stroke-dasharray:1;stroke-dashoffset:1;animation:tm-draw 2.9s .28s ease-out both}
+.tm-sky-trace circle{fill:#fff6cf;animation:tm-fade 1.3s both}
+.tm-float-lantern{position:absolute;left:calc(var(--tm-x) - 21% + var(--n)*8%);top:calc(var(--tm-y) + var(--n)*1.4%);width:.65rem;height:.51rem;border-radius:40% 40% 32% 32%;background:radial-gradient(ellipse at 45% 55%,#fff9bd,#ffbd56 59%,#d37d40);box-shadow:0 0 9px 2px #ffc363;animation:tm-lantern 13s calc(-2.28s * var(--n)) linear infinite}
+.tm-float-lantern i{display:block;position:absolute;left:18%;right:18%;top:105%;height:1.1rem;background:linear-gradient(#ffe28093,#ffe6aa00);filter:blur(2px)}
+.tm-water-ring{position:absolute;left:var(--tm-x);top:var(--tm-y);width:12%;height:8%;border:1px solid #c9f1ffae;border-radius:50%;filter:drop-shadow(0 0 3px #bceafa);animation:tm-ripple 4.8s calc(-1.2s * var(--n)) ease-out infinite}
+@keyframes tm-drift{0%{opacity:.20;transform:translate(0,13px) scale(.72)}55%{opacity:.94}100%{opacity:.38;transform:translate(var(--drift),-26px) scale(1.06)}}
+@keyframes tm-mist{to{transform:translate(13%,4%) scale(1.1);opacity:.44}}
+@keyframes tm-draw{to{stroke-dashoffset:0}}
+@keyframes tm-fade{from{opacity:0}to{opacity:1}}
+@keyframes tm-lantern{0%{opacity:0;transform:translate(-24px,-9px)}20%,78%{opacity:.94}100%{opacity:0;transform:translate(120px,19px)}}
+@keyframes tm-ripple{0%{opacity:0;transform:translate(-50%,-50%) scale(.12)}18%{opacity:.76}100%{opacity:0;transform:translate(-50%,-50%) scale(2.15)}}
+@media(prefers-reduced-motion:reduce){.trail-moment-layer *, .trail-moment-layer::before{animation:none!important}.tm-sky-trace path{stroke-dashoffset:0}.tm-water-ring{transform:translate(-50%,-50%)}.tm-water-ring:nth-child(2){transform:translate(-50%,-50%) scale(1.5)}}
+
+#regionalBackpack .stump-scene[data-rows="3"]{min-height:390px}
+#regionalBackpack .stump-scene[data-rows="3"] .stump-items{bottom:8%;row-gap:.12rem}
+#regionalBackpack .stump-scene[data-rows="3"] .stump-items button img{width:clamp(33px,7vw,63px);height:clamp(30px,5vw,64px)}

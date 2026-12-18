@@ -21,21 +21,28 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
  const legacy=Array.isArray(data?.items)&&data.items.length===4&&new Set(data.items).size===4&&data.items.every(t=>tokens.includes(t))?data.items.slice():tokens.slice();
  const valid=(row,n)=>Array.isArray(row)&&row.length===n&&row.every(t=>tokens.includes(t));
  const extras=chapter==="uk"?[2,0,1]:[2,3,1];
- const packItems=valid(data?.stock?.pack,3)?data.stock.pack.slice():[
+ const packItems=Array.isArray(data?.stock?.pack)&&data.stock.pack.length>=3&&data.stock.pack.length<=6&&data.stock.pack.every(t=>tokens.includes(t))?data.stock.pack.slice():[
    legacy[0],...[1,2,3].filter(v=>v!==value(legacy[0])).map(v=>tokens[tiers.indexOf(v)])
  ];
  const caches=[0,1,2].map(i=>valid(data?.stock?.caches?.[i],2)?data.stock.caches[i].slice():[
    legacy[i+1],tokens[extras[i]]===legacy[i+1]?tokens[(extras[i]+1)%tokens.length]:tokens[extras[i]]
  ]);
+
+ const charmSpecs={fox:{name:"Fox Den charm",where:"A keepsake from watching red fox kits in Glassroot Hollow."},
+   firefly:{name:"Firefly Lantern charm",where:"A keepsake from the lights at Firefly Overlook."}};
+ const nativeCharm=chapter==="uk"?"fox":"firefly";
+ const swagLevels=new Set(Array.isArray(data?.swagLevels)?data.swagLevels.filter(i=>Number.isInteger(i)&&i>=0&&i<3):[]);
+ const charms=new Set(Array.isArray(data?.charms)?data.charms.filter(k=>k===nativeCharm):[]);
  let shown=-1;
- function persist(){try{localStorage.setItem(storage,JSON.stringify({opened,logs,items:legacy,stock:{pack:packItems,caches}}));return true}catch{return false}}
+
+ function persist(){try{localStorage.setItem(storage,JSON.stringify({opened,logs,items:legacy,charms:[...charms],swagLevels:[...swagLevels],stock:{pack:packItems,caches}}));return true}catch{return false}}
 
  function el(tag,copy,cls){const n=document.createElement(tag);if(copy)n.textContent=copy;if(cls)n.className=cls;return n}
  function button(name,fn,cls){const n=el("button",name,cls);n.type="button";n.onclick=fn;return n}
 
  const dlg=q("regionalBackpack"),items=q("regionalStumpItems"),panel=q("regionalPackContents"),journal=q("regionalPackJournal"),skip=q("regionalPackSkip");
  const scene=q("regionalStump"),photo=q("regionalStumpPhoto"),clips={};
- let timer=0,closing=0,atCache=-1,selected="";
+ let timer=0,closing=0,atCache=-1,selected="",packPage=0;
  const reduced=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
  function hush(){for(const a of Object.values(clips))a.pause()}
  function cue(name){
@@ -84,17 +91,21 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
 
  function displayPack(message="",focusPiece=false){
   const pieces=[...packItems.map((name,i)=>({key:"swap:"+i,kind:"swap",name,img:tokenArt(name),index:i})),
-    ...(carriedRewards?.()||[]).map(i=>({key:"reward:"+i,kind:"card",name:rewards[i],img:"regional-cache-"+chapter+"-"+i+".webp",area:i}))];
+    ...(carriedRewards?.()||[]).map(i=>({key:"reward:"+i,kind:"card",name:rewards[i],img:"regional-cache-"+chapter+"-"+i+".webp",area:i})),
+    ...[...charms].map(k=>({key:"charm:"+k,kind:"keepsake",name:charmSpecs[k].name,where:charmSpecs[k].where,img:"regional-bonus-charm-"+k+".webp"}))];
   function image(src,cl){const n=el("img",null,cl);n.alt="";n.src=src;n.decoding="async";return n}
-  scene.dataset.rows=String(Math.ceil(pieces.length/3));
-  items.style.setProperty("--stump-cols",Math.min(pieces.length,4));items.style.setProperty("--stump-cols-phone",Math.min(pieces.length,3));
-  items.replaceChildren(...pieces.map((t,i)=>{
+  const pageSize=6,pages=Math.ceil(pieces.length/pageSize);packPage=Math.min(packPage,pages-1);
+  const displayed=pieces.slice(packPage*pageSize,(packPage+1)*pageSize);
+  scene.dataset.rows=String(Math.ceil(displayed.length/3));
+  items.style.setProperty("--stump-cols",Math.min(displayed.length,4));items.style.setProperty("--stump-cols-phone",Math.min(displayed.length,3));
+  items.replaceChildren(...displayed.map((t,i)=>{
    const b=button("",()=>{selected=t.key;displayPack("",true)});
    b.dataset.kind=t.kind;b.dataset.piece=t.key;b.setAttribute("aria-label","Select "+t.name);b.setAttribute("aria-pressed",String(t.key===selected));
-   b.style.setProperty("--piece-delay",(.10+i*.078)+"s");b.style.setProperty("--piece-x",(-3-i*.8)+"rem");b.style.setProperty("--gather-delay",(Math.max(0,pieces.length-1-i)*.035)+"s");b.style.setProperty("--gather-x",(-4-i*1.4)+"rem");
+   b.style.setProperty("--piece-delay",(.10+i*.078)+"s");b.style.setProperty("--piece-x",(-3-i*.8)+"rem");b.style.setProperty("--gather-delay",(Math.max(0,displayed.length-1-i)*.035)+"s");b.style.setProperty("--gather-x",(-4-i*1.4)+"rem");
    b.append(image(t.img),el("span",t.kind==="swap"?named(t.name):t.name,"piece-label"));return b;
   }));
   panel.replaceChildren();
+  if(pages>1){const nav=el("nav",null,"stump-use-actions"),prev=button("‹ Earlier gear",()=>{packPage--;selected="";displayPack();panel.querySelector("button:not(:disabled)")?.focus({preventScroll:true})}),next=button("More gear ›",()=>{packPage++;selected="";displayPack();panel.querySelector("button:not(:disabled)")?.focus({preventScroll:true})});prev.disabled=packPage===0;next.disabled=packPage>=pages-1;nav.setAttribute("aria-label","Backpack pages");nav.append(prev,el("span","Gear page "+(packPage+1)+" / "+pages),next);panel.append(nav)}
   const pick=pieces.find(t=>t.key===selected);
   if(!pick){panel.append(el("p","Your trail gear is laid out on the stump."));return}
   const title=el("h3",pick.name);
@@ -107,7 +118,7 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
      selected="swap:"+i;draw(atCache,(carriedRewards?.()||[]).includes(atCache));displayPack(notice,true);
    }}),button("Leave items as they are",()=>displayPack("You left the cache items where they were.",true)));}
 
-  }else panel.append(el("p","A keepsake from "+records[pick.area]+". This one stays with you."));
+  }else panel.append(el("p",pick.where?pick.where+" It stays with you and cannot be traded.":"A keepsake from "+records[pick.area]+". This one stays with you."));
   if(message){const p=el("p",message,"stump-context");p.setAttribute("role","status");panel.append(p)}
   if(focusPiece)items.querySelector('[data-piece="'+selected+'"]')?.focus({preventScroll:true});
  }
@@ -122,7 +133,7 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
  }
  function pack(cache=-1){
   if(dlg.open)return;
-  atCache=Number.isInteger(cache)?cache:-1;selected="";
+  atCache=Number.isInteger(cache)?cache:-1;selected="";packPage=0;
   if(!photo.getAttribute("src"))photo.src=photo.dataset.src;
   displayPack();dlg.showModal();dlg.scrollTop=0;
   if(!reduced()){
@@ -188,6 +199,8 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
  return {
   isOpen(i){return opened.includes(i)},
   open(i){if(!opened.includes(i)){opened.push(i);persist()}},
+  awardSwag(index,level){if(!Number.isInteger(index)||!tokens[index]||!Number.isInteger(level)||level<0||level>2)return false;if(swagLevels.has(level))return true;if(packItems.length>=6)return false;packItems.push(tokens[index]);swagLevels.add(level);persist();return true},
+  keepCharm(k){if(k!==nativeCharm||charms.has(k))return false;charms.add(k);persist();return true},
   draw,
  };
 };
