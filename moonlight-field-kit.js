@@ -68,11 +68,12 @@
  q("gps-waypoint").addEventListener("change",e=>{selected=Number(e.target.value);q("gps-message").textContent="";gpsState()});
  gps.addEventListener("close",()=>{clearInterval(turnTimer);turnTimer=null;});
  let soundEnabled=false,zone="wood",owlTimer=null,clip="";
- let volume=.25;
+ let volume=.25,duckGear=false,duckTimer=0;
  const bed=new Audio();bed.loop=true;bed.preload="none";
  const owl=new Audio("moonlight-owl.mp3");owl.preload="none";
  function clearOwl(){if(owlTimer)clearTimeout(owlTimer);owlTimer=null;}
- function applyVolume(){bed.volume=volume*.72;owl.volume=volume*.82;q("field-volume-text").textContent=Math.round(volume*100)+"%"}
+ function applyVolume(){bed.volume=volume*.72*(duckGear?.44:1);owl.volume=volume*.82*(duckGear?.62:1);q("field-volume-text").textContent=Math.round(volume*100)+"%"}
+ window.addEventListener("trail-gear-cue",e=>{if(!soundEnabled)return;duckGear=true;clearTimeout(duckTimer);applyVolume();duckTimer=setTimeout(()=>{duckGear=false;applyVolume()},e.detail?.milliseconds||500)});
  function soundLabel(){
   soundBtn.textContent=soundEnabled?"Sound on":"Sound off";switcher.textContent=soundEnabled?"Mute trail sounds":"Enable trail sounds";
   soundBtn.setAttribute("aria-pressed",String(soundEnabled));q("field-sound-state").textContent=soundEnabled?(zone==="coast"?"Playing quiet waves.":"Playing quiet forest ambience."):"Sound is off.";
@@ -86,16 +87,27 @@
   const nextFile=zone==="coast"?"moonlight-sea.mp3":"moonlight-forest.mp3";
   if(changed&&zone==="coast")owl.pause();
   if(clip!==nextFile){bed.pause();clip=nextFile;bed.src=clip;}
-  if(!document.hidden&&bed.paused)bed.play().catch(()=>{if(soundEnabled){q("field-sound-state").textContent="Tap Enable trail sounds again if playback didn’t start.";switcher.textContent="Enable trail sounds";soundEnabled=false;soundBtn.textContent="Sound off";}});
+  if(!document.hidden&&bed.paused)bed.play().catch(()=>{if(soundEnabled){q("field-sound-state").textContent="The ambience recording couldn’t play. Gear sounds can still work.";switcher.textContent=soundEnabled?"Mute trail sounds":"Enable trail sounds";}});
   if(changed||immediate||!owlTimer)scheduleOwl(immediate);
   soundLabel();
  }
  const switcher=mkButton("Enable trail sounds",()=>{
   soundEnabled=!soundEnabled;
-  if(soundEnabled)updateSound(zone,true);else{bed.pause();owl.pause();clearOwl();soundLabel();}
+  if(soundEnabled){updateSound(zone,true);window.WildlifeCue?.prime();}else{bed.pause();owl.pause();clearOwl();soundLabel();}
  });
  const hear=mkButton("Hear the owl",()=>{if(!soundEnabled){soundEnabled=true;updateSound(zone,true)}applyVolume();owl.currentTime=0;owl.play().then(()=>{q("field-sound-state").textContent="A distant Boobook owl is calling.";}).catch(()=>{q("field-sound-state").textContent="The owl recording couldn’t play. Try the button again.";});});
  q("field-sound-tools").append(switcher,hear);
+ if(main){
+  const test=mkButton("Test gear sounds",()=>{
+   const msg=q("field-sound-state");
+   if(!soundEnabled){msg.textContent="Enable trail sounds first, then test the backpack and journal.";return;}
+   if(volume===0){msg.textContent="Raise the trail volume above 0% to hear the test.";return;}
+   if(!window.WildlifeCue?.play("pack-buckle")){msg.textContent="Gear sounds aren’t available yet. Try again in a moment.";return;}
+   msg.textContent="Testing: backpack buckle, then a journal page.";
+   setTimeout(()=>{if(snd.open&&soundEnabled)window.WildlifeCue?.play("book-paper");},405);
+  });
+  q("field-sound-tools").append(test);
+ }
  q("field-volume").addEventListener("input",e=>{volume=Number(e.target.value)/100;applyVolume();});
  document.addEventListener("visibilitychange",()=>{if(document.hidden){bed.pause();owl.pause();clearOwl()}else if(soundEnabled)updateSound(zone)});
  window.setTrailSoundScene=key=>updateSound(key==="coast"?"coast":"wood");

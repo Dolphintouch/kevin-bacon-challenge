@@ -461,7 +461,7 @@ body:has(dialog[open]){overflow:hidden}
 <style>
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
 </style>
-<script src="wildlife-cues.js?v=3" defer></script><link rel="preload" as="image" href="moonlight-leather-journal.webp"><link rel="stylesheet" href="moonlight-field-kit.css"><script src="moonlight-field-kit.js" defer></script><script src="kevin-six.js?v=1"></script>
+<script src="wildlife-cues.js?v=4" defer></script><link rel="preload" as="image" href="moonlight-leather-journal.webp"><link rel="stylesheet" href="moonlight-field-kit.css"><script src="moonlight-field-kit.js?v=2" defer></script><script src="kevin-six.js?v=1"></script>
 </head>
 <body><header><a href="./">Dolphintouch · Kevin Bacon Challenge</a><span class="badge">Moonlight expedition</span></header>
 <main><div class="hero"><span class="eyebrow">An enchanted geocaching role-play game</span><h1>The Trail of Little Wonders</h1><p>Choose a role, pick a waypoint and search for a hide. Answer the question inside, sign the logbook, and keep the card you uncover.</p></div><nav class="trail-toolbar" aria-label="Expedition tools"><button type="button" class="quiet" id="map-jump"><span class="tool-sigil" aria-hidden="true">◇</span> Map</button><button type="button" class="quiet" id="pack-jump"><span class="tool-sigil" aria-hidden="true">▣</span> Backpack</button><button type="button" class="quiet" id="journal-jump"><span class="tool-sigil" aria-hidden="true">✧</span> Nature journal</button><button type="button" class="quiet" id="album-jump"><span class="tool-sigil" aria-hidden="true">♧</span> Album &amp; saves</button><a class="quiet chapter-gate" href="mistwood-expedition.html"><span class="tool-sigil" aria-hidden="true">✺</span> Map II</a><a class="quiet chapter-gate" href="starlit-american-expedition.html"><span class="tool-sigil" aria-hidden="true">✦</span> Map III</a><button type="button" class="quiet" data-kevin-passport><span aria-hidden="true">✦</span> Six Kevins passport</button><button type="button" class="quiet" id="last-cache" hidden><span class="tool-sigil" aria-hidden="true">⌕</span> Last cache</button></nav>
@@ -803,6 +803,7 @@ function finishJacket(reveal=true){
 }
 function startJacket(){
  if(jacketTimer||bookPage!==-1||!el("journal-dialog").open)return;
+ window.WildlifeCue?.play("book-cover");
  if(reducedBookMotion()){finishJacket();return;}
  const d=el("journal-dialog"),cover=el("book-jacket");
  d.setAttribute("data-opening","true");cover.classList.add("running");
@@ -829,6 +830,7 @@ function openBook(focus,automatic=false){
  const im=el("jacket-image");
  if(!im.getAttribute("src"))im.setAttribute("src",im.getAttribute("data-src"));
  const destination=bookPage;
+ if(!automatic)window.WildlifeCue?.play("book-cover");
  d.showModal();
  turnBook(-1,false,false);bookDestination=destination;
  el("skip-jacket").focus({preventScroll:true});
@@ -1206,6 +1208,7 @@ function closeStump(){const d=packDialog();if(d.open)d.close();}
 function animateStumpClose(){
  const d=packDialog();
  if(!d.open||stumpCloseTimer)return;
+ window.WildlifeCue?.play("pack-fabric");
  if(matchMedia("(prefers-reduced-motion: reduce)").matches){closeStump();return;}
  finishStump();d.scrollTop=0;
  d.classList.add("closing");

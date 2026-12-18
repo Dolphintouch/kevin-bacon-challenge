@@ -7,7 +7,7 @@ const save=(k,v)=>{try{sessionStorage.setItem(k,String(v))}catch{}};
 const q=id=>document.getElementById(id);
 const kinds=new Set(["owl","flutter","scurry","splash","rustle","chirp","pack-fabric","pack-buckle","pack-card","pack-tag","pack-swap","pack-book","book-paper","book-cover"]);
 const creatureScores={"barn-owl":[["a",0,0.16,510,0.39],["a",0.12,0.19,710,0.31],["a",0.26,0.22,530,0.22]],"lantern-fox":[["a",0,0.13,420,0.33],["a",0.108,0.15,890,0.24],["a",0.19,0.21,1240,0.23],["a",0.34,0.14,710,0.14]],"sea-turtle":[["a",0,0.18,650,0.34],["w",0.05,0.12,520,330,0.07],["a",0.125,0.31,385,0.27]],"wallaby":[["a",0,0.09,410,0.34],["a",0.18,0.1,365,0.3],["a",0.36,0.13,330,0.25],["w",0.18,0.07,148,84,0.1]],"sugar-glider":[["a",0,0.1,1450,0.22],["a",0.1,0.16,990,0.25],["a",0.23,0.24,710,0.12]],"shore-crab":[["a",0,0.055,1460,0.29],["a",0.064,0.052,1790,0.21],["a",0.127,0.071,1520,0.2],["a",0.205,0.088,1170,0.15]],"sea-star":[["a",0,0.34,405,0.13],["w",0.12,0.08,370,270,0.033]],"tree-frog":[["w",0,0.13,393,260,0.22,"triangle"],["a",0.019,0.11,725,0.2],["w",0.18,0.13,405,277,0.16,"triangle"],["a",0.34,0.12,840,0.14]],"fireflies":[["w",0,0.09,1740,1820,0.055],["w",0.2,0.05,2020,1890,0.038]],"silvermoth":[["a",0,0.075,1830,0.13],["a",0.068,0.065,1420,0.125],["a",0.132,0.09,1770,0.1],["a",0.219,0.106,1310,0.064]],"ridge-gecko":[["a",0,0.085,2010,0.19],["a",0.061,0.07,1470,0.15],["a",0.12,0.07,1680,0.166],["a",0.18,0.14,1010,0.13]],"dipper":[["w",0,0.08,1780,2230,0.17],["w",0.091,0.09,2210,1590,0.16],["a",0.045,0.22,790,0.18]],"red-squirrel":[["a",0,0.11,1740,0.35],["a",0.1,0.09,2170,0.26],["a",0.17,0.11,1320,0.24],["a",0.271,0.13,935,0.15]],"peregrine":[["w",0,0.105,1500,1110,0.19,"triangle"],["w",0.147,0.107,1470,1080,0.16,"triangle"],["a",0.15,0.28,620,0.23]],"blue-heron":[["a",0,0.17,405,0.36],["w",0.025,0.14,285,162,0.15,"triangle"],["a",0.17,0.19,540,0.28]],"red-cockaded-woodpecker":[["a",0,0.043,1170,0.42],["a",0.069,0.044,1230,0.36],["a",0.13,0.048,1130,0.32],["a",0.188,0.055,1000,0.23],["w",0.23,0.13,1870,1490,0.12]],"bald-eagle":[["w",0,0.125,2020,1440,0.17],["w",0.15,0.12,1800,1310,0.15],["w",0.28,0.08,1510,1250,0.12],["a",0.13,0.3,510,0.19]]};
-let soundContext=null,noiseBuffer=null,last=-10,lastPack=-10;
+let soundContext=null,noiseBuffer=null,last=-10,lastPack=-10,resuming=null;
 const volume=()=>{
  const raw=Number(q("field-volume")?.value??read(levelKey,"25"));
  return Number.isFinite(raw)?Math.max(0,Math.min(1,raw/100)):.25;
@@ -41,10 +41,13 @@ function play(name,override){
  if(!Audio)return false;
  try{
   soundContext??=new Audio();
-  const c=soundContext,t=c.currentTime+.013;
+  const c=soundContext,gear=name.startsWith("pack-")||name.startsWith("book-");
+  const start=()=>{
+  if(!(typeof override==="boolean"?override:allowed())||document.hidden||volume()===0)return;
+  const t=c.currentTime+.015;
   if(name.startsWith("pack-")||name.startsWith("book-")){if(t-lastPack<.024)return false;lastPack=t;}else{if(t-last<.16)return false;last=t;}
-  if(c.state==="suspended")c.resume().catch(()=>{});
-  const gain=c.createGain();gain.gain.value=volume()*.74;gain.connect(c.destination);
+  const gain=c.createGain();gain.gain.value=volume()*(gear?1.68:.74);gain.connect(c.destination);
+  if(gear)window.dispatchEvent(new CustomEvent("trail-gear-cue",{detail:{milliseconds:500}}));
   if(Object.hasOwn(creatureScores,name)){
    for(const [kind,dt,...args] of creatureScores[name]){
     (kind==="a"?air:whistle)(gain,t+dt,...args);
@@ -78,11 +81,22 @@ function play(name,override){
   }else{
    air(gain,t,.19,1350,.28);air(gain,t+.13,.23,800,.20);
   }
-  setTimeout(()=>gain.disconnect(),900);
+  setTimeout(()=>gain.disconnect(),1100);
+  };
+  if(c.state!=="running"){
+   // Safari and some suspended tabs need the click to resume Web Audio before its clock can advance.
+   if(!resuming)resuming=Promise.resolve(c.resume()).finally(()=>{resuming=null});
+   resuming.then(start).catch(()=>{});
+  }else start();
   return true;
  }catch{return false}
 }
-window.WildlifeCue=Object.freeze({play});
+function prime(){
+ const Audio=window.AudioContext||window.webkitAudioContext;
+ if(!Audio||!allowed())return;
+ try{soundContext??=new Audio();if(soundContext.state!=="running"&&!resuming)resuming=Promise.resolve(soundContext.resume()).catch(()=>{}).finally(()=>{resuming=null});}catch{}
+}
+window.WildlifeCue=Object.freeze({play,prime});
 document.addEventListener("DOMContentLoaded",()=>{
  const main=q("field-sound-open");
  if(main){
@@ -95,10 +109,10 @@ document.addEventListener("DOMContentLoaded",()=>{
    pack.addEventListener("animationstart",e=>{
     if(e.animationName==="stump-flap-down")play("pack-fabric");
     if(e.animationName==="stump-flap-up")play("pack-buckle");
-    if(e.animationName==="stump-journal-land")setTimeout(()=>{if(pack.open&&pack.classList.contains("opening"))play("pack-book");},631);
+    if(e.animationName==="stump-journal-land")setTimeout(()=>{if(pack.open&&pack.classList.contains("opening"))play("pack-book");},610);
    });
    pack.addEventListener("animationend",e=>{
-    if(e.animationName==="stump-spill"&&pack.classList.contains("opening")){
+    if(e.animationName==="stump-spill"&&pack.open&&!pack.classList.contains("closing")){
      const kind=e.target.dataset?.kind;play(kind==="card"?"pack-card":kind==="tag"?"pack-tag":"pack-swap");
     }
     if(e.animationName==="stump-flap-down"&&pack.classList.contains("closing"))play("pack-buckle");

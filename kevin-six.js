@@ -24,6 +24,13 @@ function read(){
  return {name:au?.player, collected:[find(au,1),won,won&&seal(uk,0),ukDone,ukDone&&seal(usa,0),ukDone&&seal(usa,2)]};
 }
 const make=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
+function tagPortrait(i,earned){
+ const frame=make("span",null,"kevin-tag-portrait");frame.dataset.earned=String(earned);
+ const im=make("img");im.src="kevin-passport-"+(i+1)+(i===5?".svg":".webp");im.alt=i===5?"Illustrated stand-in for Travel Bug #6":"Front of Dolphintouch’s real Kevin #"+(i+1)+" Travel Bug";im.decoding="async";im.width=54;im.height=64;
+ frame.append(im);
+ if(!earned){const star=make("span","✧","kevin-tag-lock");star.setAttribute("aria-hidden","true");frame.append(star);}
+ return frame;
+}
 function medallion(i,earned){
  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
  svg.setAttribute("viewBox","0 0 48 48");svg.setAttribute("aria-hidden","true");svg.setAttribute("focusable","false");svg.setAttribute("fill","none");svg.setAttribute("stroke","currentColor");
@@ -38,7 +45,7 @@ function reward(i,host){
  const words=make("div",null,"kevin-reward-copy");
  words.append(make("small","Travel Bug stamp · added to your passport"),make("strong","Kevin #"+(i+1)+" · "+spec.title));
  if(i===0)words.append(make("span","You can still carry this Kevin onward from Cache contents."));
- row.append(medallion(i,true),words);host.append(row);
+ row.append(tagPortrait(i,true),words);host.append(row);
 }
 function mount(){
  const open=document.querySelector("[data-kevin-passport]");if(!open)return;
@@ -51,6 +58,11 @@ function mount(){
  .kevin-stamps{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}.kevin-stamp,.kevin-reward{display:flex;align-items:center;gap:.68rem;background:#080e1f53;border:1px solid #b795666e;border-radius:.7rem;padding:.65rem;min-width:0}.kevin-stamp[data-earned=false]{border-style:dashed;opacity:.82}
  .kevin-reward{margin:.55rem 0}.kevin-medallion{flex:0 0 auto;display:grid;place-items:center;color:var(--kevin-foil,#c3b3cf);width:2.35rem;height:2.7rem;border:1px solid currentColor;border-radius:.55rem;background:linear-gradient(145deg,#ffffff16,transparent);box-shadow:inset 0 0 0 2px #14182b,0 0 .75rem #e1b67025}.kevin-medallion svg{width:1.9rem}
  .kevin-reward-copy{display:grid;gap:.12rem;min-width:0}.kevin-reward-copy strong{color:var(--kevin-foil,#f8ebcb);font-size:.96rem}.kevin-reward-copy small,.kevin-reward-copy span{font-size:.79rem;color:#e2d7e5}
+ .kevin-tag-portrait{position:relative;flex:0 0 auto;display:grid;place-items:center;width:3.65rem;height:4.25rem;background:#101427;border:1px solid #a98d657a;border-radius:.48rem;overflow:hidden;box-shadow:0 2px 7px #07091186}
+ .kevin-tag-portrait img{height:100%;width:100%;min-height:0;display:block;object-fit:contain}
+ .kevin-tag-portrait[data-earned=true]{border-color:var(--kevin-foil,#eac68d)}
+ .kevin-tag-portrait[data-earned=false] img{filter:saturate(.78)}
+ .kevin-tag-lock{position:absolute;right:1px;bottom:1px;display:grid;place-items:center;padding:0 .2rem;min-width:1.1rem;height:1.16rem;border:1px solid #c5ad7c78;border-radius:.34rem;background:#151831ed;color:#ffebb2;font:700 .9rem/1 Georgia,serif}
  .kevin-constellation{margin:.8rem 0 0;color:#facd82;letter-spacing:.11em;font-weight:700}.kevin-constellation.complete{animation:kevin-glow 1.5s ease-out both}
  @keyframes kevin-glow{50%{text-shadow:0 0 14px #ffd887}100%{text-shadow:0 0 5px #ffd88785}}
  @media(max-width:450px){.kevin-stamps{grid-template-columns:1fr}.kevin-stamp{padding:.48rem}}
@@ -62,7 +74,7 @@ function mount(){
  title.id="kevin-passport-title";close.type="button";close.onclick=()=>dialog.close();close.autofocus=true;header.append(title,close);
  const progress=make("p",null,"kevin-constellation");progress.setAttribute("role","status");
  const hint=make("p","Two Kevins are tucked into each map’s caches. Log a cache to add its stamp to this passport.","kevin-passport-note");
- const gallery=make("div");const note=make("p","These are in-game collectibles. Finds follow your explorer’s save in this browser and don’t change real Travel Bug logs.","kevin-passport-note");
+ const gallery=make("div");const note=make("p","These are in-game collectibles. Five portraits show Dolphintouch’s original Travel Bug fronts; #6 uses an illustrated stand-in until a confirmed front photo is available. Finds stay in this browser and don’t change real Travel Bug logs.","kevin-passport-note");
  dialog.append(header,progress,hint,gallery,note);document.body.append(dialog);
  function render(){
   const {name,collected}=read(),n=collected.filter(Boolean).length;
@@ -78,7 +90,7 @@ function mount(){
     if(found)card.style.setProperty("--kevin-foil",s.color);
     const text=make("div",null,"kevin-reward-copy");
     text.append(make("strong",found?"Kevin #"+(i+1)+" · "+s.title:"Kevin #"+(i+1)+" · Not found"),make("small",found?"Found at "+s.stop:"Hidden in a cache on this map"));
-    card.append(medallion(i,found),text);deck.append(card);
+    card.append(tagPortrait(i,found),text);deck.append(card);
    });
    gallery.append(bar,deck);
   });
