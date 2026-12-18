@@ -525,7 +525,7 @@ body:has(dialog[open]){overflow:hidden}
 <style>
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
 </style>
-<link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="wildlife-cues.js?v=8" defer></script><script src="wildlife-departure.js?v=1"></script><link rel="preload" as="image" href="moonlight-leather-journal.webp"><link rel="stylesheet" href="moonlight-field-kit.css"><script src="moonlight-field-kit.js?v=6" defer></script><script src="kevin-six.js?v=5"></script><script src="moonlight-scope.js?v=1" defer></script><script src="moonlight-lantern.js?v=2" defer></script>
+<link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="wildlife-cues.js?v=8" defer></script><script src="wildlife-departure.js?v=1"></script><link rel="stylesheet" href="moonwater-snorkel.css?v=1"><script src="moonwater-snorkel.js?v=1"></script><link rel="preload" as="image" href="moonlight-leather-journal.webp"><link rel="stylesheet" href="moonlight-field-kit.css"><script src="moonlight-field-kit.js?v=6" defer></script><script src="kevin-six.js?v=5"></script><script src="moonlight-scope.js?v=1" defer></script><script src="moonlight-lantern.js?v=2" defer></script>
 <style>
 /* A fixed-format field journal; only the parchment leaves scroll. */
 #journal-dialog[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr);box-sizing:border-box;block-size:min(48rem,calc(100vh - 1rem));block-size:min(48rem,calc(100dvh - 1rem));overflow:hidden;overscroll-behavior:contain}
@@ -617,9 +617,10 @@ function profiles(){
  try{const a=JSON.parse(localStorage.getItem(profileKey)||"[]");if(!Array.isArray(a))return [];return a.filter(v=>v&&playerName(v.name)&&v.progress&&typeof v.progress==="object").slice(0,20);}
  catch{return []}
 }
-const clean=()=>({player:"",tags:tbSpecs.map((_,i)=>cleanTag(i)),swaps:cleanSwaps(),role:roles[0],found:[],stars:[],wild:[],nature:[],paintings:[],marks:[[],[],[]],seal:[],grove:false,stop:null,phase:"map",won:false});
+const reefBlank=()=>({gear:0,guide:false,logs:[],kept:[]});
+const clean=()=>({reef:reefBlank(),player:"",tags:tbSpecs.map((_,i)=>cleanTag(i)),swaps:cleanSwaps(),role:roles[0],found:[],stars:[],wild:[],nature:[],paintings:[],marks:[[],[],[]],seal:[],grove:false,stop:null,phase:"map",won:false});
 const nums=a=>[...new Set((Array.isArray(a)?a:[]).filter(n=>n===0||n===1||n===2))];
-const validNature=a=>[...new Set((Array.isArray(a)?a:[]).filter(n=>Number.isInteger(n)&&n>=0&&n<32))];
+const validNature=a=>[...new Set((Array.isArray(a)?a:[]).filter(n=>Number.isInteger(n)&&n>=0&&n<36))];
 const areaSightings=[
  [["wild",2],["nature",4],["nature",5]],
  [["wild",1],["nature",6],["nature",12]],
@@ -639,6 +640,7 @@ function validPaintings(a,s){
 const decode=(newRecord,oldRecord)=>{
  const s=clean();
  if(newRecord&&typeof newRecord==="object"){
+ s.reef=window.MoonwaterSnorkel?.checked(newRecord.reef)||reefBlank();
  s.player=playerName(newRecord.player);s.nature=validNature(newRecord.nature);s.marks=[0,1,2].map(i=>nums(newRecord.marks?.[i]));s.seal=nums(newRecord.seal).slice(0,2);s.wild=[...new Set((Array.isArray(newRecord.wild)?newRecord.wild:[]).filter(n=>Number.isInteger(n)&&n>=0&&n<4))];s.paintings=validPaintings(newRecord.paintings,s);s.found=nums(newRecord.found);s.stars=nums(newRecord.stars);s.role=roles.includes(newRecord.role)?newRecord.role:roles[0];s.won=newRecord.won===true&&s.found.length===3;s.grove=s.won&&newRecord.grove===true;s.tags=readTags(newRecord.tags,s.won);s.swaps=readSwaps(newRecord.swaps);
  s.stop=[0,1,2,3].includes(newRecord.stop)?newRecord.stop:null;
  s.phase=s.stop===null?"map":s.stop===3?(finalReady(s)?(s.won?"won":"final"):"map"):s.found.includes(s.stop)?"reward":["seal","discovery","quiz","sign"].includes(newRecord.phase)?newRecord.phase:"spot";
@@ -845,6 +847,7 @@ const natureBook=[
  natureBook.push({where:"crossing",name:"Eastern grey kangaroo",kind:"Wildlife",hint:"Watch the grassy edge of the crossroads",text:"An eastern grey kangaroo lifts its head at the grassy edge of the track. One ear swivels before it bounds off between the gums.",x:80,y:76,art:"kangaroo",size:16,plate:"moonlight-paint-kangaroo.webp"});
  const viewByNature={4:"coast-shelf",5:"coast-pools",6:"wood-bank",7:"wood-bridge",8:"ridge-track",9:"ridge-ledge",12:"wood-bank",13:"ridge-track",14:"ridge-ledge"};
 for(const [i,key] of Object.entries(viewByNature))natureBook[i].view=key;
+for(const rec of window.MoonwaterSnorkel?.marine||[])natureBook.push(rec);
 const naturePlace={glade:"Firefly Glade",crossing:"Where the Paths Meet",coast:"Moonwater Coast",wood:"Lanternwood",ridge:"Starlight Ridge",moonheart:"Moonheart Grove"};
 let jacketTimer=0,journalFocus=null,bookFilter="all",bookPage=0,bookDestination=0,bookNotePage=0;
 const leaves=[
@@ -997,6 +1000,7 @@ function aussieMotion(kind,i,record){
  if(kind==="wild")return [["fly","barn-owl"],["run","lantern-fox"],["swim","sea-turtle"],["run","wallaby"]][i];
  if(record.kind!=="Wildlife")return null;
  const name=record.name.toLowerCase();
+ if(i>=32&&record.view?.startsWith("coast-reef-"))return null;
  if(i===kangarooIndex)return ["hop","wallaby"];
  if(name.includes("glider"))return ["fly","sugar-glider"];
  if(name.includes("crab"))return ["run","shore-crab"];
@@ -1010,6 +1014,7 @@ function aussieMotion(kind,i,record){
 const trailFieldFacts={"wild":[["Barn owls hunt over open country such as grassland and farmland, and often roost somewhere sheltered during the day.","The heart-shaped ring of feathers on a barn owl’s face helps funnel sound towards its ears.",null,true],["Real red foxes live in many habitats, including farmland, woodland edges and towns. In Australia they’re introduced.","Red foxes were brought to Australia in the 1800s; they aren’t native Australian wildlife.","https://www.dcceew.gov.au/sites/default/files/documents/information-gaps-final.pdf#page=7",true],["Green turtles often feed in warm, shallow coastal waters, including seagrass beds.","Green turtles breathe air. Even one that spends much of its time feeding underwater has to come up for a breath.",null,true],["Rock-wallabies live around cliffs, boulder piles and rocky slopes. Other wallabies favour woodland or scrub.","A young rock-wallaby spends its first months developing in its mother’s pouch.","https://australian.museum/learn/animals/mammals/yellow-footed-rock-wallaby/",true]],"nature":[["Real mushrooms often grow on damp soil, leaf litter or rotting wood, depending on the fungus.","A mushroom is the spore-producing part of a much larger fungus. The blue Mooncaps are made up for the game.",null,true],["True sugar gliders are found in wooded country in eastern Australia, on the coastal side of the Great Dividing Range.","A thin membrane between the front and back legs opens like a little sail when a sugar glider leaps.","https://australian.museum/learn/animals/mammals/sugar-glider/"],["In steep creeks, where water runs over a series of rocky steps.","A cascade is a series of small drops, rather than a single uninterrupted fall."],["Look for ferns on shaded, damp creek banks, under trees or near seepage.","Many ferns make spores in clusters on the underside of their leaves rather than producing seeds.","https://www.anbg.gov.au/ferns/fern.spore.prop.html"],["Many small shore crabs shelter under rocks or in crevices between the high- and low-tide lines.","A crab’s hard outer shell can’t stretch as it grows. It sheds it and forms a new one.",null,true],["Sea stars live in the sea. Some species turn up on rocky shores and in tide pools at low tide.","Sea stars move on rows of tiny tube feet powered by a system of water-filled canals.","https://australian.museum/learn/animals/sea-stars/"],["Many tree frogs shelter in damp vegetation near creeks, ponds or forests, though habitat varies by species.","The broad pads on many tree frogs’ toes help them grip smooth leaves and branches.",null,true],["In shade close to moving water, where the air and soil stay damp.","A fern’s long leafy part is called a frond. Ferns don’t make flowers.","https://www.anbg.gov.au/ferns/fern.spore.prop.html"],["The game’s flowers are invented. Real Australian bluebells grow in habitats ranging from open woodland to high-country heath, depending on the species.","The royal bluebell is a real Australian example with a bell-shaped flower. Its petals are usually purple, not the pink of this game’s flowers.","https://vicflora.rbg.vic.gov.au/flora/taxon/0ae53621-2969-4ce5-8beb-cdccd1c228d7",true],["Aurora australis is most often seen from far-southern locations, including Tasmania, when the sky is dark and clear.","An aurora glows when energetic particles interact with gases high in Earth’s atmosphere."],["Waterfalls form where rivers or streams cross a sudden drop in the land.","The hollow below a waterfall is called a plunge pool; falling water and the material it carries can wear it deeper."],["Amethyst can grow in hollow spaces in some rocks, including cavities in volcanic rock.","Amethyst is a purple variety of quartz. Tiny amounts of iron contribute to its colour.","https://www.ga.gov.au/education/minerals-energy/australian-mineral-facts/opal"],["Australian fireflies are often found around damp forests and mangroves. You’re most likely to notice the flashes after dark.","Fireflies are beetles. Their glow comes from a chemical reaction inside the insect, not from heat.","https://museum-publications.australian.museum/media/dd/documents/AMS389_25_11_1997_LowRes.7f02ddf.pdf#page=21"],["The Silvermoth is fictional. Real moths live in many places, including woodland, heath and gardens.","Many moths have threadlike or feathery antennae, rather than the clubbed tips typical of butterflies.","https://australian.museum/learn/animals/insects/what-are-the-differences-between-butterflies-and-moths/",true],["Rock-dwelling geckos often shelter in cracks or beneath loose rocks and emerge after dark.","Many geckos can shed their tails if grabbed. The detached tail can distract a predator.",null,true],["On sandy shores just above the usual reach of the waves. Different grasses live on different parts of a dune.","Dune grasses slow the wind at ground level, trapping sand around their stems and helping build the dune."],["Native coastal pigface grows across foredunes and other sandy coastal sites in eastern Australia.","Its stems can root as they creep, helping hold loose sand in place.","https://anbg.gov.au/gnp/interns-2005/carpobrotus-glaucescens.html"],["The central Australian ghost gum often grows in dry rocky country. This creek scene is an imagined setting.","The pale, smooth bark is one of the features that gives the ghost gum its name.","https://www.anbg.gov.au/stamps/stamp.687.html"],["Look for moss on damp shaded rocks, soil or bark, often beside a creek.","Mosses don’t make flowers or seeds. They reproduce by spores.","https://anbg.gov.au/bryophyte/other-cryptos.html"],["Ferns that live on rocks often tuck into sheltered cracks that hold a little moisture.","Dots or lines beneath many mature fern fronds contain clusters of spore cases.","https://www.anbg.gov.au/ferns/fern.spore.prop.html"],["Star heath is a game name. Real Australian heaths include low shrubs of coastal heathland, sandstone country and some alpine areas.","The little bells or tubes on many heaths are flowers with petals joined for part of their length.",null,true],["Live scallops usually sit on the seabed. Empty shells can wash ashore after rough seas.","A scallop can clap the two halves of its shell together to jet away from danger.","https://www.fisheries.noaa.gov/national/outreach-and-education/fun-facts-about-intriguing-invertebrates"],["On wet sand and exposed mud where birds have been walking or feeding.","Tracks alone usually aren’t enough to name a species. Red-capped plovers are one real Australian example often seen running and pecking over open sand or mud.","https://birdlife.org.au/bird-profiles/red-capped-plover/"],["On rocks in shallow coastal water, including tide pools and rocky shores.","Sea lettuce is a green alga. Its thin sheets can look like little lettuce leaves under water.","https://repository.library.noaa.gov/view/noaa/41162/noaa_41162_DS1.pdf#page=10"],["Gumnuts are found on eucalyptus branches or beneath the trees. River red gums often grow along waterways and floodplains.","A gumnut is a woody seed capsule, not a true nut. Small valves at the top open to let the seeds out.","https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?lvl=sp&name=Eucalyptus~camaldulensis&page=nswfl"],["Look for tracks in soft dust or mud near bush paths, springs or feeding areas.","Wallabies land on their long hind feet when they hop. A print is a clue, not a reliable way to tell which species passed.","https://australian.museum/learn/animals/mammals/yellow-footed-rock-wallaby/"],["Crusty lichens can grow tight against exposed rock, bark or old walls.","Lichen is a partnership: a fungus lives with an alga or another light-using partner that makes sugars.","https://anbg.gov.au/bryophyte/other-cryptos.html"],["The Moon-whorl is invented. Real spiral snail shells turn up on shores; the living snails’ habitats vary widely by species.","An Australian example, the Sydney mud whelk, has a long spiral shell and lives in estuaries and mangroves.","https://australian.museum/learn/animals/molluscs/sydney-mud-whelk/",true],["On clear, dark nights, away from bright lights. Meteors can appear anywhere in the sky; you don’t need a telescope.","A ‘shooting star’ is a meteor: the brief streak of light made when a bit of space debris enters Earth’s atmosphere.","https://science.nasa.gov/solar-system/meteors-meteorites/"],["The Lanternwood moth is fictional. In real woodland, many moths are active near plants after dark.","Moth wings are covered with tiny scales. Their colours and patterns come from those scales.","https://australian.museum/learn/animals/insects/what-are-the-differences-between-butterflies-and-moths/",true]]};
 trailFieldFacts.nature.push(["Shaded fern gullies and beneath the canopy of wet forests in eastern Australia.","The rough tree fern gets its name from the knobbly bases of its frond stalks, unlike the smoother bases on the soft tree fern.","https://vicflora.rbg.vic.gov.au/flora/taxon/228df863-80a2-42ec-9647-828ae9ce7388"]);
 trailFieldFacts.nature[kangarooIndex]=["Grassy woodland, open forests and grassland in eastern Australia.","The long, muscular tail helps with balance when hopping and acts like another limb when the kangaroo moves slowly.","https://australian.museum/learn/animals/mammals/eastern-grey-kangaroo/"];
+for(const [i,rec] of (window.MoonwaterSnorkel?.marine||[]).entries())trailFieldFacts.nature[32+i]=rec.facts;
 function appendFieldFacts(kind,i,folded=false){
  const item=trailFieldFacts[kind]?.[i];if(!item)return document.createDocumentFragment();
  const [habitat,fact,source,story]=item,box=element(folded?"details":"section",""),notes=element("dl","");
@@ -1130,7 +1135,7 @@ const fieldArt={
 };
 function paintSpec(kind,i){
  if(kind==="wild")return {src:"moonlight-paint-wild.webp",index:i,cols:2,rows:2};
- if(i===kangarooIndex)return {src:natureBook[i].plate,index:0,cols:1,rows:1};
+ if(natureBook[i]?.plate)return {src:natureBook[i].plate,index:0,cols:1,rows:1};
  if(i===24)return {src:"moonlight-paint-gumnuts.webp?v=1",index:0,cols:1,rows:1};
  const detail=fieldArt[i];if(detail)return {src:"moonlight-paint-"+detail[0]+".webp?v=1",index:detail[1],cols:4,rows:2};
  const sheet=paintPlates[i];if(sheet)return {src:"moonlight-paint-"+sheet[0]+".webp",index:sheet[1],cols:sheet[2],rows:sheet[3]};
@@ -1281,6 +1286,7 @@ el("progress-file").addEventListener("change",async e=>{
   if(raw?.game!=="the-trail-of-little-wonders"||raw.version!==1||!Array.isArray(raw.progress?.found))throw new Error("Invalid file");
   const incoming=decode(raw.progress,null),prior=state.found.length;
   state.found=nums([...state.found,...incoming.found]);state.stars=nums([...state.stars,...incoming.stars]);state.wild=[...new Set([...state.wild,...incoming.wild])];state.nature=validNature([...state.nature,...incoming.nature]);state.paintings=validPaintings([...state.paintings,...incoming.paintings],state);state.marks=state.marks.map((a,i)=>nums([...a,...incoming.marks[i]]));
+  state.reef={gear:state.reef.gear|incoming.reef.gear,guide:state.reef.guide||incoming.reef.guide,logs:[...new Set([...state.reef.logs,...incoming.reef.logs])],kept:[...new Set([...state.reef.kept,...incoming.reef.kept])]};
   state.won=(state.won||incoming.won)&&state.found.length===3;state.grove=state.won&&(state.grove||incoming.grove);
   state.tags=readTags(state.tags.map((tag,i)=>incoming.tags[i].stamp>tag.stamp?incoming.tags[i]:tag),state.won);
   if(incoming.swaps.stamp>state.swaps.stamp)state.swaps=incoming.swaps;
@@ -1478,6 +1484,7 @@ function renderStump(message="",focusControls=false){
  for(const i of state.found)carried.push({k:"card:"+i,kind:"card",i,name:trails[i].name,image:"moonlight-keepsake-"+keepsakeFiles[i]+".webp"});
  state.swaps.puzzleStash.forEach((i,j)=>carried.push({k:"prize:"+j,kind:"prize",i,j,name:slotItems[i],image:"moonlight-item-"+swapArt[i].file+".webp"}));
  if(state.nature.includes(kangarooIndex))carried.push({k:"kangaroo-charm",kind:"charm",name:kangarooCharmName,image:kangarooCharmArt});
+ carried.push(...(window.MoonwaterSnorkel?.inventory(state.reef)||[]));
  const selected=carried.find(x=>x.k===stumpSelected);if(!selected)stumpSelected="";
  const itemButtons=carried.map((thing,j)=>{
    const b=button("",()=>{stumpSelected=thing.k;renderStump("",true)}),im=element("img",""),label=element("span",thing.name);
@@ -1502,6 +1509,9 @@ function renderStump(message="",focusControls=false){
  if(selected.kind==="prize"){
   desc.textContent=swapArt[selected.i].text+" This is in your swap pocket. Carry it as your active swap if you want to trade it at a cache.";
   control("Carry this as your swap item",()=>{const m=useTrailSwag(selected.j);if(m){stumpSelected="swap";renderStump(m,true);}},true);
+ }else if(selected.kind==="reef"){
+  desc.textContent=selected.description;
+  if(selected.gear&&state.reef.gear===3)control("Use snorkelling gear",()=>{closeStump();painted.visit("coast-reef-kelp");},true);
  }else if(selected.kind==="charm"){
   desc.textContent="A keepsake for logging the eastern grey kangaroo at the crossroads. This charm stays with you. It isn’t a swap or a Travel Bug.";
  }else if(selected.kind==="card"){
@@ -1557,6 +1567,9 @@ function renderPack(){
  if(state.swaps.puzzleStash.length){const pocket=element("p","Swap pocket: "+state.swaps.puzzleStash.map(i=>slotItems[i]).join(", ")+". Open the backpack to choose your active swap.");pocket.className="muted";items.append(pocket);}
  if(state.nature.includes(kangarooIndex)){
   const charm=element("div",""),im=element("img",""),words=element("div","");charm.className="pack-item";im.src=kangarooCharmArt;im.alt="";im.className="pack-charm-thumb";words.append(element("strong",kangarooCharmName),element("p","A keepsake from the eastern grey kangaroo sighting. Yours to keep."));charm.append(im,words);items.append(charm);
+ }
+ for(const item of window.MoonwaterSnorkel?.inventory(state.reef)||[]){
+  const box=element("div",""),im=element("img",""),copy=element("div","");box.className="pack-item";im.src=item.image;im.alt="";im.className="pack-charm-thumb";copy.append(element("strong",item.name),element("p",item.description));box.append(im,copy);items.append(box);
  }
  logRows(ledger);
 }
@@ -1758,7 +1771,15 @@ function closeSearch(restore=true){
  const d=el("cache-dialog");if(d.open){d.close();window.setTrailSoundScene?.(painted.gpsFix().site.split("-")[0])}
  if(restore)el("painted-title").focus({preventScroll:true});
 }
-function openAlbum(){const d=el("album-dialog");if(!d.open)d.showModal();}
+function openAlbum(){
+ const d=el("album-dialog");
+ if(window.MoonwaterSnorkel){
+  let log=el("reef-cache-log");
+  if(!log){log=element("details","");log.id="reef-cache-log";el("save-progress").closest(".progress-tools")?.before(log);if(!log.isConnected)d.querySelector(".profile-box")?.before(log);}
+  window.MoonwaterSnorkel.writeLog(log,state.reef);
+ }
+ if(!d.open)d.showModal();
+}
 function closeAlbum(){const d=el("album-dialog");if(d.open)d.close();}
 el("map-jump").addEventListener("click",openMap);
 el("map-expand").addEventListener("click",()=>{const d=el("map-dialog"),wide=!d.classList.contains("wide-map");d.classList.toggle("wide-map",wide);el("map-expand").textContent=wide?"Standard map size":"Expand map";});
@@ -2063,6 +2084,7 @@ const walking=(()=>{
 el("close-cachepie").addEventListener("click",()=>el("cachepie-dialog").close());
 const painted=(()=>{
  const nodes={
+   ...(window.MoonwaterSnorkel?.scenes||{}),
    glade:{title:"Firefly Glade",art:"glade-owl",alt:"A winding mossy path under pale ghost gums, glowing flowers and a barn owl perched with its wings folded.",text:"The trail winds under the ghost gums. The fireflies gather where the paths meet.",wild:[0,79,34],steps:[["crossing","Follow the fireflies",39,67]]},
    crossing:{title:"Where the Paths Meet",art:"crossing",alt:"Three moonlit trails lead towards the coast, a woodland stream and an aurora-lit ridge.",text:"Which way will you go? Listen to the sea, follow the creek or climb towards the stars.",steps:[["coast","Follow the coast path",15,59],["wood","Follow the creek",49,60],["ridge","Climb to the ridge",89,57]]},
    coast:{title:"Moonwater Coast",art:"coast",alt:"An arrival view over luminous tides, wet sandstone and beach grass.",text:"Three ways to explore. Step down to the pools, follow the wash along the sand or climb the dry ledge.",steps:[["coast-pools","Step down to the rock pools",52,66],["coast-shore","Follow the shoreline",21,52],["coast-shelf","Climb the sandstone shelf",82,56]]},
@@ -2081,10 +2103,11 @@ const painted=(()=>{
  };
  let at="glade",oldBearing=0,encounterTurn=0,encounterPending=false,owlLeft=false,tideKnown=false,tideTimer=0;
  const emptyGlade=new Image();emptyGlade.src="moonlight-painted-glade-empty.webp";
- const gpsPos={glade:[0,-9],crossing:[0,6],coast:[-21,11],"coast-pools":[-23,9],"coast-shore":[-26,13],"coast-cove":[-31,15],"coast-shelf":[-19,12],wood:[0,24],"wood-bank":[-3,22],"wood-hollow":[-6,31],"wood-bridge":[1,25],ridge:[22,18],"ridge-track":[20,15],"ridge-ledge":[24,19],moonheart:[0,43]};
+ const gpsPos={glade:[0,-9],crossing:[0,6],coast:[-21,11],"coast-pools":[-23,9],"coast-shore":[-26,13],"coast-cove":[-31,15],"coast-shelf":[-19,12],"coast-reef-kelp":[-28,8],"coast-reef-dolphin":[-30,5],"coast-reef-whale":[-33,3],"coast-reef-cave":[-34,0],wood:[0,24],"wood-bank":[-3,22],"wood-hollow":[-6,31],"wood-bridge":[1,25],ridge:[22,18],"ridge-track":[20,15],"ridge-ledge":[24,19],moonheart:[0,43]};
  const gpsKeys=["coast","wood","ridge","moonheart"];
  const img=el("painted-img"),stage=el("painted-stage"),foot=el("painted-foot"),markers=el("painted-beacons"),note=el("painted-note"),dialog=el("painted-dialog"),expand=el("painted-expand");
- function close(restore=true){encounterTurn++;encounterPending=false;window.TrailWildlifeDeparture?.cancel(stage);if(dialog.open)dialog.close();el("painted-home").appendChild(el("painted-inner"));expand.textContent="Fill screen";if(restore)expand.focus()}
+ const reef=window.MoonwaterSnorkel?.mount({get:()=>state.reef,save,visit:key=>go(key),packChanged:renderPack,player:()=>state.player,refresh:()=>go(at,false)});
+ function close(restore=true){encounterTurn++;encounterPending=false;reef?.cancel(stage);window.TrailWildlifeDeparture?.cancel(stage);if(dialog.open)dialog.close();el("painted-home").appendChild(el("painted-inner"));expand.textContent="Fill screen";if(restore)expand.focus()}
  function makeMarker(text,kind,x,y,callback){
   const b=button(kind==="observe"?"✧":kind==="search"?"⌕":"↑",callback);b.className="painted-marker";b.type="button";b.dataset.kind=kind;b.title=text;b.setAttribute("aria-label",text);b.style.left=x+"%";b.style.top=y+"%";markers.appendChild(b);return b;
  }
@@ -2127,6 +2150,9 @@ const painted=(()=>{
  }
  function go(key,focus=true){
   if(!nodes[key]||(key==="moonheart"&&!state.won))return;
+  if(key.startsWith("coast-reef-")&&state.reef.gear!==3)return;
+  if(key==="coast-reef-cave"&&!state.reef.guide)return;
+  reef?.cancel(stage);
   encounterTurn++;encounterPending=false;window.TrailWildlifeDeparture?.cancel(stage);
   clearTimeout(tideTimer);tideTimer=0;stage.querySelector(".tide-trace")?.remove();
   stage.querySelector(".moonheart-map")?.remove();
@@ -2208,6 +2234,7 @@ const painted=(()=>{
   }
   if(at!=="glade"){const previous=n.parent||(at==="crossing"?"glade":"crossing");control(n.parent?"Back to "+nodes[previous].title:"Take the path back",false,()=>go(previous));}
   paintNature(at);wildlifeMeter(at);
+  reef?.controls(at,{stage,foot,marker:makeMarker,control,note});
   window.MoonlightLantern?.mount({site:at,stage,controls:foot,observe:()=>openSighting("nature",29,()=>{note.textContent="Lanternwood night moth added to your nature journal.";}),isLogged:()=>state.nature.includes(29)});
   if(focus){stage.tabIndex=-1;stage.focus({preventScroll:true});if(stage.getBoundingClientRect().bottom<innerHeight*.22)stage.scrollIntoView({block:"start"});}
  }

@@ -30,7 +30,7 @@
 <style>
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
 </style>
-<link rel="stylesheet" href="moonlight-field-kit.css"><link rel="stylesheet" href="trail-nature-journal.css?v=9"><script src="regional-cache-kit.js?v=4"></script><script src="regional-handheld.js?v=2"></script><script src="us-lost-postcard.js?v=1"></script><link rel="stylesheet" href="us-lost-postcard.css?v=2"><script src="regional-trail-moments.js?v=1"></script><link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="trail-nature-journal.js?v=5"></script>
+<link rel="stylesheet" href="moonlight-field-kit.css"><link rel="stylesheet" href="trail-nature-journal.css?v=9"><script src="regional-cache-kit.js?v=4"></script><script src="regional-handheld.js?v=2"></script><script src="us-lost-postcard.js?v=1"></script><script src="us-side-caches.js?v=1"></script><link rel="stylesheet" href="us-lost-postcard.css?v=2"><script src="regional-trail-moments.js?v=1"></script><link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="trail-nature-journal.js?v=5"></script>
 <script src="wildlife-cues.js?v=3" defer></script><script src="wildlife-departure.js?v=1"></script>
 <script src="kevin-six.js?v=5"></script>
 <body class="regional"><header><div class="shell"><a href="mistwood-expedition.html?v=55-trail-finds">← The Mistwood Expedition</a><span class="badge">✧ Map III · An American adventure</span></div></header>
@@ -236,7 +236,7 @@ function sightingCopy(host,scene,j){
  if(url){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=source+" ↗";a.setAttribute("aria-label","Read more from "+source+" (opens in a new tab)");detail.append(document.createTextNode(" "),a);}
 }
 
-function book(){const notes=by("notes");notes.replaceChildren();set("fieldCount","Your cache clues and postcards. Nature finds live in the Nature journal.");levels.forEach((l,i)=>{const h=document.createElement("h3");h.textContent=l.name;notes.append(h);const ul=document.createElement("ul");const item=t=>{const e=document.createElement("li");e.textContent=t;ul.append(e)};for(const j of saves.clues[i])item(l.clues[j][0]+": "+l.clues[j][3]);if(saves.seals.includes(i))item(l.seal+" · "+l.mark);if(!ul.childElementCount)item("No clues collected here yet.");notes.append(ul);});lostPostcard?.paintBook(notes);if(!by("diary").open)by("diary").showModal()}
+function book(){const notes=by("notes");notes.replaceChildren();set("fieldCount","Your cache clues and postcards. Nature finds live in the Nature journal.");levels.forEach((l,i)=>{const h=document.createElement("h3");h.textContent=l.name;notes.append(h);const ul=document.createElement("ul");const item=t=>{const e=document.createElement("li");e.textContent=t;ul.append(e)};for(const j of saves.clues[i])item(l.clues[j][0]+": "+l.clues[j][3]);if(saves.seals.includes(i))item(l.seal+" · "+l.mark);if(!ul.childElementCount)item("No clues collected here yet.");notes.append(ul);});lostPostcard?.paintBook(notes);sideCaches?.paintBook(notes);if(!by("diary").open)by("diary").showModal()}
 by("map").onclick=regionalMapOpen;by("book").onclick=by("viewSeals").onclick=book;by("bookClose").onclick=()=>by("diary").close();by("undo").onclick=()=>{sequence.pop();set("status","");draw();if(by("undo").disabled)by("keys").querySelector("button:not(:disabled)")?.focus()};by("clear").onclick=()=>{sequence=[];set("status","");draw();by("keys").querySelector("button:not(:disabled)")?.focus()};by("try").onclick=attempt;by("hint").onclick=()=>{if(current>=0)set("status",levels[current].hint)};by("next").onclick=()=>{if(current===2)mapView(true);else enter(current+1)};
 
 const fieldRoutes=[
@@ -268,7 +268,7 @@ const fieldRoutes=[
 let trailStop=0;
 const trailFile=(level,stop)=>"us-walk-"+["savannah","sandhills","james"][level]+"-"+stop+".webp";
 function closeOverlays(){
- trailJournal?.close();if(by("fallsCache").open)by("fallsCache").close();if(by("lostPostcard").open)by("lostPostcard").close();
+ trailJournal?.close();sideCaches?.close();if(by("fallsCache").open)by("fallsCache").close();if(by("lostPostcard").open)by("lostPostcard").close();
 }
 function walkTo(stop,focus=true){
  scouting++;pending=-1;watch=-1;window.TrailWildlifeDeparture?.cancel(by("scene"));trailStop=stop;by("natureHints").open=false;const f=fieldRoutes[current].spots[stop], img=by("picture");
@@ -301,7 +301,9 @@ function walkTo(stop,focus=true){
   by("spots").append(pin);by("markers").append(btn("Search the bonus trail marker",run));
  }
 
- drawNature();draw();if(focus){by("fallsCaption").tabIndex=-1;by("fallsCaption").focus({preventScroll:true})}
+ const sideCache=sideCaches?.forStop(current,stop);
+  if(sideCache){action(sideCache.label,sideCache.icon,sideCache.run,sideCache.x,sideCache.y);spots.lastElementChild.classList.add("us-side-pin");}
+  drawNature();draw();if(focus){by("fallsCaption").tabIndex=-1;by("fallsCaption").focus({preventScroll:true})}
  for(const [,k] of f.routes){if(k===6&&!lostPostcard?.hasClue())continue;const preload=new Image();preload.src=trailFile(current,k)}
 }
 by("cachePanel").classList.add("panel");
@@ -403,6 +405,7 @@ const cacheKit=window.RegionalCacheKit({
  }
 });
 const lostPostcard=window.USLostPostcard?.({slot,waypoint:regionalFix(2,6).readout,openGps:()=>handheld?.open("postcard"),refresh:()=>walkTo(trailStop,false)});
+const sideCaches=window.USSideCaches?.({slot,player,active:(area,stop)=>current===area&&trailStop===stop&&unlocked(area),refresh:()=>walkTo(trailStop,false)});
 setRegionalSound();
 mapView();refreshRegionalControls();
 if(allowed){by("regionalMap").append(by("atlasView"));enter(Math.min(saves.seals.length,levels.length-1),false);}
