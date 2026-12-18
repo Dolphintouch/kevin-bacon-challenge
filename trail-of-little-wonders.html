@@ -19,6 +19,10 @@ header,main,footer{width:min(86rem,100%)}.hero{padding-block:1.35rem}.expedition
 .scenery{--stage-height:clamp(13rem,36vw,22rem);isolation:isolate}.scenery .visual{height:var(--stage-height)}.scenes-painted .scenery{background-color:#222b54;background-image:url("moonlight-landscapes.webp");background-repeat:no-repeat;background-size:max(100%,calc(var(--stage-height) * 2.85)) 300%;background-position:center top}.scenes-painted .scenery[data-scene="1"]{background-position:center center}.scenes-painted .scenery[data-scene="2"]{background-position:center bottom}.scenes-painted .scenery .visual{opacity:.12}.scenes-painted .scenery:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 36px #101332ad;pointer-events:none;z-index:0}.searchpin,.foundpin,.glint{z-index:2}.scenes-painted .searchpin{background:#241b3dd6;border-color:#ffe0a7;box-shadow:0 0 .9rem #f9cf8d61}.scenes-painted .searchpin:hover{background:#684165}.scenes-painted .foundpin{background:#59345ac7}.scenes-painted .glint{color:#fff4c4;text-shadow:0 0 .35em #ffcf79,0 0 .85em #eab1fa,0 0 .9em #ef933c}.scenes-painted .cache-reveal{border-color:#d4a5e9;box-shadow:0 8px 30px #c485df2e}.scenes-painted .reveal{background:radial-gradient(ellipse at 12% 8%,#6c4d85,#2c315a 61%,#22254d);border-color:#e7c69a}
 .scenes-painted .card-art{border:1px solid #edcd9ec4;box-shadow:0 0 20px #dab0f48c;filter:drop-shadow(0 .4rem .55rem #160b2982)}.scenes-painted .side .card-art{box-shadow:0 0 12px #dfbaed43}.paint-lore{color:#d5c5e9}
 @media(max-width:540px){.scenery{--stage-height:clamp(13rem,56vw,16rem)}}
+
+.hunt-lens{--lens-height:clamp(15rem,33vw,25rem);background:#19223e;border-bottom:1px solid #b896d471}.hunt-controls{display:flex;align-items:center;justify-content:space-between;gap:.55rem .8rem;flex-wrap:wrap;padding:.68rem clamp(.7rem,2.5vw,1.15rem);background:#121a34}.hunt-controls strong{color:#ffe3b4;font-size:.92rem}.hunt-tools{display:flex;flex-wrap:wrap;gap:.28rem;align-items:center}.hunt-tools button{font:inherit;min-height:44px;min-width:44px;padding:.12rem .5rem;border:1px solid #9582bd;color:#fff1d7;background:#263251;border-radius:.53rem}.hunt-tools button[aria-pressed="true"]{color:#231736;background:#f1d1a6}.hunt-tools button:disabled{opacity:.53;cursor:default}.hunt-percent{min-width:3.3rem;text-align:center;font-variant-numeric:tabular-nums;color:#ededfd;font-size:.85rem}.lens-view{position:relative;overflow:auto;width:100%;height:var(--lens-height);overscroll-behavior:contain;scrollbar-color:#c1a5de #172243;scrollbar-width:thin;touch-action:pan-x pan-y;cursor:grab}.lens-view.dragging{cursor:grabbing;user-select:none}.lens-stage{position:relative;min-width:100%;min-height:100%;background:#27315b;isolation:isolate}.lens-stage .visual{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.scenes-painted .lens-stage{background:#27315b url("moonlight-landscapes.webp") center top/100% 300% no-repeat}.scenes-painted .lens-stage[data-scene="1"]{background-position:center center}.scenes-painted .lens-stage[data-scene="2"]{background-position:center bottom}.scenes-painted .lens-stage .visual{opacity:.06!important}.scenes-painted .hunt-lens.scenery,.scenes-painted .scenery:has(.hunt-lens){background-image:none}.scenery:has(.hunt-lens):after{display:none}.lens-hotspot{position:absolute;transform:translate(-50%,-50%);width:clamp(44px,9%,76px);height:clamp(44px,21%,70px);border-radius:50%;border:2px solid transparent;background:transparent;color:#fff3c9;cursor:pointer;z-index:3;touch-action:manipulation;padding:0;display:grid;place-items:center}.lens-hotspot:after{content:"";width:1.75rem;height:1.75rem;border-radius:50%;border:1px solid transparent}.lens-hotspot:hover,.lens-hotspot:focus-visible,.lens-hotspot[aria-pressed="true"],.lens-stage.show-targets .lens-hotspot{border-color:#ffdf9c;box-shadow:0 0 1rem #f8c97b8a;background:#35284b47}.lens-hotspot[aria-pressed="true"]:after,.lens-stage.show-targets .lens-hotspot:after{border-color:#ffe1ab;box-shadow:0 0 .5rem #f9da9a}.lens-stage .glint{z-index:4}.hunt-readout{padding:.78rem clamp(.7rem,2.5vw,1.15rem);background:#192341;display:flex;gap:.45rem .9rem;flex-wrap:wrap;align-items:center}.hunt-readout p{margin:0;flex:1 1 13rem;color:#eee3f9}.hunt-readout button{margin:0}.search-alternate{margin:.8rem 0;color:#e8d3fc}.search-alternate summary{cursor:pointer;font-weight:650;min-height:44px;display:list-item;padding:.55rem 0}.search-alternate .options{margin:.35rem 0 .8rem}.found-photo{display:none;aspect-ratio:3/1;min-height:10rem;background:#1d2d47 url("moonlight-real-hides.webp") center top/100% 300% no-repeat}.found-photo[data-hide="1"]{background-position:center center}.found-photo[data-hide="2"]{background-position:center bottom}.photo-ready .cache-reveal .closed-drawing{display:none}.photo-ready .found-photo{display:block}@media(max-width:450px){.hunt-lens{--lens-height:13rem}.hunt-controls{padding:.55rem .6rem}.hunt-tools button{min-width:44px}.found-photo{background-size:max(100%,28rem) 300%}}
+
+.hidden-prop{position:absolute;width:calc(13px * var(--magnify,1));height:calc(7px * var(--magnify,1));transform:translate(-54%,-27%) rotate(-11deg);border:1px solid #a7b39e;background:linear-gradient(155deg,#97ad9c 0%,#456651 40%,#2b514d 65%,#263748 100%);box-shadow:0 1px 3px #1a2639c4;border-radius:28%;z-index:1;pointer-events:none;opacity:.78}.lens-stage[data-scene="1"] .hidden-prop{width:calc(10px * var(--magnify,1));height:calc(9px * var(--magnify,1));border-color:#ae8b69;background:repeating-linear-gradient(93deg,#624a39,#7b5e44 2px,#5e483b 3px);transform:translate(-17%,3%) rotate(-12deg);border-radius:35%}.lens-stage[data-scene="2"] .hidden-prop{width:calc(12px * var(--magnify,1));border-color:#aaa0a2;background:linear-gradient(155deg,#b9a8c3,#6d566e 48%,#3a355e);transform:translate(-34%,54%) rotate(12deg)}
 </style></head>
 <body><header><a href="./">Dolphintouch · Kevin Bacon Challenge</a><span class="badge">Moonlight expedition</span></header>
 <main><div class="hero"><span class="eyebrow">An enchanted geocaching role-play game</span><h1>The Trail of Little Wonders</h1><p>Choose a role, pick a waypoint and search for a hide. Answer the question inside, sign the logbook, and keep the card you uncover.</p></div>
@@ -141,11 +145,57 @@ function discovery(i,phase){
  const step={spot:0,discovery:1,quiz:2,sign:3,reward:4}[phase];
  field.replaceChildren(...["Search","Open the hide","Answer","Sign the log","Keep the card"].map((x,j)=>{const li=element("li",x);if(step===j)li.setAttribute("aria-current","step");if(j<step)li.className="passed";return li}));
  }
- if(active){const h=hides[i];const sig=i+":"+(phase==="discovery"?"closed":"opened");if(v.getAttribute("data-view")!==sig){v.setAttribute("data-view",sig);v.innerHTML=hideArt(i,phase!=="discovery")+'<figcaption class="cache-caption"><strong>'+h.label+'</strong><span>'+h.where+'</span></figcaption>'}note.textContent=phase==="discovery"?h.find:h.open;}
+ if(active){const h=hides[i];const sig=i+":"+(phase==="discovery"?"closed":"opened");if(v.getAttribute("data-view")!==sig){v.setAttribute("data-view",sig);v.innerHTML=(phase==="discovery"?'<div class="closed-drawing">'+hideArt(i,false)+'</div><div class="found-photo" data-hide="'+i+'" role="img" aria-label="Close-up of '+h.label+' where it was hidden"></div>':hideArt(i,true))+'<figcaption class="cache-caption"><strong>'+h.label+'</strong><span>'+h.where+'</span></figcaption>'}note.textContent=phase==="discovery"?h.find:h.open;}
  else{v.removeAttribute("data-view");v.replaceChildren();}
 }
 
+
+const lensData=[[{"x":49,"y":59,"title":"Tidal pool","look":"Blue ripples slide between the rocks. This spot is below the high-water mark."},{"x":14,"y":83,"title":"Shells by the grass","look":"There are shells and old seaweed along the edge of the grass."},{"x":81,"y":76,"title":"Dry sandstone ledge","look":"A dry shelf of sandstone sits above the water. Something dull green peeks out behind it."}],[{"x":41,"y":83,"title":"Creek stones","look":"The smooth stones are wet. The creek runs right past them."},{"x":65,"y":53,"title":"Wooden bridge rail","look":"One knot at the end of the handrail looks a little out of place."},{"x":90,"y":77,"title":"Fern bank","look":"The ferns hide fallen leaves and tiny mushrooms, but nothing sticks out."}],[{"x":89,"y":52,"title":"Brass viewfinder","look":"Beside the telescope, a square corner shows under the loose stones."},{"x":21,"y":81,"title":"Wildflower patch","look":"The flowers make a bright patch against the stones. There’s no reason to disturb them."},{"x":55,"y":79,"title":"Rocky trail","look":"The stones here are flat and open to the path. Nothing is tucked behind them."}]];
+let lens=null;
+function huntButton(text,label,act){const k=button(text,act);k.setAttribute("aria-label",label);return k}
+function lensScale(k,x,y){
+ if(!lens)return;const l=lens, v=l.view;const oldWidth=l.stage.scrollWidth||v.clientWidth;const oldHeight=l.stage.scrollHeight||v.clientHeight;
+ const nx=x??((v.scrollLeft+v.clientWidth/2)/(oldWidth||1));const ny=y??((v.scrollTop+v.clientHeight/2)/(oldHeight||1));
+ l.zoom=Math.max(1,Math.min(3,Math.round(k*100)/100));l.stage.style.setProperty("--magnify",l.zoom);l.stage.style.width=(l.zoom*100)+"%";l.stage.style.height=(l.zoom*100)+"%";l.percent.textContent=Math.round(l.zoom*100)+"%";l.minus.disabled=l.zoom<=1;l.plus.disabled=l.zoom>=3;
+ v.scrollLeft=(l.stage.scrollWidth||v.clientWidth)*nx-v.clientWidth/2;v.scrollTop=(l.stage.scrollHeight||v.clientHeight)*ny-v.clientHeight/2;
+}
+function focusObject(j){
+ const l=lens;if(!l)return;const mark=lensData[l.i][j];l.selected=j;l.pins.forEach((b,k)=>b.setAttribute("aria-pressed",String(k===j)));
+ lensScale(Math.max(l.zoom,2),mark.x/100,mark.y/100);l.msg.textContent=mark.title+": "+mark.look;l.inspect.disabled=false;
+}
+function inspectObject(){
+ const l=lens;if(!l||l.selected===null)return;const j=l.selected, t=trails[l.i];
+ if(j===t.spot){choose(j);return}
+ l.inspect.disabled=true;l.msg.textContent="No cache here. Try another object, or use the clue below.";show("No cache there. Try another spot, or read the hint.");
+}
+function makeLens(i){
+ const container=el("scenery"),t=trails[i],oldArt=container.querySelector("svg"),spark=container.querySelector(".glint");
+ const block=element("div",""),controls=element("div",""), tools=element("div",""),view=element("div",""),stage=element("div",""), read=element("div","");
+ block.className="hunt-lens";controls.className="hunt-controls";tools.className="hunt-tools";view.className="lens-view";stage.className="lens-stage";read.className="hunt-readout";
+ stage.setAttribute("data-scene",i);view.tabIndex=0;view.setAttribute("aria-label","Search scene. Zoom in, scroll or drag to look around.");
+ const minus=huntButton("−","Zoom out",()=>lensScale(lens.zoom-.5));
+ const plus=huntButton("+","Zoom in",()=>lensScale(lens.zoom+.5));
+ const percent=element("span","100%");percent.className="hunt-percent";percent.setAttribute("aria-live","polite");
+ const reset=huntButton("Reset","Reset to full scene",()=>lensScale(1,.5,.5));
+ const targets=huntButton("Show spots","Show outlines around inspectable objects",()=>{
+  const on=targets.getAttribute("aria-pressed")!=="true";targets.setAttribute("aria-pressed",String(on));targets.textContent=on?"Hide spots":"Show spots";stage.classList.toggle("show-targets",on);
+ });
+ targets.setAttribute("aria-pressed","false");
+ tools.append(minus,percent,plus,reset,targets);controls.append(element("strong","Explore the scene"),tools);if(oldArt)stage.appendChild(oldArt);if(spark)stage.appendChild(spark);
+ const prop=element("span","");prop.className="hidden-prop";prop.setAttribute("aria-hidden","true");prop.style.left=lensData[i][t.spot].x+"%";prop.style.top=lensData[i][t.spot].y+"%";stage.appendChild(prop);
+ const pins=lensData[i].map((m,j)=>{const b=huntButton("","Look at "+m.title,()=>{if(!lens?.dragged)focusObject(j)});b.className="lens-hotspot";b.style.left=m.x+"%";b.style.top=m.y+"%";b.title=m.title;b.setAttribute("aria-pressed","false");stage.appendChild(b);return b});
+ const msg=element("p","Click something in the picture to zoom in, or use + to explore.");msg.setAttribute("role","status");const inspect=huntButton("Inspect this spot","Inspect this spot",inspectObject);inspect.className="cache-action";inspect.disabled=true;read.append(msg,inspect);view.appendChild(stage);block.append(controls,view,read);container.replaceChildren(block);
+ lens={i,selected:null,zoom:1,pins,view,stage,msg,percent,minus,plus,inspect,dragged:false};lensScale(1,.5,.5);
+ let drag=null;view.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button!==0||lens.zoom===1)return;drag={x:e.clientX,y:e.clientY,l:view.scrollLeft,t:view.scrollTop,id:e.pointerId};lens.dragged=false});
+ view.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!lens.dragged&&Math.hypot(dx,dy)<5)return;if(!lens.dragged){view.setPointerCapture(e.pointerId);view.classList.add("dragging");lens.dragged=true}view.scrollLeft=drag.l-dx;view.scrollTop=drag.t-dy});
+ const release=()=>{drag=null;view.classList.remove("dragging");setTimeout(()=>{if(lens?.view===view)lens.dragged=false},0)};view.addEventListener("pointerup",release);view.addEventListener("pointercancel",release);
+ el("bearing").textContent="Waypoint "+listings[i].coord+" · Look around the scene. If you prefer, use the text search below.";
+ const details=element("details","");details.className="search-alternate";details.appendChild(element("summary","Search by clue (text controls)"));const opts=element("div","");opts.className="options";
+ lensData[i].forEach((m,j)=>opts.appendChild(button(m.title,()=>{focusObject(j);inspectObject()})));details.appendChild(opts);el("choices").appendChild(details);
+}
+
 function render(focus=false){
+ lens=null;
  const i=state.stop,t=trails[i],list=listings[i];
  map();el("route").replaceChildren();el("route").hidden=true;
  const zone=i===null?0:i===3?2:i;el("scenery").setAttribute("data-scene",zone);el("scenery").innerHTML=scene(zone);
@@ -165,7 +215,7 @@ function render(focus=false){
   title.textContent="Base camp";clue.textContent="Your compass and logbook are packed. Pick any of the three waypoints on the map. You can explore them in any order.";
  }else if(state.phase==="spot"){
   title.textContent=list.label;clue.textContent=t.track;el("bearing").textContent="Waypoint "+list.coord+" · Tap a numbered search spot in the scene or choose one below.";el("bearing").hidden=false;el("hint").hidden=false;
-  t.spots.forEach((label,j)=>{const search=()=>choose(j);const pin=button(String(j+1),search);pin.className="searchpin";pin.setAttribute("data-pin",j);pin.setAttribute("aria-label","Search "+label.toLowerCase());el("scenery").appendChild(pin);opts.appendChild(button((j+1)+". "+label,search))});
+  makeLens(i);
  }else if(state.phase==="discovery"){
   title.textContent="Something’s hidden here";clue.textContent="You found the hide at "+list.coord+".";
   const openBtn=button(i===1?"Twist the wooden lid":i===2?"Undo the silver clasp":"Lift the lid",()=>{state.phase="quiz";save();render(true)});openBtn.className="cache-action";opts.appendChild(openBtn);
@@ -210,6 +260,6 @@ el("hint").addEventListener("click",()=>show(state.phase==="final"?"Read your co
 el("continue").addEventListener("click",()=>{if(state.found.length===3){goto(3);return}state.stop=null;state.phase="map";save();render();el("world").querySelector("button").focus()});
 el("reset").addEventListener("click",()=>{if((state.found.length||state.stars.length)&&!confirm("Clear your cards, moon sparks and logbook on this device?"))return;state=clean();save();render(true)});
 function paintReady(path,cl){const art=new Image();art.onload=()=>document.documentElement.classList.add(cl);art.src=path;}
-paintReady("moonlight-atlas.webp","atlas-painted");paintReady("moonlight-landscapes.webp","scenes-painted");
+paintReady("moonlight-atlas.webp","atlas-painted");paintReady("moonlight-landscapes.webp","scenes-painted");paintReady("moonlight-real-hides.webp","photo-ready");
 render();
 </script></body></html>
