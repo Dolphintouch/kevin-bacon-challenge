@@ -93,7 +93,7 @@ window.TrailJournal=function({title,atlas,places,records,isLogged,onLog,where,fa
   if(view==="index"){
    prev.textContent="‹ Front cover";next.textContent=list.length?"Next ›":"Back cover ›";q("tj-count").textContent="Pages 1–2 · "+list.length+" / "+all.length+" finds";
    right.append(tag("h3","How to use this journal"));
-   right.append(tag("p","Tap a creature or a nature sparkle on the trail to open its journal entry. Log your find, then watch the brush paint it if you like."));
+   right.append(tag("p","Tap a creature or a nature sparkle to open its journal entry. Log any two finds per level to try the cache lock. You can paint those finds and as many extras as you like."));
    right.append(tag("p","Turn the page to browse the notes and watercolours you’ve collected."));
    if(list.length){
     const bar=tag("div",null,"tj-filter");bar.setAttribute("role","group");bar.setAttribute("aria-label","Filter field notes");

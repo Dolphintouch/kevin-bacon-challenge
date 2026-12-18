@@ -183,3 +183,55 @@ body:has(.regional-fill){overflow:hidden}
  .trail-journal .tj-contents>.tj-page{min-height:0;overflow:auto}
  .trail-journal .tj-contents>.tj-page:nth-child(2){display:none}
 }
+.regional .regional-bar .cache-pack-open{color:#ffe8bb}
+.regional .trail-nature-goal,.regional .cache-nature-goal{margin:.4rem 0 .6rem;font-size:.89rem;color:#dcecc5}
+.regional .cache-nature-goal{padding:.38rem .52rem;background:#223d36;border:1px solid #9dc89664;border-radius:.45rem}
+.regional .cache-nature-goal[data-ready=false]{background:#39324a;border-color:#c6a76278;color:#ffe7b1}
+.regional #fallsCache:has(#regionalCacheInside:not([hidden])){width:min(65rem,calc(100% - 1rem))}
+.cache-inside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.42rem .85rem;margin:.45rem 0 .85rem}
+.cache-inside-head{grid-column:1/-1}
+.cache-inside h3,.cache-inside h4{margin:.28rem 0;color:#fbe0a5;font-family:Georgia,serif;font-weight:500}
+.cache-inside h4{font-size:1.16rem}
+.cache-inside p{margin:.22rem 0 .5rem}
+.cache-inside-art{display:block;width:100%;height:auto;max-height:min(46dvh,22rem);object-fit:contain;background:#11182b;border:1px solid #b897626b;border-radius:.7rem}
+.cache-logbook{border:1px solid #b1936a8c;border-radius:.55rem;padding:.48rem .58rem;margin:.4rem 0;background:#efe0b7;color:#392d23}
+.cache-logbook h4{color:#483426}
+.cache-sign{display:flex;flex-wrap:wrap;gap:.32rem;align-items:center}
+.cache-sign label{width:100%;font-size:.8rem;font-weight:650}
+.cache-sign input{width:min(100%,13rem);min-height:42px;border:1px solid #a38863;border-radius:.35rem;background:#fff7dd;color:#362921;padding:.3rem .43rem;font:inherit}
+.cache-swap{border-top:1px solid #b1936a8c;margin-top:.48rem}
+.cache-log-saved,.cache-swap-status{color:#375748;font-size:.87rem;font-weight:650}
+.cache-swap-status{color:#c6efcf;min-height:1.2em}
+#regionalBackpack{width:min(31rem,calc(100% - 1rem))}
+#regionalPackContents{padding:.7rem .85rem;border:1px solid #ad9861;background:#453526 url(moonlight-backpack-stump.webp) center/cover;border-radius:.6rem}
+#regionalPackContents :is(h3,p,.eyebrow){color:#fff0d2;text-shadow:0 1px 4px #151015,0 0 9px #1b192b}
+@media(max-width:700px){.cache-inside{grid-template-columns:1fr}.cache-inside-art{max-height:12rem}}
+
+/* Portable GPS hardware: aerial, rubber armouring, inset LCD, and physical buttons. */
+.regional #field-gps.field-receiver{width:min(25rem,calc(100% - 1.3rem));background:transparent;border:0;box-shadow:none;overflow:auto;padding:3.05rem .35rem .5rem;overscroll-behavior:contain;scrollbar-width:none;border-radius:0}
+.regional #field-gps.field-receiver::backdrop{background:#050a1d75;backdrop-filter:blur(2px)}
+.field-receiver .receiver-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.field-receiver .receiver-antenna{position:absolute;top:.16rem;left:2.38rem;z-index:1;width:1.52rem;height:3.5rem;border-radius:.55rem .55rem .28rem .28rem;background:repeating-linear-gradient(0deg,#131d20,#131d20 .26rem,#37454a .28rem,#232f34 .38rem);border:1px solid #697073;box-shadow:inset 1px 0 4px #a9b7ba6e,inset -4px 0 6px #000a10,0 4px 10px #030812a1;transform:rotate(-4deg)}
+.field-receiver .gps-casing{position:relative;isolation:isolate;border:2px solid #6f7770;border-radius:1.55rem 1.55rem 2.3rem 2.3rem;padding:.6rem .77rem .76rem;background:linear-gradient(115deg,#5c6764,#293330 18%,#101a1b 34%,#303938 72%,#181d1c 93%);box-shadow:inset 0 1px 2px #e6efdd7a,inset 0 -7px 13px #010708cf,inset 0 0 0 4px #182020,0 12px 30px #020714b0}
+.field-receiver .gps-casing::before,.field-receiver .gps-casing::after{content:"";pointer-events:none;position:absolute;z-index:4;top:22%;bottom:19%;width:.38rem;border-radius:.3rem;background:repeating-linear-gradient(0deg,#111918 0 .34rem,#4b5150 .35rem .42rem);box-shadow:0 1px 2px #000b}
+.field-receiver .gps-casing::before{left:-.13rem}.field-receiver .gps-casing::after{right:-.13rem}
+.field-receiver .receiver-top{display:flex;justify-content:space-between;align-items:center;gap:.45rem;padding:0 .39rem .38rem}
+.regional .field-receiver .gps-brand{margin:0;letter-spacing:.12em;font-size:.64rem;color:#e4e0cd;text-shadow:0 2px #060908}
+.field-receiver .receiver-power{padding:0;display:grid;place-items:center;min-width:44px;min-height:44px;border-radius:45%;background:linear-gradient(#a95643,#41201e);border:2px solid #b57861;color:#fbe0cb;box-shadow:inset 0 2px 4px #dda08c89,0 3px #151111;font:1.28rem system-ui}
+.field-receiver .receiver-power:hover{background:linear-gradient(#cf6b53,#562622)}
+.field-receiver .gps-screen{border:5px solid #0c1413;border-radius:.69rem;outline:1px solid #838c70;background:radial-gradient(ellipse at 26% 12%,#d7e7a3,#a5c280 74%);box-shadow:inset 0 0 19px #3d592c9c,0 2px 3px #68705d61;padding:.5rem .55rem;color:#1d3322}
+.field-receiver .gps-screen select{margin:.21rem 0 .4rem;min-height:38px}
+.field-receiver .gps-target{font-size:clamp(.94rem,4vw,1.2rem);letter-spacing:-.03em}
+.field-receiver .gps-fix{font-size:clamp(.77rem,3.35vw,.99rem)}
+.field-receiver .gps-distance{font-size:clamp(1.2rem,4.7vw,1.6rem)}
+.field-receiver .gps-compass{grid-template-columns:3.1rem 1fr;gap:.46rem}
+.field-receiver .gps-rose{width:3rem;height:3rem}
+.field-receiver .receiver-control-face{padding:.47rem .39rem .06rem}
+.field-receiver .receiver-grille{height:.48rem;width:2rem;margin:.02rem auto .35rem;background:radial-gradient(circle,#0a1010 29%,transparent 35%) 0 0/.36rem .24rem;opacity:.9}
+.field-receiver .gps-controls{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin:.08rem 0 .55rem}
+.field-receiver .gps-controls button{min-height:49px;display:flex;align-items:center;justify-content:center;gap:.23rem;flex-wrap:wrap;padding:.25rem .28rem;border-radius:.57rem;background:linear-gradient(#586462,#1c292a);border:1px solid #89988c;color:#f1f1da;box-shadow:inset 0 1px 2px #c5d2c881,0 3px #071214;font-size:.79rem;line-height:1.12}
+.field-receiver .gps-controls button:enabled:hover{background:linear-gradient(#7c8980,#344741)}
+.field-receiver .gps-controls button:enabled:active{transform:translateY(2px);box-shadow:inset 0 1px 4px #081013}
+.field-receiver .gps-controls button span{font-size:1rem}
+.field-receiver .receiver-virtual{margin:0;text-align:center;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:#d0d1b6;text-shadow:0 1px #080d10}
+@media(max-height:490px){.regional #field-gps.field-receiver{padding-top:2.08rem}.field-receiver .receiver-antenna{height:2.4rem}}
