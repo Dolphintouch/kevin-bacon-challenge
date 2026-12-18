@@ -26,7 +26,7 @@ function read(){
 const make=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
 function tagPortrait(i,earned){
  const frame=make("span",null,"kevin-tag-portrait");frame.dataset.earned=String(earned);
- const im=make("img");im.src="kevin-passport-"+(i+1)+(i===5?".svg":".webp");im.alt=i===5?"Illustrated stand-in for Travel Bug #6":"Front of Dolphintouch’s real Kevin #"+(i+1)+" Travel Bug";im.decoding="async";im.width=54;im.height=64;
+ const im=make("img");im.src="kevin-passport-"+(i+1)+".webp";im.alt=i===5?"Kevin #6: The Celebrity Connection, photographed by gerd9999":"Front of Dolphintouch’s real Kevin #"+(i+1)+" Travel Bug";im.decoding="async";im.width=54;im.height=64;
  frame.append(im);
  if(!earned){const star=make("span","✧","kevin-tag-lock");star.setAttribute("aria-hidden","true");frame.append(star);}
  return frame;
@@ -74,7 +74,7 @@ function mount(){
  title.id="kevin-passport-title";close.type="button";close.onclick=()=>dialog.close();close.autofocus=true;header.append(title,close);
  const progress=make("p",null,"kevin-constellation");progress.setAttribute("role","status");
  const hint=make("p","Two Kevins are tucked into each map’s caches. Log a cache to add its stamp to this passport.","kevin-passport-note");
- const gallery=make("div");const note=make("p","These are in-game collectibles. Five portraits show Dolphintouch’s original Travel Bug fronts; #6 uses an illustrated stand-in until a confirmed front photo is available. Finds stay in this browser and don’t change real Travel Bug logs.","kevin-passport-note");
+ const gallery=make("div");const note=make("p","These are in-game collectibles. All six portraits show the real Travel Bug fronts. Kevin #6 photo by Helmut (gerd9999). Finds stay in this browser and don’t change real Travel Bug logs.","kevin-passport-note");
  dialog.append(header,progress,hint,gallery,note);document.body.append(dialog);
  function render(){
   const {name,collected}=read(),n=collected.filter(Boolean).length;
