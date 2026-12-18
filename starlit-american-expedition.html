@@ -4,6 +4,19 @@
 :root{color-scheme:dark;--ink:#fff1dc;--muted:#ded5dc;--gold:#f7d699;--line:#b09c725b;--panel:#141d33;--light:#b2e8da}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 3%,#302944,transparent 55rem),#10162a;color:var(--ink);font:1rem/1.5 system-ui,sans-serif}a{color:var(--light)}a:focus-visible,button:focus-visible{outline:3px solid #ffdf9e;outline-offset:3px}h1,h2,h3{font-weight:400;font-family:Georgia,serif;color:var(--gold);line-height:1.12}h1{font-size:clamp(2.1rem,7vw,4.3rem);margin:.18em 0}h2{font-size:clamp(1.65rem,4vw,2.55rem);margin:.24em 0}h3{font-size:1.25rem;margin:.4rem 0}p{margin:.5rem 0 1rem}.shell{width:min(100% - 1.4rem,72rem);margin-inline:auto}header{padding:1rem 0;border-bottom:1px solid var(--line)}header .shell,.row{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem .85rem;justify-content:space-between}main{padding:1.5rem 0 2.5rem}.eyebrow{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.18em;color:var(--light);font-weight:700}.intro{max-width:60ch;color:var(--muted)}button,.button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:44px;padding:.45rem .8rem;background:#262943;color:var(--ink);border:1px solid var(--line);border-radius:.55rem;font:inherit;cursor:pointer}button:hover,.button:hover{background:#454264}button:disabled{cursor:default;opacity:.42}button.strong,.button.strong{background:#e5c287;color:#202039;font-weight:700}button.strong:hover,.button.strong:hover{background:#ffe3aa}.atlas,.scene{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:.95rem;box-shadow:0 18px 36px #080a18a0;background:linear-gradient(135deg,#263449,#282745)}.atlas img,.scene img{display:block;width:100%;height:100%;object-fit:cover}.atlas{aspect-ratio:1.9}.atlas img{position:absolute;inset:0}.atlas:after,.scene:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 38px #12162b76;pointer-events:none}.route{position:absolute;left:var(--x);top:var(--y);z-index:1;transform:translate(-50%,-50%);display:grid;text-align:left;place-items:start;background:#17172ae9;padding:.3rem .7rem;border-color:#ffe1aaab;box-shadow:0 0 17px #ffde8c57;white-space:nowrap}.route:disabled{opacity:.85;color:#ece3df;box-shadow:none;background:#161b31dd}.route small{color:var(--light);font-size:.76rem}.toolbar{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0}.panel{border:1px solid var(--line);border-radius:.85rem;padding:clamp(.8rem,3vw,1.3rem);background:linear-gradient(155deg,#22243d,#141d33);margin:.85rem 0}.scene{aspect-ratio:2;min-height:180px}.scene .hotspot{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);z-index:2;min-width:46px;border:1px solid #ffe4b7;border-radius:50%;background:#201d37e8;box-shadow:0 0 16px #ffde8c92}.scene .hotspot[data-reading="true"]{border-color:#98e8ce;box-shadow:0 0 7px #9be2bc72;color:#a5e9db}.notice,.status{color:#bbeddc}.clue{border-left:3px solid #d4b180;padding:.3rem .7rem;background:#131c31;color:#fff1de}.choices{display:flex;flex-wrap:wrap;gap:.45rem}.stack{display:grid;gap:.5rem}ol.order{display:flex;min-height:2.6em;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;counter-reset:steps}ol.order li{background:#121c30;border:1px solid var(--line);border-radius:.45rem;padding:.4rem .55rem;counter-increment:steps}ol.order li:before{content:counter(steps) " · ";color:#dcbf92}.badge{display:inline-flex;gap:.35em;border:1px solid var(--line);border-radius:20px;padding:.25em .7em;font-size:.85rem}.good{color:#adf3ca}.muted{color:var(--muted)}[hidden]{display:none!important}dialog{width:min(41rem,calc(100% - 1rem));max-height:calc(100dvh - 1rem);border-radius:1rem;color:#352e32;border:1px solid #d9b582;padding:1rem;background:#f1dfbb;box-shadow:0 1.4rem 4rem #070912d9}dialog::backdrop{background:#060a19db;backdrop-filter:blur(6px)}dialog h2,dialog h3{color:#40333d}dialog ul,dialog ol{padding-left:1.4rem}dialog li{margin:.46rem 0}.unlock{background:radial-gradient(ellipse at 20% 30%,#374b4b,#1d2740);border-color:#dec689}.save-note{margin-top:1rem;color:#ddd2d2;font-size:.87rem}footer{border-top:1px solid var(--line);padding:.85rem 0 1.25rem}.compact{margin:.35rem 0}.cache-seal{font-size:2.1rem;color:#ffe2a2;text-shadow:0 0 20px #ffdc8a;line-height:1}@media(max-width:580px){.atlas{aspect-ratio:1.37}.atlas img{object-fit:cover}.route{padding:.2rem .32rem;font-size:.72rem;white-space:normal;max-width:30%}.toolbar button{flex:1 1 7rem}.scene{aspect-ratio:1.55}.row{gap:.45rem}.shell{width:calc(100% - .85rem)}}
 .nature-panel summary{cursor:pointer;min-height:44px;align-content:center}.hotspot.nature{color:#d2f5ce;border-color:#b3e5ac;background:#16342eea;min-width:44px;min-height:44px}.hotspot.nature[data-logged=true]{box-shadow:0 0 18px #b3e5ac66}.nature-panel a{color:#d2f5ce}
 .field-sighting-note{margin:.6rem 0;padding:.5rem .62rem;border:1px solid #a9ccaa60;border-radius:.55rem;background:#182c32}.field-sighting-note p{margin:.22rem 0;font-size:.91rem}.field-sighting-note a{color:#c7edc4;text-decoration:underline}
+.walking-falls .scene{aspect-ratio:1.51;min-height:0;isolation:isolate}
+.falls-place{position:absolute;z-index:1;inset:.7rem auto auto .7rem;margin:0;padding:.35rem .65rem;border-radius:2rem;background:#111b2be8;color:#fff4db;border:1px solid #f4dd9566;pointer-events:none;font-size:.86rem}
+.walking-falls .scene .hotspot{font-size:1.12rem;background:#102335dc}
+.walking-falls .toolbar button{flex:0 1 auto}
+.walking-falls #markers{margin-bottom:.35rem}
+.walking-falls .walk-caption{min-height:2.1rem;margin:.45rem 0;color:#e4dded}
+.walking-falls .walk-copy{margin:.45rem 0;border:1px solid var(--line);border-radius:.55rem}
+.falls-modal{color:var(--ink);background:#151e32;border-color:#d9b582}
+.falls-modal h2,.falls-modal h3{color:var(--gold)}
+.falls-modal .panel{margin:0;padding:.7rem;border:0;background:none}
+.falls-modal .walk-tip{margin:.5rem 0}
+.falls-modal #natureReadout{margin-top:.9rem}
+@media(max-width:580px){.walking-falls .toolbar button{flex:1 1 8rem}.walking-falls .scene .hotspot{min-width:44px;min-height:44px;padding:.25rem}}
 </style>
 <style>
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
@@ -18,12 +31,14 @@
 <section id="atlasView" aria-label="Expedition map"><div class="atlas"><img src="us-atlas.webp" alt="An imagined map of Georgia’s river valley, the Carolina Sandhills and a Virginia river bluff."><div id="pins"></div></div></section>
 <section id="locked" class="panel" hidden><span class="eyebrow">The American trail is locked</span><h2>Open the final Mistwood cache first</h2><p>You can look over the map and read the diary now. Finish Map II and come back in the same browser with the same explorer name to start playing.</p><a class="button strong" href="mistwood-expedition.html">Return to the Mistwood Expedition</a></section>
 <section id="done" class="panel unlock" hidden><span class="cache-seal" aria-hidden="true">✦</span><h2>Your American trail is complete</h2><p>Three postcards sit safely in your fieldbook. The last light along the James River is shining again.</p><button id="viewSeals" type="button">View my fieldbook</button></section>
-<section id="level" aria-labelledby="location" hidden><div class="row"><div><span id="stageNo" class="eyebrow"></span><h2 id="location" tabindex="-1"></h2></div><span id="gps" class="badge"></span></div><p id="intro"></p><div id="scene" class="scene"><img id="picture" alt=""><div id="spots"></div></div><div id="markers" class="toolbar" aria-label="Clues in this scene"></div>
+<section id="level" aria-labelledby="location" hidden><div class="row"><div><span id="stageNo" class="eyebrow"></span><h2 id="location" tabindex="-1"></h2></div><span id="gps" class="badge"></span></div><p id="intro"></p><div id="scene" class="scene"><img id="picture" alt=""><span id="fallsPlace" class="falls-place" hidden></span><div id="spots"></div></div><div id="markers" class="toolbar" aria-label="Walk or search this spot"></div><p id="fallsCaption" class="walk-caption" aria-live="polite" hidden></p><p id="fallsClue" class="clue walk-copy" role="status" hidden></p>
 <details class="panel nature-panel"><summary><strong>Field spotter · Nature finds</strong> <span id="natureCount" class="badge"></span></summary><p class="compact muted">Look for the leaf markers in the scene, or inspect a spot below. Log what you find in your fieldbook. Nature finds are optional and don’t lock any caches.</p><div id="natureOptions" class="toolbar" aria-label="Nature spots in this scene"></div><p id="natureReadout" class="clue" aria-live="polite"></p><button id="logNature" class="strong" type="button" hidden>Log this sighting</button></details>
 <div class="panel"><h3>Field clue</h3><p id="readout" class="clue" role="status">Inspect the marked places.</p></div>
-<section class="panel" aria-labelledby="lockTitle"><h3 id="lockTitle">Cache lock</h3><p id="rule"></p><div id="challenge" hidden><p class="compact muted">Your sequence</p><ol id="sequence" class="order" aria-label="Selected sequence"></ol><div id="keys" class="choices" aria-label="Lock symbols"></div><div class="toolbar"><button id="undo" type="button">Undo</button><button id="clear" type="button">Clear</button><button id="try" type="button" class="strong">Try the lock</button><button id="hint" type="button">Hint</button></div></div><p id="status" class="status" role="status"></p><div id="six-kevin-reward" hidden></div><button id="next" type="button" class="strong" hidden></button></section></section>
+<section id="cachePanel" class="panel" aria-labelledby="lockTitle"><h3 id="lockTitle">Cache lock</h3><p id="rule"></p><div id="challenge" hidden><p class="compact muted">Your sequence</p><ol id="sequence" class="order" aria-label="Selected sequence"></ol><div id="keys" class="choices" aria-label="Lock symbols"></div><div class="toolbar"><button id="undo" type="button">Undo</button><button id="clear" type="button">Clear</button><button id="try" type="button" class="strong">Try the lock</button><button id="hint" type="button">Hint</button></div></div><p id="status" class="status" role="status"></p><div id="six-kevin-reward" hidden></div><button id="next" type="button" class="strong" hidden></button></section></section>
 <p id="saveNote" class="save-note" hidden></p>
 </main>
+<dialog id="fallsCache" class="falls-modal" aria-labelledby="fallsCacheTitle"><div class="row"><h2 id="fallsCacheTitle">The trail cache</h2><button id="fallsCacheClose" autofocus type="button">Back to the trail</button></div><button id="walkFieldbook" type="button">Check the fieldbook</button><p id="cacheNote" class="walk-tip"></p></dialog>
+<dialog id="fallsNature" class="falls-modal" aria-labelledby="fallsNatureTitle"><div class="row"><h2 id="fallsNatureTitle">Nature field notes</h2><button id="fallsNatureClose" autofocus type="button">Back to the trail</button></div></dialog>
 <dialog id="diary" aria-labelledby="diaryTitle"><div class="row"><h2 id="diaryTitle">American fieldbook</h2><button id="bookClose" type="button" autofocus>Close</button></div><p id="fieldCount" class="muted"></p><div id="notes"></div></dialog>
 <footer><div class="shell">Dolphintouch · Fictional trails and virtual coordinates. No GPS or account is needed. Nature inspiration: <a href="https://dnr.sc.gov/wildlife/rcw.html">South Carolina’s red-cockaded woodpeckers</a> · <a href="https://thejamesriver.org/about-the-james-river/">James River wildlife</a>.</div></footer>
 <script>
@@ -72,26 +87,26 @@ const set=(id,txt)=>by(id).textContent=txt;
 function btn(label,fn){const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=fn;return b}
 function save(){set("saveNote",(put(slot,saves)?(player?"Progress saved as "+player+" in this browser.":"Progress saved in this browser."):"Progress is available for this visit, but the browser couldn’t save it."))}
 function announce(area){if(typeof window!=="undefined"&&typeof CustomEvent==="function")window.dispatchEvent(new CustomEvent("starlit-america:scene",{detail:{area,name:levels[area]?.name||"Expedition map",coordinates:coords[area]||null}}))}
-function mapView(focus=false){scouting++;pending=-1;current=-1;announce("atlas");by("level").hidden=true;by("atlasView").hidden=false;by("locked").hidden=allowed;by("done").hidden=!allowed||saves.seals.length<3;by("tools").hidden=!allowed;by("count").hidden=!allowed;set("count",saves.seals.length+" / 3 postcards · "+observedCount()+" / "+natureTotal+" nature finds");by("saveNote").hidden=!allowed;
+function mapView(focus=false){closeOverlays();scouting++;pending=-1;current=-1;announce("atlas");by("level").hidden=true;by("atlasView").hidden=false;by("locked").hidden=allowed;by("done").hidden=!allowed||saves.seals.length<3;by("tools").hidden=!allowed;by("count").hidden=!allowed;set("count",saves.seals.length+" / 3 postcards · "+observedCount()+" / "+natureTotal+" nature finds");by("saveNote").hidden=!allowed;
  const list=by("pins");list.replaceChildren();
  levels.forEach((l,i)=>{const found=saves.seals.includes(i),b=btn("",()=>enter(i));b.className="route";b.style.setProperty("--x",l.xy[0]+"%");b.style.setProperty("--y",l.xy[1]+"%");b.disabled=!unlocked(i);b.append(document.createTextNode(l.name));b.title="Fictional grid · "+coords[i].replace("Atlas ","");const mini=document.createElement("small");mini.textContent=(found?"✓ Postcard logged":unlocked(i)?"Start level "+(i+1):"Locked")+" · Grid "+["B4","D3","F2"][i];b.append(mini);list.append(b)});
  if(focus)list.querySelector("button:not(:disabled)")?.focus();
 }
 function enter(i){
  if(!unlocked(i))return;scouting++;pending=-1;current=i;sequence=[];attempts=0;by("atlasView").hidden=true;by("done").hidden=true;by("level").hidden=false;const a=levels[i];set("gps","Fictional grid · "+coords[i]);announce(i);set("stageNo","Level "+(i+1)+" of 3");set("location",a.name);set("intro",a.intro);set("rule",a.rule);set("readout","Inspect each marked place to collect its clue.");set("status","");set("count",saves.seals.length+" / 3 postcards · "+observedCount()+" / "+natureTotal+" nature finds");
- by("picture").src=a.file;by("picture").alt=a.alt;by("spots").replaceChildren();by("markers").replaceChildren();
- a.clues.forEach(([label,x,y],j)=>{const h=btn(String(j+1),()=>inspect(j));h.setAttribute("aria-label","Inspect "+label);h.className="hotspot";h.style.setProperty("--x",x+"%");h.style.setProperty("--y",y+"%");const b=btn(label,()=>inspect(j));h.dataset.marker=j;b.dataset.marker=j;by("spots").append(h);by("markers").append(b)});
- watch=-1;by("logNature").hidden=true;set("natureReadout","");drawNature();by("location").focus();draw();
+ closeOverlays();set("intro",fieldRoutes[i].intro);set("fallsCacheTitle",fieldRoutes[i].cache);set("cacheNote",fieldRoutes[i].cacheNote);
+ walkTo(0,false);by("location").focus();
 }
 function drawNature(){
  if(current<0)return;
  by("spots").querySelectorAll(".nature").forEach(p=>p.remove());
  const options=by("natureOptions");options.replaceChildren();
  nature[current].forEach(([spot,x,y],j)=>{
+  const point=fieldRoutes[current].spots[trailStop].nature?.[j];if(!point)return;[x,y]=point;
   const found=saves.nature[current].includes(j);
   const pin=btn(found?"✓":"❧",()=>peekNature(j));pin.className="hotspot nature";
   pin.setAttribute("aria-label",(found?"Logged: ":"Observe ")+spot);
-  pin.style.setProperty("--x",x+"%");pin.style.setProperty("--y",y+"%");pin.dataset.logged=found;
+  pin.style.setProperty("--x",x+"%");pin.style.setProperty("--y",y+"%");pin.dataset.logged=found;pin.dataset.walkNature=j;
   by("spots").append(pin);options.append(btn((found?"✓ ":"")+spot,()=>peekNature(j)));
  });
  set("natureCount",saves.nature[current].length+" / "+nature[current].length+" here");
@@ -99,7 +114,7 @@ function drawNature(){
 }
 function peekNature(j){
  if(current<0||!unlocked(current)||!nature[current][j])return;
- const [,x,y,name,,kind]=nature[current][j];
+ let [,x,y,name,,kind]=nature[current][j];const point=fieldRoutes[current].spots[trailStop].nature?.[j];if(!point)return;[x,y]=point;
  if(kind!=="Wildlife"){scouting++;pending=-1;showNatureReadout(j);return;}
  if(pending===j)return;const area=current,t=++scouting;pending=j;
  const moving=/squirrel/i.test(name)?"run":"fly";
@@ -110,7 +125,7 @@ function peekNature(j){
 }
 function showNatureReadout(j){
  watch=j;const [, , ,name,note]=nature[current][j];const logged=saves.nature[current].includes(j);
- by("natureOptions").closest("details").open=true;
+ if(!by("fallsNature").open)by("fallsNature").showModal();
  set("natureReadout",name+". "+note+(logged?" Already in your fieldbook.":""));
  by("logNature").hidden=logged;
  if(!logged)by("logNature").focus();else by("natureReadout").focus();
@@ -121,7 +136,7 @@ by("logNature").onclick=()=>{
  const name=nature[current][watch][3];saves.nature[current].push(watch);save();drawNature();by("logNature").hidden=true;
  set("natureReadout",name+" logged in your fieldbook.");by("natureReadout").focus();
 };
-function inspect(j){if(current<0)return;const a=levels[current];if(!saves.clues[current].includes(j)){saves.clues[current].push(j);save()}set("readout",a.clues[j][0]+": "+a.clues[j][3]);draw()}
+function inspect(j){if(current<0)return;const a=levels[current];if(!saves.clues[current].includes(j)){saves.clues[current].push(j);save()}set("fallsClue",a.clues[j][3]);by("fallsClue").hidden=false;draw()}
 function draw(){
  if(current<0)return;
  const a=levels[current],found=saves.seals.includes(current),g=saves.clues[current];
@@ -129,6 +144,8 @@ function draw(){
  set("next",current===2?"Return to the American atlas":"Continue to "+levels[current+1].name);
  set("lockTitle",found?"✓ "+a.seal+" collected":"Cache lock · "+g.length+"/3 clues");
  if(found)set("status",a.reward);
+ else if(g.length<3)set("status","You’ve read "+g.length+" of 3 clues. Keep exploring to find the rest.");
+ else if(by("status").textContent.startsWith("You’ve read"))set("status","");
  window.KevinSix?.reward(found?(current===0?4:current===2?5:-1):-1,by("six-kevin-reward"));
  document.querySelectorAll("[data-marker]").forEach(e=>e.dataset.reading=String(g.includes(+e.dataset.marker)));
  by("sequence").replaceChildren(...(sequence.length?sequence.map(k=>{const t=document.createElement("li");t.textContent=k;return t}):[Object.assign(document.createElement("li"),{textContent:"Empty"})]));
@@ -151,6 +168,64 @@ function sightingCopy(host,scene,j){
 
 function book(){const notes=by("notes");notes.replaceChildren();set("fieldCount",(observedCount()===natureTotal?"✦ Field spotter complete · ":"Field spotter · ")+observedCount()+" / "+natureTotal+" discoveries logged. Optional.");levels.forEach((l,i)=>{const h=document.createElement("h3");h.textContent=l.name;notes.append(h);const ul=document.createElement("ul");const item=t=>{const e=document.createElement("li");e.textContent=t;ul.append(e)};for(const j of saves.clues[i])item(l.clues[j][0]+": "+l.clues[j][3]);if(saves.seals.includes(i))item(l.seal+" · "+l.mark);if(!ul.childElementCount)item("No clues collected here yet.");notes.append(ul);const count=document.createElement("p");count.textContent="Nature finds: "+saves.nature[i].length+" / "+nature[i].length;notes.append(count);const list=document.createElement("ul");list.setAttribute("aria-label","Field-spotter finds");nature[i].forEach((n,j)=>{const p=document.createElement("li"),seen=saves.nature[i].includes(j);if(seen){const name=document.createElement("strong");name.textContent="✓ "+n[3]+" · "+n[5];p.className="field-sighting-note";p.append(name);sightingCopy(p,i,j);}else{p.textContent="○ "+(unlocked(i)?n[0]:"Explore this level first")+" · "+n[5];}list.append(p)});notes.append(list)});if(!by("diary").open)by("diary").showModal()}
 by("map").onclick=()=>mapView(true);by("book").onclick=by("viewSeals").onclick=book;by("bookClose").onclick=()=>by("diary").close();by("undo").onclick=()=>{sequence.pop();set("status","");draw();if(by("undo").disabled)by("keys").querySelector("button:not(:disabled)")?.focus()};by("clear").onclick=()=>{sequence=[];set("status","");draw();by("keys").querySelector("button:not(:disabled)")?.focus()};by("try").onclick=attempt;by("hint").onclick=()=>{if(current>=0)set("status",levels[current].hint)};by("next").onclick=()=>{if(current===2)mapView(true);else enter(current+1)};
+
+const fieldRoutes=[
+ {intro:"Follow the river from the cypresses to the lowest landing. Look for the lanterns, and keep an eye on the water.",cache:"The boardwalk cache",cacheNote:"At the lowest landing, there’s a little chest tucked against a boardwalk post. The lanterns are the key.",
+ spots:[
+  {title:"Where the cypresses meet",caption:"Spanish moss brushes the path. One way follows the bend; the other crosses to a sandy island.",alt:"A moonlit path forks beside the Savannah River under moss-draped cypresses.",routes:[["Follow the cypress bend",1,31,69],["Cross to the sandy island",2,72,66]]},
+  {title:"Cypress bend",caption:"Something tall and still stands in the shallows. A copper lantern glows above the cypress roots.",alt:"A heron in moonlit shallows beside cypress roots and a hanging lantern.",routes:[["Follow the water to the island",2,24,52],["Back to the cypresses",0]],clue:[0,78,25,"Inspect the lantern at the bend"],nature:{0:[42,59],1:[73,74]}},
+  {title:"Sandy island",caption:"The island is barely above the water. On one side the mud holds tracks; on the other the current carries lantern light downstream.",alt:"A sandy island with a bell lantern hanging above the river.",routes:[["Cross to the boardwalk",3,72,46],["Back to the cypress bend",1]],clue:[1,22,23,"Inspect the island lantern"],nature:{2:[80,69],3:[57,82]}},
+  {title:"Lowest landing",caption:"The boards creak above the river. Look along the railing, then take a closer look where it meets the landing.",alt:"A low wooden boardwalk with lanterns and a small copper-bound chest.",routes:[["Back to the sandy island",2,25,75]],clue:[2,42,49,"Read the marks on the railing"],hide:[80,68]}
+ ]},
+ {intro:"Take the sandy paths through the longleaf pines. Three clues will help you put the lanterns back in order.",cache:"The pinewood gate cache",cacheNote:"A small pine-and-brass box sits at the hinge post. The four lanterns need to go back in the right order.",
+ spots:[
+  {title:"Sandhills trailhead",caption:"The sand holds the last warmth of the day. Follow the open path or wander under the pines.",alt:"Two sandy paths branch through longleaf pines at moonrise.",routes:[["Take the sandy fork",1,34,67],["Walk among the old pines",2,68,62]]},
+  {title:"Sandy fork",caption:"The wind has drawn lines in the sand. A small trail marker tells you something about the lanterns ahead.",alt:"A sandy fork with wind ripples and long pine needles.",routes:[["Follow the shade to the old pine",2,61,46],["Back to the trailhead",0]],clue:[0,79,51,"Check the sandy-fork marker"],nature:{1:[19,26],3:[55,70]}},
+  {title:"Old woodpecker tree",caption:"A flicker of black and white climbs the bark. The lanterns are brighter where the pines thin out.",alt:"A woodpecker clings to a longleaf pine above a carpet of needles and a fallen cone.",routes:[["Walk up to the pinewood gate",3,55,75],["Back to the sandy fork",1]],clue:[1,19,59,"Read the marker on the old pine"],nature:{0:[31,33],2:[80,41]}},
+  {title:"Pinewood gate",caption:"The gate throws long shadows over the sand. Look behind the little stack of wood beside its hinge.",alt:"An old gate with hanging lanterns beside a small wooden cache.",routes:[["Back to the woodpecker tree",2,24,77]],clue:[2,53,48,"Inspect the lantern by the hinge"],hide:[83,68]}
+ ]},
+ {intro:"Follow the James from the river shelf to the ridge. Bring the clues from your first two postcards with you.",cache:"The shelter’s brass cabinet",cacheNote:"Under the window, there’s a cabinet with three emblem slots. Your two earlier postcards and the shelter’s mark belong here.",
+ spots:[
+  {title:"James River landing",caption:"Fireflies drift over the water. A low trail skirts the river; a steeper path climbs to the bluff.",alt:"A misty riverside path and an uphill trail under eastern hardwoods.",routes:[["Walk down to the river shelf",1,29,69],["Climb the bluff trail",2,72,63]]},
+  {title:"River shelf",caption:"The river laps against a wide slab of rock. Search the silt and glance up to see what’s flying overhead.",alt:"An exposed river shelf with tracks in the soft silt and an eagle in flight.",routes:[["Climb from the shelf to the bluff",2,61,49],["Back to the landing",0]],clue:[0,46,67,"Read the river-shelf chart"],nature:{0:[88,16],3:[57,84]}},
+  {title:"Bluff trail",caption:"The river bends below the pale dogwood blossoms. Up ahead, a low stone wall catches the starlight.",alt:"Dogwood blooms beside a high path that overlooks the James River.",routes:[["Step into the stone shelter",3,65,47],["Back down to the river shelf",1]],clue:[1,49,66,"Read the route chart on the bluff"],nature:{1:[23,48],2:[83,72]}},
+  {title:"Inside the stone shelter",caption:"Cool stone hushes the outside sounds. Through the window, the stars lead your eye down to a brass cabinet.",alt:"The James River valley appears through an open stone window above a brass cabinet.",routes:[["Back to the bluff trail",2,23,77]],clue:[2,59,53,"Look for the mark under the window"],hide:[80,71]}
+ ]}
+];
+
+let trailStop=0;
+const trailFile=(level,stop)=>"us-walk-"+["savannah","sandhills","james"][level]+"-"+stop+".webp";
+function closeOverlays(){
+ for(const id of ["fallsCache","fallsNature"]){if(by(id).open)by(id).close()}
+}
+function walkTo(stop,focus=true){
+ scouting++;pending=-1;watch=-1;trailStop=stop;const f=fieldRoutes[current].spots[stop], img=by("picture");
+ img.src=trailFile(current,stop);img.alt=f.alt;
+ if(!matchMedia("(prefers-reduced-motion: reduce)").matches)img.animate?.([{opacity:.22,transform:"scale(1.035)"},{opacity:1,transform:"scale(1)"}],{duration:420,easing:"ease-out"});
+ for(const id of ["fallsPlace","fallsCaption"])by(id).hidden=false;
+ set("fallsPlace",f.title);set("fallsCaption",f.caption);by("fallsClue").hidden=true;
+ const spots=by("spots"),markers=by("markers");spots.replaceChildren();markers.replaceChildren();
+ function action(label,icon,fn,x,y,clueNo){
+  const b=btn(label,fn);markers.append(b);
+  if(x!=null){const pin=btn(icon,fn);pin.className="hotspot";pin.setAttribute("aria-label",label);pin.title=label;pin.style.setProperty("--x",x+"%");pin.style.setProperty("--y",y+"%");if(clueNo!=null)pin.dataset.marker=clueNo;spots.append(pin)}
+ }
+ f.routes.forEach(([label,k,x,y])=>action(label,"↑",()=>walkTo(k),x,y));
+ if(f.clue){const [num,x,y,label]=f.clue;action(label,"◇",()=>inspect(num),x,y,num)}
+ if(f.hide)action(saves.seals.includes(current)?"Revisit the cache":"Search for the cache","⌕",()=>{if(!by("fallsCache").open)by("fallsCache").showModal()},...f.hide);
+ if(saves.seals.includes(current))action(current===2?"Return to the American atlas":"Continue to "+levels[current+1].name,"",()=>by("next").click());
+ drawNature();draw();if(focus){by("fallsCaption").tabIndex=-1;by("fallsCaption").focus({preventScroll:true})}
+ for(const [,k] of f.routes){const preload=new Image();preload.src=trailFile(current,k)}
+}
+by("cachePanel").classList.add("panel");
+by("fallsCache").append(by("cachePanel"));
+by("fallsNature").append(by("natureReadout"),by("logNature"));
+by("level").classList.add("walking-falls");
+by("level").querySelector("details").hidden=true;
+by("readout").parentElement.hidden=true;
+by("walkFieldbook").onclick=book;
+by("fallsCacheClose").onclick=()=>by("fallsCache").close();
+by("fallsNatureClose").onclick=()=>by("fallsNature").close();
+by("fallsNature").addEventListener("close",()=>{if(watch>=0&&!by("level").hidden)by("spots").querySelector("[data-walk-nature='"+watch+"']")?.focus({preventScroll:true});});
 mapView();
 if(allowed)set("saveNote",player?"Playing as "+player+". Your American trail progress saves in this browser.":"Your American trail progress saves in this browser.");
 </script></html>
