@@ -42,3 +42,35 @@ button.trail-camera-place:disabled{opacity:.65}
 .trail-camera-credit{display:inline-block;color:#ddd2b4;font-size:.74rem;margin-top:.65rem}
 @media(max-width:480px){.trail-camera-bench{grid-template-columns:minmax(0,1.26fr) minmax(0,1fr);min-height:clamp(12rem,47vw,16rem);background-size:180% auto;background-position:right 76%}.trail-camera-shot-controls button{flex:1 0 auto}}
 @media(prefers-reduced-motion:reduce){.trail-camera-leather,.trail-camera-loose figure{animation:none!important}}
+
+/* The framed area is identical in the finder, the print, and the scrapbook. */
+.trail-camera-framing{width:100%;aspect-ratio:3/2;overflow:hidden;display:block;position:relative;background:#101722;isolation:isolate}
+.trail-camera-framing>img{display:block;width:100%;height:100%;object-fit:cover;transform-origin:var(--shot-x,50%) var(--shot-y,50%);transform:scale(var(--shot-zoom,1))}
+.trail-camera-print .trail-camera-framing>img,.trail-camera-frame .trail-camera-framing>img{height:100%}
+.trail-camera-finder{box-sizing:border-box;width:min(44rem,calc(100% - 1rem));max-width:none;max-height:calc(100dvh - 1rem);overflow:auto;overscroll-behavior:contain;padding:clamp(.72rem,2vw,1.25rem);background:radial-gradient(ellipse at 50% 65%,#34282d,#151a2c 76%);color:#ffedc6;border:1px solid #bfa47b;border-radius:1rem;box-shadow:0 18px 55px #080a12ca}
+.trail-camera-finder::backdrop{background:#0b1022cf;backdrop-filter:blur(3px)}
+.trail-camera-finder [hidden]{display:none!important}
+.trail-camera-finder button{min-height:44px;touch-action:manipulation}
+.trail-camera-back-view{display:grid;justify-items:center;text-align:center;gap:.5rem;padding:.6rem .2rem .25rem}
+.trail-camera-back-view p{margin:.1rem 0 .3rem}
+button.trail-camera-back-art{display:block;width:min(100%,26rem);padding:0;border:0;border-radius:.75rem;background:none}
+.trail-camera-back-art img{display:block;width:100%;height:auto;filter:drop-shadow(0 12px 15px #03050bba)}
+.trail-camera-back-art:hover img{filter:drop-shadow(0 10px 14px #03050bba) brightness(1.07)}
+.trail-camera-finder[open] .trail-camera-back-art{animation:raise-trail-camera .33s ease-out both}
+@keyframes raise-trail-camera{from{opacity:.25;transform:translateY(28px) scale(.94)}to{opacity:1;transform:none}}
+.trail-camera-eye{margin-top:.65rem}
+.trail-camera-lens{position:relative;overflow:hidden;border:clamp(6px,2vw,13px) solid #151414;border-radius:1rem;outline:1px solid #ac8a5a;box-shadow:0 0 0 3px #090b12,0 7px 19px #080911b0}
+.trail-camera-reticle{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 44%,#0c111b66 100%);box-shadow:inset 0 0 12px 3px #03070c90}
+.trail-camera-reticle::before{position:absolute;inset:8%;border:1px solid #fff5c688;content:""}
+.trail-camera-reticle::after{position:absolute;top:50%;left:50%;width:18px;height:12px;border:1px solid #fff3c9b3;transform:translate(-50%,-50%);content:""}
+.trail-camera-finder-caption{margin:.55rem 0;font:italic .94rem Georgia,serif;color:#f2d9a6}
+.trail-camera-finder-controls,.trail-camera-zoom,.trail-camera-pan{display:flex;gap:.38rem;align-items:center;flex-wrap:wrap}
+.trail-camera-finder-controls{gap:.52rem}
+.trail-camera-zoom{flex:1 1 13rem;flex-wrap:nowrap}
+.trail-camera-zoom input{flex:1;min-width:5rem;cursor:pointer;accent-color:#f4daaa;min-height:44px}
+.trail-camera-zoom output{min-width:2.6rem;font-variant-numeric:tabular-nums}
+.trail-camera-pan button{min-width:44px;padding-inline:.42rem}
+.trail-camera-pan button:disabled{opacity:.48}
+.trail-camera-darkroom .trail-camera-flash{border-radius:inherit}
+@media(max-width:510px){.trail-camera-zoom{flex-basis:100%}.trail-camera-back-art img{max-height:48dvh;object-fit:contain}}
+@media(prefers-reduced-motion:reduce){.trail-camera-finder[open] .trail-camera-back-art{animation:none}}

@@ -20,8 +20,18 @@ function photoAsset(raw){
  }catch{}
  return "";
 }
+const bounded=(v,min,max,fallback)=>Number.isFinite(v)?Math.min(max,Math.max(min,v)):fallback;
+function setFrame(frame,p){
+ frame.style.setProperty("--shot-zoom",bounded(p.zoom,1,3,1));
+ frame.style.setProperty("--shot-x",bounded(p.x,0,100,50)+"%");
+ frame.style.setProperty("--shot-y",bounded(p.y,0,100,50)+"%");
+}
+function framedImage(picture,photo){
+ const frame=el("div",null,"trail-camera-framing");
+ setFrame(frame,photo);frame.append(picture);return frame;
+}
 function normalize(v){
- const photos=(Array.isArray(v?.photos)?v.photos:[]).slice(0,max).map(p=>p&&({file:photoAsset(p.file),caption:clean(p.caption,100),region:clean(p.region,28),alt:clean(p.alt,165)})).filter(p=>p?.file);
+ const photos=(Array.isArray(v?.photos)?v.photos:[]).slice(0,max).map(p=>p&&({file:photoAsset(p.file),caption:clean(p.caption,100),region:clean(p.region,28),alt:clean(p.alt,165),zoom:bounded(p.zoom,1,3,1),x:bounded(p.x,0,100,50),y:bounded(p.y,0,100,50)})).filter(p=>p?.file);
  return {camera:v?.camera===true,photos};
 }
 function get(){const id=slot();return memory.get(id)||normalize(read(id,{}));}
@@ -98,7 +108,7 @@ function mount(){
  function printPicture(photo){
   const print=el("figure",null,"trail-camera-print");
   const picture=el("img");picture.src=photo.file;picture.alt=photo.alt;picture.decoding="async";
-  const name=el("figcaption",photo.caption);print.append(picture,name);return print;
+  const name=el("figcaption",photo.caption);print.append(framedImage(picture,photo),name);return print;
  }
  function showPrint(photo,existing){
   draft={photo,owner:slot()};photoEpoch++;
@@ -172,21 +182,97 @@ function mount(){
   stateText.textContent=durable?"Trail camera picked up. You can photograph painted scenes on all three maps.":"Camera picked up for this visit. This browser didn’t allow a lasting save.";
   capture.focus();
  }
+ const finder=el("dialog",null,"trail-camera-finder");
+ finder.setAttribute("aria-labelledby","trail-camera-finder-title");
+ const finderHead=el("header",null,"trail-camera-book-head");
+ const finderTitle=el("h2","Trail camera");finderTitle.id="trail-camera-finder-title";
+ const lowerCamera=button("Lower camera",()=>finder.close());
+ finderHead.append(finderTitle,lowerCamera);
+ const backView=el("div",null,"trail-camera-back-view");
+ const cameraBack=button("",lookThrough,"trail-camera-back-art");
+ cameraBack.setAttribute("aria-label","Look through the camera eyepiece");
+ const backArt=el("img");backArt.src="trail-camera-rear.webp";backArt.alt="";
+ cameraBack.append(backArt);
+ const backHelp=el("p","Bring the eyepiece up to frame your trail photo.");
+ const look=button("Look through viewfinder",lookThrough,"trail-camera-place");
+ backView.append(cameraBack,backHelp,look);
+ const eyeView=el("section",null,"trail-camera-eye");
+ const lens=el("div",null,"trail-camera-lens");
+ const finderPhoto=el("img");
+ const sceneFrame=framedImage(finderPhoto,{});
+ const reticle=el("div",null,"trail-camera-reticle");reticle.setAttribute("aria-hidden","true");
+ lens.append(sceneFrame,reticle);
+ const sceneName=el("p",null,"trail-camera-finder-caption");
+ const controls=el("div",null,"trail-camera-finder-controls");
+ const shutterButton=button("Press shutter",takeShot,"trail-camera-place");
+ const zoom=el("input");zoom.type="range";zoom.id="trail-camera-zoom";zoom.min="1";zoom.max="3";zoom.step="0.25";zoom.value="1";
+ const zoomText=el("output","1×");zoomText.setAttribute("for",zoom.id);
+ const zoomLabel=el("label","Zoom");zoomLabel.htmlFor=zoom.id;
+ const zoomControls=el("div",null,"trail-camera-zoom");
+ zoomControls.append(zoomLabel,zoom,zoomText);
+ const pan=el("div",null,"trail-camera-pan");pan.setAttribute("role","group");pan.setAttribute("aria-label","Aim the viewfinder");
+ const arrows=[["←","Aim left",-15,0],["↑","Aim up",0,-15],["↓","Aim down",0,15],["→","Aim right",15,0]].map(([icon,name,dx,dy])=>{
+  const b=button(icon,()=>aim(dx,dy));b.setAttribute("aria-label",name);pan.append(b);return b;
+ });
+ const seeBack=button("View camera back",()=>{
+  eyeView.hidden=true;backView.hidden=false;look.focus({preventScroll:true});
+ });
+ controls.append(zoomControls,pan,shutterButton,seeBack);
+ eyeView.append(lens,sceneName,controls);finder.append(finderHead,backView,eyeView);document.body.append(finder);
+ let aiming=null,shiftToPrint=false;
+ zoom.addEventListener("input",()=>{
+  if(!aiming)return;
+  aiming.photo.zoom=bounded(Number(zoom.value),1,3,1);
+  if(aiming.photo.zoom===1){aiming.photo.x=50;aiming.photo.y=50;}
+  refreshFinder();
+ });
+ function aim(dx,dy){
+  if(!aiming||aiming.photo.zoom<=1)return;
+  const p=aiming.photo;
+  p.x=bounded(p.x+dx,0,100,50);p.y=bounded(p.y+dy,0,100,50);
+  refreshFinder();
+ }
+ function refreshFinder(){
+  const p=aiming.photo;
+  setFrame(sceneFrame,p);
+  zoomText.value=p.zoom+"×";zoom.setAttribute("aria-valuetext",p.zoom+" times");
+  arrows.forEach(b=>{b.disabled=p.zoom===1;});
+  sceneName.textContent=p.caption+" · "+p.zoom+"×";
+ }
+ function lookThrough(){
+  if(!finder.open||!aiming)return;
+  backView.hidden=true;eyeView.hidden=false;
+  zoom.focus({preventScroll:true});
+ }
+ finder.addEventListener("close",()=>{
+  if(finder.open)return;
+  aiming=null;
+  if(!shiftToPrint&&!capture.hidden)capture.focus({preventScroll:true});
+  shiftToPrint=false;
+ });
  function snap(){
-  const v=get(),path=file();if(!v.camera||!path||capture.hidden)return;
+  const v=get(),path=file();
+  if(!v.camera||!path||capture.hidden||finder.open||darkroom.open)return;
   const rendered=photoAsset(img.currentSrc||img.src);
   if(!img.complete||!img.naturalWidth||rendered!==path){stateText.textContent="Wait for the painting to finish loading, then try again.";return;}
-  const existing=v.photos.some(p=>p.file===path);
-  if(!existing&&v.photos.length>=max){stateText.textContent="Your scrapbook is full. Remove a photo to make room.";return;}
-  if(darkroom.open)return;
-  clickShutter();
-  const photo={file:path,caption:clean(caption.textContent,100)||"Along the trail",alt:clean(img.alt,165),region:where};
-  showPrint(photo,existing);
-  if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
-   const flash=el("div",null,"trail-camera-flash");flash.setAttribute("aria-hidden","true");stage.append(flash);
-   const animation=flash.animate?.([{opacity:.7},{opacity:0}],{duration:410,easing:"ease-out"});
+  if(!v.photos.some(p=>p.file===path)&&v.photos.length>=max){stateText.textContent="Your scrapbook is full. Remove a photo to make room.";return;}
+  aiming={owner:slot(),photo:{file:path,caption:clean(caption.textContent,100)||"Along the trail",alt:clean(img.alt,165),region:where,zoom:1,x:50,y:50}};
+  finderPhoto.alt=aiming.photo.alt;finderPhoto.src=path;zoom.value="1";refreshFinder();
+  backView.hidden=false;eyeView.hidden=true;
+  finder.showModal();look.focus({preventScroll:true});
+ }
+ function takeShot(){
+  if(!finder.open||eyeView.hidden||!aiming||darkroom.open)return;
+  const {photo,owner}=aiming;
+  if(owner!==slot()){finder.close();stateText.textContent="Your explorer changed. Open the camera again.";return;}
+  const v=get(),existing=v.photos.some(p=>p.file===photo.file);
+  if(!existing&&v.photos.length>=max){finder.close();stateText.textContent="Your scrapbook is full. Remove a photo to make room.";return;}
+  clickShutter();shiftToPrint=true;finder.close();showPrint(photo,existing);
+  if(!reduced()){
+   const flash=el("div",null,"trail-camera-flash");flash.setAttribute("aria-hidden","true");darkroom.append(flash);
+   const animation=flash.animate?.([{opacity:.64},{opacity:0}],{duration:340,easing:"ease-out"});
    animation?.finished?.catch(()=>{}).finally(()=>flash.remove());
-   setTimeout(()=>flash.remove(),450);
+   setTimeout(()=>flash.remove(),400);
   }
  }
  function render(returnIndex=-1){
@@ -201,7 +287,7 @@ function mount(){
    photo.src=p.file;photo.alt=p.alt;photo.loading="lazy";photo.decoding="async";
    words.append(el("strong",p.caption),el("span",p.region),remove);
    remove.setAttribute("aria-label","Remove photo: "+p.caption);
-   frame.append(photo,words);gallery.append(frame);
+   frame.append(framedImage(photo,p),words);gallery.append(frame);
   });
   if(returnIndex>=0)(gallery.querySelectorAll("button")[returnIndex]||close).focus();
  }
