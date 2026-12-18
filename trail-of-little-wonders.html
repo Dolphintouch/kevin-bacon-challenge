@@ -525,7 +525,7 @@ body:has(dialog[open]){overflow:hidden}
 <style>
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
 </style>
-<link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="wildlife-cues.js?v=8" defer></script><link rel="preload" as="image" href="moonlight-leather-journal.webp"><link rel="stylesheet" href="moonlight-field-kit.css"><script src="moonlight-field-kit.js?v=6" defer></script><script src="kevin-six.js?v=5"></script><script src="moonlight-scope.js?v=1" defer></script><script src="moonlight-lantern.js?v=2" defer></script>
+<link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="wildlife-cues.js?v=8" defer></script><script src="wildlife-departure.js?v=1"></script><link rel="preload" as="image" href="moonlight-leather-journal.webp"><link rel="stylesheet" href="moonlight-field-kit.css"><script src="moonlight-field-kit.js?v=6" defer></script><script src="kevin-six.js?v=5"></script><script src="moonlight-scope.js?v=1" defer></script><script src="moonlight-lantern.js?v=2" defer></script>
 <style>
 /* A fixed-format field journal; only the parchment leaves scroll. */
 #journal-dialog[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr);box-sizing:border-box;block-size:min(48rem,calc(100vh - 1rem));block-size:min(48rem,calc(100dvh - 1rem));overflow:hidden;overscroll-behavior:contain}
@@ -986,29 +986,11 @@ function showWildlife(){
  const dialog=el("journal-dialog"),entry=el("book-sighting");entry.hidden=true;entry.replaceChildren();dialog.setAttribute("data-entry","false");el("wild-checklist").open=true;turnBook(0,false);openBook(el("book-next"));
 }
 
-function moveWildlife({stage,x,y,mode,cue,sprite,stillHere,finish}){
- window.WildlifeCue?.play(cue);
- if(matchMedia("(prefers-reduced-motion: reduce)").matches||!stage||typeof stage.animate!=="function"){if(stillHere())finish();return;}
- let actor=sprite;
- if(!actor){
-  actor=document.createElementNS("http://www.w3.org/2000/svg","svg");actor.setAttribute("viewBox","0 0 64 42");actor.setAttribute("aria-hidden","true");actor.classList.add("wild-departure-echo");actor.style.left=x+"%";actor.style.top=y+"%";
-  const wing="M32 26Q27 9 6 6L1 0Q2 17 24 27L20 35 32 31 44 35 40 27Q62 17 63 0L58 6Q37 9 32 26Z";
-  const paw="M4 31q5-9 13-9l6-5 14 1 9-5 6 2 4-6 2 9 5 6-10 4-4 7-7 2v-6l-16 1-6 7h-7l3-8Q9 35 4 31Z";
-  const ripple="M6 30c6-7 12-6 21-6-4-3-1-10 4-11q5 0 5 10c12 0 20 3 22 7-7 7-45 7-52 0Zm2 6c12 6 39 6 49 0l-3 3c-9 5-35 5-44 0Z";
-  const p=document.createElementNS(actor.namespaceURI,"path");p.setAttribute("fill","currentColor");p.setAttribute("d",mode==="fly"?wing:mode==="swim"?ripple:mode==="drift"?"M32 6l3 13 13 2-13 3-3 13-3-13-13-3 13-2Z":paw);actor.appendChild(p);stage.appendChild(actor);
- }
- const synthetic=actor!==sprite, base=synthetic?"translate(-50%,-50%)":(getComputedStyle(actor).transform==="none"?"":getComputedStyle(actor).transform);
- const dx=(x>59?-1:1)*(mode==="drift"?39:mode==="swim"?55:110),dy=mode==="fly"?-110:mode==="drift"?-24:mode==="swim"?36:14;
- if(mode==="hop"&&sprite){
-  const hops=sprite.animate([{transform:base,opacity:1},{transform:"translate(36px,-19px) "+base+" scale(.92)",opacity:1,offset:.24},{transform:"translate(60px,0px) "+base+" scale(.84)",opacity:.92,offset:.42},{transform:"translate(90px,-16px) "+base+" scale(.73)",opacity:.82,offset:.66},{transform:"translate(126px,5px) "+base+" scale(.59)",opacity:0}],{duration:730,easing:"ease-in-out",fill:"forwards"});
-  setTimeout(()=>{hops.cancel();if(stillHere()){sprite.remove();finish();}},745);
-  return;
- }
- const a=actor.animate([{transform:base||"none",opacity:1},{transform:"translate("+dx*.42+"px,"+((mode==="run"?-15:dy*.38))+"px) "+base+" scale(.88)",opacity:.96,offset:.45},{transform:"translate("+dx+"px,"+dy+"px) "+base+" scale(.40)",opacity:0}],{duration:mode==="fly"?670:610,easing:"cubic-bezier(.22,.56,.36,1)",fill:"forwards"});
- setTimeout(()=>{
-  if(synthetic)actor.remove();else a.cancel();
-  if(stillHere())finish();
- },mode==="fly"?680:620);
+function moveWildlife(options){
+ const motion=window.TrailWildlifeDeparture;
+ if(motion){motion.play(options);return;}
+ window.WildlifeCue?.play(options.cue);
+ if(options.stillHere())options.finish();
 }
 
 function aussieMotion(kind,i,record){
@@ -1826,10 +1808,10 @@ const walking=(()=>{
  {x:-24.1,z:11,y:.13,span:2.65,t:"#8bf9ed"},
  {x:20,z:15.4,y:.49,span:2.1,t:"#ecc5ff"}];
  const glints=Array.from({length:124},(_,j)=>({x:Math.sin(j*2.399)*7+(j%4===0?-17:j%7===0?18:0),z:-5+j*.39+(j%4)*.45,y:.19+(j*11%22)*.08,k:j*.73,c:j%5===0?"#9affdf":j%7===0?"#e1baff":"#ffe5a0"}));
- let freeEncounter=0,freePending=false;
+ let freeEncounter=0,freePending=false,encounterPoint=[53,46];
  observe.addEventListener("click",()=>{
   if(!active||observed<0||freePending||observe.hidden)return;const i=observed,[mode,cue]=aussieMotion("wild",i,fauna[i]),t=++freeEncounter;freePending=true;
-  moveWildlife({stage:walkWindow,x:53,y:46,mode,cue,stillHere:()=>{freePending=false;return t===freeEncounter&&active&&observed===i&&!document.querySelector("dialog[open]")},finish:()=>openSighting("wild",i,()=>{caption.textContent=fauna[i].name+" added to your nature journal.";if(i===observed)observe.textContent=fauna[i].name+" · noted";})});
+  moveWildlife({stage:walkWindow,x:encounterPoint[0],y:encounterPoint[1],mode,cue,name:fauna[i].name,stillHere:()=>{freePending=false;return t===freeEncounter&&active&&observed===i&&!document.querySelector("dialog[open]")},finish:()=>openSighting("wild",i,()=>{caption.textContent=fauna[i].name+" added to your nature journal.";if(i===observed)observe.textContent=fauna[i].name+" · noted";})});
  });
  function viewPoint(x,y,z,w,h){
   const dx=x-px,dz=z-pz,dy=y-1.65,sn=Math.sin(yaw),cs=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch);
@@ -1856,11 +1838,14 @@ const walking=(()=>{
   const wing=Math.sin(t*5),live=wildWhere.map((b,i)=>{const rate=[.41,.51,.42,.49][i],q=t*rate+i*1.7;const x=b.x+Math.sin(q)*[2.6,1.5,1.6,2][i];const z=b.z+Math.cos(q)*[2.9,1.45,1.6,1.3][i];const y=b.y+(i===0?Math.sin(t*.9)*.6:i===3?Math.max(0,Math.sin(t*3.4))*.30:i===1?.04*Math.sin(t*7):.03*Math.sin(t*2));return {i,b,q,a:viewPoint(x,y,z,w,h)}}).filter(o=>o.a).sort((a,b)=>b.a[2]-a.a[2]);
   let seen=-1;
   for(const o of live){const {i,b,a,q}=o, pic=sprites[i],size=Math.min(w*.38,h*.63*b.span/a[2]);if(a[0]<-size||a[0]>w+size||a[1]<-size||a[1]>h+size||!pic.complete||!pic.naturalWidth)continue;
+   const selectable=a[2]<16&&a[0]>w*.10&&a[0]<w*.90&&a[1]>h*.12&&a[1]<h*.88;
+   if(selectable){seen=i;encounterPoint=[a[0]/w*100,a[1]/h*100];}
+   if(freePending&&i===observed)continue;
    c.save();c.translate(a[0],a[1]);if(i===0)c.rotate(Math.sin(q)*.21);else if(Math.cos(q)<0)c.scale(-1,1);
    c.shadowBlur=Math.min(20,6+2*size/10);c.shadowColor=b.t;c.globalAlpha=.94;
    const sy=i===0?.42+.17*wing:i===2?.36:.56;
    c.drawImage(pic,-size/2,-size*sy*.68,size,size*sy);c.restore();
-   if(a[2]<16&&a[0]>w*.10&&a[0]<w*.90&&a[1]>h*.12&&a[1]<h*.88)seen=i;
+
   }
   if(seen!==observed){observed=seen;observe.hidden=seen<0;if(seen>=0)observe.textContent=state.wild.includes(seen)?fauna[seen].name+" · noted":"Observe "+fauna[seen].name;}
   const place=px<-13?"Moonwater Coast":px>12?"Starlight Ridge":pz>34?"The Moonheart Grove":pz>13?"Lanternwood":"Firefly Glade";
@@ -2099,16 +2084,16 @@ const painted=(()=>{
  const gpsPos={glade:[0,-9],crossing:[0,6],coast:[-21,11],"coast-pools":[-23,9],"coast-shore":[-26,13],"coast-cove":[-31,15],"coast-shelf":[-19,12],wood:[0,24],"wood-bank":[-3,22],"wood-hollow":[-6,31],"wood-bridge":[1,25],ridge:[22,18],"ridge-track":[20,15],"ridge-ledge":[24,19],moonheart:[0,43]};
  const gpsKeys=["coast","wood","ridge","moonheart"];
  const img=el("painted-img"),stage=el("painted-stage"),foot=el("painted-foot"),markers=el("painted-beacons"),note=el("painted-note"),dialog=el("painted-dialog"),expand=el("painted-expand");
- function close(restore=true){encounterTurn++;encounterPending=false;if(dialog.open)dialog.close();el("painted-home").appendChild(el("painted-inner"));expand.textContent="Fill screen";if(restore)expand.focus()}
+ function close(restore=true){encounterTurn++;encounterPending=false;window.TrailWildlifeDeparture?.cancel(stage);if(dialog.open)dialog.close();el("painted-home").appendChild(el("painted-inner"));expand.textContent="Fill screen";if(restore)expand.focus()}
  function makeMarker(text,kind,x,y,callback){
   const b=button(kind==="observe"?"✧":kind==="search"?"⌕":"↑",callback);b.className="painted-marker";b.type="button";b.dataset.kind=kind;b.title=text;b.setAttribute("aria-label",text);b.style.left=x+"%";b.style.top=y+"%";markers.appendChild(b);return b;
  }
  function control(text,primary,fn){const b=button(text,fn);b.className=primary?"cache-action":"quiet";foot.appendChild(b);return b;}
- function encounter(spec,marker,x,y,sprite,finish){
+ function encounter(spec,marker,x,y,sprite,name,finish){
   if(!spec){encounterTurn++;encounterPending=false;finish();return;}
   if(encounterPending||el("journal-dialog").open)return;
   const [mode,cue]=spec,visit=++encounterTurn;encounterPending=true;
-  moveWildlife({stage,x,y,mode,cue,sprite,stillHere:()=>{
+  moveWildlife({stage,x,y,mode,cue,sprite,name,stillHere:()=>{
    if(visit!==encounterTurn)return false;
    encounterPending=false;
    return marker.isConnected&&!Array.from(document.querySelectorAll("dialog[open]")).some(d=>d!==dialog);
@@ -2116,7 +2101,7 @@ const painted=(()=>{
  }
  function showNature(i,marker){
   const rec=natureBook[i];
-  encounter(aussieMotion("nature",i,rec),marker,rec.x,rec.y,stage.querySelector('[data-nature-sprite="'+i+'"]'),()=>openSighting("nature",i,()=>{
+  encounter(aussieMotion("nature",i,rec),marker,rec.x,rec.y,stage.querySelector('[data-nature-sprite="'+i+'"]'),rec.name,()=>openSighting("nature",i,()=>{
    if(marker){marker.dataset.logged="true";marker.textContent="✓";marker.setAttribute("aria-label","Revisit "+rec.name)}
    const here=natureBook.map((q,j)=>!q.secret&&(q.view||q.where)===(rec.view||rec.where)?j:-1).filter(j=>j>=0);el("nature-summary").textContent="Nature clues · "+here.filter(j=>state.nature.includes(j)).length+"/"+here.length+" logged here";
    note.textContent=rec.name+" added to your nature journal.";wildlifeMeter(rec.where);
@@ -2142,7 +2127,7 @@ const painted=(()=>{
  }
  function go(key,focus=true){
   if(!nodes[key]||(key==="moonheart"&&!state.won))return;
-  encounterTurn++;encounterPending=false;
+  encounterTurn++;encounterPending=false;window.TrailWildlifeDeparture?.cancel(stage);
   clearTimeout(tideTimer);tideTimer=0;stage.querySelector(".tide-trace")?.remove();
   stage.querySelector(".moonheart-map")?.remove();
   if(key!==at){const from=gpsPos[at],to=gpsPos[key];oldBearing=Math.atan2(to[0]-from[0],to[1]-from[1]);}at=key;
@@ -2180,14 +2165,14 @@ const painted=(()=>{
    const record=()=>openSighting("wild",j,()=>{wildlifeMeter(at);note.textContent=fauna[j].name+" added to your nature journal.";});
    const watch=()=>{
     if(encounterPending)return;
-    if(j===0){
+    if(j===0&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
      if(owlLeft){record();return;}
      owlLeft=true;
      img.src=emptyGlade.src;
      img.alt="The same moonlit ghost gums and winding path. The branch where the owl perched is empty.";
      pin.setAttribute("aria-label","Revisit Moonbarn Owl");
     }
-    encounter(aussieMotion("wild",j,fauna[j]),pin,x,y,null,record);
+    encounter(aussieMotion("wild",j,fauna[j]),pin,x,y,null,fauna[j].name,record);
    };
    const pin=makeMarker(label,"observe",x,y,watch);pin.classList.add("animal-hit");control(label,false,watch);
   }
