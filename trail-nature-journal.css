@@ -128,3 +128,58 @@ body:has(.regional-fill){overflow:hidden}
 .regional .regional-bar #regionalGpsOpen:hover,.regional #regionalSceneGps:hover{background:#495a5b}
 .regional #field-gps .gps-target{margin-bottom:.3rem}
 .regional #field-gps .gps-brand{color:#f4e5c5}
+
+/* The Australian fieldbook's paired, foxed pages. */
+.trail-journal{width:min(88rem,calc(100% - 1rem));background:linear-gradient(145deg,#352e48,#171f3a);border:1px solid #d7bd8f;border-radius:1.15rem;box-shadow:0 1.3rem 5rem #060713;overscroll-behavior:contain}
+.trail-journal::backdrop{background:#090b1ce0;backdrop-filter:blur(7px)}
+.trail-journal .tj-controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.42rem;padding:.37rem .42rem;margin:.1rem 0 .54rem;border:1px solid #ab916b87;border-radius:.54rem;background:#29283dec}
+.trail-journal .tj-controls[hidden]{display:none}
+.trail-journal #tj-index-button{display:none}
+.trail-journal #tj-count{font:700 .87rem/1.2 Georgia,serif;letter-spacing:.035em;text-align:center;color:#f9e4b8}
+.trail-journal .tj-spread{height:clamp(20rem,62dvh,43rem);min-height:0;gap:1px;align-items:stretch;overflow:hidden;background:#937751}
+.trail-journal .tj-page{position:relative;isolation:isolate;min-height:0;height:100%;box-sizing:border-box;overflow:auto;scrollbar-width:thin;scrollbar-color:#ad8f69 #f0e1bf;overscroll-behavior:contain;overflow-wrap:anywhere;touch-action:pan-y;padding:clamp(.8rem,1.75vw,1.35rem);color:#3a2e31;background:radial-gradient(ellipse at 0% 0%,#af7f48a8,transparent 21%),radial-gradient(ellipse at 100% 96%,#b78652a0,transparent 23%),radial-gradient(ellipse at 100% 0%,#b18a5485,transparent 14%),radial-gradient(ellipse at 0% 100%,#ad86544f,transparent 20%),repeating-linear-gradient(0deg,#7e5b2510 0px,#7e5b2510 1px,transparent 1px,transparent 3px),radial-gradient(ellipse at 47% 27%,#fff2cf,#f0e0b5 72%,#d6bb87);background-blend-mode:multiply,normal,normal,normal,multiply,normal;border:1px solid #987b57a3;box-shadow:inset 0 0 33px #99764738,inset -9px 0 16px #4a3b3930,0 0 0 1px #d2bc90}
+.trail-journal .tj-page+.tj-page{box-shadow:inset 0 0 33px #99764738,inset 9px 0 16px #4a3b3930}
+.trail-journal .tj-page::after{content:"";position:absolute;inset:.45rem;z-index:-1;border:1px solid #aa86583c;border-radius:inherit;pointer-events:none}
+.trail-journal .tj-page h3{font:clamp(1.38rem,3vw,2rem)/1.14 TrailHand,Georgia,serif}
+.trail-journal .tj-area{padding:.48rem .55rem;margin-top:.38rem;border-top:1px solid #8778554d}
+.trail-journal .tj-area h4{display:flex;justify-content:space-between;gap:.4rem;color:#3b3737;margin:.02rem 0 .23rem;font:1.2rem/1.25 TrailHand,Georgia,serif}
+.trail-journal .tj-area h4 span{color:#2c634a;font:650 .74rem system-ui}
+.trail-journal .tj-area-list,.trail-journal .tj-notes{list-style:none;margin:.22rem 0;padding:0}
+.trail-journal .tj-area-list{display:flex;flex-wrap:wrap;gap:.15rem .55rem}
+.trail-journal .tj-area-list li,.trail-journal .tj-tally{color:#4e454a;font-size:.9rem}
+.trail-journal .tj-list-toggle,.trail-journal .tj-filter button{background:#f7ecd0;color:#3f332e;border-color:#927a5490}
+.trail-journal .tj-list-toggle:hover,.trail-journal .tj-filter button:hover{background:#fff3d5}
+.trail-journal .tj-filter{display:flex;gap:.35rem;flex-wrap:wrap;margin:.5rem 0 .65rem}
+.trail-journal .tj-filter button{font-size:.82rem}
+.trail-journal .tj-filter button[aria-pressed="true"]{background:#37634c;color:#fff9dc;border-color:#335b46}
+.trail-journal .tj-notes li{border-bottom:1px solid #a5824550;padding:.2rem .4rem .46rem;margin:0}
+.trail-journal .tj-note-link,.trail-journal .tj-seen{border:0;color:#2c634a;background:transparent;text-decoration:underline;text-underline-offset:.16em;padding:.1rem .28rem;text-align:left}
+.trail-journal .tj-note-link{font:1.12rem TrailHand,Georgia,serif;color:#3b4633}
+.trail-journal .tj-note-link:hover,.trail-journal .tj-seen:hover{background:#b7c8a046;color:#234f3a}
+.trail-journal .tj-notes li small,.trail-journal .tj-note-saved{display:block;font:.72rem/1.35 system-ui;color:#604b3b}
+.trail-journal .tj-sighting{margin:.65rem 0;border:1px solid #789171a9;border-radius:.72rem;padding:.8rem;background:radial-gradient(at 0 0,#fafbdc,#e4e8c8 83%);color:#304637;box-shadow:0 5px 14px #87735122}
+.trail-journal .tj-sighting h4{font:1.5rem/1.18 TrailHand,Georgia,serif;color:#2b4a37;margin:.2rem 0 .35rem}
+.trail-journal .tj-sighting p{margin:.32rem 0 .62rem}
+.trail-journal .tj-entry-actions{clear:both}
+.trail-journal .tj-thumb{float:right;display:block;padding:.21rem;width:min(43%,13rem);margin:.3rem 0 .4rem .6rem;background:#fcf2d8;color:#355245;border:1px solid #907c5c88;box-shadow:0 4px 8px #7d624331}
+.trail-journal .tj-thumb:hover{background:#fff5df}
+.trail-journal .tj-thumb img{height:auto;width:100%;aspect-ratio:1.35;object-fit:contain;border:0}
+.trail-journal .tj-thumb small{display:block;margin:.17rem 0;font-size:.72rem}
+.trail-journal .tj-untying .tj-twine path{animation-duration:1.53s}
+.trail-journal .tj-cover-turn{animation-duration:1.24s}
+.trail-journal .tj-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;box-shadow:inset 0 0 35px #8c602887}
+.trail-journal .tj-face .tj-page{display:block!important;width:100%;height:100%;border-radius:inherit}
+.trail-journal .tj-verso{transform:rotateY(180deg);border:1px solid #a17b4e;background:linear-gradient(90deg,#9e7146af,transparent 18%,#fff3ce 71%,#dcb989),repeating-linear-gradient(0deg,#f4e5ba,#f4e5ba 2px,#e9d7ae 3px)}
+.trail-journal .tj-flip-forward,.trail-journal .tj-flip-back{animation-duration:.92s}
+@media(max-width:720px){
+ .trail-journal .tj-spread{grid-template-columns:1fr;height:clamp(18rem,60dvh,36rem)}
+ .trail-journal .tj-entry>.tj-page:first-child{display:none}
+ .trail-journal .tj-contents{grid-template-rows:repeat(2,minmax(0,1fr));height:auto;max-height:65dvh;overflow:auto}
+ .trail-journal .tj-contents>.tj-page{min-height:8rem;overflow:visible}
+}
+
+@media(max-width:720px){
+ .trail-journal .tj-contents{grid-template-rows:minmax(0,1fr);height:clamp(18rem,60dvh,36rem);overflow:hidden}
+ .trail-journal .tj-contents>.tj-page{min-height:0;overflow:auto}
+ .trail-journal .tj-contents>.tj-page:nth-child(2){display:none}
+}
