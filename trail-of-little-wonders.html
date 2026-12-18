@@ -23,12 +23,18 @@ header,main,footer{width:min(86rem,100%)}.hero{padding-block:1.35rem}.expedition
 .hunt-lens{--lens-height:clamp(15rem,33vw,25rem);background:#19223e;border-bottom:1px solid #b896d471}.hunt-controls{display:flex;align-items:center;justify-content:space-between;gap:.55rem .8rem;flex-wrap:wrap;padding:.68rem clamp(.7rem,2.5vw,1.15rem);background:#121a34}.hunt-controls strong{color:#ffe3b4;font-size:.92rem}.hunt-tools{display:flex;flex-wrap:wrap;gap:.28rem;align-items:center}.hunt-tools button{font:inherit;min-height:44px;min-width:44px;padding:.12rem .5rem;border:1px solid #9582bd;color:#fff1d7;background:#263251;border-radius:.53rem}.hunt-tools button[aria-pressed="true"]{color:#231736;background:#f1d1a6}.hunt-tools button:disabled{opacity:.53;cursor:default}.hunt-percent{min-width:3.3rem;text-align:center;font-variant-numeric:tabular-nums;color:#ededfd;font-size:.85rem}.lens-view{position:relative;overflow:auto;width:100%;height:var(--lens-height);overscroll-behavior:contain;scrollbar-color:#c1a5de #172243;scrollbar-width:thin;touch-action:pan-x pan-y;cursor:grab}.lens-view.dragging{cursor:grabbing;user-select:none}.lens-stage{position:relative;min-width:100%;min-height:100%;background:#27315b;isolation:isolate}.lens-stage .visual{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.scenes-painted .lens-stage{background:#27315b url("moonlight-landscapes.webp") center top/100% 300% no-repeat}.scenes-painted .lens-stage[data-scene="1"]{background-position:center center}.scenes-painted .lens-stage[data-scene="2"]{background-position:center bottom}.scenes-painted .lens-stage .visual{opacity:.06!important}.scenes-painted .hunt-lens.scenery,.scenes-painted .scenery:has(.hunt-lens){background-image:none}.scenery:has(.hunt-lens):after{display:none}.lens-hotspot{position:absolute;transform:translate(-50%,-50%);width:clamp(44px,9%,76px);height:clamp(44px,21%,70px);border-radius:50%;border:2px solid transparent;background:transparent;color:#fff3c9;cursor:pointer;z-index:3;touch-action:manipulation;padding:0;display:grid;place-items:center}.lens-hotspot:after{content:"";width:1.75rem;height:1.75rem;border-radius:50%;border:1px solid transparent}.lens-hotspot:hover,.lens-hotspot:focus-visible,.lens-hotspot[aria-pressed="true"],.lens-stage.show-targets .lens-hotspot{border-color:#ffdf9c;box-shadow:0 0 1rem #f8c97b8a;background:#35284b47}.lens-hotspot[aria-pressed="true"]:after,.lens-stage.show-targets .lens-hotspot:after{border-color:#ffe1ab;box-shadow:0 0 .5rem #f9da9a}.lens-stage .glint{z-index:4}.hunt-readout{padding:.78rem clamp(.7rem,2.5vw,1.15rem);background:#192341;display:flex;gap:.45rem .9rem;flex-wrap:wrap;align-items:center}.hunt-readout p{margin:0;flex:1 1 13rem;color:#eee3f9}.hunt-readout button{margin:0}.search-alternate{margin:.8rem 0;color:#e8d3fc}.search-alternate summary{cursor:pointer;font-weight:650;min-height:44px;display:list-item;padding:.55rem 0}.search-alternate .options{margin:.35rem 0 .8rem}.found-photo{display:none;aspect-ratio:3/1;min-height:10rem;background:#1d2d47 url("moonlight-real-hides.webp") center top/100% 300% no-repeat}.found-photo[data-hide="1"]{background-position:center center}.found-photo[data-hide="2"]{background-position:center bottom}.photo-ready .cache-reveal .closed-drawing{display:none}.photo-ready .found-photo{display:block}@media(max-width:450px){.hunt-lens{--lens-height:13rem}.hunt-controls{padding:.55rem .6rem}.hunt-tools button{min-width:44px}.found-photo{background-size:max(100%,28rem) 300%}}
 
 .hidden-prop{position:absolute;width:calc(13px * var(--magnify,1));height:calc(7px * var(--magnify,1));transform:translate(-54%,-27%) rotate(-11deg);border:1px solid #a7b39e;background:linear-gradient(155deg,#97ad9c 0%,#456651 40%,#2b514d 65%,#263748 100%);box-shadow:0 1px 3px #1a2639c4;border-radius:28%;z-index:1;pointer-events:none;opacity:.78}.lens-stage[data-scene="1"] .hidden-prop{width:calc(10px * var(--magnify,1));height:calc(9px * var(--magnify,1));border-color:#ae8b69;background:repeating-linear-gradient(93deg,#624a39,#7b5e44 2px,#5e483b 3px);transform:translate(-17%,3%) rotate(-12deg);border-radius:35%}.lens-stage[data-scene="2"] .hidden-prop{width:calc(12px * var(--magnify,1));border-color:#aaa0a2;background:linear-gradient(155deg,#b9a8c3,#6d566e 48%,#3a355e);transform:translate(-34%,54%) rotate(12deg)}
+
+.walk-card{margin:0 0 1.4rem;padding:clamp(.8rem,2.5vw,1.6rem);background:linear-gradient(135deg,#302a51,#152641 80%)}.walk-head{display:flex;justify-content:space-between;align-items:center;gap:.75rem 1.4rem;flex-wrap:wrap}.walk-head h2{margin:.2rem 0 .55rem}.walk-head .continue{margin:0}.walk-window{height:clamp(18rem,57vh,39rem);isolation:isolate;position:relative;overflow:hidden;border:1px solid #a68acb;border-radius:.85rem;background:radial-gradient(ellipse at 63% 19%,#8560a0,transparent 28%),radial-gradient(ellipse at 26% 34%,#415d91,transparent 36%),linear-gradient(#171b41 0%,#45497c 48%,#222d4e 74%)}.walk-window canvas{display:block;width:100%;height:100%;z-index:2;position:relative;touch-action:none;cursor:grab}.walk-window canvas:active{cursor:grabbing}.walk-moon{position:absolute;z-index:0;left:66%;top:12%;width:clamp(2.2rem,5vw,4.1rem);aspect-ratio:1;border-radius:50%;background:#ffe8bd;box-shadow:0 0 12px #ffdcac,0 0 46px #d795dfb1;pointer-events:none}.walk-vignette{position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 68px #0a102f96}.walk-reticle{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);font:1.5rem/1 system-ui;color:#fdebba;opacity:.82;text-shadow:0 0 9px #160f31;pointer-events:none}#walk-labels{z-index:4;position:absolute;inset:0;pointer-events:none}.walk-label{position:absolute;transform:translate(-50%,-100%);padding:.2rem .5rem;background:#19203bd9;border:1px solid #e8d0a9a6;border-radius:.45rem;color:#ffebcb;font-size:.76rem;white-space:nowrap}.walk-label.near{background:#eed1a2;color:#291d38;font-weight:750}.walk-heading{position:absolute;left:.65rem;top:.65rem;z-index:4;border:1px solid #bdabc58c;border-radius:.35rem;background:#1b2341c9;padding:.2rem .45rem;color:#ffebbf;font-size:.83rem;pointer-events:none}.walk-lower{display:flex;justify-content:space-between;align-items:center;gap:.55rem 1rem;flex-wrap:wrap;margin:.55rem 0 .2rem}.walk-status{color:#ffe8bf;margin:.25rem 0;font-weight:700}.walk-help{margin:.15rem 0 .55rem;color:#d1c5e7;font-size:.88rem}.walk-actions,.walk-pad{display:flex;gap:.4rem;flex-wrap:wrap}.walk-pad{justify-content:center;margin:.5rem 0 .1rem}.walk-pad button{touch-action:none;user-select:none;min-width:3.1rem;font-size:1.22rem}.walk-actions button:disabled{opacity:.48;cursor:default}.return-links{display:flex;flex-wrap:wrap;gap:.4rem}.chest-cinema{display:none}.chest-paint-ready .chest-cinema{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;margin:.1rem 0 0;background:#282346}.chest-paint-ready .chest-cinema img{width:100%;height:100%;display:block;object-fit:cover;animation:chest-paint 1.2s ease-out both}.chest-paint-ready .chest-cinema:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 42px #2919339a;pointer-events:none}.chest-paint-ready .treasure-open>svg{animation:chest-mini 1.35s ease-out both}@keyframes chest-paint{from{opacity:.2;transform:scale(1.05);filter:brightness(1.45)}to{opacity:1;transform:scale(1);filter:brightness(1)}}@keyframes chest-mini{from{filter:saturate(.9)}to{filter:none}}@media(prefers-reduced-motion:reduce){.chest-cinema img,.treasure-open>svg{animation:none!important}}
 </style></head>
 <body><header><a href="./">Dolphintouch · Kevin Bacon Challenge</a><span class="badge">Moonlight expedition</span></header>
 <main><div class="hero"><span class="eyebrow">An enchanted geocaching role-play game</span><h1>The Trail of Little Wonders</h1><p>Choose a role, pick a waypoint and search for a hide. Answer the question inside, sign the logbook, and keep the card you uncover.</p></div>
-<section class="panel pad expedition" aria-labelledby="map-title"><div class="map-head"><div><span class="eyebrow">Expedition map</span><h2 id="map-title" tabindex="-1">Choose your next waypoint</h2></div><div class="map-controls"><label for="role">Your role <select id="role"><option>Trail Scout</option><option>Moon Cartographer</option><option>Keeper of Stories</option></select></label><button id="map-expand" class="quiet" type="button" aria-haspopup="dialog">Expand map</button></div></div><div id="map-home"><div id="map-viewport"><div class="world" id="world" role="group" aria-label="Clickable fictional map with a coordinate grid"></div><p id="mission" class="muted" role="status"></p></div></div></section><dialog id="map-dialog" aria-labelledby="expanded-title"><div class="map-dialog-head"><h2 id="expanded-title">Expedition map</h2><button id="map-close" class="quiet" type="button" autofocus>Close map</button></div><div id="map-mount"></div></dialog><div class="grid"><section class="panel" aria-labelledby="puzzle-title">
+<section class="panel pad walk-card" aria-labelledby="walk-title"><div class="walk-head"><div><span class="eyebrow">Explore at eye level</span><h2 id="walk-title" tabindex="-1">Walk the moonlit trail</h2></div><button type="button" class="continue" id="walk-start">Enter first-person trail</button></div>
+<p id="walk-intro" class="muted">Walk from base camp to the coast, woodland and ridge. Follow the glow of a trail lantern, then look for the hide when you’re close.</p><div id="walk-ui" hidden>
+<div class="walk-window" id="walk-window"><canvas id="walk-canvas" tabindex="0" aria-label="First-person trail. Move with WASD or up and down. Turn with left and right or drag to look. Press E to search when near a waypoint."></canvas><div class="walk-moon" aria-hidden="true"></div><div class="walk-vignette" aria-hidden="true"></div><div class="walk-reticle" aria-hidden="true">+</div><div id="walk-labels" aria-hidden="true"></div><div id="walk-heading" class="walk-heading" aria-hidden="true"></div></div>
+<div class="walk-lower"><div><p id="walk-status" class="walk-status"></p><p class="walk-help">WASD to walk, arrows or drag to look. On touchscreens, hold the buttons to move.</p></div><div class="walk-actions"><button type="button" class="quiet" id="walk-home">Back to base camp</button><button type="button" class="cache-action" id="walk-search" disabled>Search nearby</button></div></div>
+<div class="walk-pad" aria-label="On-screen walking controls"><button class="quiet" type="button" data-walk="left" aria-label="Turn left">↶</button><button class="quiet" type="button" data-walk="up" aria-label="Walk forward">↑</button><button class="quiet" type="button" data-walk="down" aria-label="Walk backward">↓</button><button class="quiet" type="button" data-walk="right" aria-label="Turn right">↷</button></div></div><p id="walk-fallback" class="muted" hidden>The 3D view couldn’t start in this browser. You can still play the full hunt using the illustrated map below.</p></section><section class="panel pad expedition" aria-labelledby="map-title"><div class="map-head"><div><span class="eyebrow">Expedition map</span><h2 id="map-title" tabindex="-1">Choose your next waypoint</h2></div><div class="map-controls"><label for="role">Your role <select id="role"><option>Trail Scout</option><option>Moon Cartographer</option><option>Keeper of Stories</option></select></label><button id="map-expand" class="quiet" type="button" aria-haspopup="dialog">Expand map</button></div></div><div id="map-home"><div id="map-viewport"><div class="world" id="world" role="group" aria-label="Clickable fictional map with a coordinate grid"></div><p id="mission" class="muted" role="status"></p></div></div></section><dialog id="map-dialog" aria-labelledby="expanded-title"><div class="map-dialog-head"><h2 id="expanded-title">Expedition map</h2><button id="map-close" class="quiet" type="button" autofocus>Close map</button></div><div id="map-mount"></div></dialog><div class="grid"><section class="panel" aria-labelledby="puzzle-title">
 <div id="scenery" class="scenery"></div><div class="pad">
-<ol class="map" id="route" aria-label="Trail progress"></ol><h2 id="puzzle-title" tabindex="-1"></h2><button class="quiet return-map" id="return-map" type="button">Back to map</button><p id="clue"></p><p id="bearing" class="magic-note" hidden></p><ol class="field-step" id="field-step" aria-label="Steps at this cache" hidden></ol><figure class="cache-reveal" id="cache-reveal" hidden></figure><p class="cache-narrative" id="cache-narrative" hidden></p><div class="options" id="choices"></div><p class="status" id="feedback" role="status"></p>
+<ol class="map" id="route" aria-label="Trail progress"></ol><h2 id="puzzle-title" tabindex="-1"></h2><div class="return-links"><button class="quiet return-map" id="return-map" type="button">Back to map</button> <button class="quiet return-map" id="return-walk" type="button">Back to walking</button></div><p id="clue"></p><p id="bearing" class="magic-note" hidden></p><ol class="field-step" id="field-step" aria-label="Steps at this cache" hidden></ol><figure class="cache-reveal" id="cache-reveal" hidden></figure><p class="cache-narrative" id="cache-narrative" hidden></p><div class="options" id="choices"></div><p class="status" id="feedback" role="status"></p>
 <button class="quiet" id="hint" type="button">Show a hint</button><button class="continue" id="continue" type="button" hidden>Continue the trail</button>
 </div></section><aside class="panel pad side" aria-labelledby="album"><h2 id="album">Your enchanted album</h2><p class="muted" id="count"></p><div id="cards"></div><h3>Field logbook</h3><ol id="logbook"></ol><p class="magic-note" id="stars"></p><p class="muted">Progress stays in this browser. No sign-in needed.</p><button class="quiet" type="button" id="reset">Start over</button></aside></div></main>
 <footer><p>These coordinates belong to the game only. No GPS, physical travel or Geocaching.com account is needed.</p><p>Original game by Dolphintouch, inspired by the collectible-card idea in <a href="https://relichunt.cachepie.com/">CachePie’s Relic Hunt</a>.</p></footer>
@@ -91,6 +97,7 @@ function button(label,callback){const b=element("button",label);b.type="button";
 function goto(i,focus=true){
  if(i===3&&state.found.length!==3){el("mission").textContent="The final cache is locked. Collect all three trail cards first.";return}
  if(el("map-dialog").open)closeMap(false);
+ if(walking.active())walking.pause();
  const keep=i===state.stop&&["discovery","quiz","sign"].includes(state.phase)?state.phase:null;
  state.stop=i;
  state.phase=i===3?(state.won?"won":"final"):(state.found.includes(i)?"reward":keep||"spot");
@@ -140,7 +147,7 @@ function discovery(i,phase){
  const active=i>=0&&i<3&&["discovery","quiz","sign","reward"].includes(phase);
  const v=el("cache-reveal"),note=el("cache-narrative"),field=el("field-step");
  field.hidden=!(i>=0&&i<3);v.hidden=!active;note.hidden=!active;
- if(i===3&&(phase==="final"||phase==="won")){const open=phase==="won",key="vault:"+open;v.hidden=false;if(v.getAttribute("data-view")!==key){v.setAttribute("data-view",key);v.innerHTML=treasureArt(open)+'<figcaption class="cache-caption"><strong>The Moonlight Chest</strong><span>Waypoint F5 · '+(open?'Opened':'Three-word lock')+'</span></figcaption>'}return}
+ if(i===3&&(phase==="final"||phase==="won")){const open=phase==="won",key="vault:"+open;v.hidden=false;if(v.getAttribute("data-view")!==key){v.setAttribute("data-view",key);v.innerHTML=(open?'<div class="treasure-open">':'')+treasureArt(open)+(open?'<div class="chest-cinema"><img src="moonlight-chest-open.webp" alt="The opened chest glowing with a golden heart and three floating expedition cards"></div></div>':'')+'<figcaption class="cache-caption"><strong>The Moonlight Chest</strong><span>Waypoint F5 · '+(open?'Opened':'Three-word lock')+'</span></figcaption>'}return}
  if(i>=0&&i<3){
  const step={spot:0,discovery:1,quiz:2,sign:3,reward:4}[phase];
  field.replaceChildren(...["Search","Open the hide","Answer","Sign the log","Keep the card"].map((x,j)=>{const li=element("li",x);if(step===j)li.setAttribute("aria-current","step");if(j<step)li.className="passed";return li}));
@@ -260,6 +267,146 @@ el("hint").addEventListener("click",()=>show(state.phase==="final"?"Read your co
 el("continue").addEventListener("click",()=>{if(state.found.length===3){goto(3);return}state.stop=null;state.phase="map";save();render();el("world").querySelector("button").focus()});
 el("reset").addEventListener("click",()=>{if((state.found.length||state.stars.length)&&!confirm("Clear your cards, moon sparks and logbook on this device?"))return;state=clean();save();render(true)});
 function paintReady(path,cl){const art=new Image();art.onload=()=>document.documentElement.classList.add(cl);art.src=path;}
-paintReady("moonlight-atlas.webp","atlas-painted");paintReady("moonlight-landscapes.webp","scenes-painted");paintReady("moonlight-real-hides.webp","photo-ready");
+paintReady("moonlight-atlas.webp","atlas-painted");paintReady("moonlight-landscapes.webp","scenes-painted");paintReady("moonlight-real-hides.webp","photo-ready");paintReady("moonlight-chest-open.webp","chest-paint-ready");
+
+const walking=(()=>{
+ const spots=[
+ {x:-21,z:11,name:"Moonwater Coast",tone:[.3,.93,.88]},
+ {x:0,z:24,name:"Lanternwood",tone:[1,.71,.34]},
+ {x:22,z:18,name:"Starlight Ridge",tone:[.77,.56,1]},
+ {x:0,z:43,name:"Final cache",tone:[1,.84,.51]}];
+ const canvas=el("walk-canvas"), labels=el("walk-labels"), status=el("walk-status"), search=el("walk-search"), ui=el("walk-ui"), start=el("walk-start");
+ let gl, shader, uniforms, count, active=false, frame=0, last=0, hint="", nearest=null, px=0,pz=-9,yaw=0,pitch=-.06,lastStatus="", drag=null;
+ const keys=new Set(),holds=new Set(), obstacles=[];
+ const TAU=Math.PI*2;
+ const vert=`
+ attribute vec3 p; attribute vec3 c; attribute float m;
+ uniform vec4 camera; uniform float pitch, aspect, now;
+ varying vec3 color; varying float depth, material; varying vec2 ground;
+ void main(){
+   vec3 pos=p; if(m>1.5&&m<2.5){pos.y+=sin(pos.x*1.7+now*1.2)*.12;}
+   float dx=pos.x-camera.x, dy=pos.y-camera.y, dz=pos.z-camera.z;
+   float sn=sin(camera.w), cs=cos(camera.w), forward=dx*sn+dz*cs;
+   float right=dx*cs-dz*sn, vv=dy*cos(pitch)-forward*sin(pitch), z=dy*sin(pitch)+forward*cos(pitch);
+   gl_Position=vec4(right*1.26/aspect,vv*1.26,z*1.00145-.19,z);
+   color=c;depth=z;material=m;ground=pos.xz;
+ }`;
+ const frag=`
+ precision mediump float;
+ uniform float now; varying vec3 color; varying float depth, material; varying vec2 ground;
+ void main(){
+   vec3 col=color;
+   if(material>.5&&material<1.5){
+     float w=sin(ground.y*11.+sin(ground.x*1.62)+now*1.65)+.58*sin(ground.x*4.1-ground.y*6.+now*.56);
+     col+=vec3(.09,.26,.29)*smoothstep(1.11,1.56,w)*(.35+.65*exp(-abs(ground.x+31.)*.24));
+   }
+   if(material>1.5&&material<2.5)col*=.77+.23*sin(now*3.+ground.x*1.2+ground.y);
+   float fog=material>2.5?0.:1.-exp(-max(0.,depth)*.025);
+   gl_FragColor=vec4(mix(col,vec3(.24,.23,.42),fog*.82),1.);
+ }`;
+ const can=(x,z)=>x>=-34&&x<=35&&z>=-13&&z<=48&&!obstacles.some(o=>(x-o[0])**2+(z-o[1])**2<o[2]**2);
+ const distance=(x,z,s)=>Math.hypot(x-s.x,z-s.z);
+ function available(){const ranked=spots.map((p,i)=>({p,i,d:distance(px,pz,p)})).sort((a,b)=>a.d-b.d);return ranked[0]?.d<4.1?ranked[0]:null}
+ function buildWorld(){
+ const data=[];obstacles.length=0;let randState=41193;
+ const rand=()=>((randState=(Math.imul(randState,1664525)+1013904223)>>>0)/4294967296);
+ const tint=(col,k)=>col.map(c=>Math.min(1,c*k));
+ const v=(p,c,m)=>data.push(...p,...c,m);
+ const tri=(a,b,c,col,m=0)=>{v(a,col,m);v(b,col,m);v(c,col,m)};
+ const quad=(a,b,c,d,col,m=0)=>{tri(a,b,c,col,m);tri(a,c,d,col,m)};
+ const solid=(x,y,z,w,h,d,c)=>{const a=[x-w/2,y,z-d/2],b=[x+w/2,y,z-d/2],cc=[x+w/2,y,z+d/2],dd=[x-w/2,y,z+d/2],u=[a[0],y+h,a[2]],vv=[b[0],y+h,b[2]],ww=[cc[0],y+h,cc[2]],tt=[dd[0],y+h,dd[2]];quad(u,vv,ww,tt,tint(c,1.24));quad(a,b,vv,u,c);quad(b,cc,ww,vv,tint(c,.82));quad(cc,dd,tt,ww,tint(c,1.09));quad(dd,a,u,tt,tint(c,.68));};
+ const cone=(x,z,y,h,r0,r1,c,sides=9)=>{for(let j=0;j<sides;j++){const a=j*TAU/sides,b=(j+1)*TAU/sides;quad([x+Math.cos(a)*r0,y,z+Math.sin(a)*r0],[x+Math.cos(b)*r0,y,z+Math.sin(b)*r0],[x+Math.cos(b)*r1,y+h,z+Math.sin(b)*r1],[x+Math.cos(a)*r1,y+h,z+Math.sin(a)*r1],tint(c,.78+.43*(.5+.5*Math.cos(a))));}};
+ const segment=(x,z,xx,zz,width,c,y=.026)=>{const l=Math.hypot(xx-x,zz-z)||1, ax=-(zz-z)*width/l/2,az=(xx-x)*width/l/2;quad([x+ax,y,z+az],[xx+ax,y,zz+az],[xx-ax,y,zz-az],[x-ax,y,z-az],c)};
+ const route=[[[0,-12],[0,6]],[[-24,11],[-11,9],[0,6],[0,27],[0,43]],[[0,6],[12,11],[25,19]]];
+ const nearTrail=(x,z)=>route.some(points=>points.slice(1).some(([bx,bz],j)=>{const [ax,az]=points[j];const dx=bx-ax,dz=bz-az;const t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz)));return Math.hypot(x-ax-t*dx,z-az-t*dz)<2.7}));
+ for(let x=-67;x<68;x+=3)for(let z=-38;z<77;z+=3){const q=rand()*.26+.89;
+   const shore=x<=-27, rock=x>14, woods=z>15&&!rock&&!shore;
+   const c=shore?[.06,.33,.38]:rock?[.24,.22,.38]:woods?[.14,.28,.25]:[.16,.25,.32];
+   const y=shore?-.11:0;quad([x,y,z],[x+3,y,z],[x+3,y,z+3],[x,y,z+3],tint(c,q),shore?1:0);
+ }
+ route.forEach(arr=>arr.slice(1).forEach(([x,z],i)=>{const a=arr[i];segment(...a,x,z,4.15,[.24,.25,.36]);segment(...a,x,z,2.75,[.42,.36,.44],.035)}));
+ for(let i=0;i<970;i++){
+  const x=rand()*76-37,z=rand()*73-17;if(nearTrail(x,z)||x<-26)continue; const h=.12+rand()*.36;const col=i%7===0?[.45,.27,.52]:[.20,.34,.36];
+  tri([x-.12,.016,z],[x+.12,.016,z],[x+.06,h,z+.04],col);tri([x,.016,z-.1],[x,.016,z+.1],[x-.05,h*.8,z+.03],tint(col,.82));
+ }
+ for(let i=0;i<104;i++){
+  const x=rand()*75-32,z=rand()*69-16;if(nearTrail(x,z)||x<-26||Math.hypot(x,z+9)<5||spots.some(s=>distance(x,z,s)<3))continue;
+  if(x>9||x<-12||i%4===0){const r=.35+rand()*1.32;cone(x,z,0,.24+r*.48,r,r*.53,x>=9?[.38,.31,.53]:[.29,.40,.48],5);if(r>.77)obstacles.push([x,z,r*.7]);continue;}
+  const h=2.35+rand()*3.2,r=.9+rand()*.92;
+  cone(x,z,0,h,.19,.09,[.33,.28,.38],6);
+  cone(x+.25,z,h*.41,h*.50,r,.24,[.16,.39,.37],8);
+  cone(x-.34,z+.18,h*.63,h*.48,r*.78,.07,[.25,.47,.43],8);
+  cone(x+.28,z-.21,h*.86,h*.39,r*.49,.04,[.30,.52,.47],7);
+  obstacles.push([x,z,.52]);
+ }
+ for(let i=0;i<18;i++){let x=8+i*2.7,z=26+rand()*13,h=2.8+rand()*7;cone(x,z,0,h,4.9+rand()*4,.05,[.31,.28,.49],6);}
+ for(let i=0;i<11;i++){let x=-65+i*8,z=63+rand()*11;cone(x,z,0,8+rand()*8,9,.3,[.33,.30,.53],7);}
+ for(let i=0;i<8;i++){const z=19.5+i*.61;solid(0,.01,z,2.6,.17,.54,[.42,.31,.39]);if(i%3===0){solid(-1.3,.1,z,.13,.86,.13,[.51,.42,.42]);solid(1.3,.1,z,.13,.86,.13,[.51,.42,.42]);}}
+ solid(-1.31,.82,21.6,.16,.13,4.6,[.61,.47,.41]);solid(1.31,.82,21.6,.16,.13,4.6,[.61,.47,.41]);
+ for(let j=0;j<60;j++){const x=rand()*61-26,z=rand()*58-9;if(x<-25||iClose(x,z))continue;const y=.4+rand()*2.8,col=[1,.78+rand()*.2,.39];tri([x-.035,y,z],[x+.07,y,z],[x,y+.095,z],col,2);tri([x,y,z-.039],[x,y,z+.073],[x,y+.095,z],col,2)}
+ function iClose(x,z){return Math.hypot(x,z+9)<3}
+ for(let i=0;i<85;i++){const a=rand()*TAU,h=9+rand()*48,x=Math.cos(a)*87,z=Math.sin(a)*87;const r=.07+rand()*.09;tri([x-r,h,z],[x+r,h,z],[x,h+r*2,z],[.81,.77,.99],3);tri([x,h,z-r],[x,h,z+r],[x,h+r*2,z],[.81,.77,.99],3)}
+ for(const w of spots){const x=w.x,z=w.z,c=w.tone;
+  cone(x,z,0,.26,1.22,.81,[.36,.33,.48],10);solid(x,.25,z,.54,.75,.51,[.20,.19,.32]);solid(x,.83,z,.64,.13,.62,c);cone(x,z,.96,.38,.34,.12,c,7);
+  for(let i=0;i<13;i++){const a=i*2.399,y=1.1+i*.13,rr=.29+i*.06;const qx=x+Math.cos(a)*rr,qz=z+Math.sin(a)*rr;tri([qx-.09,y,qz],[qx+.09,y,qz],[qx,y+.16,qz],c,2);tri([qx,y,qz-.09],[qx,y,qz+.09],[qx,y+.16,qz],c,2)}
+ }
+ return new Float32Array(data);
+ }
+ function program(){
+ gl=canvas.getContext("webgl",{alpha:true,antialias:true,premultipliedAlpha:false});if(!gl)throw Error("WebGL unavailable");
+ const make=(type,source)=>{const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s};
+ shader=gl.createProgram();gl.attachShader(shader,make(gl.VERTEX_SHADER,vert));gl.attachShader(shader,make(gl.FRAGMENT_SHADER,frag));gl.linkProgram(shader);if(!gl.getProgramParameter(shader,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(shader));gl.useProgram(shader);
+ const mesh=buildWorld(),b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,mesh,gl.STATIC_DRAW);count=mesh.length/7;
+ for(const [key,n,offset] of [["p",3,0],["c",3,12],["m",1,24]]){const a=gl.getAttribLocation(shader,key);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,n,gl.FLOAT,false,28,offset);}
+ uniforms=Object.fromEntries(["camera","pitch","aspect","now"].map(k=>[k,gl.getUniformLocation(shader,k)]));gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);
+ }
+ function project(s,aspect){
+ const dx=s.x-px,dz=s.z-pz,y=2.48-1.65,sn=Math.sin(yaw),cs=Math.cos(yaw),f=dx*sn+dz*cs,rt=dx*cs-dz*sn,z=y*Math.sin(pitch)+f*Math.cos(pitch),v=y*Math.cos(pitch)-f*Math.sin(pitch);if(z<.8)return null;
+ const x=.5+rt*1.26/(aspect*z*2),py=.5-v*1.26/(z*2);return x>.06&&x<.94&&py>.04&&py<.91?[x,py]:null;
+ }
+ const labelNodes=spots.map(s=>{const n=element("span",s.name);n.className="walk-label";labels.appendChild(n);return n});
+ function draw(now){
+ if(!active)return;const dt=Math.min(.06,(now-last)/1000||0);last=now;
+ const on=(...a)=>a.some(x=>keys.has(x)||holds.has(x));
+ if(on("arrowleft","left"))yaw-=dt*1.45;if(on("arrowright","right"))yaw+=dt*1.45;
+ const f=Number(on("w","arrowup","up"))-Number(on("s","arrowdown","down")),side=Number(on("d"))-Number(on("a"));
+ if(f||side){const step=dt*5.75/Math.max(1,Math.hypot(f,side));const dx=(Math.sin(yaw)*f+Math.cos(yaw)*side)*step,dz=(Math.cos(yaw)*f-Math.sin(yaw)*side)*step;if(can(px+dx,pz))px+=dx;if(can(px,pz+dz))pz+=dz;}
+ const ratio=Math.min(1.75,window.devicePixelRatio||1),w=Math.max(2,Math.floor(canvas.clientWidth*ratio)),h=Math.max(2,Math.floor(canvas.clientHeight*ratio));
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}
+ const aspect=w/h;gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform4f(uniforms.camera,px,1.65,pz,yaw);gl.uniform1f(uniforms.pitch,pitch);gl.uniform1f(uniforms.aspect,aspect);gl.uniform1f(uniforms.now,now/1000);gl.drawArrays(gl.TRIANGLES,0,count);
+ nearest=available();
+ labelNodes.forEach((n,i)=>{const p=project(spots[i],aspect);n.hidden=!p;if(p){n.style.left=p[0]*100+"%";n.style.top=p[1]*100+"%";n.classList.toggle("near",nearest?.i===i);}});
+ const canSearch=nearest&&(nearest.i!==3||state.found.length===3);search.disabled=!canSearch;
+ const facing=["N","NE","E","SE","S","SW","W","NW"][((Math.round(yaw/(TAU/8))%8)+8)%8];el("walk-heading").textContent=facing+" · "+Math.round(px)+", "+Math.round(pz);
+ const dist=spots.map((p,i)=>({p,i,d:distance(px,pz,p)})).filter(x=>state.found.length===3?x.i===3:x.i!==3&&!state.found.includes(x.i)).sort((a,b)=>a.d-b.d)[0];
+ const bearing=dist?Math.atan2(dist.p.x-px,dist.p.z-pz)-yaw:0;const turn=Math.atan2(Math.sin(bearing),Math.cos(bearing));const direction=Math.abs(turn)<.24?"straight ahead":turn<0?"turn left":"turn right";
+ const msg=hint||(nearest&&canSearch&&(!state.found.includes(nearest.i)||!dist||nearest.i===3)?"At "+nearest.p.name+". Search nearby when you’re ready.":dist?"Next unlogged waypoint: "+dist.p.name+" · "+Math.round(dist.d)+" m · "+direction:"Follow the lanterns.");
+ if(msg!==lastStatus){lastStatus=msg;status.textContent=msg;}
+ frame=requestAnimationFrame(draw);
+ }
+ function enter(){if(active)return;ui.hidden=false;try{if(!gl)program();}catch{ui.hidden=true;el("walk-fallback").hidden=false;el("map-title").focus();return}
+  active=true;last=performance.now();hint="";start.textContent="Pause walking";canvas.focus();frame=requestAnimationFrame(draw);}
+ function pause(){active=false;keys.clear();holds.clear();if(frame)cancelAnimationFrame(frame);frame=0;start.textContent="Resume walking";}
+ function find(){if(!active)return;const place=available();if(!place||place.i===3&&state.found.length<3)return;pause();goto(place.i);}
+ start.addEventListener("click",()=>{if(active)pause();else enter()});
+ el("walk-home").addEventListener("click",()=>{px=0;pz=-9;yaw=0;pitch=-.06;if(!active)enter();else canvas.focus()});
+ el("return-walk").addEventListener("click",()=>{el("walk-title").focus();enter()});
+ search.addEventListener("click",find);
+ function within(){return ui.contains(document.activeElement)||document.activeElement===start;}
+ window.addEventListener("keydown",e=>{if(!active||!within())return;const k=e.key.toLowerCase();if(k==="e"){e.preventDefault();find();return}if(k==="escape"){pause();start.focus();return}if(["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright"].includes(k)){e.preventDefault();keys.add(k)}});
+ window.addEventListener("keyup",e=>keys.delete(e.key.toLowerCase()));window.addEventListener("blur",()=>{keys.clear();holds.clear();});
+ canvas.addEventListener("pointerdown",e=>{if(!active)enter();if(!active)return;canvas.focus();canvas.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY}});
+ canvas.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;yaw+=(e.clientX-drag.x)*.008;pitch=Math.max(-.55,Math.min(.49,pitch-(e.clientY-drag.y)*.006));drag.x=e.clientX;drag.y=e.clientY;});
+ const stopDrag=()=>{drag=null};canvas.addEventListener("pointerup",stopDrag);canvas.addEventListener("pointercancel",stopDrag);
+ for(const b of document.querySelectorAll("[data-walk]")){
+  const k=b.getAttribute("data-walk");
+  b.addEventListener("pointerdown",e=>{e.preventDefault();if(!active)enter();b.setPointerCapture(e.pointerId);holds.add(k)});
+  for(const type of ["pointerup","pointercancel","lostpointercapture"])b.addEventListener(type,()=>holds.delete(k));
+  b.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();if(!active)enter();holds.add(k)}});
+  b.addEventListener("keyup",()=>holds.delete(k));b.addEventListener("blur",()=>holds.delete(k));
+ }
+ return {pause,active:()=>active};
+})();
+
 render();
 </script></body></html>
