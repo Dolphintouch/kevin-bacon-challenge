@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="description" content="A three-stop digital treasure trail by Dolphintouch. Solve clues and collect illustrated cards."><meta name="expedition-edition" content="collectible-cards-1"><title>The Trail of Little Wonders · Dolphintouch</title>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="description" content="A three-stop digital treasure trail by Dolphintouch. Solve clues and collect illustrated cards."><meta name="expedition-edition" content="field-journal-and-trail-seals"><title>The Trail of Little Wonders · Dolphintouch</title>
 <style>
 :root{color-scheme:dark;--bg:#081525;--panel:#112840;--line:#375369;--ink:#e6f0f3;--muted:#b4cbd7;--gold:#ffda98;--mint:#92e6d4}*{box-sizing:border-box}body{background:radial-gradient(ellipse at 20% 0%,#21465c,transparent 45rem),var(--bg);color:var(--ink);font:1rem/1.55 system-ui,sans-serif;margin:0}button,a{font:inherit;color:var(--mint)}button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:4px}button{cursor:pointer}header,main,footer{width:min(68rem,100%);margin:auto;padding-inline:clamp(1rem,4vw,2.5rem)}header{padding-block:1.15rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}header a,footer a{text-underline-offset:.25em}.badge,.eyebrow{font-size:.82rem;letter-spacing:.11em;text-transform:uppercase;color:var(--gold);font-weight:750}.hero{padding-block:1.5rem 1.4rem}.hero p{margin:0;color:var(--muted);max-width:38rem}h1,h2,h3{font-family:Georgia,serif;color:var(--gold);font-weight:normal;line-height:1.1}h1{font-size:clamp(2.45rem,7vw,4.7rem);margin:.25rem 0 .8rem}h2{font-size:clamp(1.65rem,4vw,2.5rem);margin:.3rem 0 .8rem}.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(17rem,1fr);gap:1.3rem;align-items:start}.panel{overflow:hidden;border-radius:1.25rem;background:var(--panel);border:1px solid var(--line);box-shadow:0 14px 40px #030a1466}.pad{padding:clamp(1rem,3vw,1.55rem)}.visual{width:100%;height:clamp(7rem,27vw,12rem);display:block;background:#163550}.map{display:flex;flex-wrap:wrap;gap:.45rem;padding:0;margin:0 0 1.25rem;list-style:none}.map li{font-size:.87rem;border:1px solid #4d677a;border-radius:2rem;padding:.25rem .65rem;color:var(--muted)}.map li[aria-current]{background:var(--gold);color:#1c2330;border-color:var(--gold);font-weight:750}.map .done{color:var(--mint);border-color:#63a398}.options{display:grid;gap:.55rem}.options button,.continue{padding:.65rem .85rem;min-height:48px;text-align:left;border:1px solid #607c8e;border-radius:.65rem;background:#183750;color:var(--ink);font-weight:650}.options button:hover{background:#254b65}.continue{background:var(--gold);color:#1b2330;border-color:var(--gold);margin-top:.55rem;text-align:center}.quiet{background:none;border:1px solid #587384;padding:.55rem .7rem;border-radius:.55rem;min-height:44px}.status{color:#ffdfae;min-height:1.6em;margin:.7rem 0 0}.card{display:flex;align-items:center;gap:.75rem;border:1px solid var(--line);border-radius:.85rem;padding:.65rem .75rem;margin:.65rem 0;min-height:4.6rem;background:#0c2035}.sigil{display:grid;place-content:center;width:2.7rem;height:2.7rem;flex:0 0 2.7rem;border:1px solid var(--t);color:var(--t);border-radius:50%;font:1.55rem Georgia}.card small,.muted{color:var(--muted)}.locked .sigil{--t:#8ca8bb!important}.reveal{border:1px solid var(--gold);background:linear-gradient(145deg,#24384e,#152b43);padding:1rem;border-radius:.85rem}.reveal p:first-child{margin-top:0}.reveal strong{color:var(--gold)}footer{color:var(--muted);padding-block:1rem 2rem;font-size:.91rem}footer p{margin:.45rem 0}.side h2{font-size:1.65rem}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}[hidden]{display:none!important}@media(max-width:720px){.grid{grid-template-columns:1fr}.hero{padding-top:.5rem}}
 
@@ -142,12 +142,28 @@ html .scenery .foundpin{inset:auto;left:var(--find-x,50%);top:var(--find-y,60%);
 .progress-actions .quiet{font-size:.85rem}
 @media(max-width:560px){.card-tools{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.moonheart-map.just-lit .sky-line,.moonheart-map.just-lit .sky-star,.moonheart-map .lantern-glow{animation:none}}
+/* Little discoveries are optional, and never hide the main trail controls. */
+.painted-marker[data-kind="nature"]{background:transparent;border:none;box-shadow:none;color:#eaffbc;font-size:1.04rem;text-shadow:0 0 4px #050d14,0 0 11px #d3f68e,0 0 19px #e5d593}
+.painted-marker[data-kind="nature"]:hover,.painted-marker[data-kind="nature"]:focus-visible{background:#192530b0;box-shadow:0 0 0 1px #d9f8ae,0 0 17px #a4e4bd90}
+.painted-marker[data-kind="nature"][data-logged="true"]{color:#bbf6df;text-shadow:0 0 10px #8feec490}
+.painted-stage .nature-creature{position:absolute;z-index:1;pointer-events:none;transform:translate(-50%,-50%);height:auto;max-height:16%;max-width:none;object-fit:contain!important;filter:drop-shadow(1px 2px 2px #07151acc)}
+.painted-stage.arriving .nature-creature{animation:forest-detail .55s ease-out both}
+@keyframes forest-detail{from{opacity:0}to{opacity:1}}
+.nature-observation{border:1px solid #a8db9f7a;background:radial-gradient(ellipse at 14% 4%,#304b4b,#1a293a 78%);color:#eaf4eb;border-radius:.86rem;padding:.85rem 1rem;margin:.55rem auto;width:min(100%,58rem);box-shadow:0 8px 25px #090c2554}
+.nature-observation[hidden]{display:none}.nature-observation h3{margin:.28rem 0 .5rem;color:#e6f4bc;font-size:1.45rem}.nature-observation p{margin:.35rem 0 .6rem}.nature-observation .eyebrow{color:#cde7a9}
+.nature-controls{display:flex;gap:.48rem;flex-wrap:wrap}.nature-controls button,.nature-hints button{min-height:44px}
+.nature-hints{margin:.45rem 0 .5rem;width:min(100%,58rem);font-size:.9rem}.nature-hints summary{cursor:pointer;color:#ccebb1;min-height:42px;align-content:center}.nature-hint-row{display:flex;gap:.45rem;flex-wrap:wrap}
+.nature-records{font-size:.89rem;color:var(--muted);padding-inline-start:1.18rem}.nature-records li{margin:.45rem 0}.nature-records strong{color:#dbefbc}.nature-place{font-size:.79rem;display:block;color:#b3d4cc}
+.trail-rank{font-weight:720;color:#ffe0a6}.seal-box{border:1px solid #c0a6e0;background:radial-gradient(ellipse at 30% 0,#3d3b57,#222842 90%);border-radius:1rem;padding:clamp(.7rem,2.5vw,1.15rem);margin:.5rem 0}
+.seal-slots{display:flex;gap:.42rem;flex-wrap:wrap;min-height:3rem;margin:.4rem 0 .6rem;padding:0;list-style:none}.seal-slots li{display:grid;place-items:center;min-width:5rem;min-height:45px;padding:.25rem .5rem;border:1px dashed #beaad6;border-radius:.55rem;color:#ffe9bd;background:#191d37}
+.seal-slots li.filled{border-style:solid;color:#1b2331;background:#f2d0a0}.seal-keys{display:flex;gap:.45rem;flex-wrap:wrap}.seal-keys button{min-height:44px}.seal-keys button:disabled{opacity:.5}
+@media(prefers-reduced-motion:reduce){.painted-stage.arriving .nature-creature{animation:none}}
 </style></head>
 <body><header><a href="./">Dolphintouch · Kevin Bacon Challenge</a><span class="badge">Moonlight expedition</span></header>
 <main><div class="hero"><span class="eyebrow">An enchanted geocaching role-play game</span><h1>The Trail of Little Wonders</h1><p>Choose a role, pick a waypoint and search for a hide. Answer the question inside, sign the logbook, and keep the card you uncover.</p></div>
 <section class="panel pad painted-trail" id="painted-trail" aria-labelledby="painted-title"><span class="eyebrow">An illustrated first-person adventure</span><h2 id="painted-title" tabindex="-1">Step into the moonlit woods</h2><p class="painted-intro">Follow the paths through the paintings. Tap a trail marker to walk closer, look for wildlife, then search for the hide when you arrive.</p><div id="painted-home"><div id="painted-inner">
 <div id="painted-stage" class="painted-stage"><img id="painted-img" alt="Moonlit ghost gums and a path of mossy stepping stones" src="moonlight-painted-glade-owl.webp" fetchpriority="high"><span class="painted-badge" id="painted-badge">Firefly Glade</span><div class="painted-beacons" id="painted-beacons"></div></div>
-<div id="painted-foot" class="painted-foot" aria-label="Trail directions"></div><p class="painted-help" id="painted-help"></p><p class="painted-note" id="painted-note" role="status"></p>
+<div id="painted-foot" class="painted-foot" aria-label="Trail directions"></div><p class="painted-help" id="painted-help"></p><p class="painted-note" id="painted-note" role="status"></p><section class="nature-observation" id="nature-observation" aria-labelledby="nature-observation-title" hidden></section><details class="nature-hints" id="nature-hints"><summary id="nature-summary">Nature clues</summary><div class="nature-hint-row" id="nature-clues"></div></details>
 <div class="painted-last"><button type="button" class="quiet" id="painted-reset">Return to the glade</button><button type="button" class="quiet" id="painted-expand" aria-haspopup="dialog">Fill screen</button></div>
 </div></div></section><dialog id="painted-dialog" aria-label="Full-screen painted trail"><div id="painted-mount"></div></dialog>
 <details class="free-walk-shell" id="free-walk-shell"><summary>Free walk (3D joystick and keyboard mode)</summary>
@@ -159,7 +175,7 @@ html .scenery .foundpin{inset:auto;left:var(--find-x,50%);top:var(--find-y,60%);
 <div id="scenery" class="scenery"></div><div class="pad">
 <ol class="map" id="route" aria-label="Trail progress"></ol><h2 id="puzzle-title" tabindex="-1"></h2><div class="return-links"><button class="quiet return-map" id="return-map" type="button">Back to map</button> <button class="quiet return-map" id="return-walk" type="button">Back to the trail</button></div><p id="clue"></p><p id="bearing" class="magic-note" hidden></p><ol class="field-step" id="field-step" aria-label="Steps at this cache" hidden></ol><figure class="cache-reveal" id="cache-reveal" hidden></figure><p class="cache-narrative" id="cache-narrative" hidden></p><div class="options" id="choices"></div><p class="status" id="feedback" role="status"></p>
 <button class="quiet" id="hint" type="button">Show a hint</button><button class="continue" id="continue" type="button" hidden>Continue the trail</button>
-</div></section><aside class="panel pad side" aria-labelledby="album"><h2 id="album">Your enchanted album</h2><p class="muted" id="count"></p><div id="cards"></div><h3>Field logbook</h3><ol id="logbook"></ol><p class="magic-note" id="stars"></p><h3>Wildlife field notes</h3><p class="muted" id="wild-count">Some travellers have wings, fins or paws.</p><ul id="wild-entries" class="wild-entries"></ul><p class="muted">Your progress saves here automatically. To keep a backup or move to another device, save a progress file.</p><div class="progress-actions"><button type="button" class="quiet" id="save-progress">Save progress file</button><button type="button" class="quiet" id="load-progress">Load progress file</button></div><input type="file" id="progress-file" accept=".json,application/json" hidden><p class="progress-status" id="progress-status" role="status"></p><button class="quiet" type="button" id="reset">Start over</button></aside></div></main>
+</div></section><aside class="panel pad side" aria-labelledby="album"><h2 id="album">Your enchanted album</h2><p class="muted" id="count"></p><div id="cards"></div><h3>Field logbook</h3><ol id="logbook"></ol><p class="magic-note" id="stars"></p><h3>Wildlife field notes</h3><p class="muted" id="wild-count">Some travellers have wings, fins or paws.</p><ul id="wild-entries" class="wild-entries"></ul><h3 id="nature-journal">Nature field journal</h3><p id="nature-total" class="muted"></p><ol id="nature-records" class="nature-records"></ol><p class="muted">Your progress saves here automatically. To keep a backup or move to another device, save a progress file.</p><div class="progress-actions"><button type="button" class="quiet" id="save-progress">Save progress file</button><button type="button" class="quiet" id="load-progress">Load progress file</button></div><input type="file" id="progress-file" accept=".json,application/json" hidden><p class="progress-status" id="progress-status" role="status"></p><button class="quiet" type="button" id="reset">Start over</button></aside></div></main>
 <footer><p>These coordinates belong to the game only. No GPS, physical travel or Geocaching.com account is needed.</p><p>Original game by Dolphintouch, inspired by the collectible-card idea in <a href="https://relichunt.cachepie.com/">CachePie’s Relic Hunt</a>.</p></footer>
 <noscript>This trail needs JavaScript enabled to play.</noscript>
 <script>
@@ -170,14 +186,15 @@ const palettes=[["#1b5067","#f4cd92","#8fcbc7","#173b57","#3d7e8b"],["#214b46","
 const listings=[{"coord":"B4","label":"Moonwater Coast","question":"A note is tucked inside. You’ve signed the logbook and want to take one of the swaps. What should you leave?","answers":["Something of equal or greater value","The tracking number from another tag","Nothing, because you signed the log"],"answer":0,"tip":"Signing the log and trading swaps are separate. Trade fairly if you take something."},{"coord":"D3","label":"Lanternwood","question":"The lantern lights up a question on the lid: what should you do with the cache once you’ve signed the log?","answers":["Move it somewhere easier","Put it back exactly as you found it","Leave it open so the next finder can see it"],"answer":1,"tip":"The next finder will follow the same coordinates and hint."},{"coord":"F2","label":"Starlight Ridge","question":"A tag inside has a travel goal. What makes it different from an ordinary swap?","answers":["It is the prize for the first finder","It should stay in your collection","It has its own journey and should be logged and moved along"],"answer":2,"tip":"A trackable is a traveller, not a souvenir to keep."}];
 const roles=["Trail Scout","Moon Cartographer","Keeper of Stories"];
 const key="dolphintouch-little-wonders-v1", nextKey="dolphintouch-little-wonders-expedition";
-const clean=()=>({role:roles[0],found:[],stars:[],wild:[],grove:false,stop:null,phase:"map",won:false});
+const clean=()=>({role:roles[0],found:[],stars:[],wild:[],nature:[],marks:[[],[],[]],seal:[],grove:false,stop:null,phase:"map",won:false});
 const nums=a=>[...new Set((Array.isArray(a)?a:[]).filter(n=>n===0||n===1||n===2))];
+const validNature=a=>[...new Set((Array.isArray(a)?a:[]).filter(n=>Number.isInteger(n)&&n>=0&&n<12))];
 const decode=(newRecord,oldRecord)=>{
  const s=clean();
  if(newRecord&&typeof newRecord==="object"){
- s.wild=[...new Set((Array.isArray(newRecord.wild)?newRecord.wild:[]).filter(n=>Number.isInteger(n)&&n>=0&&n<4))];s.found=nums(newRecord.found);s.stars=nums(newRecord.stars);s.role=roles.includes(newRecord.role)?newRecord.role:roles[0];s.won=newRecord.won===true&&s.found.length===3;s.grove=s.won&&newRecord.grove===true;
+ s.nature=validNature(newRecord.nature);s.marks=[0,1,2].map(i=>nums(newRecord.marks?.[i]));s.seal=nums(newRecord.seal).slice(0,2);s.wild=[...new Set((Array.isArray(newRecord.wild)?newRecord.wild:[]).filter(n=>Number.isInteger(n)&&n>=0&&n<4))];s.found=nums(newRecord.found);s.stars=nums(newRecord.stars);s.role=roles.includes(newRecord.role)?newRecord.role:roles[0];s.won=newRecord.won===true&&s.found.length===3;s.grove=s.won&&newRecord.grove===true;
  s.stop=[0,1,2,3].includes(newRecord.stop)?newRecord.stop:null;
- s.phase=s.stop===null?"map":s.stop===3?(s.found.length===3?(s.won?"won":"final"):"map"):s.found.includes(s.stop)?"reward":["discovery","quiz","sign"].includes(newRecord.phase)?newRecord.phase:"spot";
+ s.phase=s.stop===null?"map":s.stop===3?(s.found.length===3?(s.won?"won":"final"):"map"):s.found.includes(s.stop)?"reward":["seal","discovery","quiz","sign"].includes(newRecord.phase)?newRecord.phase:"spot";
  if(s.phase==="map")s.stop=null;return s;
  }
  if(oldRecord&&Number.isInteger(oldRecord.earned)&&oldRecord.earned>=0&&oldRecord.earned<=3){s.found=[0,1,2].slice(0,oldRecord.earned);s.stars=nums(oldRecord.stars);s.won=oldRecord.step==="won"&&s.found.length===3}
@@ -214,7 +231,8 @@ function goto(i,focus=true){
  if(i===3&&state.found.length!==3){el("mission").textContent="The final cache is locked. Collect all three trail cards first.";return}
  if(el("map-dialog").open)closeMap(false);
  if(walking.active())walking.pause();
- const keep=i===state.stop&&["discovery","quiz","sign"].includes(state.phase)?state.phase:null;
+ const keep=i===state.stop&&["seal","discovery","quiz","sign"].includes(state.phase)?state.phase:null;
+ if(!keep)state.seal=[];
  state.stop=i;
  state.phase=i===3?(state.won?"won":"final"):(state.found.includes(i)?"reward":keep||"spot");
  save();render(focus);
@@ -291,9 +309,8 @@ function focusObject(j){
  lensScale(Math.max(l.zoom,2),mark.x/100,mark.y/100);l.msg.textContent=mark.title+": "+mark.look;l.inspect.disabled=false;
 }
 function inspectObject(){
- const l=lens;if(!l||l.selected===null)return;const j=l.selected, t=trails[l.i];
- if(j===t.spot){choose(j);return}
- l.inspect.disabled=true;l.msg.textContent="No cache here. Try another object, or use the clue below.";show("No cache there. Try another spot, or read the hint.");
+ const l=lens;if(!l||l.selected===null)return;
+ choose(l.selected);
 }
 function makeLens(i){
  const container=el("scenery"),t=trails[i],oldArt=container.querySelector("svg"),spark=container.querySelector(".glint");
@@ -320,7 +337,7 @@ function makeLens(i){
  view.addEventListener("touchmove",e=>{if(!pinch||e.touches.length!==2)return;e.preventDefault();const [a,b]=e.touches;lensScale(pinch.zoom*Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/pinch.dist);},{passive:false});
  for(const type of ["touchend","touchcancel"])view.addEventListener(type,()=>pinch=null);
  const release=()=>{drag=null;view.classList.remove("dragging");setTimeout(()=>{if(lens?.view===view)lens.dragged=false},0)};view.addEventListener("pointerup",release);view.addEventListener("pointercancel",release);
- el("bearing").textContent="Waypoint "+listings[i].coord+" · Look around the scene. If you prefer, use the text search below.";
+ el("bearing").textContent="Waypoint "+listings[i].coord+" · "+rankLabel()+" · "+(state.found.length?"Compare the trail signs before you open the hide.":"Look around the scene; text controls are below if you need them.");
  const details=element("details","");details.className="search-alternate";details.appendChild(element("summary","Search by clue (text controls)"));const opts=element("div","");opts.className="options";
  lensData[i].forEach((m,j)=>opts.appendChild(button(m.title,()=>{focusObject(j);inspectObject()})));details.appendChild(opts);el("choices").appendChild(details);
 }
@@ -330,8 +347,25 @@ const fauna=[
  {name:"Lantern Fox",note:"A russet fox slips through the gums. For a moment, its white tail tip glows like a lantern."},
  {name:"Moonwater Turtle",note:"A green turtle glides through the shallows, trailing ribbons of blue light."},
  {name:"Starlight Wallaby",note:"A silver-grey wallaby pauses among the wildflowers, ears up, then bounds into the starlight."}];
-function renderWild(){
- el("wild-count").textContent=state.wild.length+" of 4 wildlife sightings · Look for real movement along the walking trail.";
+const natureBook=[
+ {where:"glade",name:"Mooncap mushrooms",kind:"Fungi",hint:"A blue glow under the roots",text:"Tiny blue caps light up the roots like the lamps of a little village.",x:13,y:80},
+ {where:"glade",name:"Sugar glider",kind:"Wildlife",hint:"Something furry on the pale trunk",text:"A small glider clings to the ghost gum, its long tail curled down the bark.",x:64,y:39,art:"glider",size:7},
+ {where:"crossing",name:"Creek cascade",kind:"Water",hint:"Listen for the creek tumbling",text:"Water threads over the rock lip and leaves rings of blue light across the pool.",x:60,y:49},
+ {where:"crossing",name:"New fern fronds",kind:"Plant",hint:"Look for green curls beside the path",text:"A fern is unfurling its new leaves in the damp air beside the stepping stones.",x:31,y:54},
+ {where:"coast",name:"Moonpool shore crab",kind:"Wildlife",hint:"Something small on the sandstone edge",text:"A little shore crab keeps still on the sandstone, waiting for the ripple to pass.",x:77,y:78,art:"crab",size:6.5},
+ {where:"coast",name:"Tide-pool sea star",kind:"Wildlife",hint:"A star below the water, not above it",text:"A sea star rests under the clear pool, surrounded by curling anemones.",x:57,y:77},
+ {where:"wood",name:"Lanternwood tree frog",kind:"Wildlife",hint:"Check the low mossy stones",text:"A green tree frog crouches on a mossy stone beside the crossing, perfectly still.",x:27,y:67,art:"frog",size:6},
+ {where:"wood",name:"Firefly fern bank",kind:"Plant",hint:"Fern leaves catch amber light",text:"Fireflies drift over the ferns, turning the folded leaves gold for a moment.",x:80,y:78},
+ {where:"ridge",name:"Starlight bellflowers",kind:"Plant",hint:"Little pink bells on the hillside",text:"Pink bell-shaped blossoms hang over the rock, their edges silver in the moonlight.",x:13,y:69},
+ {where:"ridge",name:"Curtain of light",kind:"Sky",hint:"Look up, above the telescope",text:"A ribbon of turquoise and lavender ripples over the ridge.",x:50,y:25},
+ {where:"moonheart",name:"Moonheart waterfall",kind:"Water",hint:"Follow the sound across the pool",text:"The waterfall sends thin ripples across a pool bright enough to hold the stars.",x:83,y:57},
+ {where:"moonheart",name:"Amethyst cluster",kind:"Stone",hint:"Purple light among the ferns",text:"A cluster of crystals catches the moonlight at the edge of the path, purple in the shade.",x:10,y:85}
+ ];
+ const naturePlace={glade:"Firefly Glade",crossing:"Where the Paths Meet",coast:"Moonwater Coast",wood:"Lanternwood",ridge:"Starlight Ridge",moonheart:"Moonheart Grove"};
+ function renderWild(){
+ el("wild-count").textContent=state.wild.length+" of 4 original wildlife sightings.";
+ el("nature-total").textContent=state.nature.length+" of "+natureBook.length+" nature finds logged. Open Nature clues under a painted scene if you get stuck.";
+ el("nature-records").replaceChildren(...state.nature.map(i=>{const rec=natureBook[i],li=element("li",""),meta=element("span",rec.kind+" · "+naturePlace[rec.where]);meta.className="nature-place";li.append(element("strong",rec.name),meta,element("span",rec.text));return li}));
  el("wild-entries").replaceChildren(...state.wild.map(j=>element("li",fauna[j].name+" — "+fauna[j].note)));
 }
 function downloadFile(blob,name){
@@ -352,9 +386,9 @@ el("progress-file").addEventListener("change",async e=>{
   const raw=JSON.parse(await file.text());
   if(raw?.game!=="the-trail-of-little-wonders"||raw.version!==1||!Array.isArray(raw.progress?.found))throw new Error("Invalid file");
   const incoming=decode(raw.progress,null),prior=state.found.length;
-  state.found=nums([...state.found,...incoming.found]);state.stars=nums([...state.stars,...incoming.stars]);state.wild=[...new Set([...state.wild,...incoming.wild])];
+  state.found=nums([...state.found,...incoming.found]);state.stars=nums([...state.stars,...incoming.stars]);state.wild=[...new Set([...state.wild,...incoming.wild])];state.nature=validNature([...state.nature,...incoming.nature]);state.marks=state.marks.map((a,i)=>nums([...a,...incoming.marks[i]]));
   state.won=(state.won||incoming.won)&&state.found.length===3;state.grove=state.won&&(state.grove||incoming.grove);
-  if(prior===0&&incoming.found.length>0){state.role=incoming.role;if(state.stop===null){state.stop=incoming.stop;state.phase=incoming.phase;}}
+  if(prior===0&&incoming.found.length>0){state.role=incoming.role;if(state.stop===null){state.stop=incoming.stop;state.phase=incoming.phase;state.seal=incoming.seal;}}
   if(state.stop===3&&state.won)state.phase="won";else if(state.found.includes(state.stop))state.phase="reward";
   save();render();message.textContent="Progress merged. Your existing finds are still here.";
  }catch{message.textContent="That isn’t a Little Wonders progress file. Nothing was changed.";}
@@ -423,6 +457,30 @@ function makeKeepsakeReward(i,opts){
  info.append(tag,element("h3",t.name),element("p",t.lore),word,actions,download);display.append(card,info);opts.appendChild(display);
 }
 el("keepsake-close").addEventListener("click",()=>el("keepsake-dialog").close());
+const ranks=["Find 1 · Trail Scout","Find 2 · Clue Reader","Find 3 · Seal Keeper"];
+const rankLabel=()=>ranks[Math.min(2,state.found.length)];
+const trailSeals=[
+ {witness:0,note:"Check where the tide reaches first. It tells you where a dry cache can survive.",seen:"The rock pool shows the tide sits below the shelf. Now look for the dry perch.",keys:["Moon","Shell","Wave"],order:[1,2,0],verse:"Begin with the thing you hold to your ear. Follow it with the sea’s moving edge. End with the light that draws the tide.",tip:"Shell first, then the wave, then the moon."},
+ {witness:0,note:"Read the wet stones first. Ask what stays steady above them when you cross.",seen:"These stones tell you where the water runs. Look for something that can steady you above it.",keys:["Water","Lantern","Leaf"],order:[2,0,1],verse:"Begin with what falls from a gum. Follow what runs beneath the bridge. End with what you carry to light your way.",tip:"Leaf first, then water, then lantern."},
+ {witness:1,note:"Check the wildflower patch before you come closer to the lookout. The view is lovely, but there’s no need to disturb living things.",seen:"The flowers are undisturbed. Look for an object made for watching the sky instead.",keys:["Aurora","Star","Stone"],order:[2,1,0],verse:"Begin with what the trail is made of. Follow the little fixed lights above it. End with the ribbon that moves across the night.",tip:"Stone first, then star, then aurora."}
+];
+function renderSeal(i,opts){
+ const clue=trailSeals[i],box=element("div",""),slots=element("ol",""),keys=element("div","");
+ box.className="seal-box";slots.className="seal-slots";slots.setAttribute("aria-label","Trail sigil order");keys.className="seal-keys";
+ const read=()=>{
+  slots.replaceChildren(...[0,1,2].map(j=>{const filled=state.seal[j]!==undefined,l=element("li",filled?clue.keys[state.seal[j]]:"Slot "+(j+1));l.className=filled?"filled":"";return l}));
+  keys.replaceChildren(...clue.keys.map((name,j)=>{const b=button(name,()=>{
+    if(state.seal.includes(j))return;
+    const k=state.seal.length;
+    if(clue.order[k]!==j){state.seal=[];save();read();keys.querySelector("button")?.focus();show("The seal went dark. Read the clue and try the sequence again.");return}
+    state.seal.push(j);
+    if(state.seal.length===3){state.seal=[];state.phase="discovery";save();render(true);return}
+    save();read();keys.querySelector("button:not(:disabled)")?.focus();show("That sigil lit up. Choose the next one.");
+   });b.className="cache-action";b.disabled=state.seal.includes(j);return b}));
+ };
+ read();const restart=button("Clear sigils",()=>{state.seal=[];save();read();keys.querySelector("button")?.focus();show("The seal is clear.")});restart.className="quiet";
+ box.append(slots,keys,restart);opts.appendChild(box);
+}
 function render(focus=false){
  renderWild();
  lens=null;
@@ -444,8 +502,10 @@ function render(focus=false){
  if(state.phase==="map"){
   title.textContent="Base camp";clue.textContent="Your compass and logbook are packed. Pick any of the three waypoints on the map. You can explore them in any order.";
  }else if(state.phase==="spot"){
-  title.textContent=list.label;clue.textContent=t.track;el("bearing").textContent="Waypoint "+list.coord+" · Tap a numbered search spot in the scene or choose one below.";el("bearing").hidden=false;el("hint").hidden=false;
+  title.textContent=list.label;clue.textContent=state.found.length?trailSeals[i].note:t.track;el("bearing").textContent="Waypoint "+list.coord+" · Tap a numbered search spot in the scene or choose one below.";el("bearing").hidden=false;el("hint").hidden=false;
   makeLens(i);
+ }else if(state.phase==="seal"){
+  title.textContent="The three-sigil trail seal";clue.textContent=trailSeals[i].verse;el("bearing").textContent="Find 3 · Light the three sigils in the order described.";el("bearing").hidden=false;el("hint").hidden=false;renderSeal(i,opts);
  }else if(state.phase==="discovery"){
   title.textContent="Something’s hidden here";clue.textContent="You found the hide at "+list.coord+".";
   const openBtn=button(i===1?"Twist the wooden lid":i===2?"Undo the silver clasp":"Lift the lid",()=>{state.phase="quiz";save();render(true)});openBtn.className="cache-action";opts.appendChild(openBtn);
@@ -470,8 +530,14 @@ function render(focus=false){
 function choose(j){
  const i=state.stop;const t=trails[i], q=listings[i];
  if(state.phase==="spot"){
-  if(j!==t.spot){show("No cache there. Try another spot, or read the hint.");return}
-  state.phase="discovery";
+  const seal=trailSeals[i],l=lens;
+  if(j!==t.spot){
+   if(state.found.length&&j===seal.witness){state.marks[i]=nums([...state.marks[i],j]);save();if(l){l.inspect.disabled=true;l.msg.textContent=seal.seen}show("Trail sign recorded. Now find the hide.");return}
+   if(l){l.inspect.disabled=true;l.msg.textContent="No cache here. Check another spot."}
+   show("No cache there. Look again or read the hint.");return;
+  }
+  if(state.found.length&&!state.marks[i].includes(seal.witness)){if(l)l.msg.textContent="You’ve found something, but you need the other trail sign first.";show(seal.note);return}
+  state.seal=[];state.phase=state.found.length>=2?"seal":"discovery";
  }else if(state.phase==="quiz"){
   if(j!==q.answer){show("Not quite. The cache is safe while you try again.");return}
   state.phase="sign";
@@ -487,9 +553,9 @@ el("map-close").addEventListener("click",()=>closeMap());
 el("map-dialog").addEventListener("cancel",event=>{event.preventDefault();closeMap()});
 el("return-map").addEventListener("click",()=>el("map-title").focus());
 el("role").addEventListener("change",()=>{if(roles.includes(el("role").value)){state.role=el("role").value;save();map()}});
-el("hint").addEventListener("click",()=>show(state.phase==="final"?"Read your coast card, then your woodland card, then your highlands card.":state.phase==="quiz"?listings[state.stop].tip:trails[state.stop].hint));
+el("hint").addEventListener("click",()=>show(state.phase==="final"?"Read your coast card, then your woodland card, then your highlands card.":state.phase==="quiz"?listings[state.stop].tip:state.phase==="seal"?trailSeals[state.stop].tip:state.found.length&&!state.marks[state.stop].includes(trailSeals[state.stop].witness)?"First inspect "+lensData[state.stop][trailSeals[state.stop].witness].title.toLowerCase()+".":trails[state.stop].hint));
 el("continue").addEventListener("click",()=>{if(state.found.length===3){goto(3);return}state.stop=null;state.phase="map";save();render();el("world").querySelector("button").focus()});
-el("reset").addEventListener("click",()=>{if((state.found.length||state.stars.length)&&!confirm("Clear your cards, moon sparks and logbook on this device?"))return;state=clean();save();render(true)});
+el("reset").addEventListener("click",()=>{if((state.found.length||state.stars.length||state.wild.length||state.nature.length)&&!confirm("Clear your cards, moon sparks and field journal on this device?"))return;state=clean();save();render(true)});
 function paintReady(path,cl){const art=new Image();art.onload=()=>document.documentElement.classList.add(cl);art.src=path;}
 paintReady("moonlight-atlas.webp","atlas-painted");paintReady("moonlight-landscapes.webp","scenes-painted");paintReady("moonlight-real-hides.webp","photo-ready");paintReady("moonlight-chest-open.webp","chest-paint-ready");
 ["coast","wood","ridge"].forEach((zone,i)=>paintReady("moonlight-painted-"+zone+".webp","painted-waypoint-"+i));
@@ -782,6 +848,31 @@ const painted=(()=>{
   const b=button(kind==="observe"?"✧":kind==="search"?"⌕":"↑",callback);b.className="painted-marker";b.type="button";b.dataset.kind=kind;b.title=text;b.setAttribute("aria-label",text);b.style.left=x+"%";b.style.top=y+"%";markers.appendChild(b);return b;
  }
  function control(text,primary,fn){const b=button(text,fn);b.className=primary?"cache-action":"quiet";foot.appendChild(b);return b;}
+ function showNature(i,marker){
+  const rec=natureBook[i],panel=el("nature-observation"),saved=state.nature.includes(i);
+  panel.hidden=false;panel.replaceChildren();
+  const tag=element("span",rec.kind+" · "+naturePlace[rec.where]),title=element("h3",rec.name),body=element("p",rec.text),tools=element("div","");tag.className="eyebrow";title.id="nature-observation-title";tools.className="nature-controls";
+  const log=button(saved?"Already in your journal":"Log this find",()=>{
+   if(!state.nature.includes(i)){state.nature.push(i);save();renderWild()}
+   if(marker){marker.dataset.logged="true";marker.textContent="✓";marker.setAttribute("aria-label","Revisit "+rec.name)}
+   const here=natureBook.map((q,j)=>q.where===rec.where?j:-1).filter(j=>j>=0);el("nature-summary").textContent="Nature clues · "+here.filter(j=>state.nature.includes(j)).length+"/"+here.length+" logged here";note.textContent=rec.name+" added to your nature journal.";log.textContent="✓ Logged";log.disabled=true;
+  });log.className="cache-action";log.disabled=saved;
+  const dismiss=button("Back to the scene",()=>{panel.hidden=true;if(marker)marker.focus();else stage.focus()});dismiss.className="quiet";
+  tools.append(log,dismiss);panel.append(tag,title,body,tools);panel.tabIndex=-1;panel.focus();
+ }
+ function paintNature(key){
+  const d=el("nature-hints"),clues=el("nature-clues");d.open=false;clues.replaceChildren();el("nature-observation").hidden=true;
+  for(const a of stage.querySelectorAll(".nature-creature"))a.remove();
+  const set=natureBook.map((rec,i)=>[rec,i]).filter(([rec])=>rec.where===key);
+  el("nature-summary").textContent="Nature clues · "+set.filter(([,i])=>state.nature.includes(i)).length+"/"+set.length+" logged here";
+  for(const [rec,i] of set){
+   if(rec.art){const a=element("img","");a.className="nature-creature";a.src="moonlight-nature-"+rec.art+".webp";a.alt="";a.setAttribute("aria-hidden","true");a.style.left=rec.x+"%";a.style.top=rec.y+"%";a.style.width=rec.size+"%";stage.appendChild(a);}
+   const named=state.nature.includes(i),b=makeMarker(named?"Revisit "+rec.name:rec.hint,"nature",rec.art?rec.x+4.5:rec.x,rec.art?rec.y-3:rec.y,()=>showNature(i,b));
+   b.textContent=named?"✓":"✦";b.dataset.logged=String(named);
+   const access=button(rec.hint,()=>showNature(i,b));access.className="quiet";clues.appendChild(access);
+   b.addEventListener("click",()=>{el("nature-summary").textContent="Nature clues · "+set.filter(([,j])=>state.nature.includes(j)).length+"/"+set.length+" logged here"});
+  }
+ }
  function heartSky(animated=false){
   const spark=element("div","");spark.className="moonheart-map"+(animated?" just-lit":"");spark.setAttribute("aria-hidden","true");
   spark.innerHTML='<svg viewBox="0 0 800 530" preserveAspectRatio="none" width="100%" height="100%"><defs><radialGradient id="moonheart-lantern"><stop stop-color="#fff7cb" stop-opacity=".96"/><stop offset=".37" stop-color="#ffc781" stop-opacity=".61"/><stop offset="1" stop-color="#ffc781" stop-opacity="0"/></radialGradient></defs><circle class="lantern-glow" cx="286" cy="314" r="49" style="fill:url(#moonheart-lantern)"/><path pathLength="1" class="sky-line" d="M395 163L330 113 304 80 322 54 358 52 395 80 433 52 471 56 489 84 458 119Z"/><g class="sky-star">'+[[395,163],[330,113],[304,80],[322,54],[358,52],[395,80],[433,52],[471,56],[489,84],[458,119]].map(([x,y],j)=>sparkle(x,y,j%4===0?5:3.4,"#fff3cd")).join("")+'</g></svg>';
@@ -810,6 +901,7 @@ const painted=(()=>{
    else{makeMarker("Light the lantern","move",36,59,kindle);control("Light the lantern",true,kindle);}
   }
   if(at!=="glade")control("Take the path back",false,()=>go(at==="crossing"?"glade":"crossing"));
+  paintNature(at);
   if(focus){stage.tabIndex=-1;stage.focus({preventScroll:true});if(stage.getBoundingClientRect().bottom<innerHeight*.22)stage.scrollIntoView({block:"start"});}
  }
  expand.addEventListener("click",()=>{if(dialog.open){close();return}el("painted-mount").appendChild(el("painted-inner"));expand.textContent="Exit full view";dialog.showModal();expand.focus()});
