@@ -79,6 +79,14 @@ html .scenery .foundpin{inset:auto;left:var(--find-x,50%);top:var(--find-y,60%);
 .painted-trail h2{margin:.25rem 0 .45rem}.painted-intro{max-width:57rem;margin:.15rem 0 .75rem;color:#dfd4ed}
 .painted-stage{position:relative;isolation:isolate;overflow:hidden;width:min(100%,112.5svh);margin-inline:auto;aspect-ratio:3/2;background:#0b172c;border:1px solid #cab0e994;border-radius:1rem;box-shadow:0 8px 32px #110b30b0}
 .painted-stage:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;box-shadow:inset 0 0 3rem #19123265;background:linear-gradient(180deg,#0c102b38,transparent 36%,#0a0d223a)}
+.tide-trace{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
+.tide-foam{opacity:0;animation:tide-ebbs 1.95s cubic-bezier(.3,.25,.45,1) both}
+.tide-path{stroke-dasharray:1;stroke-dashoffset:0;animation:tide-path-shines 1.8s .52s ease-out both}
+.tide-sparks{animation:tide-sparks-show 1s .95s both}
+@keyframes tide-ebbs{0%{opacity:0}18%{opacity:.83}70%{opacity:.6}100%{transform:translate(-18%,-11%);opacity:0}}
+@keyframes tide-path-shines{0%{stroke-dashoffset:1;opacity:0}25%{opacity:1}100%{stroke-dashoffset:0;opacity:.89}}
+@keyframes tide-sparks-show{0%{opacity:0}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.tide-foam,.tide-path,.tide-sparks{animation:none!important}}
 .painted-stage img{width:100%;height:100%;display:block;object-fit:cover}
 .painted-stage.arriving img{animation:painted-step .68s ease-out both}
 @keyframes painted-step{from{transform:scale(1.045);filter:brightness(.78)}to{transform:none;filter:none}}
@@ -505,7 +513,7 @@ body:has(dialog[open]){overflow:hidden}
 <style>
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
 </style>
-<script src="wildlife-cues.js?v=8" defer></script><link rel="preload" as="image" href="moonlight-leather-journal.webp"><link rel="stylesheet" href="moonlight-field-kit.css"><script src="moonlight-field-kit.js?v=5" defer></script><script src="kevin-six.js?v=4"></script>
+<script src="wildlife-cues.js?v=8" defer></script><link rel="preload" as="image" href="moonlight-leather-journal.webp"><link rel="stylesheet" href="moonlight-field-kit.css"><script src="moonlight-field-kit.js?v=5" defer></script><script src="kevin-six.js?v=5"></script>
 <style>
 /* A fixed-format field journal; only the parchment leaves scroll. */
 #journal-dialog[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr);box-sizing:border-box;block-size:min(48rem,calc(100vh - 1rem));block-size:min(48rem,calc(100dvh - 1rem));overflow:hidden;overscroll-behavior:contain}
@@ -589,7 +597,7 @@ function profiles(){
 }
 const clean=()=>({player:"",tags:tbSpecs.map((_,i)=>cleanTag(i)),swaps:cleanSwaps(),role:roles[0],found:[],stars:[],wild:[],nature:[],paintings:[],marks:[[],[],[]],seal:[],grove:false,stop:null,phase:"map",won:false});
 const nums=a=>[...new Set((Array.isArray(a)?a:[]).filter(n=>n===0||n===1||n===2))];
-const validNature=a=>[...new Set((Array.isArray(a)?a:[]).filter(n=>Number.isInteger(n)&&n>=0&&n<27))];
+const validNature=a=>[...new Set((Array.isArray(a)?a:[]).filter(n=>Number.isInteger(n)&&n>=0&&n<28))];
 const areaSightings=[
  [["wild",2],["nature",4],["nature",5]],
  [["wild",1],["nature",6],["nature",12]],
@@ -801,6 +809,7 @@ const natureBook=[
  {"where":"ridge","view":"ridge-track","name":"Wallaby tracks","kind":"Tracks","hint":"Two long prints in a patch of soft earth","text":"A pair of long prints points uphill, with a faint sweep in the dust behind them.","x":52,"y":82},
  {"where":"ridge","view":"ridge-ledge","name":"Gold-flecked lichen","kind":"Lichen","hint":"A mustard-gold patch on the stone","text":"Little patches of gold cling to the grey rock, like tiny islands on a stone map.","x":38,"y":83}
  ];
+ natureBook.push({where:"coast",view:"coast-cove",name:"Moon-whorl shell",kind:"Shell",hint:"Look for the pearly spiral at the pool’s rim",text:"A tiny spiral shines where the blue tide has slipped away. You make a note and leave the shell where you found it.",x:66.5,y:69});
  const viewByNature={4:"coast-shelf",5:"coast-pools",6:"wood-bank",7:"wood-bridge",8:"ridge-track",9:"ridge-ledge",12:"wood-bank",13:"ridge-track",14:"ridge-ledge"};
 for(const [i,key] of Object.entries(viewByNature))natureBook[i].view=key;
 const naturePlace={glade:"Firefly Glade",crossing:"Where the Paths Meet",coast:"Moonwater Coast",wood:"Lanternwood",ridge:"Starlight Ridge",moonheart:"Moonheart Grove"};
@@ -1081,6 +1090,7 @@ const paintPlates={
  15:["plants",0,3,2],16:["plants",1,3,2],17:["plants",2,3,2],18:["plants",3,3,2],19:["plants",4,3,2],20:["plants",5,3,2]
 };
 const fieldMotifs=["<path d=\"M100 125Q22 102 33 52Q46 33 63 44Q74 23 91 36Q111 21 125 38Q151 29 158 49Q177 53 170 72Q159 111 100 125Z\" fill=\"#d5a28c\"/><path d=\"M100 125L43 58M100 125L65 49M100 125L88 44M100 125L109 43M100 125L134 49M100 125L158 59\" stroke=\"#fff1cd\" fill=\"none\" stroke-width=\"2.5\"/>","<path d=\"M54 112l-19-23m19 23l2-30m-2 30l13-17m35-11L84 58m18 26l2-32m-2 32l14-22m40 50l-20-23m20 23l1-30m-1 30l15-17\" stroke=\"#80644d\" fill=\"none\" stroke-width=\"5\" stroke-linecap=\"round\"/>","<path d=\"M98 130Q61 132 53 109Q23 99 49 82Q24 58 62 56Q58 27 83 41Q98 13 110 43Q135 27 138 55Q174 58 151 80Q180 101 146 113Q136 135 98 130Z\" fill=\"#76a76d\"/><path d=\"M101 126Q84 90 78 48M101 126Q111 78 128 56M101 126Q121 112 151 86M101 126Q76 106 50 91\" fill=\"none\" stroke=\"#cad697\" stroke-width=\"3\"/>","<path d=\"M28 123Q103 90 157 36\" stroke=\"#997759\" stroke-width=\"4\" fill=\"none\"/><path d=\"M46 95q3 36 20 31q16-8 15-28M82 72q4 35 22 30q16-9 13-30M125 50q0 29 15 26q17-5 18-26\" fill=\"#aa805f\" stroke=\"#80614b\" stroke-width=\"2\"/><g fill=\"#735847\" stroke=\"#c6a688\" stroke-width=\"2\"><ellipse cx=\"63\" cy=\"96\" rx=\"17\" ry=\"6\"/><ellipse cx=\"99\" cy=\"72\" rx=\"17\" ry=\"6\"/><ellipse cx=\"141\" cy=\"50\" rx=\"16\" ry=\"5\"/></g>","<path d=\"M46 117q-4-23 21-59q4-5 8-1l-5 25 9-11q6-4 5 3q-16 43-29 49Z M105 93q-7-19 20-60q5-5 8-1l-5 25 9-11q6-4 4 5q-12 37-27 47Z\" fill=\"#89684d\"/><path d=\"M67 129q31-12 67-7\" stroke=\"#a78973\" fill=\"none\" stroke-dasharray=\"5 4\" stroke-width=\"3\"/>","<path d=\"M23 108l18-43 55-27 48 14 31 37-28 32-70 12Z\" fill=\"#8d9393\"/><path d=\"M65 82l-6-11 20-12 14 4 15-9 18 8-4 12 15 9-17 8-7 13-18-6-16 9-6-14-17-3Z\" fill=\"#d2a751\"/><g fill=\"#f5cc69\"><circle cx=\"80\" cy=\"73\" r=\"7\"/><circle cx=\"110\" cy=\"83\" r=\"9\"/><circle cx=\"90\" cy=\"92\" r=\"5\"/><circle cx=\"134\" cy=\"99\" r=\"5\"/><circle cx=\"52\" cy=\"104\" r=\"4\"/></g>"];
+fieldMotifs.push('<path d="M41 111q-15-19 2-48 17-28 53-30 40-4 59 28 11 18-1 37-11 17-41 22l-33 11Z" fill="#ddbf9a" stroke="#a37c64" stroke-width="2"/><path d="M100 108q-38-4-36-28 2-21 28-25 23-3 31 12 8 17-10 24-14 6-21-5-5-9 5-13 7-2 10 4" fill="none" stroke="#f7e9c8" stroke-linecap="round" stroke-width="6"/><path d="M66 120q15-10 20-26m26 31q3-9 1-18m25 7q-3-10-8-16" stroke="#b88a77" fill="none" stroke-width="2"/>');
 function paintSpec(kind,i){
  if(kind==="nature"&&fieldMotifs[i-21]){
   const sketch='<svg xmlns="http://www.w3.org/2000/svg" width="200" height="150" viewBox="0 0 200 150"><ellipse cx="100" cy="79" rx="86" ry="63" fill="#c4c8a2" opacity=".36"/>'+fieldMotifs[i-21]+'</svg>';
@@ -1146,6 +1156,28 @@ function drawStudio(stateArt,finished=false){
  }
  out.globalCompositeOperation="source-over";
 }
+function blinkPaintedOwl(art){
+ if(!art.revealBlink||art.kind!=="wild"||art.i!==0||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ art.revealBlink=false;
+ const started=performance.now();
+ const frame=now=>{
+  if(studio!==art||!el("brush-dialog").open)return;
+  const t=now-started;
+  drawStudio(art,true);
+  const lid=t<520?0:t<620?(t-520)/100:t<715?1:t<840?1-(t-715)/125:0;
+  if(lid>0){
+   const out=art.out;
+   out.save();
+   out.translate(291,103);out.rotate(-.27);out.scale(1,lid);
+   const wash=out.createRadialGradient(0,0,3,0,0,15);wash.addColorStop(0,"#cab098");wash.addColorStop(.64,"#c7ac92");wash.addColorStop(1,"#c7ac9200");
+   out.fillStyle=wash;out.beginPath();out.ellipse(0,0,15,12,0,0,Math.PI*2);out.fill();
+   out.strokeStyle="#75604e";out.lineWidth=1.6;out.lineCap="round";out.beginPath();out.moveTo(-6,-.4);out.quadraticCurveTo(0,3,6,-.4);out.stroke();
+   out.restore();
+  }
+  art.raf=t<845?requestAnimationFrame(frame):0;
+ };
+ art.raf=requestAnimationFrame(frame);
+}
 function finishStudio(stateArt){
  if(studio!==stateArt||!stateArt.plate)return;
  if(stateArt.raf)cancelAnimationFrame(stateArt.raf);stateArt.raf=0;
@@ -1156,10 +1188,12 @@ function finishStudio(stateArt){
  const previous=el("book-sighting").querySelector(".paint-entry");
  if(previous&&previous.getAttribute("aria-label")==="Paint "+stateArt.record.name){previous.textContent="View watercolor";previous.setAttribute("aria-label","View watercolor of "+stateArt.record.name);}
  el("brush-status").textContent=existing?"This watercolor is in your journal.":"Watercolor saved beside this sighting.";
+ blinkPaintedOwl(stateArt);
 }
 function animateStudio(stateArt){
  if(studio!==stateArt||!stateArt.plate)return;
  if(matchMedia("(prefers-reduced-motion: reduce)").matches){finishStudio(stateArt);return}
+ stateArt.revealBlink=true;
  if(stateArt.raf)cancelAnimationFrame(stateArt.raf);stateArt.maskCtx.clearRect(0,0,studioW,studioH);
  el("skip-brush").hidden=false;el("replay-brush").hidden=true;
  const brush=el("paint-brush");brush.removeAttribute("hidden");el("brush-status").textContent="The brush is laying down color…";
@@ -1954,6 +1988,7 @@ const painted=(()=>{
    coast:{title:"Moonwater Coast",art:"coast",alt:"An arrival view over luminous tides, wet sandstone and beach grass.",text:"Three ways to explore. Step down to the pools, follow the wash along the sand or climb the dry ledge.",steps:[["coast-pools","Step down to the rock pools",52,66],["coast-shore","Follow the shoreline",21,52],["coast-shelf","Climb the sandstone shelf",82,56]]},
    "coast-pools":{title:"Tidal Rock Pools",art:"coast-pools",alt:"Moonlit pools with a sea star among the rocks and a turtle in the deeper water.",parent:"coast",text:"Look through the shallows. See what stayed behind when the tide slipped out.",moment:["Peer into the pool","Step back from the water","Beneath the ripples, a sea star holds fast to the rock.",50,69,"pool"],wild:[2,79,51],steps:[["coast-shore","Follow the water to the beach",18,55],["coast-shelf","Climb the dry stones",85,62]]},
    "coast-shore":{title:"Moonwater Shoreline",art:"coast-shore",alt:"Luminous waves curve along a beach scattered with shells and dune grasses.",parent:"coast",text:"Follow the silver edge of the water. The grass at the dune is full of tiny seed heads.",steps:[["coast-pools","Follow the rock pools",23,54],["coast-shelf","Take the path up to the ledge",73,50]]},
+   "coast-cove":{title:"The Cove the Tide Forgot",art:"secret-cove",alt:"A moonlit sandstone arch shelters a still tidal pool. Blue light follows the wet sand to a tiny spiral shell.",parent:"coast-shore",text:"The sea sounds farther away here. Look at the little things the tide has left behind.",steps:[]},
    "coast-shelf":{title:"Sandstone Shelf",art:"coast-shelf",alt:"Dry amber sandstone ridges overlook the luminous pools.",parent:"coast",text:"Above the tide, the rock is dry. This is a good place to look for the cache without standing in the water.",zone:0,steps:[["coast-pools","Step down toward the pools",29,66]]},
    wood:{title:"Lanternwood",art:"wood",alt:"A crooked wooden footbridge under gums, ferns and fireflies.",text:"Go down beside the creek for wildlife, or cross the old bridge to read the trail signs.",wild:[1,9,39],steps:[["wood-bank","Follow the creek bank",32,67],["wood-bridge","Cross the old footbridge",70,61]]},
    "wood-bank":{title:"Lanternwood Creek Bank",art:"wood-bank",alt:"Fireflies and ferns beside an amber-lit creek and mossy stones.",parent:"wood",text:"The moss is wet and the night is busy. Get close to the bank without stepping into the creek.",moment:["Pause beside the creek","Step back from the creek","Fireflies blink above the water, while the creek slips over the mossy stones.",40,65,"creek"],steps:[["wood-bridge","Walk up to the bridge",70,56]]},
@@ -1963,9 +1998,9 @@ const painted=(()=>{
    "ridge-ledge":{title:"Starlight Viewfinder Ledge",art:"ridge-ledge",alt:"An old brass telescope watches the aurora sweep over the valley.",parent:"ridge",text:"The valley opens below you. Check the flat rocks and the old viewing platform.",moment:["Look through the viewfinder","Lower the viewfinder","Through the lens, a ribbon of aurora brushes the far peaks.",55,32,"scope"],zone:2,steps:[["ridge-track","Return to the wildflower track",29,70]]},
    moonheart:{title:"Moonheart Grove",art:"moonheart",alt:"Ancient ghost gums ring a still pool with a lantern beside the water.",text:"You found the hidden grove. There’s one last little light to kindle."}
  };
- let at="glade",oldBearing=0,encounterTurn=0,encounterPending=false,owlLeft=false;
+ let at="glade",oldBearing=0,encounterTurn=0,encounterPending=false,owlLeft=false,tideKnown=false,tideTimer=0;
  const emptyGlade=new Image();emptyGlade.src="moonlight-painted-glade-empty.webp";
- const gpsPos={glade:[0,-9],crossing:[0,6],coast:[-21,11],"coast-pools":[-23,9],"coast-shore":[-26,13],"coast-shelf":[-19,12],wood:[0,24],"wood-bank":[-3,22],"wood-bridge":[1,25],ridge:[22,18],"ridge-track":[20,15],"ridge-ledge":[24,19],moonheart:[0,43]};
+ const gpsPos={glade:[0,-9],crossing:[0,6],coast:[-21,11],"coast-pools":[-23,9],"coast-shore":[-26,13],"coast-cove":[-31,15],"coast-shelf":[-19,12],wood:[0,24],"wood-bank":[-3,22],"wood-bridge":[1,25],ridge:[22,18],"ridge-track":[20,15],"ridge-ledge":[24,19],moonheart:[0,43]};
  const gpsKeys=["coast","wood","ridge","moonheart"];
  const img=el("painted-img"),stage=el("painted-stage"),foot=el("painted-foot"),markers=el("painted-beacons"),note=el("painted-note"),dialog=el("painted-dialog"),expand=el("painted-expand");
  function close(restore=true){encounterTurn++;encounterPending=false;if(dialog.open)dialog.close();el("painted-home").appendChild(el("painted-inner"));expand.textContent="Fill screen";if(restore)expand.focus()}
@@ -2012,6 +2047,7 @@ const painted=(()=>{
  function go(key,focus=true){
   if(!nodes[key]||(key==="moonheart"&&!state.won))return;
   encounterTurn++;encounterPending=false;
+  clearTimeout(tideTimer);tideTimer=0;stage.querySelector(".tide-trace")?.remove();
   stage.querySelector(".moonheart-map")?.remove();
   if(key!==at){const from=gpsPos[at],to=gpsPos[key];oldBearing=Math.atan2(to[0]-from[0],to[1]-from[1]);}at=key;
   window.setTrailSoundScene?.(key.startsWith("coast")?"coast":key==="moonheart"?"moonheart":"wood");const n=nodes[key];lastTrailMode="painted";if(walking.active())walking.pause();
@@ -2046,6 +2082,22 @@ const painted=(()=>{
     encounter(aussieMotion("wild",j,fauna[j]),pin,x,y,null,record);
    };
    const pin=makeMarker(label,"observe",x,y,watch);pin.classList.add("animal-hit");control(label,false,watch);
+  }
+  if(at==="coast-shore"){
+   const enter=()=>go("coast-cove");
+   const addRoute=()=>{makeMarker("Follow the blue trail","move",63,42,enter);control("Follow the blue trail",true,enter);};
+   if(tideKnown||state.nature.includes(27))addRoute();
+   else{
+    const watch=control("Watch the tide",false,()=>{
+     watch.disabled=true;
+     const trace=document.createElementNS("http://www.w3.org/2000/svg","svg");
+     trace.setAttribute("class","tide-trace");trace.setAttribute("aria-hidden","true");trace.setAttribute("viewBox","0 0 600 400");trace.setAttribute("preserveAspectRatio","none");
+     trace.innerHTML='<path class="tide-foam" d="M-20 302Q76 285 144 260T243 225Q325 200 327 175T252 143" fill="none" stroke="#daffff" stroke-width="9" stroke-linecap="round"/><path class="tide-path" pathLength="1" d="M285 369Q221 314 254 281T311 226Q347 197 377 160" fill="none" stroke="#b8ffff" style="filter:drop-shadow(0 0 5px #34bedc)" stroke-width="3.7" stroke-linecap="round"/><g class="tide-sparks" fill="#e5ffff">'+[[285,369],[253,331],[249,295],[276,259],[311,226],[344,192],[377,160]].map(([x,y],i)=>sparkle(x,y,i%2===0?4:2.5,"#d9fffa")).join("")+'</g>';
+     stage.append(trace);
+     const expose=()=>{if(at!=="coast-shore")return;tideKnown=true;note.textContent="The water slips back, leaving a blue trail around the headland.";addRoute();};
+     if(matchMedia("(prefers-reduced-motion: reduce)").matches)expose();else tideTimer=setTimeout(expose,2280);
+    });
+   }
   }
   if(at==="crossing"){
    const meet=()=>{const guest=el("cachepie-dialog");if(!guest.open)guest.showModal();};
