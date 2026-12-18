@@ -33,3 +33,8 @@
  .reef-cache-dialog[data-cache=cave] .reef-cache-goodies section img{width:1.85rem;height:1.85rem;float:right}
  .reef-cache-dialog[data-cache=cave] .reef-cache-goodies section p{font-size:.78rem}
 }
+.reef-cache-dialog[data-stage] .reef-cache-art{width:100%;height:auto;max-height:min(49dvh,27rem);object-fit:contain;background:#101b28}
+.reef-cache-dialog[data-stage=inside] .reef-cache-art{animation:reef-reveal .4s ease-out}
+@keyframes reef-reveal{from{opacity:.3;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.reef-cache-dialog[data-stage=inside] .reef-cache-art{animation:none}}
+.painted-stage .reef-hide-pin{-webkit-tap-highlight-color:transparent}

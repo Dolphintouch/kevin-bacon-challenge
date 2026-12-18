@@ -31,11 +31,29 @@ window.MistwoodSideCaches=({scenes,slot,player})=>{
  const actions=el("div","mistwood-side-cache-actions");
  const finds=el("details","mistwood-side-cache-pocket"),pocket=el("ul");finds.append(el("summary","","Bonus finds & pocket keepsakes"),pocket);
  dialog.append(top,art,copy,note,actions,status,finds);document.body.append(dialog);
+ const closedCopy={
+  "pool-roots":["The pale pebble comes away. You’ve found a silver cylinder, its cap screwed firmly shut.","Closed silver screw-cap cylinder wedged beside a pale pebble under the oak roots."],
+  "coppice-rail":["The loose peg slides out. Tucked behind it is a little black tube with the cap still on.","Closed black bison tube beside the weathered wooden peg, resting on mossy slate."],
+  "star-terrace":["The brass disk has a small hinge at the back. It’s closed snugly against the stone.","A closed round brass cover fitted flat into the star observatory parapet."]
+ };
+ const photo=(cache,phase)=>"mistwood-cache-side-"+cache.key+"-"+phase+".webp";
  let opener=null;
  dialog.addEventListener("close",()=>{if(opener?.isConnected)opener.focus({preventScroll:true});opener=null});
+ function renderClosed(cache){
+  const [intro,alt]=closedCopy[cache.key];
+  dialog.dataset.cachePhase="closed";title.textContent=cache.name;
+  art.src=photo(cache,"closed");art.alt=alt;copy.textContent=intro;
+  status.textContent="";finds.hidden=true;
+  actions.replaceChildren(button("Open cache",()=>{
+   render(cache);
+   (actions.querySelector("button")||close).focus({preventScroll:true});
+  },"mistwood-side-cache-primary"));
+  const preload=new Image();preload.src=photo(cache,"open");
+ }
  function render(cache,message=""){
+  dialog.dataset.cachePhase="open";finds.hidden=false;
   const all=read(),result=all[cache.key],signed=Boolean(result?.signed),got=Boolean(result?.collected);
-  title.textContent=cache.name;art.src="mistwood-cache-side-"+cache.key+"-open.webp";art.alt=cache.inside;copy.textContent=cache.container;
+  title.textContent=cache.name;art.src=photo(cache,"open");art.alt=cache.inside;copy.textContent=cache.container;
   actions.replaceChildren();
   if(!signed)actions.append(button("Sign the logbook",()=>{
    if(read()[cache.key]?.signed)return;
@@ -53,7 +71,7 @@ window.MistwoodSideCaches=({scenes,slot,player})=>{
   pocket.replaceChildren(...defs.map(d=>{const entry=all[d.key];return el("li","",entry?.signed?d.name+" · signed "+(new Date(entry.signed).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}))+(entry.collected?" · "+d.reward:""):"Undiscovered Mistwood cache")}));
  }
  return {at(area,key){const d=defs[area];return d?.key===key?d:null},
-  open(cache){if(dialog.open)return;opener=document.activeElement;finds.open=false;render(cache);dialog.showModal();(actions.querySelector("button")||close).focus({preventScroll:true})},
+  open(cache){if(dialog.open)return;opener=document.activeElement;finds.open=false;renderClosed(cache);dialog.showModal();(actions.querySelector("button")||close).focus({preventScroll:true})},
   reset(){if(dialog.open)dialog.close()}
  };
 };

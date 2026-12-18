@@ -32,6 +32,20 @@
   fern:["Fernlight Letterbox Cache","A small copper box is fitted beneath a root. A fern is stamped into the lid, with a dry logbook and a medallion inside.","fern"],
   ridge:["Stargazer’s Stone Cache","A loose-looking stone lifts to reveal a weatherproof tin. The old logbook is tucked beside a little violet lens.","ridge"]
  };
+ const closed={
+  gear:["A latch catches the moonlight behind the driftwood.","A closed olive gear case behind a driftwood log."],
+  kelp:["There’s a tiny screw-top capsule wedged into the pale sandstone.","A closed waterproof capsule tucked in the kelp."],
+  cave:["The scallop on the lid is just visible. The brass clasp is still shut.","A closed brass-edged geocache on a dry shelf in Moonpool Cave."],
+  fern:["A small copper box fits neatly beneath the fern roots.","A closed copper box with a fern stamped into the lid."],
+  ridge:["Under the loose stone there’s a small tin with a tightly fitted lid.","A closed violet tin tucked under the sandstone."]
+ };
+ const openAlt={
+  gear:"An open gear case with mask, snorkel, flippers and a paper log.",
+  kelp:"The unscrewed capsule beside its waterproof log and green kelp token.",
+  cave:"An open tin with a paper logbook, dolphin charm, sea glass and shell tokens.",
+  fern:"An open copper box with a dry paper log and a fern medallion.",
+  ridge:"An open tin beside the narrow paper log and smoky violet pendant."
+ };
  const field={
   gear:["MW-01","Traditional · Small","Look where the dune grass meets driftwood. The case is tucked low, on the dry side."],
   kelp:["MW-02","Traditional · Micro","The kelp fronds hide the opening, but the capsule rests against pale sandstone near the bottom of the scene."],
@@ -60,7 +74,7 @@
   const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e};
   const button=(label,on,main=false)=>{const b=el("button",label,main?"cache-action":"quiet");b.type="button";b.onclick=on;return b};
   const pic=(src,alt,cls)=>{const i=el("img",null,cls);i.src=src;i.alt=alt;return i};
-  let trigger,cached=null,busy=0,refreshGear=false;
+  let trigger,cached=null,busy=0,refreshGear=false,opened=false;
   const dialog=el("dialog",null,"reef-cache-dialog"),heading=el("h2","Bonus cache"),close=button("Back to the trail",()=>dialog.close());
   dialog.id="reef-cache-dialog";heading.id="reef-cache-heading";dialog.setAttribute("aria-labelledby",heading.id);
   const header=el("div",null,"reef-cache-head"),content=el("div"),status=el("p",null,"reef-cache-status");status.setAttribute("role","status");
@@ -72,9 +86,22 @@
   const change=()=>{save();packChanged();};
   function draw(message=""){
    const c=meta[cached],info=field[cached];if(!c)return;
-   dialog.dataset.cache=cached;
+   dialog.dataset.cache=cached;dialog.dataset.stage=opened?"inside":"closed";
    const s=get(),signed=s.logs.includes(cached);heading.textContent=c[0];
-   const image=cached==="cave"?pic("moonwater-cache-open.webp","An open tin with a paper logbook, dolphin charm, sea glass and shell tokens.","reef-cache-art"):pic(icon(c[2]),"","reef-cache-icon");
+   const listing=el("p",info[0]+" · "+info[1],"reef-cache-listing");
+   if(!opened){
+    const [copy,alt]=closed[cached],image=pic("moonwater-close-"+cached+".webp",alt,"reef-cache-art");
+    const lead=el("div",null,"reef-cache-lead");lead.append(image,el("p",copy));
+    const lift=button(cached==="kelp"?"Unscrew the lid":"Open the cache",()=>{
+     opened=true;draw();
+     const first=content.querySelector("button:not(:disabled)");(first||close).focus({preventScroll:true});
+     dialog.scrollTop=0;
+    },true);
+    const tail=el("div",null,"reef-cache-actions");tail.append(lift);
+    content.replaceChildren(listing,lead,tail);status.textContent=signed?"Previously logged · you can open it again.":"Container found · open it to look inside.";
+    return;
+   }
+   const image=pic(cached==="cave"?"moonwater-cache-open.webp":"moonwater-inside-"+cached+".webp",openAlt[cached],"reef-cache-art");
    const lead=el("div",null,"reef-cache-lead");lead.append(image,el("p",c[1]));
    const contents=el("div",null,"reef-cache-goodies");
    const sign=button(signed?"✓ Logbook signed":"Sign logbook",()=>{
@@ -104,9 +131,13 @@
     const live=get();live.kept=[...new Set([...live.kept,...loot.cave.map(([id])=>id)])];change();draw("All four cave keepsakes are in your backpack.");close.focus({preventScroll:true});
    },true));
    if(cached==="gear"&&s.gear===3)tail.append(button("Put on your gear and snorkel",()=>{refreshGear=false;dialog.close();visit("coast-reef-kelp");},true));
-   const listing=el("p",info[0]+" · "+info[1],"reef-cache-listing");content.replaceChildren(listing,lead,contents,tail);status.textContent=message||(signed?"Bonus find · does not change the main trail.":"Optional side cache");
+   content.replaceChildren(listing,lead,contents,tail);status.textContent=message||(signed?"Bonus find · does not change the main trail.":"Optional side cache");
   }
-  function open(key,e){cached=key;trigger=e?.currentTarget||document.activeElement;draw();if(!dialog.open)dialog.showModal();}
+  function open(key,e){
+   cached=key;opened=false;trigger=e?.currentTarget||document.activeElement;
+   draw();if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
+   content.querySelector("button")?.focus({preventScroll:true});
+  }
   function cancel(stage){clearTimeout(busy);busy=0;stage.querySelectorAll(".reef-wake,.reef-shore-log").forEach(e=>e.remove());stage.removeAttribute("data-underwater");}
   function controls(at,{stage,foot,marker,control,note}){
    const s=get();
@@ -125,7 +156,7 @@
    if(at==="coast-reef-kelp")find("kelp","Search the tiny kelp hide",41,82);
    if(at==="wood-hollow")find("fern","Search the hollow under the fern roots",64,81);
    if(at==="ridge-track")find("ridge","Search the loose stone by the track",88,79);
-   if(at==="coast-reef-cave")find("cave","Open the Moonpool cave cache",77,54);
+   if(at==="coast-reef-cave")find("cave","Inspect the Moonpool cave cache",77,54);
    if(at==="coast-reef-whale"){
     const reveal=()=>{
      const enter=()=>visit("coast-reef-cave");

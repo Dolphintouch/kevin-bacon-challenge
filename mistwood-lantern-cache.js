@@ -66,12 +66,12 @@ window.MistwoodLanternCache = ({stage, spots, markers, caption, slot, player, so
   dialog.setAttribute('aria-labelledby', title.id);
   const close = button('Back to the grotto',()=>dialog.close());
   const art = node('img','ml-lantern-cache-art');
-  art.alt = 'A small open cache tin with a paper logbook and an ammonite token, tucked behind a slate cover.';
-  const description = node('p','','The spiral-marked stone lifts. Inside, a little tin has kept the logbook dry.');
+  const closedArt = 'mistwood-lantern-cache-closed.webp', insideArt = 'mistwood-lantern-cache-open.webp';
+  const description = node('p');
   const note = node('p','ml-lantern-note');
   note.setAttribute('role','status');
   function sign() {
-    if (logged()) return;
+    if (dialog.dataset.cachePhase !== "open" || logged()) return;
     fallbackLogged = true;
     let saved = false;
     try { localStorage.setItem(key,'found'); saved = true; } catch {}
@@ -82,17 +82,37 @@ window.MistwoodLanternCache = ({stage, spots, markers, caption, slot, player, so
     close.focus();
   }
   const logBtn = button('Sign the night-cache logbook',sign,'ml-lantern-sign');
+  const openBtn = button('Open cache', reveal, 'ml-lantern-sign');
   lead.append(title,close);
-  dialog.append(lead,art,description,logBtn,note);
+  dialog.append(lead,art,description,openBtn,logBtn,note);
   document.body.append(dialog);
   dialog.addEventListener('close',()=> { if (opener?.isConnected) opener.focus({preventScroll:true}); });
-  function openCache(e) {
-    opener = e.currentTarget;
-    art.src = 'mistwood-lantern-cache-open.webp';
+  function reveal() {
+    dialog.dataset.cachePhase = 'open';
+    art.src = insideArt;
+    art.alt = 'A small open cache tin with a paper logbook and an ammonite token, tucked behind a slate cover.';
+    description.textContent = 'The spiral-marked stone lifts. Inside, a little tin has kept the logbook dry.';
     note.textContent = logged() ? 'You’ve already signed this bonus cache.' : 'An optional find, separate from the Water Seal.';
     logBtn.disabled = logged();
     logBtn.textContent = logged() ? '✓ Logbook signed' : 'Sign the night-cache logbook';
-    if (!dialog.open) dialog.showModal();
+    openBtn.hidden = true;
+    logBtn.hidden = false;
+    (logBtn.disabled ? close : logBtn).focus({preventScroll:true});
+  }
+  function openCache(e) {
+    if (dialog.open) return;
+    opener = e.currentTarget;
+    dialog.dataset.cachePhase = 'closed';
+    art.src = closedArt;
+    art.alt = 'A closed ammonite-carved slate panel in a mossy grotto, lit by a lantern beside the waterfall.';
+    description.textContent = 'A lantern glints off the ammonite carving. The slate panel is still shut, but there’s a little hinge on the left.';
+    note.textContent = '';
+    logBtn.hidden = true;
+    openBtn.hidden = false;
+    const preload = new Image();
+    preload.src = insideArt;
+    dialog.showModal();
+    openBtn.focus({preventScroll:true});
   }
   function render(stop) {
     delete stage.dataset.lantern;
