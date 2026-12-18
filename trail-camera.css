@@ -74,3 +74,9 @@ button.trail-camera-back-art{display:block;width:min(100%,26rem);padding:0;borde
 .trail-camera-darkroom .trail-camera-flash{border-radius:inherit}
 @media(max-width:510px){.trail-camera-zoom{flex-basis:100%}.trail-camera-back-art img{max-height:48dvh;object-fit:contain}}
 @media(prefers-reduced-motion:reduce){.trail-camera-finder[open] .trail-camera-back-art{animation:none}}
+
+/* Zoom the whole photograph as one piece, including any visible swimmer. */
+.trail-camera-composition{position:absolute;inset:0;transform-origin:var(--shot-x,50%) var(--shot-y,50%);transform:scale(var(--shot-zoom,1))}
+.trail-camera-composition>img:first-child,.trail-camera-print .trail-camera-composition>img:first-child,.trail-camera-frame .trail-camera-composition>img:first-child{display:block;width:100%;height:100%;object-fit:cover}
+.trail-camera-framing .trail-camera-composition>img.trail-camera-subject{position:absolute;z-index:1;height:auto;max-width:none;aspect-ratio:auto;display:block;object-fit:contain;background:transparent;pointer-events:none;filter:drop-shadow(0 2px 3px #12375260)}
+.trail-camera-wildlife-hint{color:#d7e9e2;font-size:.87rem;margin:0 0 .55rem}

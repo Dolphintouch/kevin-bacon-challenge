@@ -21,6 +21,15 @@ function photoAsset(raw){
  return "";
 }
 const bounded=(v,min,max,fallback)=>Number.isFinite(v)?Math.min(max,Math.max(min,v)):fallback;
+const marineSubjects={
+ whale:{file:"moonwater-humpback-swimmer.webp",name:"Humpback whale",scene:"moonlight-painted-reef-whale-arch.webp"},
+ dolphin:{file:"moonwater-dolphin-swimmer.webp",name:"Bottlenose dolphin",scene:"moonlight-painted-reef-whale-hall.webp"}
+};
+function validSubject(value,scene){
+ if(!value||!Object.hasOwn(marineSubjects,value.kind)||marineSubjects[value.kind].scene!==scene)return null;
+ if(![value.x,value.y,value.width,value.angle,value.opacity].every(Number.isFinite))return null;
+ return {kind:value.kind,x:bounded(value.x,-100,200,50),y:bounded(value.y,-100,200,50),width:bounded(value.width,1,150,30),angle:bounded(value.angle,-180,180,0),opacity:bounded(value.opacity,0,1,1)};
+}
 function setFrame(frame,p){
  frame.style.setProperty("--shot-zoom",bounded(p.zoom,1,3,1));
  frame.style.setProperty("--shot-x",bounded(p.x,0,100,50)+"%");
@@ -28,10 +37,43 @@ function setFrame(frame,p){
 }
 function framedImage(picture,photo){
  const frame=el("div",null,"trail-camera-framing");
- setFrame(frame,photo);frame.append(picture);return frame;
+ const composition=el("div",null,"trail-camera-composition");
+ composition.append(picture);frame.append(composition);
+ setFrame(frame,photo);showSubject(frame,photo);return frame;
+}
+function showSubject(frame,photo){
+ const composition=frame.firstElementChild;
+ composition.querySelector(".trail-camera-subject")?.remove();
+ const p=validSubject(photo.subject,photo.file);
+ if(!p)return;
+ const subject=el("img",null,"trail-camera-subject");
+ subject.src=marineSubjects[p.kind].file;subject.alt=marineSubjects[p.kind].name;subject.draggable=false;
+ subject.style.left=p.x+"%";subject.style.top=p.y+"%";subject.style.width=p.width+"%";
+ subject.style.opacity=p.opacity;subject.style.transform="translate(-50%,-50%) rotate("+p.angle+"deg)";
+ composition.append(subject);
+}
+function sampleSubject(stage,background,scene){
+ const bounds=background.getBoundingClientRect();
+ if(!bounds.width||!bounds.height)return null;
+ for(const [kind,cfg] of Object.entries(marineSubjects)){
+  if(cfg.scene!==scene)continue;
+  const layer=stage.querySelector(".reef-swimmer-"+kind);
+  if(!layer||layer.classList.contains("has-left")||!layer.offsetWidth||!layer.offsetHeight)continue;
+  const style=getComputedStyle(layer),opacity=Number(style.opacity);
+  if(style.visibility!=="visible"||style.display==="none"||opacity<.08)continue;
+  const box=layer.getBoundingClientRect();
+  if(!box.width||!box.height||box.right<=bounds.left||box.left>=bounds.right||box.bottom<=bounds.top||box.top>=bounds.bottom)continue;
+  const matrix=new DOMMatrixReadOnly(style.transform==="none"?undefined:style.transform);
+  return validSubject({kind,x:(box.left+box.width/2-bounds.left)/bounds.width*100,y:(box.top+box.height/2-bounds.top)/bounds.height*100,width:layer.offsetWidth*Math.hypot(matrix.a,matrix.b)/bounds.width*100,angle:Math.atan2(matrix.b,matrix.a)*180/Math.PI,opacity},scene);
+ }
+ return null;
 }
 function normalize(v){
- const photos=(Array.isArray(v?.photos)?v.photos:[]).slice(0,max).map(p=>p&&({file:photoAsset(p.file),caption:clean(p.caption,100),region:clean(p.region,28),alt:clean(p.alt,165),zoom:bounded(p.zoom,1,3,1),x:bounded(p.x,0,100,50),y:bounded(p.y,0,100,50)})).filter(p=>p?.file);
+ const photos=(Array.isArray(v?.photos)?v.photos:[]).slice(0,max).map(p=>{
+  if(!p)return null;
+  const file=photoAsset(p.file),subject=validSubject(p.subject,file);
+  return {file,caption:clean(p.caption,100),region:clean(p.region,28),alt:clean(p.alt,165),zoom:bounded(p.zoom,1,3,1),x:bounded(p.x,0,100,50),y:bounded(p.y,0,100,50),...(subject?{subject}:{})};
+ }).filter(p=>p?.file);
  return {camera:v?.camera===true,photos};
 }
 function get(){const id=slot();return memory.get(id)||normalize(read(id,{}));}
@@ -203,6 +245,7 @@ function mount(){
  const reticle=el("div",null,"trail-camera-reticle");reticle.setAttribute("aria-hidden","true");
  lens.append(sceneFrame,reticle);
  const sceneName=el("p",null,"trail-camera-finder-caption");
+ const wildlifeHint=el("p",null,"trail-camera-wildlife-hint");
  const controls=el("div",null,"trail-camera-finder-controls");
  const shutterButton=button("Press shutter",takeShot,"trail-camera-place");
  const zoom=el("input");zoom.type="range";zoom.id="trail-camera-zoom";zoom.min="1";zoom.max="3";zoom.step="0.25";zoom.value="1";
@@ -218,7 +261,7 @@ function mount(){
   eyeView.hidden=true;backView.hidden=false;look.focus({preventScroll:true});
  });
  controls.append(zoomControls,pan,shutterButton,seeBack);
- eyeView.append(lens,sceneName,controls);finder.append(finderHead,backView,eyeView);document.body.append(finder);
+ eyeView.append(lens,sceneName,wildlifeHint,controls);finder.append(finderHead,backView,eyeView);document.body.append(finder);
  let aiming=null,shiftToPrint=false;
  zoom.addEventListener("input",()=>{
   if(!aiming)return;
@@ -257,6 +300,11 @@ function mount(){
   if(!img.complete||!img.naturalWidth||rendered!==path){stateText.textContent="Wait for the painting to finish loading, then try again.";return;}
   if(!v.photos.some(p=>p.file===path)&&v.photos.length>=max){stateText.textContent="Your scrapbook is full. Remove a photo to make room.";return;}
   aiming={owner:slot(),photo:{file:path,caption:clean(caption.textContent,100)||"Along the trail",alt:clean(img.alt,165),region:where,zoom:1,x:50,y:50}};
+  const subject=au?sampleSubject(stage,img,path):null;
+  if(subject)aiming.photo.subject=subject;
+  showSubject(sceneFrame,aiming.photo);
+  wildlifeHint.textContent=!subject&&path===marineSubjects.whale.scene?"The humpback has passed. For a whale photo, lower the camera and return to Humpback Passage from Dolphin Run.":"";
+  wildlifeHint.hidden=!wildlifeHint.textContent;
   finderPhoto.alt=aiming.photo.alt;finderPhoto.src=path;zoom.value="1";refreshFinder();
   backView.hidden=false;eyeView.hidden=true;
   finder.showModal();look.focus({preventScroll:true});
