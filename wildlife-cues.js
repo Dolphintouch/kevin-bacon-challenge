@@ -35,8 +35,34 @@ function whistle(to,at,len,lo,hi,peak,type="sine"){
  g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(peak,at+.018);g.gain.exponentialRampToValueAtTime(.0001,at+len);
  o.connect(g).connect(to);o.start(at);o.stop(at+len+.01);
 }
+const gearClips=new Map();
+const gearNames=new Set(["pack-fabric","pack-buckle","pack-card","pack-tag","pack-swap","pack-book","book-paper","book-cover"]);
+function clipFor(name){
+ if(!gearClips.has(name)){
+  const clip=new Audio("gear-"+name+".wav");
+  clip.preload="auto";clip.hidden=true;clip.id="gear-clip-"+name;clip.setAttribute("aria-hidden","true");
+  document.body.appendChild(clip);
+  gearClips.set(name,clip);
+ }
+ return gearClips.get(name);
+}
+function clipVolume(){return Math.min(1,volume()*2.05);}
+function playGear(name,override){
+ if(!gearNames.has(name)||!(typeof override==="boolean"?override:allowed())||document.hidden||volume()===0)return Promise.resolve(false);
+ try{
+  const clip=clipFor(name);
+  clip.volume=clipVolume();
+  clip.currentTime=0;
+  window.dispatchEvent(new CustomEvent("trail-gear-cue",{detail:{milliseconds:520}}));
+  return Promise.resolve(clip.play()).then(()=>true,()=>false);
+ }catch{return Promise.resolve(false);}
+}
+function syncGearClips(){
+ for(const clip of gearClips.values()){clip.volume=clipVolume();if(!allowed()||document.hidden||volume()===0)clip.pause();}
+}
 function play(name,override){
  if((!kinds.has(name)&&!Object.hasOwn(creatureScores,name))||!(typeof override==="boolean"?override:allowed())||document.hidden||volume()===0)return false;
+ if(gearNames.has(name)){void playGear(name,override);return true;}
  const Audio=window.AudioContext||window.webkitAudioContext;
  if(!Audio)return false;
  try{
@@ -96,13 +122,14 @@ function prime(){
  if(!Audio||!allowed())return;
  try{soundContext??=new Audio();if(soundContext.state!=="running"&&!resuming)resuming=Promise.resolve(soundContext.resume()).catch(()=>{}).finally(()=>{resuming=null});}catch{}
 }
-window.WildlifeCue=Object.freeze({play,prime});
+window.WildlifeCue=Object.freeze({play,prime,playGear});
 document.addEventListener("DOMContentLoaded",()=>{
  const main=q("field-sound-open");
  if(main){
-  const sync=()=>save(key,main.getAttribute("aria-pressed")==="true"?"on":"off");
+  const sync=()=>{save(key,main.getAttribute("aria-pressed")==="true"?"on":"off");syncGearClips();};
   new MutationObserver(sync).observe(main,{attributes:true,attributeFilter:["aria-pressed"]});
-  q("field-volume")?.addEventListener("input",e=>save(levelKey,e.target.value));
+  q("field-volume")?.addEventListener("input",e=>{save(levelKey,e.target.value);syncGearClips();});
+  document.addEventListener("visibilitychange",syncGearClips);
   const pack=q("stump-dialog");
   if(pack){
    document.addEventListener("click",e=>{if(e.target.closest?.("#pack-jump,#open-stump-from-pack,#pack-from-cache"))play("pack-fabric");},true);

@@ -98,13 +98,20 @@
  const hear=mkButton("Hear the owl",()=>{if(!soundEnabled){soundEnabled=true;updateSound(zone,true)}applyVolume();owl.currentTime=0;owl.play().then(()=>{q("field-sound-state").textContent="A distant Boobook owl is calling.";}).catch(()=>{q("field-sound-state").textContent="The owl recording couldn’t play. Try the button again.";});});
  q("field-sound-tools").append(switcher,hear);
  if(main){
-  const test=mkButton("Test gear sounds",()=>{
+  const test=mkButton("Test gear sounds",async()=>{
    const msg=q("field-sound-state");
    if(!soundEnabled){msg.textContent="Enable trail sounds first, then test the backpack and journal.";return;}
    if(volume===0){msg.textContent="Raise the trail volume above 0% to hear the test.";return;}
-   if(!window.WildlifeCue?.play("pack-buckle")){msg.textContent="Gear sounds aren’t available yet. Try again in a moment.";return;}
-   msg.textContent="Testing: backpack buckle, then a journal page.";
-   setTimeout(()=>{if(snd.open&&soundEnabled)window.WildlifeCue?.play("book-paper");},405);
+   test.disabled=true;
+   try{
+    const before=await window.WildlifeCue?.playGear("pack-buckle");
+    if(!before){msg.textContent="The browser didn’t start the buckle sound. Check this tab isn’t muted, then try again.";return;}
+    msg.textContent="Playing the backpack buckle, then a journal page…";
+    await new Promise(resolve=>setTimeout(resolve,340));
+    if(!snd.open||!soundEnabled)return;
+    const after=await window.WildlifeCue?.playGear("book-paper");
+    msg.textContent=after?"Both test clips played.":"The buckle played, but the journal clip didn’t start.";
+   }finally{test.disabled=false;}
   });
   q("field-sound-tools").append(test);
  }
