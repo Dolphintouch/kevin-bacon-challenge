@@ -1801,7 +1801,8 @@ const painted=(()=>{
    "ridge-ledge":{title:"Starlight Viewfinder Ledge",art:"ridge-ledge",alt:"An old brass telescope watches the aurora sweep over the valley.",parent:"ridge",text:"The valley opens below you. Check the flat rocks and the old viewing platform.",moment:["Look through the viewfinder","Lower the viewfinder","Through the lens, a ribbon of aurora brushes the far peaks.",55,32,"scope"],zone:2,steps:[["ridge-track","Return to the wildflower track",29,70]]},
    moonheart:{title:"Moonheart Grove",art:"moonheart",alt:"Ancient ghost gums ring a still pool with a lantern beside the water.",text:"You found the hidden grove. There’s one last little light to kindle."}
  };
- let at="glade",oldBearing=0,encounterTurn=0,encounterPending=false;
+ let at="glade",oldBearing=0,encounterTurn=0,encounterPending=false,owlLeft=false;
+ const emptyGlade=new Image();emptyGlade.src="moonlight-painted-glade-empty.webp";
  const gpsPos={glade:[0,-9],crossing:[0,6],coast:[-21,11],"coast-pools":[-23,9],"coast-shore":[-26,13],"coast-shelf":[-19,12],wood:[0,24],"wood-bank":[-3,22],"wood-bridge":[1,25],ridge:[22,18],"ridge-track":[20,15],"ridge-ledge":[24,19],moonheart:[0,43]};
  const gpsKeys=["coast","wood","ridge","moonheart"];
  const img=el("painted-img"),stage=el("painted-stage"),foot=el("painted-foot"),markers=el("painted-beacons"),note=el("painted-note"),dialog=el("painted-dialog"),expand=el("painted-expand");
@@ -1852,6 +1853,7 @@ const painted=(()=>{
   stage.querySelector(".moonheart-map")?.remove();
   if(key!==at){const from=gpsPos[at],to=gpsPos[key];oldBearing=Math.atan2(to[0]-from[0],to[1]-from[1]);}at=key;
   window.setTrailSoundScene?.(key.startsWith("coast")?"coast":key==="moonheart"?"moonheart":"wood");const n=nodes[key];lastTrailMode="painted";if(walking.active())walking.pause();
+  if(key==="glade")owlLeft=false;
   img.src="moonlight-painted-"+n.art+".webp";img.alt=n.alt;el("painted-badge").textContent=n.title;el("painted-help").textContent=n.text;note.textContent="";
   stage.classList.remove("arriving","moment-view");stage.removeAttribute("data-moment");void stage.offsetWidth;stage.classList.add("arriving");markers.replaceChildren();foot.replaceChildren();
   for(const [id,name,x,y] of n.steps||[]){makeMarker(name,"move",x,y,()=>go(id));control(name,true,()=>go(id));}
@@ -1869,7 +1871,18 @@ const painted=(()=>{
   }
   if(n.wild){
    const [j,x,y]=n.wild,label="Observe "+fauna[j].name;
-   const watch=()=>encounter(aussieMotion("wild",j,fauna[j]),pin,x,y,null,()=>openSighting("wild",j,()=>{wildlifeMeter(at);note.textContent=fauna[j].name+" added to your nature journal.";}));
+   const record=()=>openSighting("wild",j,()=>{wildlifeMeter(at);note.textContent=fauna[j].name+" added to your nature journal.";});
+   const watch=()=>{
+    if(encounterPending)return;
+    if(j===0){
+     if(owlLeft){record();return;}
+     owlLeft=true;
+     img.src=emptyGlade.src;
+     img.alt="The same moonlit ghost gums and winding path. The branch where the owl perched is empty.";
+     pin.setAttribute("aria-label","Revisit Moonbarn Owl");
+    }
+    encounter(aussieMotion("wild",j,fauna[j]),pin,x,y,null,record);
+   };
    const pin=makeMarker(label,"observe",x,y,watch);pin.classList.add("animal-hit");control(label,false,watch);
   }
   if(at==="crossing"){
