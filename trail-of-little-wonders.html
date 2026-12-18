@@ -564,7 +564,7 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:560px){.stump-scene:is([data-rows="4"],[data-rows="5"],[data-rows="6"]){min-height:calc(18rem + var(--swag-stump-extra,0rem))}.stump-scene[data-rows="4"]{--swag-stump-extra:13rem}.stump-scene[data-rows="5"]{--swag-stump-extra:19rem}.stump-scene[data-rows="6"]{--swag-stump-extra:25rem}}
 </style>
 <link rel="stylesheet" href="trail-binoculars.css?v=1"><script src="trail-binoculars.js?v=2" defer></script>
-<link rel="stylesheet" href="trail-camera.css?v=2"><script src="trail-camera.js?v=2" defer></script>
+<link rel="stylesheet" href="trail-camera.css?v=3"><script src="trail-camera.js?v=3" defer></script>
 <link rel="stylesheet" href="trail-backpack-charms.css?v=1"><script src="trail-backpack-charms.js?v=1"></script>
 </head>
 <body><header><a href="./">Dolphintouch · Kevin Bacon Challenge</a><span class="badge">Moonlight expedition</span></header>
@@ -1412,7 +1412,7 @@ function makeKeepsakeReward(i,opts){
 }
 el("keepsake-close").addEventListener("click",()=>el("keepsake-dialog").close());
 const tagArt=[
- {file:"kevin",alt:"An antique bronze tag with a little pig and compass rose.",text:"Look for the little pig and compass on the brass tag. Carry Kevin to another cache to add a stop to his journey."},
+ {src:"kevin-passport-1.webp",alt:"The front of the real Kevin Bacon Challenge tag, with a portrait and a small Australian flag tag.",text:"This is the front of Dolphintouch’s real Kevin #1 tag. Carry this virtual Kevin to another cache to add a stop to his journey."},
  {file:"wings",alt:"A silver enamel tag with a white dove and a little rainbow.",text:"A pearl-white dove and a curved rainbow sit on this enamel tag. Let it travel rather than keeping it as a swap."}
 ];
 const swapArt=[
@@ -1423,6 +1423,7 @@ const swapArt=[
  {file:"campfire",alt:"An amber flame charm with small crossed logs and a loop.",text:"A miniature campfire with a warm amber flame."},
  ...reefSwag
 ];
+const tagImage=i=>tagArt[i].src||"moonlight-item-"+tagArt[i].file+".webp";
 const swapImage=i=>swapArt[i].src||"moonlight-item-"+swapArt[i].file+".webp";
 function bonusOffer(key){
  const g=state.swaps,stock=g.bonus[key]??window.MoonwaterSnorkel.defaultSwag(key,state.reef.kept);
@@ -1444,7 +1445,7 @@ function bonusExchange(key,want,offer){
  return "You took the "+a.name+" and left the "+b.name+".";
 }
 function itemLook(kind,i){
- const data=(kind==="tag"?tagArt:swapArt)[i],name=kind==="tag"?tbSpecs[i].name:slotItems[i],src=kind==="tag"?"moonlight-item-"+data.file+".webp":swapImage(i);
+ const data=(kind==="tag"?tagArt:swapArt)[i],name=kind==="tag"?tbSpecs[i].name:slotItems[i],src=kind==="tag"?tagImage(i):swapImage(i);
  const b=button("",()=>{
   const d=el("item-dialog"),im=el("item-picture");el("item-title").textContent=name;el("item-description").textContent=data.text;
   el("item-type").textContent=kind==="tag"?"Virtual Travel Bug · Move it on":"Ordinary swap · Trade one for one";
@@ -1516,7 +1517,7 @@ function useTrailSwag(index){
 }
 function renderStump(message="",focusControls=false){
  const slots=el("stump-items"),panel=el("stump-use"),cache=stumpCache,here=cache!==null&&availablePack(cache);
- const carried=state.tags.flatMap((t,i)=>t.loc===-1?[{k:"tag:"+i,kind:"tag",i,name:tbSpecs[i].name,image:"moonlight-item-"+tagArt[i].file+".webp"}]:[]);
+ const carried=state.tags.flatMap((t,i)=>t.loc===-1?[{k:"tag:"+i,kind:"tag",i,name:tbSpecs[i].name,image:tagImage(i)}]:[]);
  const item=state.swaps.items[0];carried.push({k:"swap",kind:"swap",i:item,name:slotItems[item],image:swapImage(item)});
  for(const i of state.found)carried.push({k:"card:"+i,kind:"card",i,name:trails[i].name,image:"moonlight-keepsake-"+keepsakeFiles[i]+".webp"});
  state.swaps.puzzleStash.forEach((i,j)=>carried.push({k:"prize:"+j,kind:"prize",i,j,name:slotItems[i],image:swapImage(i)}));

@@ -150,7 +150,9 @@ function mount(){
  toolbar.append(take,capture,book,stateText);host.after(toolbar);
  function showBook(opener){focusReturn=opener===viewBook?book:opener;render();if(!dialog.open)dialog.showModal();}
  const pin=button("",pickup,"trail-camera-pin");pin.setAttribute("aria-label","Pick up the brass trail camera");
- pin.innerHTML='<svg viewBox="0 0 88 58" aria-hidden="true"><defs><linearGradient id="trail-camera-metal" x2="0" y2="1"><stop stop-color="#efcf8f"/><stop offset="1" stop-color="#a97540"/></linearGradient></defs><path d="M12 14h14l4-7h24l5 7h15q6 0 6 6v25q0 6-6 6H12q-6 0-6-6V20q0-6 6-6Z" fill="url(#trail-camera-metal)" stroke="#ffdfaa" stroke-width="2"/><path d="M7 27h72v16H7z" fill="#584936" opacity=".7"/><circle cx="45" cy="32" r="16" fill="#a87f51" stroke="#f2cd8f" stroke-width="2"/><circle cx="45" cy="32" r="11" fill="#223047" stroke="#4f4642" stroke-width="2"/><path d="M39 27q4-5 9-2" stroke="#a9d5e7" stroke-width="2" fill="none"/><path d="M14 19h12v6H14z" fill="#414950" stroke="#f2d2a3"/></svg><span>Trail camera</span>';
+ const cameraArt=el("img",null,"trail-camera-art");
+ cameraArt.alt="";cameraArt.src="trail-camera-brass.webp";cameraArt.draggable=false;
+ pin.append(cameraArt,el("span","Trail camera"));
  stage.append(pin);
  let lastLocation="",focusReturn;
  const file=()=>photoAsset(img.getAttribute("src"));
