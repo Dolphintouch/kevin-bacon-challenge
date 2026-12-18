@@ -435,6 +435,15 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:560px){.stump-journal{left:72%;top:41%}.stump-scene[data-rows="2"]{min-height:310px}.stump-scene[data-rows="3"]{min-height:390px}}
 @keyframes stump-gather{to{opacity:0;transform:translate(var(--gather-x,-8rem),-3rem) scale(.48) rotate(-10deg)}}
 @media(prefers-reduced-motion:reduce){#stump-dialog .stump-scene *,#stump-dialog .stump-items button{animation:none!important}}
+/* Leave the journal a clear landing spot even with a full swap pocket. */
+.stump-scene{display:flex;width:100%;min-width:0;flex-direction:column;justify-content:flex-end;padding-top:clamp(6.6rem,20vw,10rem);padding-bottom:clamp(1.05rem,5.3vw,4.6rem)}
+.stump-items{position:relative;left:auto;right:auto;bottom:auto;margin:0 5%;flex:none}
+.stump-items button[data-kind="reef"] img{width:clamp(48px,13vw,94px)}
+.stump-journal{left:calc(100% - 5.5rem);top:clamp(3.2rem,10vw,5rem)}
+@media(max-width:560px){.stump-scene{padding-bottom:1.15rem}.stump-items{margin-inline:4%}}
+.stump-selected-art{float:right;width:clamp(4rem,16vw,7rem);height:auto;max-height:6.5rem;object-fit:contain;margin:0 0 .28rem .62rem;filter:drop-shadow(1px 5px 5px #03071897)}
+.stump-use{display:flow-root}
+
 
 /* Broad, handwritten spreads, with a few field notes per leaf. */
 @font-face{font-family:Kalam Field;src:url(journal-kalam.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -525,7 +534,7 @@ body:has(dialog[open]){overflow:hidden}
 <style>
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
 </style>
-<link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="wildlife-cues.js?v=8" defer></script><script src="wildlife-departure.js?v=1"></script><link rel="stylesheet" href="moonwater-snorkel.css?v=3"><script src="moonwater-snorkel.js?v=3"></script><script src="moonwater-tide.js?v=2"></script><link rel="stylesheet" href="moonwater-jigsaw.css?v=1"><script src="moonwater-jigsaw.js?v=1"></script><link rel="preload" as="image" href="moonlight-leather-journal.webp"><link rel="stylesheet" href="moonlight-field-kit.css"><script src="moonlight-field-kit.js?v=6" defer></script><script src="kevin-six.js?v=5"></script><script src="moonlight-scope.js?v=1" defer></script><script src="moonlight-lantern.js?v=2" defer></script>
+<link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="wildlife-cues.js?v=8" defer></script><script src="wildlife-departure.js?v=1"></script><link rel="stylesheet" href="moonwater-snorkel.css?v=3"><script src="moonwater-snorkel.js?v=4"></script><script src="moonwater-tide.js?v=2"></script><link rel="stylesheet" href="moonwater-jigsaw.css?v=1"><script src="moonwater-jigsaw.js?v=1"></script><link rel="preload" as="image" href="moonlight-leather-journal.webp"><link rel="stylesheet" href="moonlight-field-kit.css"><script src="moonlight-field-kit.js?v=6" defer></script><script src="kevin-six.js?v=5"></script><script src="moonlight-scope.js?v=1" defer></script><script src="moonlight-lantern.js?v=2" defer></script>
 <style>
 /* A fixed-format field journal; only the parchment leaves scroll. */
 #journal-dialog[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr);box-sizing:border-box;block-size:min(48rem,calc(100vh - 1rem));block-size:min(48rem,calc(100dvh - 1rem));overflow:hidden;overscroll-behavior:contain}
@@ -1524,6 +1533,10 @@ function renderStump(message="",focusControls=false){
  el("stump-cache-back").hidden=!here;el("stump-status").textContent=message;panel.replaceChildren();
  if(!selected){panel.appendChild(element("p","Your cards, keepsakes, swap and any Travel Bugs you’re carrying are laid out above."));logRows(el("stump-ledger"));return;}
  const heading=element("h3",selected.name),desc=element("p",""),actions=element("div","");heading.tabIndex=-1;actions.className="stump-use-actions";
+ if(selected.image){
+  const pic=element("img","");pic.src=selected.image;pic.alt="";pic.className="stump-selected-art";panel.append(pic);
+ }
+
  function control(label,cb,primary=false){const b=button(label,cb);b.className=primary?"cache-action":"quiet";actions.appendChild(b);return b;}
  function visit(i){closeStump();goto(i,false);if(availablePack(i))showBackpack(i,selected.k);}
  function offerPlaces(predicate){const places=[...state.found,...(state.won?[3]:[])].filter(predicate);

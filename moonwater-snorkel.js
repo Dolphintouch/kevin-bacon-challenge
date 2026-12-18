@@ -1,10 +1,10 @@
 "use strict";
 (() => {
  const logIds=["gear","kelp","cave","fern","ridge"], loot={
-  kelp:[["kelp-token","Kelp Leaf Token","A tiny green enamel token, stamped with a curl of kelp.","kelp"]],
-  cave:[["dolphin-charm","Silver Dolphin Charm","A curved silver dolphin, polished bright by the moon.","dolphin"],["blue-seaglass","Blue Sea-glass Pebble","A smooth piece of deep-blue sea glass bundled in soft cloth.","glass"],["amber-shell","Amber Shell Token","A fan-shaped token with grooves like a little sunburst.","shell"],["moon-spiral","Moon-white Spiral","A pearly keepsake copied from a spiral in the cave wall.","spiral"]],
-  fern:[["fern-medallion","Fernlight Medallion","A pressed copper fern from the hollow’s letterbox.","kelp"]],
-  ridge:[["ridge-lens","Stargazer’s Lens","A smoky violet glass pendant that catches pinpoints of light.","glass"]]
+  kelp:[["kelp-token","Kelp Leaf Token","A tiny green enamel token, stamped with a curl of kelp.","kelp-token"]],
+  cave:[["dolphin-charm","Silver Dolphin Charm","A curved silver dolphin, polished bright by the moon.","dolphin"],["blue-seaglass","Blue Sea-glass Pebble","A smooth piece of deep-blue sea glass, frosted by the sea.","glass"],["amber-shell","Amber Shell Token","An amber token with a tiny scallop shell set inside.","shell"],["moon-spiral","Moon-white Spiral","A pearly keepsake copied from a spiral in the cave wall.","spiral"]],
+  fern:[["fern-medallion","Fernlight Medallion","A copper medallion with a fern pressed into its face.","fern-medallion"]],
+  ridge:[["ridge-lens","Stargazer’s Lens","A smoky violet glass pendant that catches pinpoints of light.","ridge-lens"]]
  };
  const gear=[["snorkel-kit","Mask & snorkel","Use it with the flippers from the shore cache.","snorkel"],["flippers-kit","Pair of flippers","Use these with the snorkel at Moonwater Shoreline.","flippers"]];
  const gearLoot=Object.values(loot).flat();
@@ -66,20 +66,8 @@
   fern:["LW-01","Traditional · Small","Follow the old root down past the ferns. The lid is the colour of wet bark."],
   ridge:["SR-01","Traditional · Micro","Look for the loose stone at the bend, where the wildflowers meet the bare rock."]
  };
- const ICONS={
-  snorkel:'<path d="M11 26q16-11 32 0v19q-7 10-15 1-8 9-17-1Z" fill="#71c8c4" stroke="#2b5c68" stroke-width="4"/><path d="M29 29v13M44 34h9l5-6V12h-5" fill="none" stroke="#e4c480" stroke-width="5" stroke-linecap="round"/>',
-  flippers:'<path d="M14 18h12l-3 14 6 19-17 9-7-16 6-13ZM43 14l12 4-1 15 5 18-17 8-7-16 6-13Z" fill="#539eab" stroke="#245363" stroke-width="3"/><path d="m15 37 3 14m30-14 3 13" stroke="#d1e6d1" stroke-width="2"/>',
-  kelp:'<path d="M32 57q-16-23 10-45 11 17-7 30-5 4-3 15Z" fill="#59936a" stroke="#d4bd78" stroke-width="3"/><path d="M33 51q1-17 10-30" fill="none" stroke="#d2d7a2" stroke-width="2"/>',
-  dolphin:'<path d="M9 40q17-5 23-17l9-3 10 4 12 2-10 6q2 12-12 15l-6 10-4-12q-11-1-15-4l-7 10 1-9-6-6Z" fill="#a9c8c7" stroke="#4c7c89" stroke-width="2"/><path d="m33 26-7-13 16 8" fill="#a9c8c7"/><circle cx="48" cy="28" r="1.5" fill="#334b5c"/>',
-  glass:'<path d="m14 48-4-18 15-15 22-6 13 20-6 19-18 9Z" fill="#5482b7" stroke="#bacfe0" stroke-width="3"/><path d="m18 40 11-16 15-7" fill="none" stroke="#9fcbe2" stroke-width="3"/>',
-  shell:'<path d="M34 57Q5 42 8 26q5-18 26-15 19-3 24 14 3 19-24 32Z" fill="#d99c62" stroke="#956246" stroke-width="2"/><path d="m35 53-18-30m18 30-7-38m7 38 8-38m-8 38 17-30" stroke="#ffe0a4" fill="none" stroke-width="2"/>',
-  spiral:'<path d="M36 55q-26 0-27-21 0-22 24-24 23 1 24 19 0 18-18 18-15-1-15-12 0-9 9-9 8 1 8 7-1 6-6 5" fill="none" stroke="#e9ded3" stroke-width="6" stroke-linecap="round"/><path d="M36 57Q12 55 9 37" fill="none" stroke="#a9b3c9" stroke-width="2"/>',
-  fern:'<path d="M8 27 14 16l35-5 13 12-9 31-39 4Z" fill="#9c623e" stroke="#dbc186" stroke-width="3"/><path d="m35 50-2-26m0 6 9-5m-9 11-10-6m11 11 11-6" stroke="#e1bb7b" stroke-width="2"/>',
-  ridge:'<path d="M7 37 14 23l16-5 9-7 17 9 10 17-5 16-39 6Z" fill="#765f81" stroke="#bdb5d7" stroke-width="3"/><path d="m7 37 25 4 10-5 24 1" stroke="#d4cadd" stroke-width="2" fill="none"/>',
-  cave:'<path d="M9 24l11-11 29 1 12 10v24l-10 9H19L9 47Z" fill="#438888" stroke="#b49668" stroke-width="3"/><path d="M9 32q24 5 52-1m-35 3 1 11h15l2-11" fill="none" stroke="#d7b775" stroke-width="3"/>',
-  gear:'<path d="M7 22l10-8h36l10 11v23l-7 7H15l-8-7Z" fill="#678778" stroke="#b4c5a0" stroke-width="3"/><path d="M8 32h55m-38-2v11h15V30" fill="none" stroke="#e5c784" stroke-width="3"/>'
- };
- function icon(which){return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 70">'+ICONS[which]+'</svg>')}
+ // The gear, journal inventory and fair-swap screens share the same painted item files.
+ function icon(which){return "moonwater-item-"+which+"-painted.webp"}
  function inventory(s){
   return [...gear.filter((_,i)=>Boolean(s.gear&(1<<i))),...Object.values(loot).flat().filter(([id])=>s.kept.includes(id))].map(([k,name,description,art])=>({k:"reef:"+k,name,description,kind:"reef",image:icon(art),gear:k.endsWith("-kit")}));
  }
