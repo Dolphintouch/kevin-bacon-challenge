@@ -19,6 +19,21 @@
     const b = el("button", cls, copy);
     b.type = "button";
     if (label) b.setAttribute("aria-label", label);
+    // Commit a short touch release directly. A swipe to scroll the dialog is not a tap.
+    let touch = null;
+    b.addEventListener("touchstart", event => {
+      const point = event.changedTouches[0];
+      touch = event.touches.length === 1 ? {id:point.identifier, x:point.clientX, y:point.clientY} : null;
+    }, {passive:true});
+    b.addEventListener("touchcancel", () => {touch = null;});
+    b.addEventListener("touchend", event => {
+      const start = touch; touch = null;
+      const point = [...event.changedTouches].find(p => p.identifier === start?.id);
+      if (!point || b.disabled || !event.cancelable || Math.hypot(point.clientX - start.x, point.clientY - start.y) > 10) return;
+      if (!b.contains(document.elementFromPoint(point.clientX, point.clientY))) return;
+      event.preventDefault();
+      b.click();
+    }, {passive:false});
     b.addEventListener("click", fn);
     return b;
   };
