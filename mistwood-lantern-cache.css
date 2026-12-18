@@ -1,0 +1,22 @@
+/* The beam and glints decorate the scene without obstructing movement. */
+.ml-lantern-light{position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 7rem 2rem #071026a8;background:radial-gradient(ellipse at 66% 52%,#ffd18e38 0,transparent 50%);animation:ml-beam-in .65s ease-out both}
+@keyframes ml-beam-in{from{opacity:0}to{opacity:1}}
+#scene .ml-lantern-pin{z-index:4;color:#fff3cc;border-color:#ffdf98;background:#33213be8;box-shadow:0 0 .9rem .14rem #ffcb6590;min-width:44px;min-height:44px}
+#scene .ml-lantern-pin:focus-visible,.ml-lantern-button:focus-visible{outline:2px solid #fff9df;outline-offset:3px}
+#scene[data-lantern] .ml-lantern-pin{animation:ml-glint 2.3s ease-in-out infinite}
+@keyframes ml-glint{50%{box-shadow:0 0 1.5rem .32rem #ffe3a6d0}}
+.ml-lantern-button{border-color:#cba66e!important;color:#ffecb4!important}
+.ml-lantern-cache{color:#fff2d6;background:linear-gradient(145deg,#252238,#101b2a);border:1px solid #caa774;border-radius:1.2rem;padding:clamp(.85rem,3vw,1.45rem);width:min(42rem,calc(100% - 1.5rem));max-height:calc(100dvh - 1.5rem);overflow:auto}
+.ml-lantern-cache::backdrop{background:#080d1ac7}
+.ml-lantern-cache-lead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem;margin-bottom:.85rem}
+.ml-lantern-cache-lead h2{margin:0;color:#ffdc9f;font-size:clamp(1.6rem,4.8vw,2.5rem)}
+.ml-lantern-cache-art{display:block;width:100%;max-height:min(46dvh,24rem);object-fit:cover;border-radius:.8rem;border:1px solid #ae916267}
+.ml-lantern-cache button{min-height:44px}
+.ml-lantern-cache .ml-lantern-sign:not(:disabled){border-color:#e4bc77;background:#f9dfad;color:#23213b;font-weight:700}
+.ml-lantern-note{color:#c7e3cf;margin-bottom:.25rem}
+@media(prefers-reduced-motion:reduce){.ml-lantern-light,#scene[data-lantern] .ml-lantern-pin{animation:none}}
+#scene[data-lantern="grotto"] .ml-lantern-light{background:none;box-shadow:none;overflow:hidden}
+#scene[data-lantern="grotto"] .ml-lantern-light::before{content:"";position:absolute;inset:0 64% 12% 0;background:repeating-linear-gradient(106deg,transparent 0 22px,#d3e3ff29 24px,#b6d7fb0a 26px,transparent 31px);mask-image:linear-gradient(90deg,#000,transparent);animation:ml-water 4.5s ease-in-out infinite alternate}
+@keyframes ml-water{to{transform:translateY(5%);opacity:.3}}
+@media(prefers-reduced-motion:reduce){#scene[data-lantern="grotto"] .ml-lantern-light::before{animation:none}}
+.ml-lantern-cache button,.ml-lantern-button,#scene .ml-lantern-pin{-webkit-tap-highlight-color:transparent}
