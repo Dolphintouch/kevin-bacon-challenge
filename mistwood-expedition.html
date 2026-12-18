@@ -22,24 +22,29 @@
 <style>
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
 </style>
+<link rel="stylesheet" href="trail-nature-journal.css?v=1"><script src="trail-nature-journal.js?v=1"></script>
 <script src="wildlife-cues.js?v=3" defer></script>
 <script src="kevin-six.js?v=5"></script>
 <header><div class="shell"><a href="trail-of-little-wonders.html">← The Trail of Little Wonders</a><span class="badge">✧ Map II · A British woodland adventure</span></div></header>
 <main class="shell">
 <div class="row"><div><span class="eyebrow">Beyond the Moonlight Chest</span><h1>The Mistwood Expedition</h1></div><span id="count" class="badge" hidden></span></div>
 <p class="intro">Cross into a magical landscape inspired by England’s Lake District. Follow a beck through oakwoods and up into the fells. Solve three cache locks and discover the British wildlife and plants along the way.</p>
-<div class="toolbar" aria-label="Collectibles"><button type="button" class="quiet" data-kevin-passport><span aria-hidden="true">✦</span> Six Kevins passport</button></div><nav id="tools" class="toolbar" aria-label="Expedition tools" hidden><button id="map" type="button">Expedition map</button><button id="book" type="button">Open fieldbook</button></nav>
+<div class="toolbar" aria-label="Collectibles"><button type="button" class="quiet" data-kevin-passport><span aria-hidden="true">✦</span> Six Kevins passport</button></div><nav id="tools" class="toolbar" aria-label="Expedition tools" hidden><button id="map" type="button">Expedition map</button><button id="book" type="button">Cache fieldbook</button><button id="natureJournalOpen" type="button">✦ Nature journal</button></nav>
 <section id="atlasView" aria-label="Expedition map"><div class="atlas"><img src="mistwood-atlas.webp" alt="A silver waterfall, tangled forest roots and a mountaintop observatory connected by trails."><div id="pins"></div></div></section>
 <section id="locked" class="panel" hidden><span class="eyebrow">The mist gate is closed</span><h2>Open the Moonlight Chest first</h2><p>Return to the first expedition and open its final chest. Come back in the same browser and named save to continue here.</p><a class="button strong" href="trail-of-little-wonders.html">Return to the Moonlight Expedition</a></section>
 <section id="done" class="panel unlock" hidden><span class="cache-seal" aria-hidden="true">✦</span><h2>Mistwood cache opened</h2><p>Three seals sit safely in your fieldbook. The observatory’s lantern is shining again.</p><button id="viewSeals" type="button">View my fieldbook</button> <a class="button strong" href="starlit-american-expedition.html">Continue to Map III: USA →</a></section>
 <section id="level" aria-labelledby="location" hidden><div class="row"><div><span id="stageNo" class="eyebrow"></span><h2 id="location" tabindex="-1"></h2></div><span id="gps" class="badge"></span></div><p id="intro"></p><div id="scene" class="scene"><img id="picture" alt=""><span id="fallsPlace" class="falls-place" hidden></span><div id="spots"></div></div><div id="markers" class="toolbar" aria-label="Clues in this scene"></div><p id="fallsCaption" class="walk-caption" aria-live="polite" hidden></p><p id="fallsClue" class="clue walk-copy" role="status" hidden></p>
-<details class="panel nature-panel"><summary><strong>Field spotter · Nature finds</strong> <span id="natureCount" class="badge"></span></summary><p class="compact muted">Look for the leaf markers in the scene, or inspect a spot below. Log what you find in your fieldbook. Nature finds are optional and don’t lock any caches.</p><div id="natureOptions" class="toolbar" aria-label="Nature spots in this scene"></div><p id="natureReadout" class="clue" aria-live="polite"></p><button id="logNature" class="strong" type="button" hidden>Log this sighting</button></details>
+<details class="trail-nature-hints" id="natureHints" hidden><summary>Nature clues</summary><div id="natureOptions" class="toolbar" aria-label="Optional hints for this spot"></div></details>
 <div class="panel"><h3>Field clue</h3><p id="readout" class="clue" role="status">Inspect the marked places.</p></div>
 <i id="lockHome" hidden></i><section id="cachePanel" class="panel" aria-labelledby="lockTitle"><h3 id="lockTitle">Cache lock</h3><p id="rule"></p><div id="challenge" hidden><p class="compact muted">Your sequence</p><ol id="sequence" class="order" aria-label="Selected sequence"></ol><div id="keys" class="choices" aria-label="Lock symbols"></div><div class="toolbar"><button id="undo" type="button">Undo</button><button id="clear" type="button">Clear</button><button id="try" type="button" class="strong">Try the lock</button><button id="hint" type="button">Hint</button></div></div><p id="status" class="status" role="status"></p><div id="six-kevin-reward" hidden></div><button id="next" type="button" class="strong" hidden></button></section></section>
 <p id="saveNote" class="save-note" hidden></p>
 </main>
 <dialog id="fallsCache" class="falls-modal" aria-labelledby="fallsCacheTitle"><div class="row"><h2 id="fallsCacheTitle">The slate cache</h2><button id="fallsCacheClose" autofocus type="button">Back to the trail</button><button id="walkFieldbook" type="button">Open fieldbook</button></div><p class="walk-tip">Behind the spray, a fitted slab conceals a cache. Its lock follows the river’s journey.</p></dialog>
-<dialog id="fallsNature" class="falls-modal" aria-labelledby="fallsNatureTitle"><div class="row"><h2 id="fallsNatureTitle">Nature field notes</h2><button id="fallsNatureClose" autofocus type="button">Back to the trail</button></div></dialog>
+<dialog id="trailJournal" class="trail-journal" aria-labelledby="trailJournalTitle">
+ <div class="tj-bar"><h2 id="trailJournalTitle">Nature journal</h2><button id="tj-close" type="button" autofocus>Close journal</button></div>
+ <nav id="tj-controls" class="tj-controls" aria-label="Journal pages"><button id="tj-prev" type="button">‹ Back</button><button id="tj-index-button" type="button">Contents</button><output id="tj-count" aria-live="polite"></output><button id="tj-next" type="button">Next ›</button></nav>
+ <div id="tj-stage" class="tj-stage"></div>
+</dialog>
 <dialog id="diary" aria-labelledby="diaryTitle"><div class="row"><h2 id="diaryTitle">Mistwood fieldbook</h2><button id="bookClose" type="button" autofocus>Close</button></div><p id="fieldCount" class="muted"></p><div id="notes"></div></dialog>
 <footer><div class="shell">Dolphintouch · Fictional trails and virtual coordinates. No GPS or account is needed. Nature inspiration: <a href="https://www.nationaltrust.org.uk/visit/lake-district/borrowdale-and-derwent-water/wildlife-in-borrowdale-and-derwent-water">Borrowdale wildlife</a> · <a href="https://lakedistrict.gov.uk/learning/learning-resources/geography-resources/wildlife/">Lake District wildlife</a>.</div></footer>
 <script>
@@ -101,17 +106,17 @@ function enter(i){
 }
 function drawNature(){
  if(current<0)return;
- by("spots").querySelectorAll(".nature").forEach(p=>p.remove());
- const options=by("markers");options.querySelectorAll("[data-walk-nature]").forEach(p=>p.remove());
- nature[current].forEach(([spot,x,y],j)=>{
-  const pins=walkScenes[current][fallsStop].nature;if(!pins[j])return;[x,y]=pins[j];
-  const found=saves.nature[current].includes(j);
-  const pin=btn(found?"✓":"❧",()=>peekNature(j));pin.className="hotspot nature";
-  pin.setAttribute("aria-label",(found?"Logged: ":"Observe ")+spot);
-  pin.style.setProperty("--x",x+"%");pin.style.setProperty("--y",y+"%");pin.dataset.logged=found;
-  by("spots").append(pin);const action=btn((found?"✓ ":"Observe ")+spot,()=>peekNature(j));action.dataset.walkNature=String(j);options.append(action);
+ const options=by("natureOptions"),hints=by("natureHints"),spots=by("spots");options.replaceChildren();
+ spots.querySelectorAll(".nature").forEach(p=>p.remove());
+ const points=walkScenes[current][fallsStop].nature||{};
+ nature[current].forEach(([spot,,,name],j)=>{
+  if(!points[j])return;const [x,y]=points[j],found=saves.nature[current].includes(j);
+  const pin=btn("✦",()=>peekNature(j));pin.className="hotspot nature";pin.dataset.logged=found;pin.dataset.walkNature=j;
+  pin.setAttribute("aria-label",found?"Revisit "+name:"Look closely: "+spot);
+  pin.style.setProperty("--x",x+"%");pin.style.setProperty("--y",y+"%");spots.append(pin);
+  options.append(btn("Look near "+spot,()=>peekNature(j)));
  });
- set("natureCount",saves.nature[current].length+" / "+nature[current].length+" here");
+ hints.hidden=!options.childElementCount;
  set("count",saves.seals.length+" / 3 seals · "+observedCount()+" / "+natureTotal+" nature finds");
 }
 function peekNature(j){
@@ -126,18 +131,8 @@ function peekNature(j){
  },finish:()=>showNatureReadout(j)});
 }
 function showNatureReadout(j){
- watch=j;const [, , ,name,note]=nature[current][j];const logged=saves.nature[current].includes(j);
- if(!by("fallsNature").open)by("fallsNature").showModal();
- set("natureReadout",name+". "+note+(logged?" Already in your fieldbook.":""));
- by("logNature").hidden=logged;
- if(!logged)by("logNature").focus();else by("natureReadout").focus();
+ if(current>=0)trailJournal?.openSighting(current,j,document.activeElement);
 }
-by("natureReadout").tabIndex=-1;
-by("logNature").onclick=()=>{
- if(current<0||!unlocked(current)||!nature[current][watch]||saves.nature[current].includes(watch))return;
- const name=nature[current][watch][3];saves.nature[current].push(watch);save();drawNature();by("logNature").hidden=true;
- set("natureReadout",name+" logged in your fieldbook.");by("natureReadout").focus();
-};
 function inspect(j){if(current<0)return;const a=levels[current];if(!saves.clues[current].includes(j)){saves.clues[current].push(j);save()}set("readout",a.clues[j][0]+": "+a.clues[j][3]);set("fallsClue",a.clues[j][3]);by("fallsClue").hidden=false;draw()}
 function draw(){
  if(current<0)return;
@@ -167,7 +162,7 @@ function sightingCopy(host,scene,j){
  if(url){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=source+" ↗";a.setAttribute("aria-label","Read more from "+source+" (opens in a new tab)");detail.append(document.createTextNode(" "),a);}
 }
 
-function book(){const notes=by("notes");notes.replaceChildren();set("fieldCount",(observedCount()===natureTotal?"✦ Field spotter complete · ":"Field spotter · ")+observedCount()+" / "+natureTotal+" discoveries logged. Optional.");levels.forEach((l,i)=>{const h=document.createElement("h3");h.textContent=l.name;notes.append(h);const ul=document.createElement("ul");const item=t=>{const e=document.createElement("li");e.textContent=t;ul.append(e)};for(const j of saves.clues[i])item(l.clues[j][0]+": "+l.clues[j][3]);if(saves.seals.includes(i))item(l.seal+" · "+l.mark);if(!ul.childElementCount)item("No clues collected here yet.");notes.append(ul);const count=document.createElement("p");count.textContent="Nature finds: "+saves.nature[i].length+" / "+nature[i].length;notes.append(count);const list=document.createElement("ul");list.setAttribute("aria-label","Field-spotter finds");nature[i].forEach((n,j)=>{const p=document.createElement("li"),seen=saves.nature[i].includes(j);if(seen){const name=document.createElement("strong");name.textContent="✓ "+n[3]+" · "+n[5];p.className="field-sighting-note";p.append(name);sightingCopy(p,i,j);}else{p.textContent="○ "+(unlocked(i)?n[0]:"Explore this level first")+" · "+n[5];}list.append(p)});notes.append(list)});if(!by("diary").open)by("diary").showModal()}
+function book(){const notes=by("notes");notes.replaceChildren();set("fieldCount","Your cache clues and seals. Nature finds live in the Nature journal.");levels.forEach((l,i)=>{const h=document.createElement("h3");h.textContent=l.name;notes.append(h);const ul=document.createElement("ul");const item=t=>{const e=document.createElement("li");e.textContent=t;ul.append(e)};for(const j of saves.clues[i])item(l.clues[j][0]+": "+l.clues[j][3]);if(saves.seals.includes(i))item(l.seal+" · "+l.mark);if(!ul.childElementCount)item("No clues collected here yet.");notes.append(ul);});if(!by("diary").open)by("diary").showModal()}
 by("map").onclick=()=>mapView(true);by("book").onclick=by("viewSeals").onclick=book;by("bookClose").onclick=()=>by("diary").close();by("undo").onclick=()=>{sequence.pop();set("status","");draw();if(by("undo").disabled)by("keys").querySelector("button:not(:disabled)")?.focus()};by("clear").onclick=()=>{sequence=[];set("status","");draw();by("keys").querySelector("button:not(:disabled)")?.focus()};by("try").onclick=attempt;by("hint").onclick=()=>{if(current>=0)set("status",levels[current].hint)};by("next").onclick=()=>{if(current===2)mapView(true);else enter(current+1)};
 
 const fallsWalk={
@@ -185,11 +180,11 @@ const cacheWalk=[
 let fallsStop="arrival";
 const fallsFile=key=>"mistwood-walk-"+["","hollow-","stars-"][current]+key+".webp";
 function resetFalls(){
- for(const id of ["fallsCache","fallsNature"]){if(by(id).open)by(id).close()}
+ trailJournal?.close();if(by("fallsCache").open)by("fallsCache").close();
  by("lockHome").after(by("cachePanel"));
- by("natureOptions").after(by("natureReadout"),by("logNature"));
+
  by("level").classList.remove("walking-falls");
- by("natureOptions").closest("details").hidden=false;
+ by("natureHints").hidden=true;by("natureHints").open=false;
  by("readout").parentElement.hidden=false;
  for(const id of ["fallsPlace","fallsCaption","fallsClue"])by(id).hidden=true;
 }
@@ -197,14 +192,13 @@ function startFalls(i){
  set("fallsCacheTitle",cacheWalk[i][0]);by("fallsCache").querySelector(".walk-tip").textContent=cacheWalk[i][1];
  by("level").classList.add("walking-falls");
  by("fallsCache").append(by("cachePanel"));
- by("fallsNature").append(by("natureReadout"),by("logNature"));
- by("level").querySelector("details").hidden=true;
+
  by("readout").parentElement.hidden=true;
  set("intro",["Follow the beck at eye level. Three carvings along the water tell you how to open the hidden cache.","Walk the oakwood at eye level. Find three old bindings leading to the cache in the hollow.","Climb to the observatory. Read three clues and consult the earlier seals in your fieldbook."][i]);
  walkFalls("arrival",false);
 }
 function walkFalls(key,focus=true){
- scouting++;pending=-1;watch=-1;fallsStop=key;const f=walkScenes[current][key], img=by("picture");
+ scouting++;pending=-1;watch=-1;fallsStop=key;by("natureHints").open=false;const f=walkScenes[current][key], img=by("picture");
  img.src=fallsFile(key);img.alt=f.alt;
  if(!matchMedia("(prefers-reduced-motion: reduce)").matches)img.animate?.([{opacity:.22,transform:"scale(1.035)"},{opacity:1,transform:"scale(1)"}],{duration:420,easing:"ease-out"});
  for(const id of ["fallsPlace","fallsCaption"])by(id).hidden=false;
@@ -224,8 +218,14 @@ function walkFalls(key,focus=true){
 }
 by("walkFieldbook").onclick=book;
 by("fallsCacheClose").onclick=()=>by("fallsCache").close();
-by("fallsNatureClose").onclick=()=>by("fallsNature").close();
-by("fallsNature").addEventListener("close",()=>{if(watch>=0&&!by("level").hidden)by("markers").querySelector('[data-walk-nature="'+watch+'"]')?.focus({preventScroll:true});});
+
+const trailJournal=window.TrailJournal?.({
+ title:"Mistwood nature journal",atlas:"mistwood-atlas.webp",
+ places:levels.map(l=>l.name),records:nature,isLogged:(area,j)=>saves.nature[area].includes(j),
+ onLog:(area,j)=>{if(area!==current||!unlocked(area)||saves.nature[area].includes(j))return;saves.nature[area].push(j);save();drawNature()},
+ where:(area,j)=>{const found=Object.entries(walkScenes[area]).find(([,e])=>e.nature?.[j]);return found?{file:"mistwood-walk-"+["","hollow-","stars-"][area]+found[0]+".webp",title:found[1].title}:null;},
+ facts:sightingCopy,onClose:(area,j)=>area===current?by("spots").querySelector('[data-walk-nature="'+j+'"]'):null
+});
 mapView();
 if(allowed)set("saveNote",player?"Playing as "+player+". Your Mistwood progress saves in this browser.":"Your Mistwood progress saves in this browser.");
 </script></html>

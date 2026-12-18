@@ -21,24 +21,29 @@
 <style>
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
 </style>
+<link rel="stylesheet" href="trail-nature-journal.css?v=1"><script src="trail-nature-journal.js?v=1"></script>
 <script src="wildlife-cues.js?v=3" defer></script>
 <script src="kevin-six.js?v=5"></script>
 <header><div class="shell"><a href="mistwood-expedition.html">← The Mistwood Expedition</a><span class="badge">✧ Map III · An American adventure</span></div></header>
 <main class="shell">
 <div class="row"><div><span class="eyebrow">Beyond the Mistwood cache</span><h1>Kevin’s Starlit American Trail</h1></div><span id="count" class="badge" hidden></span></div>
 <p class="intro">Follow three fictional hides from a moonlit Georgia riverbank through the Carolina Sandhills to a Virginia river bluff. Solve the cache locks and collect three postcards and an optional field-spotter checklist.</p>
-<details class="panel"><summary><strong>The real Kevin #5 journey behind the trail</strong></summary><p>Beastee logged that Kevin #5 had arrived in Augusta, Georgia, on 6 November 2026. The diary records a South Carolina visit on 9 November, followed by later adventures in North Carolina and Virginia. This game is inspired by that route. Its hides and habitats are imaginary, not real stops or directions.</p><p><a href="american-adventure.html">Read the real travel diary and see the photos →</a></p></details><div class="toolbar" aria-label="Collectibles"><button type="button" class="quiet" data-kevin-passport><span aria-hidden="true">✦</span> Six Kevins passport</button></div><nav id="tools" class="toolbar" aria-label="Expedition tools" hidden><button id="map" type="button">Expedition map</button><button id="book" type="button">Open fieldbook</button></nav>
+<details class="panel"><summary><strong>The real Kevin #5 journey behind the trail</strong></summary><p>Beastee logged that Kevin #5 had arrived in Augusta, Georgia, on 6 November 2026. The diary records a South Carolina visit on 9 November, followed by later adventures in North Carolina and Virginia. This game is inspired by that route. Its hides and habitats are imaginary, not real stops or directions.</p><p><a href="american-adventure.html">Read the real travel diary and see the photos →</a></p></details><div class="toolbar" aria-label="Collectibles"><button type="button" class="quiet" data-kevin-passport><span aria-hidden="true">✦</span> Six Kevins passport</button></div><nav id="tools" class="toolbar" aria-label="Expedition tools" hidden><button id="map" type="button">Expedition map</button><button id="book" type="button">Cache fieldbook</button><button id="natureJournalOpen" type="button">✦ Nature journal</button></nav>
 <section id="atlasView" aria-label="Expedition map"><div class="atlas"><img src="us-atlas.webp" alt="An imagined map of Georgia’s river valley, the Carolina Sandhills and a Virginia river bluff."><div id="pins"></div></div></section>
 <section id="locked" class="panel" hidden><span class="eyebrow">The American trail is locked</span><h2>Open the final Mistwood cache first</h2><p>You can look over the map and read the diary now. Finish Map II and come back in the same browser with the same explorer name to start playing.</p><a class="button strong" href="mistwood-expedition.html">Return to the Mistwood Expedition</a></section>
 <section id="done" class="panel unlock" hidden><span class="cache-seal" aria-hidden="true">✦</span><h2>Your American trail is complete</h2><p>Three postcards sit safely in your fieldbook. The last light along the James River is shining again.</p><button id="viewSeals" type="button">View my fieldbook</button></section>
 <section id="level" aria-labelledby="location" hidden><div class="row"><div><span id="stageNo" class="eyebrow"></span><h2 id="location" tabindex="-1"></h2></div><span id="gps" class="badge"></span></div><p id="intro"></p><div id="scene" class="scene"><img id="picture" alt=""><span id="fallsPlace" class="falls-place" hidden></span><div id="spots"></div></div><div id="markers" class="toolbar" aria-label="Walk or search this spot"></div><p id="fallsCaption" class="walk-caption" aria-live="polite" hidden></p><p id="fallsClue" class="clue walk-copy" role="status" hidden></p>
-<details class="panel nature-panel"><summary><strong>Field spotter · Nature finds</strong> <span id="natureCount" class="badge"></span></summary><p class="compact muted">Look for the leaf markers in the scene, or inspect a spot below. Log what you find in your fieldbook. Nature finds are optional and don’t lock any caches.</p><div id="natureOptions" class="toolbar" aria-label="Nature spots in this scene"></div><p id="natureReadout" class="clue" aria-live="polite"></p><button id="logNature" class="strong" type="button" hidden>Log this sighting</button></details>
+<details class="trail-nature-hints" id="natureHints" hidden><summary>Nature clues</summary><div id="natureOptions" class="toolbar" aria-label="Optional hints for this spot"></div></details>
 <div class="panel"><h3>Field clue</h3><p id="readout" class="clue" role="status">Inspect the marked places.</p></div>
 <section id="cachePanel" class="panel" aria-labelledby="lockTitle"><h3 id="lockTitle">Cache lock</h3><p id="rule"></p><div id="challenge" hidden><p class="compact muted">Your sequence</p><ol id="sequence" class="order" aria-label="Selected sequence"></ol><div id="keys" class="choices" aria-label="Lock symbols"></div><div class="toolbar"><button id="undo" type="button">Undo</button><button id="clear" type="button">Clear</button><button id="try" type="button" class="strong">Try the lock</button><button id="hint" type="button">Hint</button></div></div><p id="status" class="status" role="status"></p><div id="six-kevin-reward" hidden></div><button id="next" type="button" class="strong" hidden></button></section></section>
 <p id="saveNote" class="save-note" hidden></p>
 </main>
 <dialog id="fallsCache" class="falls-modal" aria-labelledby="fallsCacheTitle"><div class="row"><h2 id="fallsCacheTitle">The trail cache</h2><button id="fallsCacheClose" autofocus type="button">Back to the trail</button></div><button id="walkFieldbook" type="button">Check the fieldbook</button><p id="cacheNote" class="walk-tip"></p></dialog>
-<dialog id="fallsNature" class="falls-modal" aria-labelledby="fallsNatureTitle"><div class="row"><h2 id="fallsNatureTitle">Nature field notes</h2><button id="fallsNatureClose" autofocus type="button">Back to the trail</button></div></dialog>
+<dialog id="trailJournal" class="trail-journal" aria-labelledby="trailJournalTitle">
+ <div class="tj-bar"><h2 id="trailJournalTitle">Nature journal</h2><button id="tj-close" type="button" autofocus>Close journal</button></div>
+ <nav id="tj-controls" class="tj-controls" aria-label="Journal pages"><button id="tj-prev" type="button">‹ Back</button><button id="tj-index-button" type="button">Contents</button><output id="tj-count" aria-live="polite"></output><button id="tj-next" type="button">Next ›</button></nav>
+ <div id="tj-stage" class="tj-stage"></div>
+</dialog>
 <dialog id="diary" aria-labelledby="diaryTitle"><div class="row"><h2 id="diaryTitle">American fieldbook</h2><button id="bookClose" type="button" autofocus>Close</button></div><p id="fieldCount" class="muted"></p><div id="notes"></div></dialog>
 <footer><div class="shell">Dolphintouch · Fictional trails and virtual coordinates. No GPS or account is needed. Nature inspiration: <a href="https://dnr.sc.gov/wildlife/rcw.html">South Carolina’s red-cockaded woodpeckers</a> · <a href="https://thejamesriver.org/about-the-james-river/">James River wildlife</a>.</div></footer>
 <script>
@@ -99,17 +104,17 @@ function enter(i){
 }
 function drawNature(){
  if(current<0)return;
- by("spots").querySelectorAll(".nature").forEach(p=>p.remove());
- const options=by("natureOptions");options.replaceChildren();
- nature[current].forEach(([spot,x,y],j)=>{
-  const point=fieldRoutes[current].spots[trailStop].nature?.[j];if(!point)return;[x,y]=point;
-  const found=saves.nature[current].includes(j);
-  const pin=btn(found?"✓":"❧",()=>peekNature(j));pin.className="hotspot nature";
-  pin.setAttribute("aria-label",(found?"Logged: ":"Observe ")+spot);
-  pin.style.setProperty("--x",x+"%");pin.style.setProperty("--y",y+"%");pin.dataset.logged=found;pin.dataset.walkNature=j;
-  by("spots").append(pin);options.append(btn((found?"✓ ":"")+spot,()=>peekNature(j)));
+ const options=by("natureOptions"),hints=by("natureHints"),spots=by("spots");options.replaceChildren();
+ spots.querySelectorAll(".nature").forEach(p=>p.remove());
+ const points=fieldRoutes[current].spots[trailStop].nature||{};
+ nature[current].forEach(([spot,,,name],j)=>{
+  if(!points[j])return;const [x,y]=points[j],found=saves.nature[current].includes(j);
+  const pin=btn("✦",()=>peekNature(j));pin.className="hotspot nature";pin.dataset.logged=found;pin.dataset.walkNature=j;
+  pin.setAttribute("aria-label",found?"Revisit "+name:"Look closely: "+spot);
+  pin.style.setProperty("--x",x+"%");pin.style.setProperty("--y",y+"%");spots.append(pin);
+  options.append(btn("Look near "+spot,()=>peekNature(j)));
  });
- set("natureCount",saves.nature[current].length+" / "+nature[current].length+" here");
+ hints.hidden=!options.childElementCount;
  set("count",saves.seals.length+" / 3 postcards · "+observedCount()+" / "+natureTotal+" nature finds");
 }
 function peekNature(j){
@@ -124,18 +129,8 @@ function peekNature(j){
  },finish:()=>showNatureReadout(j)});
 }
 function showNatureReadout(j){
- watch=j;const [, , ,name,note]=nature[current][j];const logged=saves.nature[current].includes(j);
- if(!by("fallsNature").open)by("fallsNature").showModal();
- set("natureReadout",name+". "+note+(logged?" Already in your fieldbook.":""));
- by("logNature").hidden=logged;
- if(!logged)by("logNature").focus();else by("natureReadout").focus();
+ if(current>=0)trailJournal?.openSighting(current,j,document.activeElement);
 }
-by("natureReadout").tabIndex=-1;
-by("logNature").onclick=()=>{
- if(current<0||!unlocked(current)||!nature[current][watch]||saves.nature[current].includes(watch))return;
- const name=nature[current][watch][3];saves.nature[current].push(watch);save();drawNature();by("logNature").hidden=true;
- set("natureReadout",name+" logged in your fieldbook.");by("natureReadout").focus();
-};
 function inspect(j){if(current<0)return;const a=levels[current];if(!saves.clues[current].includes(j)){saves.clues[current].push(j);save()}set("fallsClue",a.clues[j][3]);by("fallsClue").hidden=false;draw()}
 function draw(){
  if(current<0)return;
@@ -166,7 +161,7 @@ function sightingCopy(host,scene,j){
  if(url){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=source+" ↗";a.setAttribute("aria-label","Read more from "+source+" (opens in a new tab)");detail.append(document.createTextNode(" "),a);}
 }
 
-function book(){const notes=by("notes");notes.replaceChildren();set("fieldCount",(observedCount()===natureTotal?"✦ Field spotter complete · ":"Field spotter · ")+observedCount()+" / "+natureTotal+" discoveries logged. Optional.");levels.forEach((l,i)=>{const h=document.createElement("h3");h.textContent=l.name;notes.append(h);const ul=document.createElement("ul");const item=t=>{const e=document.createElement("li");e.textContent=t;ul.append(e)};for(const j of saves.clues[i])item(l.clues[j][0]+": "+l.clues[j][3]);if(saves.seals.includes(i))item(l.seal+" · "+l.mark);if(!ul.childElementCount)item("No clues collected here yet.");notes.append(ul);const count=document.createElement("p");count.textContent="Nature finds: "+saves.nature[i].length+" / "+nature[i].length;notes.append(count);const list=document.createElement("ul");list.setAttribute("aria-label","Field-spotter finds");nature[i].forEach((n,j)=>{const p=document.createElement("li"),seen=saves.nature[i].includes(j);if(seen){const name=document.createElement("strong");name.textContent="✓ "+n[3]+" · "+n[5];p.className="field-sighting-note";p.append(name);sightingCopy(p,i,j);}else{p.textContent="○ "+(unlocked(i)?n[0]:"Explore this level first")+" · "+n[5];}list.append(p)});notes.append(list)});if(!by("diary").open)by("diary").showModal()}
+function book(){const notes=by("notes");notes.replaceChildren();set("fieldCount","Your cache clues and postcards. Nature finds live in the Nature journal.");levels.forEach((l,i)=>{const h=document.createElement("h3");h.textContent=l.name;notes.append(h);const ul=document.createElement("ul");const item=t=>{const e=document.createElement("li");e.textContent=t;ul.append(e)};for(const j of saves.clues[i])item(l.clues[j][0]+": "+l.clues[j][3]);if(saves.seals.includes(i))item(l.seal+" · "+l.mark);if(!ul.childElementCount)item("No clues collected here yet.");notes.append(ul);});if(!by("diary").open)by("diary").showModal()}
 by("map").onclick=()=>mapView(true);by("book").onclick=by("viewSeals").onclick=book;by("bookClose").onclick=()=>by("diary").close();by("undo").onclick=()=>{sequence.pop();set("status","");draw();if(by("undo").disabled)by("keys").querySelector("button:not(:disabled)")?.focus()};by("clear").onclick=()=>{sequence=[];set("status","");draw();by("keys").querySelector("button:not(:disabled)")?.focus()};by("try").onclick=attempt;by("hint").onclick=()=>{if(current>=0)set("status",levels[current].hint)};by("next").onclick=()=>{if(current===2)mapView(true);else enter(current+1)};
 
 const fieldRoutes=[
@@ -196,10 +191,10 @@ const fieldRoutes=[
 let trailStop=0;
 const trailFile=(level,stop)=>"us-walk-"+["savannah","sandhills","james"][level]+"-"+stop+".webp";
 function closeOverlays(){
- for(const id of ["fallsCache","fallsNature"]){if(by(id).open)by(id).close()}
+ trailJournal?.close();if(by("fallsCache").open)by("fallsCache").close();
 }
 function walkTo(stop,focus=true){
- scouting++;pending=-1;watch=-1;trailStop=stop;const f=fieldRoutes[current].spots[stop], img=by("picture");
+ scouting++;pending=-1;watch=-1;trailStop=stop;by("natureHints").open=false;const f=fieldRoutes[current].spots[stop], img=by("picture");
  img.src=trailFile(current,stop);img.alt=f.alt;
  if(!matchMedia("(prefers-reduced-motion: reduce)").matches)img.animate?.([{opacity:.22,transform:"scale(1.035)"},{opacity:1,transform:"scale(1)"}],{duration:420,easing:"ease-out"});
  for(const id of ["fallsPlace","fallsCaption"])by(id).hidden=false;
@@ -218,14 +213,20 @@ function walkTo(stop,focus=true){
 }
 by("cachePanel").classList.add("panel");
 by("fallsCache").append(by("cachePanel"));
-by("fallsNature").append(by("natureReadout"),by("logNature"));
+
 by("level").classList.add("walking-falls");
-by("level").querySelector("details").hidden=true;
+
 by("readout").parentElement.hidden=true;
 by("walkFieldbook").onclick=book;
 by("fallsCacheClose").onclick=()=>by("fallsCache").close();
-by("fallsNatureClose").onclick=()=>by("fallsNature").close();
-by("fallsNature").addEventListener("close",()=>{if(watch>=0&&!by("level").hidden)by("spots").querySelector("[data-walk-nature='"+watch+"']")?.focus({preventScroll:true});});
+
+const trailJournal=window.TrailJournal?.({
+ title:"American Trail nature journal",atlas:"us-atlas.webp",
+ places:levels.map(l=>l.name),records:nature,isLogged:(area,j)=>saves.nature[area].includes(j),
+ onLog:(area,j)=>{if(area!==current||!unlocked(area)||saves.nature[area].includes(j))return;saves.nature[area].push(j);save();drawNature()},
+ where:(area,j)=>{const k=fieldRoutes[area].spots.findIndex(e=>e.nature?.[j]);return k<0?null:{file:trailFile(area,k),title:fieldRoutes[area].spots[k].title};},
+ facts:sightingCopy,onClose:(area,j)=>area===current?by("spots").querySelector('[data-walk-nature="'+j+'"]'):null
+});
 mapView();
 if(allowed)set("saveNote",player?"Playing as "+player+". Your American trail progress saves in this browser.":"Your American trail progress saves in this browser.");
 </script></html>

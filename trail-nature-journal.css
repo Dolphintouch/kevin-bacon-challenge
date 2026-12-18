@@ -1,0 +1,38 @@
+
+@font-face{font-family:TrailHand;src:url(journal-kalam.woff2) format("woff2");font-display:swap}
+.walking-falls .scene .hotspot.nature{background:transparent;border:0;box-shadow:none;font-size:1.3rem;color:#f0ffbf;text-shadow:0 0 4px #050d14,0 0 10px #ceff93,0 0 18px #dcc477}
+.walking-falls .scene .hotspot.nature[data-logged=true]{color:#c0f3df;text-shadow:0 0 6px #172433,0 0 9px #96e2b5}
+.walking-falls .scene .hotspot.nature:is(:hover,:focus-visible){background:#192630b0;box-shadow:0 0 0 1px #d9f8ae}
+.trail-nature-hints{width:fit-content;margin:.35rem 0 .8rem;font-size:.88rem;color:#d9e6b2}
+.trail-nature-hints summary{cursor:pointer;min-height:44px;align-content:center}
+.trail-nature-hints .toolbar{margin:0}
+.trail-journal{width:min(59rem,calc(100% - 1rem));max-height:calc(100dvh - 1rem);padding:clamp(.55rem,2vw,1.1rem);background:#172137;color:#ffedca}
+.trail-journal::backdrop{background:#060916ce}
+.trail-journal .tj-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem .75rem;margin:0 0 .45rem}
+.trail-journal .tj-bar h2{font:clamp(1.55rem,4vw,2.2rem)/1.13 TrailHand,Georgia,serif;color:#ffde9d;margin:0}
+.trail-journal .tj-controls{display:flex;justify-content:space-between;align-items:center;gap:.35rem;margin:.5rem 0;color:#ffedca;font-size:.88rem}
+.trail-journal button{min-height:44px}
+.trail-journal .tj-stage{position:relative;overflow:hidden;border-radius:.7rem;padding:clamp(.4rem,1.2vw,.8rem);background:#453323 url(moonlight-backpack-stump.webp) center /cover}
+.trail-journal .tj-cover{min-height:clamp(17rem,56vh,29rem);display:grid;justify-items:center;align-content:center;gap:.6rem;perspective:950px}
+.trail-journal .tj-cover img{display:block;width:auto;height:clamp(12rem,44vh,23rem);max-width:96%;object-fit:contain;filter:drop-shadow(0 .7rem .5rem #17110baa)}
+.trail-journal .tj-cover.tj-back{margin:auto;width:min(15rem,76%);min-height:clamp(11rem,40vh,23rem);justify-content:center;max-width:100%;border:3px solid #593524;outline:1px dashed #d5a956;outline-offset:-9px;background:radial-gradient(ellipse at 44% 33%,#925c35,#442718 84%);border-radius:11px;color:#f1d290;box-shadow:5px 8px 15px #130a07ac}
+.trail-journal .tj-back span{font:3rem Georgia,serif}
+.trail-journal .tj-spread{display:grid;grid-template-columns:1fr 1fr;min-height:clamp(20rem,51vh,29rem);border-radius:.45rem;overflow:hidden;color:#35271c;background:#f4e6bf;box-shadow:0 .5rem .7rem #140c08a8}
+.trail-journal .tj-page{min-width:0;padding:clamp(.8rem,2.3vw,1.45rem);background:radial-gradient(ellipse at 52% 50%,#fff4d8 25%,#f3e3bc 68%,#d8b67c 100%);border:1px solid #88674357}
+.trail-journal .tj-page:first-child{box-shadow:inset -.46rem 0 .85rem -.55rem #60421d}
+.trail-journal h3{font:clamp(1.45rem,3.3vw,2.2rem)/1.17 TrailHand,Georgia,serif;color:#48321d;margin:.25rem 0 .5rem}
+.trail-journal h4{font:1.3rem TrailHand,Georgia,serif;color:#51351e;margin:0}
+.trail-journal .tj-kicker{font-size:.72rem;letter-spacing:.10em;text-transform:uppercase;color:#624a29;font-weight:700}
+.trail-journal .tj-place-photo{display:block;width:100%;aspect-ratio:1.68;object-fit:cover;border:4px solid #fff2cd;box-shadow:0 2px 7px #56331357;transform:rotate(-1.2deg);margin:.45rem 0}
+.trail-journal .tj-page p{font-size:.96rem;margin:.4rem 0 .75rem}
+.trail-journal .tj-page a{color:#344f36;text-underline-offset:.16em}
+.trail-journal .tj-index{display:grid;gap:.25rem}
+.trail-journal .tj-index button{justify-content:flex-start;text-align:left;background:#f4e4be;color:#3a281b;border-color:#8c6c41}
+.trail-journal .tj-index button:hover{background:#ffefd1}
+.trail-journal .tj-log{background:#325647;color:#fff5d1;border-color:#2a493b;font-weight:700}
+.trail-journal .tj-log:hover{background:#234839}
+.trail-journal .tj-stamp{color:#245036;font-weight:700}
+@keyframes trail-leaf-turn{from{transform:perspective(1000px) rotateY(-11deg);opacity:.6}to{transform:none;opacity:1}}
+.trail-journal .tj-turn{transform-origin:50% center;animation:trail-leaf-turn .46s ease-out both}
+@media(max-width:600px){.trail-journal .tj-spread{grid-template-columns:1fr;min-height:20rem}.trail-journal .tj-page{padding:.65rem .8rem}.trail-journal .tj-page:first-child{box-shadow:none}.trail-journal .tj-place-photo{height:clamp(4rem,17vh,7rem);aspect-ratio:auto}.trail-journal .tj-controls{font-size:.8rem}.trail-journal .tj-controls button{padding:.28rem .46rem}}
+@media(prefers-reduced-motion:reduce){.trail-journal .tj-turn{animation:none}}
