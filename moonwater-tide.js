@@ -23,14 +23,14 @@ function make(stage){
  const scene=svgNode("svg",{viewBox:"0 0 750 500",preserveAspectRatio:"none","aria-hidden":"true",focusable:"false",class:"moonwater-tide"});
  Object.assign(scene.style,{position:"absolute",inset:"0",width:"100%",height:"100%",overflow:"hidden",pointerEvents:"none",zIndex:"1"});
  const defs=svgNode("defs");
- const sand=stops(id+"-sand",[[0,"#4d495c",.96],[.27,"#656078",.97],[.58,"#786678",.94],[.86,"#6b5f70",.94],[1,"#584959",.83]],{x1:"10%",y1:"70%",x2:"79%",y2:"32%"});
- const flood=stops(id+"-sea",[[0,"#8faec6",.63],[.52,"#658ca8",.57],[1,"#d1c5d4",.28]],{x1:"2%",y1:"20%",x2:"80%",y2:"70%"});
+ const sand=stops(id+"-sand",[[0,"#4d495c",.39],[.27,"#656078",.51],[.58,"#786678",.37],[.86,"#6b5f70",.32],[1,"#584959",.09]],{x1:"10%",y1:"70%",x2:"79%",y2:"32%"});
+ const flood=stops(id+"-sea",[[0,"#8faec6",.39],[.52,"#658ca8",.33],[1,"#d1c5d4",.08]],{x1:"2%",y1:"20%",x2:"80%",y2:"70%"});
  const foam=stops(id+"-foam",[[0,"#c0cee8",.78],[.42,"#fff0df",.94],[.75,"#d5dce2",.83],[1,"#e8e5e0",0]],{x1:"1%",x2:"100%"});
  const clip=svgNode("clipPath",{id:id+"-clip"}),shape=svgNode("path");clip.append(shape);
  defs.append(sand,flood,foam,clip);scene.append(defs);
- const wet=svgNode("path"),edgeShadow=svgNode("path",{fill:"none",stroke:"#485f86","stroke-width":9,opacity:.39,"stroke-linecap":"round"});
- const edgeBody=svgNode("path",{fill:"none",stroke:"#bbc8db","stroke-width":6,opacity:.48,"stroke-linecap":"round","stroke-dasharray":"32 5 4 9 53 6 12 11"});
- const edge=svgNode("path",{fill:"none",stroke:"url(#"+id+"-foam)","stroke-width":2.9,"stroke-linecap":"round","stroke-linejoin":"round","stroke-dasharray":"19 5 4 8 48 2 9 7"});
+ const wet=svgNode("path"),edgeShadow=svgNode("path",{fill:"none",stroke:"#536785","stroke-width":4,opacity:.17,"stroke-linecap":"round"});
+ const edgeBody=svgNode("path",{fill:"none",stroke:"#d5dcea","stroke-width":2,opacity:.28,"stroke-linecap":"butt","stroke-dasharray":"5 8 1 7 12 6 4 16 2 7 9 4"});
+ const edge=svgNode("path",{fill:"none",stroke:"url(#"+id+"-foam)","stroke-width":1.35,"stroke-linecap":"butt","stroke-linejoin":"round","stroke-dasharray":"12 4 3 8 17 3 3 9 1 6"});
  const traces=svgNode("g",{"clip-path":"url(#"+id+"-clip)"});
  const specks=[];
  for(let i=0;i<70;i++){
@@ -59,8 +59,8 @@ function make(stage){
   for(const e of [edgeShadow,edgeBody,edge])e.setAttribute("d",line);
   edge.setAttribute("stroke-dashoffset",isStill?0:-(clock*5.3)%24);
   edgeBody.setAttribute("stroke-dashoffset",isStill?0:(clock*3.4)%30);
-  edge.setAttribute("opacity",isStill?.55:.76+Math.sin(clock*1.4)*.105);
-  edgeBody.setAttribute("opacity",isStill?.28:.40+Math.sin(clock*1.25)*.12);
+  edge.setAttribute("opacity",isStill?.22:.63+Math.sin(clock*1.4)*.15);
+  edgeBody.setAttribute("opacity",isStill?.11:.23+Math.sin(clock*1.25)*.12);
   shimmer.forEach((n,i)=>n.setAttribute("opacity",isStill?.27:.24+Math.max(0,Math.sin(clock*3.3+i*.7))*.5));
   traces.setAttribute("opacity",delta<0?Math.min(.85,-delta/18):.38);
  }
@@ -95,3 +95,4 @@ function play({stage,onReveal}={}){
 }
 window.MoonwaterTide=Object.freeze({play,settle});
 })();
+
