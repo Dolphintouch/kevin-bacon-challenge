@@ -15,6 +15,7 @@ const stamps=[
  {chapter:2,title:"The Music Connection",stop:"Lanterns on the Savannah",color:"#ffcb94",mark:"M18 34V15L38 10V29M18 15L38 10M18 34C18 27 6 31 7 37C8 43 18 41 18 34ZM38 29C38 22 26 26 27 32C28 38 38 36 38 29Z"},
  {chapter:2,title:"James River Star",stop:"Starlight on the James",color:"#afd7ff",mark:"M24 8L29 20L42 24L29 28L24 40L19 28L6 24L19 20Z"}
 ];
+const journeys=["kevin-1.html","kevin-2.html","adventures.html","kevin-4.html","american-adventure.html","germany.html"];
 const rowId="six-kevin-reward";
 const find=(s,i)=>Array.isArray(s?.found)&&s.found.includes(i);
 const seal=(s,i)=>Array.isArray(s?.seals)&&Array.from({length:i+1},(_,j)=>j).every(j=>s.seals.includes(j));
@@ -56,6 +57,10 @@ function mount(){
  .kevin-passport-head{display:flex;align-items:start;justify-content:space-between;gap:.65rem}.kevin-passport-head h2{margin:0;color:#ffe0a2;font:700 clamp(1.35rem,4vw,2.2rem)/1.15 Georgia,serif}
  .kevin-passport-head button{min-height:44px;flex:none}.kevin-passport-note{font-size:.93rem;margin:.7rem 0}.kevin-stage-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.4rem;margin:.9rem 0 .4rem}.kevin-stage-title h3{margin:0;color:#f6dcaa;font:700 1.16rem Georgia,serif}.kevin-stage-title a{display:inline-flex;align-items:center;min-height:35px;color:#c6eddb}
  .kevin-stamps{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}.kevin-stamp,.kevin-reward{display:flex;align-items:center;gap:.68rem;background:#080e1f53;border:1px solid #b795666e;border-radius:.7rem;padding:.65rem;min-width:0}.kevin-stamp[data-earned=false]{border-style:dashed;opacity:.82}
+ #kevin-passport-dialog a.kevin-stamp{color:inherit;text-decoration:none;transition:border-color .16s,background-color .16s}
+ #kevin-passport-dialog a.kevin-stamp:hover,#kevin-passport-dialog a.kevin-stamp:focus-visible{border-color:#ffe0a2;background-color:#3b3458;opacity:1}
+ #kevin-passport-dialog a.kevin-stamp:focus-visible{outline:2px solid #ffe0a2;outline-offset:2px}
+ #kevin-passport-dialog .kevin-journey-link{color:#c6eddb;text-decoration:underline;text-underline-offset:.15em;margin-top:.14rem}
  .kevin-reward{margin:.55rem 0}.kevin-medallion{flex:0 0 auto;display:grid;place-items:center;color:var(--kevin-foil,#c3b3cf);width:2.35rem;height:2.7rem;border:1px solid currentColor;border-radius:.55rem;background:linear-gradient(145deg,#ffffff16,transparent);box-shadow:inset 0 0 0 2px #14182b,0 0 .75rem #e1b67025}.kevin-medallion svg{width:1.9rem}
  .kevin-reward-copy{display:grid;gap:.12rem;min-width:0}.kevin-reward-copy strong{color:var(--kevin-foil,#f8ebcb);font-size:.96rem}.kevin-reward-copy small,.kevin-reward-copy span{font-size:.79rem;color:#e2d7e5}
  .kevin-tag-portrait{position:relative;flex:0 0 auto;display:grid;place-items:center;width:3.65rem;height:4.25rem;background:#101427;border:1px solid #a98d657a;border-radius:.48rem;overflow:hidden;box-shadow:0 2px 7px #07091186}
@@ -73,7 +78,7 @@ function mount(){
  const header=make("div",null,"kevin-passport-head"),title=make("h2","Six Kevins passport"),close=make("button","Close","quiet");
  title.id="kevin-passport-title";close.type="button";close.onclick=()=>dialog.close();close.autofocus=true;header.append(title,close);
  const progress=make("p",null,"kevin-constellation");progress.setAttribute("role","status");
- const hint=make("p","Two Kevins are tucked into each map’s caches. Log a cache to add its stamp to this passport.","kevin-passport-note");
+ const hint=make("p","Two Kevins are tucked into each map’s caches. Log a cache to earn its stamp, or tap any Kevin to read the real Travel Bug’s story in a new tab.","kevin-passport-note");
  const gallery=make("div");const note=make("p","These are in-game collectibles. All six portraits show the real Travel Bug fronts. Kevin #6 photo by Helmut (gerd9999). Finds stay in this browser and don’t change real Travel Bug logs.","kevin-passport-note");
  dialog.append(header,progress,hint,gallery,note);document.body.append(dialog);
  function render(){
@@ -86,10 +91,13 @@ function mount(){
    const bar=make("div",null,"kevin-stage-title"),h=make("h3",region),a=make("a",label+" →");a.href=url;bar.append(h,a);
    const deck=make("div",null,"kevin-stamps");
    stamps.forEach((s,i)=>{
-    if(s.chapter!==c)return; const found=collected[i],card=make("div",null,"kevin-stamp");card.dataset.earned=String(found);
+    if(s.chapter!==c)return; const found=collected[i],card=make("a",null,"kevin-stamp");card.dataset.earned=String(found);
+    card.href=journeys[i];card.target="_blank";card.rel="noopener";
+    card.setAttribute("aria-label","Kevin #"+(i+1)+" · "+(found?"Found at "+s.stop:"Not found in the game")+" · Read the real Travel Bug’s journey (opens in a new tab)");
     if(found)card.style.setProperty("--kevin-foil",s.color);
     const text=make("div",null,"kevin-reward-copy");
     text.append(make("strong",found?"Kevin #"+(i+1)+" · "+s.title:"Kevin #"+(i+1)+" · Not found"),make("small",found?"Found at "+s.stop:"Hidden in a cache on this map"));
+    text.append(make("small","Read the real journey ↗","kevin-journey-link"));
     card.append(tagPortrait(i,found),text);deck.append(card);
    });
    gallery.append(bar,deck);
