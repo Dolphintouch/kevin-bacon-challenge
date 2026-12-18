@@ -390,7 +390,7 @@ el("progress-file").addEventListener("change",async e=>{
   state.won=(state.won||incoming.won)&&state.found.length===3;state.grove=state.won&&(state.grove||incoming.grove);
   if(prior===0&&incoming.found.length>0){state.role=incoming.role;if(state.stop===null){state.stop=incoming.stop;state.phase=incoming.phase;state.seal=incoming.seal;}}
   if(state.stop===3&&state.won)state.phase="won";else if(state.found.includes(state.stop))state.phase="reward";
-  save();render();message.textContent="Progress merged. Your existing finds are still here.";
+  save();render();painted.refresh();message.textContent="Progress merged. Your existing finds are still here.";
  }catch{message.textContent="That isn’t a Little Wonders progress file. Nothing was changed.";}
 });
 async function saveKeepsake(i,message){
@@ -555,7 +555,7 @@ el("return-map").addEventListener("click",()=>el("map-title").focus());
 el("role").addEventListener("change",()=>{if(roles.includes(el("role").value)){state.role=el("role").value;save();map()}});
 el("hint").addEventListener("click",()=>show(state.phase==="final"?"Read your coast card, then your woodland card, then your highlands card.":state.phase==="quiz"?listings[state.stop].tip:state.phase==="seal"?trailSeals[state.stop].tip:state.found.length&&!state.marks[state.stop].includes(trailSeals[state.stop].witness)?"First inspect "+lensData[state.stop][trailSeals[state.stop].witness].title.toLowerCase()+".":trails[state.stop].hint));
 el("continue").addEventListener("click",()=>{if(state.found.length===3){goto(3);return}state.stop=null;state.phase="map";save();render();el("world").querySelector("button").focus()});
-el("reset").addEventListener("click",()=>{if((state.found.length||state.stars.length||state.wild.length||state.nature.length)&&!confirm("Clear your cards, moon sparks and field journal on this device?"))return;state=clean();save();render(true)});
+el("reset").addEventListener("click",()=>{if((state.found.length||state.stars.length||state.wild.length||state.nature.length)&&!confirm("Clear your cards, moon sparks and field journal on this device?"))return;state=clean();save();render(true);painted.reset()});
 function paintReady(path,cl){const art=new Image();art.onload=()=>document.documentElement.classList.add(cl);art.src=path;}
 paintReady("moonlight-atlas.webp","atlas-painted");paintReady("moonlight-landscapes.webp","scenes-painted");paintReady("moonlight-real-hides.webp","photo-ready");paintReady("moonlight-chest-open.webp","chest-paint-ready");
 ["coast","wood","ridge"].forEach((zone,i)=>paintReady("moonlight-painted-"+zone+".webp","painted-waypoint-"+i));
@@ -908,7 +908,7 @@ const painted=(()=>{
  dialog.addEventListener("close",()=>{if(!dialog.open&&el("painted-mount").contains(el("painted-inner")))close()});
  el("painted-reset").addEventListener("click",()=>go("glade"));
  go("glade",false);
- return {refresh:()=>go(at,false),moonheart:()=>{if(!state.won)return;go("moonheart",false);el("painted-title").focus()}};
+ return {refresh:()=>go(at,false),reset:()=>go("glade",false),moonheart:()=>{if(!state.won)return;go("moonheart",false);el("painted-title").focus()}};
 })();
 
 render();
