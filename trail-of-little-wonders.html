@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="description" content="A three-stop digital treasure trail by Dolphintouch. Solve clues and collect illustrated cards."><meta name="expedition-edition" content="illustrated-cache-contents-1"><title>The Trail of Little Wonders · Dolphintouch</title>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="description" content="A three-stop digital treasure trail by Dolphintouch. Solve clues and collect illustrated cards."><meta name="expedition-edition" content="explore-first-and-open-backpack-1"><title>The Trail of Little Wonders · Dolphintouch</title>
 <style>
 :root{color-scheme:dark;--bg:#081525;--panel:#112840;--line:#375369;--ink:#e6f0f3;--muted:#b4cbd7;--gold:#ffda98;--mint:#92e6d4}*{box-sizing:border-box}body{background:radial-gradient(ellipse at 20% 0%,#21465c,transparent 45rem),var(--bg);color:var(--ink);font:1rem/1.55 system-ui,sans-serif;margin:0}button,a{font:inherit;color:var(--mint)}button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:4px}button{cursor:pointer}header,main,footer{width:min(68rem,100%);margin:auto;padding-inline:clamp(1rem,4vw,2.5rem)}header{padding-block:1.15rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}header a,footer a{text-underline-offset:.25em}.badge,.eyebrow{font-size:.82rem;letter-spacing:.11em;text-transform:uppercase;color:var(--gold);font-weight:750}.hero{padding-block:1.5rem 1.4rem}.hero p{margin:0;color:var(--muted);max-width:38rem}h1,h2,h3{font-family:Georgia,serif;color:var(--gold);font-weight:normal;line-height:1.1}h1{font-size:clamp(2.45rem,7vw,4.7rem);margin:.25rem 0 .8rem}h2{font-size:clamp(1.65rem,4vw,2.5rem);margin:.3rem 0 .8rem}.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(17rem,1fr);gap:1.3rem;align-items:start}.panel{overflow:hidden;border-radius:1.25rem;background:var(--panel);border:1px solid var(--line);box-shadow:0 14px 40px #030a1466}.pad{padding:clamp(1rem,3vw,1.55rem)}.visual{width:100%;height:clamp(7rem,27vw,12rem);display:block;background:#163550}.map{display:flex;flex-wrap:wrap;gap:.45rem;padding:0;margin:0 0 1.25rem;list-style:none}.map li{font-size:.87rem;border:1px solid #4d677a;border-radius:2rem;padding:.25rem .65rem;color:var(--muted)}.map li[aria-current]{background:var(--gold);color:#1c2330;border-color:var(--gold);font-weight:750}.map .done{color:var(--mint);border-color:#63a398}.options{display:grid;gap:.55rem}.options button,.continue{padding:.65rem .85rem;min-height:48px;text-align:left;border:1px solid #607c8e;border-radius:.65rem;background:#183750;color:var(--ink);font-weight:650}.options button:hover{background:#254b65}.continue{background:var(--gold);color:#1b2330;border-color:var(--gold);margin-top:.55rem;text-align:center}.quiet{background:none;border:1px solid #587384;padding:.55rem .7rem;border-radius:.55rem;min-height:44px}.status{color:#ffdfae;min-height:1.6em;margin:.7rem 0 0}.card{display:flex;align-items:center;gap:.75rem;border:1px solid var(--line);border-radius:.85rem;padding:.65rem .75rem;margin:.65rem 0;min-height:4.6rem;background:#0c2035}.sigil{display:grid;place-content:center;width:2.7rem;height:2.7rem;flex:0 0 2.7rem;border:1px solid var(--t);color:var(--t);border-radius:50%;font:1.55rem Georgia}.card small,.muted{color:var(--muted)}.locked .sigil{--t:#8ca8bb!important}.reveal{border:1px solid var(--gold);background:linear-gradient(145deg,#24384e,#152b43);padding:1rem;border-radius:.85rem}.reveal p:first-child{margin-top:0}.reveal strong{color:var(--gold)}footer{color:var(--muted);padding-block:1rem 2rem;font-size:.91rem}footer p{margin:.45rem 0}.side h2{font-size:1.65rem}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}[hidden]{display:none!important}@media(max-width:720px){.grid{grid-template-columns:1fr}.hero{padding-top:.5rem}}
 
@@ -239,9 +239,58 @@ html .scenery .foundpin{inset:auto;left:var(--find-x,50%);top:var(--find-y,60%);
 #item-dialog::backdrop{background:#080c1be3;backdrop-filter:blur(6px)}
 #item-dialog .keepsake-dialog-head h2{color:#ffedc7}#item-picture{width:min(100%,14rem,43dvh);aspect-ratio:1;height:auto;object-fit:contain;display:block;margin:.5rem auto .75rem;filter:drop-shadow(0 .5rem 1rem #070915aa)}#item-description{margin:.3rem 0;font-size:.94rem}#item-type{color:#b8f1df;text-align:center;margin:.3rem 0;font-size:.82rem;font-weight:750}
 @media(prefers-reduced-motion:reduce){.item-preview img{transition:none}}
+/* Open bag: real inventory pieces laid on a painted stump. */
+#stump-dialog{width:min(59rem,calc(100% - 1rem));max-width:none;max-height:calc(100dvh - 1rem);padding:clamp(.55rem,2.1vw,1rem);color:#f6e8d8;background:linear-gradient(155deg,#293749,#1b233a);border:1px solid #d4b993;border-radius:1rem;overflow:auto;overscroll-behavior:contain;box-shadow:0 1.1rem 3.8rem #030b1ac9}
+#stump-dialog::backdrop{background:#060812e0;backdrop-filter:blur(7px)}
+.stump-head{display:flex;justify-content:space-between;gap:.7rem;align-items:center;margin:.12rem .2rem .67rem}.stump-head h2{margin:0;font-size:clamp(1.45rem,4vw,2.4rem)}.stump-head button{min-height:44px;flex-shrink:0}
+.stump-scene{position:relative;isolation:isolate;min-height:215px;overflow:hidden;aspect-ratio:1.66;background:#273043;border:1px solid #d3b2a3aa;border-radius:.85rem}
+.stump-scene>img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 53%;position:absolute;inset:0;pointer-events:none}
+.stump-scene::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;box-shadow:inset 0 0 2.6rem #17112378;background:linear-gradient(to bottom,transparent 69%,#1c14283f)}
+.stump-items{position:absolute;left:6%;right:6%;bottom:15%;z-index:1;display:grid;grid-template-columns:repeat(var(--stump-cols,3),minmax(0,1fr));gap:clamp(.22rem,1vw,.75rem);justify-items:center;align-items:end}
+.stump-items button{display:grid;justify-items:center;align-content:end;gap:.24rem;max-width:100%;width:100%;height:auto;min-height:44px;padding:.27rem .12rem;border:1px solid transparent;border-radius:.62rem;cursor:pointer;touch-action:manipulation;background:transparent;color:#fff3d4}
+.stump-items button img{display:block;width:clamp(44px,12vw,88px);height:clamp(46px,11vw,91px);max-width:100%;object-fit:contain;filter:drop-shadow(1px 8px 6px #221a13db);transition:transform .16s}
+.stump-items button[data-kind="card"] img{width:clamp(40px,8vw,62px);object-fit:contain;border-radius:.34rem}
+.stump-items button:hover img,.stump-items button:focus-visible img,.stump-items button[aria-pressed="true"] img{transform:translateY(-.2rem) scale(1.07)}
+.stump-items button:hover,.stump-items button:focus-visible,.stump-items button[aria-pressed="true"]{background:#27203784;border-color:#ffe29fcf;box-shadow:0 0 1rem #ffc9907d}
+.stump-items button .piece-label{max-width:100%;overflow-wrap:anywhere;display:block;border-radius:.33rem;background:#191621e9;padding:.22rem .33rem;font-size:clamp(.68rem,1.45vw,.85rem);line-height:1.18;box-shadow:0 .18rem .3rem #27172691}
+#stump-dialog.opening .stump-scene>img{animation:stump-open .6s ease-out both}
+#stump-dialog.opening .stump-items button{animation:stump-spill .66s var(--piece-delay,0s) cubic-bezier(.22,.65,.38,1) both}
+@keyframes stump-open{from{filter:brightness(.68);transform:scale(1.055)}to{filter:none;transform:none}}
+@keyframes stump-spill{from{opacity:0;transform:translate(var(--piece-x,-2rem),-2rem) scale(.67) rotate(-8deg)}to{opacity:1;transform:none}}
+.stump-hint{font-size:.91rem;margin:.58rem 0;color:#eee4ef}.stump-use{background:#15213a;border:1px solid #a891b784;border-radius:.77rem;padding:.72rem .85rem;min-height:4rem}.stump-use h3{margin:.12rem 0 .38rem;font-size:1.5rem}.stump-use p{margin:.25rem 0 .55rem;color:#e9dded;font-size:.92rem}
+.stump-use-actions{display:flex;gap:.43rem;flex-wrap:wrap}.stump-use-actions button{min-height:44px}
+.stump-context{min-height:1.3em;color:#b9efd8;font-size:.9rem;margin:.39rem 0 .2rem}
+.stump-footer{display:flex;align-items:baseline;justify-content:space-between;gap:.4rem .9rem;flex-wrap:wrap;margin-top:.5rem}.stump-footer .quiet{min-height:44px}.stump-footer .pack-ledger-tog{margin-top:0}
+@media(max-width:560px){.stump-scene{aspect-ratio:1.18;min-height:240px}.stump-scene>img{object-position:0% 53%}.stump-items{left:5%;right:5%;grid-template-columns:repeat(var(--stump-cols-phone,3),minmax(0,1fr));row-gap:.22rem;bottom:14%}.stump-items button img{height:clamp(40px,12vw,66px);width:clamp(43px,13vw,70px)}.stump-use-actions button{flex-grow:1;min-width:0}}
+@media(prefers-reduced-motion:reduce){#stump-dialog.opening .stump-scene>img,#stump-dialog.opening .stump-items button{animation:none}.stump-items button img{transition:none}}
+/* The trail is the home view. Everything else opens without moving down the page. */
+body:has(dialog[open]){overflow:hidden}
+.hero{padding-block:1.2rem .55rem}.hero h1{margin:.21rem 0 .46rem;font-size:clamp(2.15rem,6vw,3.8rem)}.hero p{font-size:.94rem}
+.trail-toolbar{position:sticky;top:0;z-index:6;display:flex;gap:.48rem;flex-wrap:wrap;padding:.5rem .58rem;margin:0 0 .8rem;border:1px solid #aa8fc875;border-radius:.82rem;background:#151c37ec;box-shadow:0 .35rem 1rem #060b2494;backdrop-filter:blur(10px)}
+.trail-toolbar .quiet{min-height:44px;padding:.37rem .65rem;display:flex;gap:.36rem;align-items:center;justify-content:center;color:#ffe8bf;background:#25284275;white-space:normal;font-weight:650;line-height:1.22;touch-action:manipulation}
+.trail-toolbar .quiet:hover,.trail-toolbar .quiet:focus-visible{background:#54446a;border-color:#f4dba8}.trail-toolbar .quiet[hidden]{display:none}
+.trail-toolbar .tool-sigil{color:#c6e6d5;font-size:1rem;line-height:1}
+.painted-trail{margin-bottom:.85rem}.painted-trail .painted-intro{margin:.22rem 0 .58rem}.painted-trail h2{font-size:clamp(1.38rem,4vw,2rem)}
+#cache-dialog,#album-dialog,#map-dialog{overscroll-behavior:contain;color:var(--ink);background:#191d38;border:1px solid #bd9fca;box-shadow:0 1.2rem 4.5rem #030617bb}
+#cache-dialog,#album-dialog{width:min(57rem,calc(100% - .9rem));max-width:none;max-height:calc(100dvh - .8rem);padding:0;border-radius:1rem;overflow:auto}
+#album-dialog{width:min(38rem,calc(100% - .9rem))}
+#cache-dialog::backdrop,#album-dialog::backdrop,#map-dialog::backdrop{background:#080a1be0;backdrop-filter:blur(5px)}
+.overlay-head{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:.52rem;padding:.56rem .85rem;background:#1b203be9;border-bottom:1px solid #c9a9d877;backdrop-filter:blur(8px)}
+.overlay-head p{margin:0;color:#f9e5bc;font-weight:750}.overlay-head .quiet{min-height:44px;padding:.4rem .65rem;flex-shrink:0}
+#cache-dialog>.panel,#album-dialog>.panel{border:0;border-radius:0;box-shadow:none;overflow:visible}
+#cache-dialog .pin-hunt{overscroll-behavior:contain}
+#cache-dialog .scenery:not(:has(.hunt-lens)){max-height: min(47svh,24rem);overflow:hidden}
+#cache-dialog .lens-view{max-height:min(57svh,34rem)}
+#map-dialog .expedition{margin:0;border:0;box-shadow:none;background:none;padding:.1rem}
+#map-dialog:not(.wide-map){width:min(77rem,calc(100% - .9rem))}
+#map-dialog:not(.wide-map) .world{height:min(66dvh,40rem)}
+#album-dialog .profile-box{margin-top:.72rem}
+#album-dialog .album-quick{display:flex;gap:.45rem;flex-wrap:wrap;margin:.55rem 0 .72rem}
+#album-dialog .album-quick button{min-height:44px}
+@media(max-width:560px){.trail-toolbar{gap:.32rem;padding:.38rem .42rem}.trail-toolbar .quiet{flex:1 1 calc(50% - .32rem);padding:.32rem}.hero{padding-block:.9rem .44rem}.hero h1{font-size:clamp(1.95rem,9vw,2.6rem)}.painted-trail{padding:.61rem}.painted-trail .painted-intro{font-size:.88rem}}
 </style></head>
 <body><header><a href="./">Dolphintouch · Kevin Bacon Challenge</a><span class="badge">Moonlight expedition</span></header>
-<main><div class="hero"><span class="eyebrow">An enchanted geocaching role-play game</span><h1>The Trail of Little Wonders</h1><p>Choose a role, pick a waypoint and search for a hide. Answer the question inside, sign the logbook, and keep the card you uncover.</p><div class="hero-tools"><button type="button" class="quiet pack-shortcut" id="pack-jump">Open backpack</button><button type="button" class="quiet" id="journal-jump">Open nature journal</button><button type="button" class="quiet" id="profile-jump">Save under a name</button></div></div>
+<main><div class="hero"><span class="eyebrow">An enchanted geocaching role-play game</span><h1>The Trail of Little Wonders</h1><p>Choose a role, pick a waypoint and search for a hide. Answer the question inside, sign the logbook, and keep the card you uncover.</p></div><nav class="trail-toolbar" aria-label="Expedition tools"><button type="button" class="quiet" id="map-jump"><span class="tool-sigil" aria-hidden="true">◇</span> Map</button><button type="button" class="quiet" id="pack-jump"><span class="tool-sigil" aria-hidden="true">▣</span> Backpack</button><button type="button" class="quiet" id="journal-jump"><span class="tool-sigil" aria-hidden="true">✧</span> Nature journal</button><button type="button" class="quiet" id="album-jump"><span class="tool-sigil" aria-hidden="true">♧</span> Album &amp; saves</button><button type="button" class="quiet" id="last-cache" hidden><span class="tool-sigil" aria-hidden="true">⌕</span> Last cache</button></nav>
 <section class="panel pad painted-trail" id="painted-trail" aria-labelledby="painted-title"><span class="eyebrow">An illustrated first-person adventure</span><h2 id="painted-title" tabindex="-1">Step into the moonlit woods</h2><p class="painted-intro">Follow the paths through the paintings. Tap a trail marker to walk closer, look for wildlife, then search for the hide when you arrive.</p><div id="painted-home"><div id="painted-inner">
 <div id="painted-stage" class="painted-stage"><img id="painted-img" alt="Moonlit ghost gums and a path of mossy stepping stones" src="moonlight-painted-glade-owl.webp" fetchpriority="high"><span class="painted-badge" id="painted-badge">Firefly Glade</span><div class="painted-beacons" id="painted-beacons"></div></div>
 <div id="painted-foot" class="painted-foot" aria-label="Trail directions"></div><p class="painted-help" id="painted-help"></p><p class="painted-note" id="painted-note" role="status"></p><div class="wild-route-check" id="wild-route-check" hidden><span id="wild-route-count"></span><button class="quiet" type="button" id="wild-from-scene">Wildlife checklist</button></div><details class="nature-hints" id="nature-hints"><summary id="nature-summary">Nature clues</summary><div class="nature-hint-row" id="nature-clues"></div></details>
@@ -252,11 +301,11 @@ html .scenery .foundpin{inset:auto;left:var(--find-x,50%);top:var(--find-y,60%);
 <p id="walk-intro" class="muted">Walk from base camp to the coast, woodland and ridge. Follow the glow of a trail lantern, then look for the hide when you’re close.</p><div id="walk-ui" hidden>
 <div class="walk-window" id="walk-window"><canvas id="walk-canvas" tabindex="0" aria-label="First-person trail. Move with WASD or up and down. Turn with left and right or drag to look. Press E to search when near a waypoint."></canvas><div class="walk-moon" aria-hidden="true"></div><canvas class="wild-effects" id="wild-effects" aria-hidden="true"></canvas><span class="wild-habitat" id="wild-habitat" aria-hidden="true">Firefly Glade</span><button class="wild-observe" type="button" id="wild-observe" hidden></button><div class="walk-vignette" aria-hidden="true"></div><div class="walk-reticle" aria-hidden="true">+</div><div id="walk-labels" aria-hidden="true"></div><div id="walk-heading" class="walk-heading" aria-hidden="true"></div><div class="touch-hud" id="touch-hud"><div class="touch-joystick" id="walk-joystick" aria-label="Drag the joystick to move" aria-hidden="true"><span class="stick-glyph stick-up">↑</span><span class="stick-glyph stick-left">‹</span><span class="stick-glyph stick-right">›</span><span class="stick-glyph stick-down">↓</span><span class="walk-stick" id="walk-stick"></span></div><div class="touch-right"><span class="look-hint" aria-hidden="true">Drag the scene to look</span><button type="button" class="cache-action walk-near-touch" id="walk-touch-search" disabled>Search nearby</button></div></div></div>
 <div class="walk-lower"><div><p id="walk-status" class="walk-status"></p><p id="wild-caption" class="wild-caption" role="status"></p><p class="walk-help">On touchscreens, drag the left joystick to walk and swipe the scene to turn. On a keyboard, use WASD and the arrow keys.</p></div><div class="walk-actions"><button type="button" class="quiet" id="walk-immersive" aria-pressed="false">Fill screen</button><button type="button" class="quiet" id="walk-touch-toggle" aria-pressed="false">Touch controls</button><button type="button" class="quiet" id="walk-home">Back to base camp</button><button type="button" class="cache-action" id="walk-search" disabled>Search nearby</button></div></div>
-<div class="walk-pad" aria-label="On-screen walking controls"><button class="quiet" type="button" data-walk="left" aria-label="Turn left">↶</button><button class="quiet" type="button" data-walk="up" aria-label="Walk forward">↑</button><button class="quiet" type="button" data-walk="down" aria-label="Walk backward">↓</button><button class="quiet" type="button" data-walk="right" aria-label="Turn right">↷</button></div></div><p id="walk-fallback" class="muted" hidden>The 3D view couldn’t start in this browser. You can still play the full hunt using the illustrated map below.</p></section></details><section class="panel pad expedition" aria-labelledby="map-title"><div class="map-head"><div><span class="eyebrow">Expedition map</span><h2 id="map-title" tabindex="-1">Choose your next waypoint</h2></div><div class="map-controls"><label for="role">Your role <select id="role"><option>Trail Scout</option><option>Moon Cartographer</option><option>Keeper of Stories</option></select></label><button id="map-expand" class="quiet" type="button" aria-haspopup="dialog">Expand map</button></div></div><div id="map-home"><div id="map-viewport"><div class="world" id="world" role="group" aria-label="Clickable fictional map with a coordinate grid"></div><p id="mission" class="muted" role="status"></p><p class="atlas-legend"><span aria-hidden="true">✧</span> Pick a glowing waypoint to visit. <span aria-hidden="true">✓</span> A tick marks a cache you’ve logged.</p></div></div></section><dialog id="item-dialog" aria-labelledby="item-title"><div class="keepsake-dialog-head"><h2 id="item-title">Cache item</h2><button type="button" class="quiet" id="close-item" autofocus>Close item</button></div><img id="item-picture" alt=""><p id="item-type"></p><p id="item-description"></p></dialog><dialog id="journal-dialog" aria-labelledby="book-name"><div class="book-title"><h2 id="book-name">Nature field journal</h2><button type="button" class="quiet" id="close-journal" autofocus>Close journal</button></div><div class="book-pages"><section class="book-page" aria-labelledby="wild-page-name"><span class="eyebrow">Page 1 · Wildlife</span><h3 id="wild-page-name">Sightings checklist</h3><details class="wild-checklist" id="wild-checklist" open><summary id="wild-check-summary">Wildlife checklist</summary><p id="wild-check-total" role="status"></p><div id="wild-check-areas"></div></details></section><section class="book-page" aria-labelledby="nature-journal"><span class="eyebrow">Page 2 · Field notes</span><h3 id="nature-journal">What I found</h3><section id="book-sighting" class="book-sighting" aria-labelledby="book-sighting-title" hidden></section><p id="nature-total" class="muted"></p><ol id="nature-records" class="nature-records"></ol><h3>Wildlife field notes</h3><p class="muted" id="wild-count">Some travellers have wings, fins or paws.</p><ul id="wild-entries" class="wild-entries"></ul></section></div></dialog><dialog id="keepsake-dialog" aria-labelledby="keepsake-title"><div class="keepsake-dialog-head"><h2 id="keepsake-title">Keepsake</h2><button type="button" class="quiet" id="keepsake-close" autofocus>Close card</button></div><div id="keepsake-mount"></div><p id="keepsake-narrative"></p><p id="keepsake-word"></p><div id="keepsake-dialog-actions" class="card-tools"></div><p class="keepsake-download-status" id="keepsake-dialog-status" role="status"></p></dialog><dialog id="map-dialog" aria-labelledby="expanded-title"><div class="map-dialog-head"><h2 id="expanded-title">Expedition map</h2><button id="map-close" class="quiet" type="button" autofocus>Close map</button></div><div id="map-mount"></div></dialog><div class="grid"><section class="panel" aria-labelledby="puzzle-title">
+<div class="walk-pad" aria-label="On-screen walking controls"><button class="quiet" type="button" data-walk="left" aria-label="Turn left">↶</button><button class="quiet" type="button" data-walk="up" aria-label="Walk forward">↑</button><button class="quiet" type="button" data-walk="down" aria-label="Walk backward">↓</button><button class="quiet" type="button" data-walk="right" aria-label="Turn right">↷</button></div></div><p id="walk-fallback" class="muted" hidden>The 3D view couldn’t start in this browser. You can still play the full hunt using the Map button.</p></section></details><dialog id="map-dialog" aria-labelledby="expanded-title"><div class="map-dialog-head"><h2 id="expanded-title">Expedition map</h2><button id="map-close" class="quiet" type="button" autofocus>Close map</button></div><section class="panel pad expedition" aria-labelledby="map-title"><div class="map-head"><div><span class="eyebrow">Expedition map</span><h2 id="map-title" tabindex="-1">Choose your next waypoint</h2></div><div class="map-controls"><label for="role">Your role <select id="role"><option>Trail Scout</option><option>Moon Cartographer</option><option>Keeper of Stories</option></select></label><button id="map-expand" class="quiet" type="button" aria-haspopup="dialog">Expand map</button></div></div><div id="map-home"><div id="map-viewport"><div class="world" id="world" role="group" aria-label="Clickable fictional map with a coordinate grid"></div><p id="mission" class="muted" role="status"></p><p class="atlas-legend"><span aria-hidden="true">✧</span> Pick a glowing waypoint to visit. <span aria-hidden="true">✓</span> A tick marks a cache you’ve logged.</p></div></div></section></dialog><dialog id="cache-dialog" aria-labelledby="puzzle-title"><div class="overlay-head"><p>Cache stop</p><button type="button" id="close-cache" class="quiet" autofocus>Back to exploring</button></div><section class="panel" aria-labelledby="puzzle-title">
 <div id="scenery" class="scenery"></div><div class="pad">
 <ol class="map" id="route" aria-label="Trail progress"></ol><h2 id="puzzle-title" tabindex="-1"></h2><div class="return-links"><button class="quiet return-map" id="return-map" type="button">Back to map</button> <button class="quiet return-map" id="return-walk" type="button">Back to the trail</button></div><p id="clue"></p><p id="bearing" class="magic-note" hidden></p><ol class="field-step" id="field-step" aria-label="Steps at this cache" hidden></ol><figure class="cache-reveal" id="cache-reveal" hidden></figure><p class="cache-narrative" id="cache-narrative" hidden></p><div class="options" id="choices"></div><p class="status" id="feedback" role="status"></p>
 <button class="quiet" id="hint" type="button">Show a hint</button><button class="continue" id="continue" type="button" hidden>Continue the trail</button>
-</div></section><aside class="panel pad side" aria-labelledby="album"><h2 id="album">Your enchanted album</h2><p class="muted" id="count"></p><div id="cards"></div><details class="trail-pack" id="trail-pack"><summary id="pack-summary">Trail backpack <span id="pack-count" class="pack-count"></span></summary><div id="pack-items"></div><p class="muted" id="pack-help">Pick up and drop travellers in caches you’ve logged. They belong on the trail, not in the swaps.</p><details class="pack-ledger-tog"><summary>Travel Bug journey log</summary><ol class="pack-ledger" id="pack-ledger"></ol></details><p class="muted">Virtual travellers only. This game doesn’t post to Geocaching.com or change the real trackables.</p></details><h3>Field logbook</h3><ol id="logbook"></ol><p class="magic-note" id="stars"></p><section class="journal-entry" aria-label="Nature journal"><button type="button" class="quiet" id="journal-sidebar">Open nature journal</button><p id="journal-overview"></p></section><details class="profile-box" id="profile-box"><summary id="profile-summary">Name this save</summary><form id="profile-form"><label for="geo-name">Geocaching name</label><input id="geo-name" name="geo-name" type="text" list="profile-options" placeholder="Your geocaching name" maxlength="40" autocomplete="off" autocapitalize="none"><datalist id="profile-options"></datalist><p id="profile-guidance">Optional. Names and saves stay in this browser. No account or password needed.</p><button class="cache-action" id="profile-submit" type="submit" disabled>Save under this name</button><p id="profile-status" class="profile-status" role="status"></p></form></details><p class="muted">Your progress saves here automatically. To keep a backup or move to another device, save a progress file.</p><div class="progress-actions"><button type="button" class="quiet" id="save-progress">Save progress file</button><button type="button" class="quiet" id="load-progress">Load progress file</button></div><input type="file" id="progress-file" accept=".json,application/json" hidden><p class="progress-status" id="progress-status" role="status"></p><button class="quiet" type="button" id="reset">Start over</button></aside></div></main>
+</div></section></dialog><dialog id="album-dialog" aria-labelledby="album"><div class="overlay-head"><p>Expedition album &amp; saves</p><button type="button" id="close-album" class="quiet" autofocus>Close album</button></div><aside class="panel pad side" aria-labelledby="album"><h2 id="album">Your enchanted album</h2><div class="album-quick"><button type="button" class="quiet" id="profile-jump">Save under a name</button></div><p class="muted" id="count"></p><div id="cards"></div><details class="trail-pack" id="trail-pack"><summary id="pack-summary">Trail backpack <span id="pack-count" class="pack-count"></span></summary><div id="pack-items"></div><button type="button" class="quiet" id="open-stump-from-pack">Lay out my gear</button><p class="muted" id="pack-help">Pick up and drop travellers in caches you’ve logged. They belong on the trail, not in the swaps.</p><details class="pack-ledger-tog"><summary>Travel Bug journey log</summary><ol class="pack-ledger" id="pack-ledger"></ol></details><p class="muted">Virtual travellers only. This game doesn’t post to Geocaching.com or change the real trackables.</p></details><h3>Field logbook</h3><ol id="logbook"></ol><p class="magic-note" id="stars"></p><section class="journal-entry" aria-label="Nature journal"><button type="button" class="quiet" id="journal-sidebar">Open nature journal</button><p id="journal-overview"></p></section><details class="profile-box" id="profile-box"><summary id="profile-summary">Name this save</summary><form id="profile-form"><label for="geo-name">Geocaching name</label><input id="geo-name" name="geo-name" type="text" list="profile-options" placeholder="Your geocaching name" maxlength="40" autocomplete="off" autocapitalize="none"><datalist id="profile-options"></datalist><p id="profile-guidance">Optional. Names and saves stay in this browser. No account or password needed.</p><button class="cache-action" id="profile-submit" type="submit" disabled>Save under this name</button><p id="profile-status" class="profile-status" role="status"></p></form></details><p class="muted">Your progress saves here automatically. To keep a backup or move to another device, save a progress file.</p><div class="progress-actions"><button type="button" class="quiet" id="save-progress">Save progress file</button><button type="button" class="quiet" id="load-progress">Load progress file</button></div><input type="file" id="progress-file" accept=".json,application/json" hidden><p class="progress-status" id="progress-status" role="status"></p><button class="quiet" type="button" id="reset">Start over</button></aside></dialog></main>
 <footer><p>These coordinates belong to the game only. No GPS, physical travel or Geocaching.com account is needed.</p><p>Original game by Dolphintouch, inspired by the collectible-card idea in <a href="https://relichunt.cachepie.com/">CachePie’s Relic Hunt</a>.</p></footer>
 <noscript>This trail needs JavaScript enabled to play.</noscript>
 <script>
@@ -365,7 +414,7 @@ function goto(i,focus=true){
  if(!keep)state.seal=[];
  state.stop=i;
  state.phase=i===3?(state.won?"won":"final"):(state.found.includes(i)?"reward":keep||"spot");
- save();render(focus);
+ save();render(false);openSearch(focus);
 }
 function map(){
  const w=el("world");w.innerHTML=chart+'<svg class="wild-map-life" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="atlas-spark" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4" result="h"/><feMerge><feMergeNode in="h"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g fill="none" opacity=".69" stroke-linecap="round"><path class="current" stroke="#9dfff0" d="M28 9Q55 101 124 136T101 249Q42 338 122 387T286 485"/><path class="current" stroke="#ac9ce9" d="M971 67Q821 43 684 137T454 237Q578 295 688 361T941 493"/></g><g filter="url(#atlas-spark)">'+Array.from({length:42},(_,j)=>'<circle cx="'+(55+(j*137)%895)+'" cy="'+(27+(j*73)%455)+'" r="'+(1.2+j%3*.48)+'" fill="'+['#ffd690','#9dfff1','#e8b7ff'][j%3]+'" style="animation-delay:-'+((j*3)%17)*.23+'s"/>').join("")+'</g></svg>';
@@ -661,12 +710,73 @@ function progressOf(i){
  const t=state.tags[i],spec=tbSpecs[i],n=spec.goals.filter(x=>t.visits.includes(x)).length;
  return n===spec.goals.length?"Travel goal complete · Keep it moving!":n+" of "+spec.goals.length+" goal stops";
 }
-function showBackpack(){
- const d=el("trail-pack");d.open=true;el("pack-summary").focus();
+let stumpCache=null,stumpSelected="";
+const packDialog=()=>el("stump-dialog");
+function closeStump(){const d=packDialog();if(d.open)d.close();}
+function showBackpack(cacheIndex=null,selected=""){
+ const d=packDialog(),im=el("stump-photo");
+ stumpCache=Number.isInteger(cacheIndex)&&availablePack(cacheIndex)?cacheIndex:null;stumpSelected=selected;
+ if(!im.getAttribute("src"))im.setAttribute("src",im.getAttribute("data-src"));
+ const initial=!d.open;if(initial){d.classList.remove("opening");void d.offsetWidth;d.classList.add("opening");}
+ renderStump();if(initial)d.showModal();
 }
+function logRows(container){
+ const history=state.tags.flatMap((t,i)=>t.log.map(e=>({...e,i}))).sort((a,b)=>b.stamp-a.stamp);
+ container.replaceChildren(...history.map(e=>element("li",(e.action==="pick"?"Picked up ":"Dropped off ")+tbSpecs[e.i].name+" at "+cacheNames[e.at]+".")));
+ if(!history.length)container.appendChild(element("li","No journeys logged yet."));
+}
+function renderStump(message="",focusControls=false){
+ const slots=el("stump-items"),panel=el("stump-use"),cache=stumpCache,here=cache!==null&&availablePack(cache);
+ const carried=state.tags.flatMap((t,i)=>t.loc===-1?[{k:"tag:"+i,kind:"tag",i,name:tbSpecs[i].name,image:"moonlight-item-"+tagArt[i].file+".webp"}]:[]);
+ const item=state.swaps.items[0];carried.push({k:"swap",kind:"swap",i:item,name:slotItems[item],image:"moonlight-item-"+swapArt[item].file+".webp"});
+ for(const i of state.found)carried.push({k:"card:"+i,kind:"card",i,name:trails[i].name,image:"moonlight-keepsake-"+keepsakeFiles[i]+".webp"});
+ const selected=carried.find(x=>x.k===stumpSelected);if(!selected)stumpSelected="";
+ const itemButtons=carried.map((thing,j)=>{
+   const b=button("",()=>{stumpSelected=thing.k;renderStump("",true)}),im=element("img",""),label=element("span",thing.name);
+   b.setAttribute("data-kind",thing.kind);b.setAttribute("aria-label","Select "+thing.name);b.setAttribute("aria-pressed",String(thing.k===stumpSelected));
+   b.style.setProperty("--piece-delay",(.12+j*.065)+"s");b.style.setProperty("--piece-x",(-2-j*.45)+"rem");
+   im.alt="";im.src=thing.image;im.decoding="async";label.className="piece-label";b.append(im,label);return b;
+ });
+ slots.style.setProperty("--stump-cols",Math.min(6,carried.length));
+ slots.style.setProperty("--stump-cols-phone",Math.min(3,carried.length));slots.replaceChildren(...itemButtons);
+ el("stump-instruction").textContent=(here?"At "+cacheNames[cache]+" · ":"")+"Tap an item on the stump to use it or look closer.";
+ el("stump-cache-back").hidden=!here;el("stump-status").textContent=message;panel.replaceChildren();
+ if(!selected){panel.appendChild(element("p","Your cards, swap and any Travel Bugs you’re carrying are laid out above."));logRows(el("stump-ledger"));return;}
+ const heading=element("h3",selected.name),desc=element("p",""),actions=element("div","");heading.tabIndex=-1;actions.className="stump-use-actions";
+ function control(label,cb,primary=false){const b=button(label,cb);b.className=primary?"cache-action":"quiet";actions.appendChild(b);return b;}
+ function visit(i){closeStump();goto(i,false);if(availablePack(i))showBackpack(i,selected.k);}
+ function offerPlaces(predicate){const places=[...state.found,...(state.won?[3]:[])].filter(predicate);
+  for(const i of places)control("Go to "+cacheNames[i],()=>visit(i));
+  if(!places.length)control("Back to the expedition map",()=>{closeStump();openMap()});
+  return places.length;
+ }
+ if(selected.kind==="card"){
+  desc.textContent="A keepsake from "+cacheNames[selected.i]+". Open it to see the artwork or download it.";
+  control("View or download card",()=>openKeepsake(selected.i),true);
+ }else if(selected.kind==="tag"){
+  const t=state.tags[selected.i];desc.textContent=progressOf(selected.i)+" · "+tbSpecs[selected.i].wish;
+  if(here&&cache!==t.from)control("Drop off here",()=>{const m=moveTag(selected.i,cache,"drop");if(m){stumpSelected="";renderStump(m);el("stump-status").focus({preventScroll:true});}},true);
+  else{
+   const pref=i=>i!==t.from;
+   if(!offerPlaces(pref))desc.textContent="Find and log another cache before dropping this traveller. "+progressOf(selected.i)+".";
+  }
+  const pic=itemLook("tag",selected.i);pic.className="quiet";pic.replaceChildren(element("span","View item picture"));actions.appendChild(pic);
+ }else{
+  desc.textContent=swapArt[selected.i].text;
+  if(here)control("Swap for "+slotItems[state.swaps.items[cache+1]],()=>{const m=swapAt(cache);if(m){renderStump(m);el("stump-status").focus({preventScroll:true});}},true);
+  else if(!offerPlaces(()=>true))desc.textContent+=" Find and log a cache to trade it.";
+  const pic=itemLook("swap",selected.i);pic.className="quiet";pic.replaceChildren(element("span","View item picture"));actions.appendChild(pic);
+ }
+ panel.append(heading,desc,actions);logRows(el("stump-ledger"));if(focusControls)heading.focus({preventScroll:false});
+}
+el("close-stump").addEventListener("click",closeStump);
+el("open-stump-from-pack").addEventListener("click",showBackpack);
+el("stump-cache-back").addEventListener("click",()=>{closeStump();el("pack-from-cache")?.focus()});
+el("stump-status").tabIndex=-1;
+
 function renderPack(){
  const carried=state.tags.filter(t=>t.loc===-1).length;
- el("pack-count").textContent=carried+" travelling with you · 1 swap · "+state.found.length+" cards";
+ el("pack-count").textContent=carried+" travelling with you · 1 swap · "+state.found.length+(state.found.length===1?" card":" cards");
  const items=el("pack-items"),ledger=el("pack-ledger");items.replaceChildren();ledger.replaceChildren();
  tbSpecs.forEach((spec,i)=>{
   const current=state.tags[i],item=element("div",""),text=element("div","");
@@ -676,9 +786,7 @@ function renderPack(){
   item.append(itemLook("tag",i),text);items.appendChild(item);
  });
  const swap=element("div",""),v=element("div","");swap.className="pack-item";v.append(element("strong","Swap: "+slotItems[state.swaps.items[0]]),element("p","Leave one swap to take another. A Travel Bug isn’t a swap."));swap.append(itemLook("swap",state.swaps.items[0]),v);items.appendChild(swap);
- const history=state.tags.flatMap((t,i)=>t.log.map(e=>({...e,i}))).sort((a,b)=>b.stamp-a.stamp);
- for(const e of history)ledger.appendChild(element("li",(e.action==="pick"?"Picked up ":"Dropped off ")+tbSpecs[e.i].name+" at "+cacheNames[e.at]+"."));
- if(!history.length)ledger.appendChild(element("li","No journeys logged yet."));
+ logRows(ledger);
 }
 function availablePack(i){
  return state.stop===i&&(i===3?(state.phase==="won"&&state.won):(state.phase==="reward"&&state.found.includes(i)));
@@ -691,14 +799,17 @@ function moveTag(j,i,action){
  else if(action==="drop"&&t.loc===-1&&t.from!==i){t.loc=i;t.visits=stops([...t.visits,i]);}
  else return "";
  t.stamp=time;t.log=[...t.log,{action,at:i,stamp:time}].slice(-28);save();renderPack();
+ if(packDialog().open&&liveCacheRefresh)liveCacheRefresh();
  return action==="pick"?spec.name+" is in your backpack. Take it to a different cache.":spec.name+" dropped off at "+cacheNames[i]+". "+progressOf(j);
 }
 function swapAt(i){
  if(!availablePack(i))return "";
  const g=state.swaps,ours=g.items[0],theirs=g.items[i+1];
  g.items[0]=theirs;g.items[i+1]=ours;g.stamp=Math.max(Date.now(),g.stamp+1);save();renderPack();
+ if(packDialog().open&&liveCacheRefresh)liveCacheRefresh();
  return "You took the "+slotItems[theirs]+" and left the "+slotItems[ours]+".";
 }
+let liveCacheRefresh=null;
 function showCacheContents(i,opts){
  if(!availablePack(i))return;
  const frame=element("section",""),items=element("div",""),body=element("p","Travel Bugs move between caches. Take one to carry it, then drop it at a different logged cache."),label=element("h3","Cache contents");
@@ -720,8 +831,8 @@ function showCacheContents(i,opts){
   copy.append(element("strong","Swap: "+found),offer,b);row.append(itemLook("swap",state.swaps.items[i+1]),copy);items.appendChild(row);
   status.textContent=message;
  };
- const jump=button("View backpack and journey log",showBackpack);jump.className="quiet";jump.id="pack-from-cache";
- frame.append(label,body,items,status,jump);opts.appendChild(frame);refresh();
+ const jump=button("Open backpack here",()=>showBackpack(i));jump.className="quiet";jump.id="pack-from-cache";
+ frame.append(label,body,items,status,jump);opts.appendChild(frame);liveCacheRefresh=refresh;refresh();
 }
 el("pack-jump").addEventListener("click",showBackpack);
 const ranks=["Find 1 · Trail Scout","Find 2 · Clue Reader","Find 3 · Seal Keeper"];
@@ -777,7 +888,7 @@ el("profile-form").addEventListener("submit",e=>{
 });
 function render(focus=false){
  renderWild();renderPack();profileView();
- lens=null;
+ lens=null;liveCacheRefresh=null;
  const i=state.stop,t=trails[i],list=listings[i];
  map();el("route").replaceChildren();el("route").hidden=true;
  const zone=i===null?0:i===3?2:i;el("scenery").setAttribute("data-scene",zone);el("scenery").innerHTML=scene(zone);
@@ -791,7 +902,7 @@ function render(focus=false){
  el("count").textContent=state.found.length+" of 3 cards collected";el("stars").textContent="Moon sparks: "+state.stars.length+" of 3. Look for a little glow in each scene.";
  makeAlbum();
  el("logbook").replaceChildren(...(state.found.length?state.found.map(j=>element("li",listings[j].coord+" · "+listings[j].label+" · Found it")):[element("li","No finds yet.")]));
- el("return-map").hidden=state.phase==="map";
+ el("return-map").hidden=state.phase==="map";el("last-cache").hidden=state.stop===null;
  const title=el("puzzle-title"),clue=el("clue"),opts=el("choices");
  if(state.phase==="map"){
   title.textContent="Base camp";clue.textContent="Your compass and logbook are packed. Pick any of the three waypoints on the map. You can explore them in any order.";
@@ -841,14 +952,35 @@ function choose(j){
  }else return;
  save();render(true);
 }
-function closeMap(restore=true){const dialog=el("map-dialog");el("map-home").appendChild(el("map-viewport"));if(dialog.open)dialog.close();if(restore)el("map-expand").focus()}
-el("map-expand").addEventListener("click",()=>{const dialog=el("map-dialog");el("map-mount").appendChild(el("map-viewport"));dialog.showModal()});
+function closeMap(restore=true){const d=el("map-dialog");if(d.open)d.close();if(restore)el("map-jump").focus({preventScroll:true});}
+function openMap(){
+ closeSearch(false);
+ const d=el("map-dialog");if(!d.open)d.showModal();
+}
+function openSearch(focus=true){
+ if(state.stop===null)return;
+ const d=el("cache-dialog");if(!d.open)d.showModal();
+ if(focus){d.scrollTop=0;el("puzzle-title").focus({preventScroll:true});}
+}
+function closeSearch(restore=true){
+ const d=el("cache-dialog");if(d.open)d.close();
+ if(restore)el("painted-title").focus({preventScroll:true});
+}
+function openAlbum(){const d=el("album-dialog");if(!d.open)d.showModal();}
+function closeAlbum(){const d=el("album-dialog");if(d.open)d.close();}
+el("map-jump").addEventListener("click",openMap);
+el("map-expand").addEventListener("click",()=>{const d=el("map-dialog"),wide=!d.classList.contains("wide-map");d.classList.toggle("wide-map",wide);el("map-expand").textContent=wide?"Standard map size":"Expand map";});
 el("map-close").addEventListener("click",()=>closeMap());
 el("map-dialog").addEventListener("cancel",event=>{event.preventDefault();closeMap()});
-el("return-map").addEventListener("click",()=>el("map-title").focus());
+el("return-map").addEventListener("click",openMap);
+el("close-cache").addEventListener("click",()=>closeSearch());
+el("last-cache").addEventListener("click",()=>openSearch());
+el("album-jump").addEventListener("click",openAlbum);
+el("close-album").addEventListener("click",closeAlbum);
+window.addEventListener("hashchange",()=>{if(location.hash==="#album")openAlbum()});
 el("role").addEventListener("change",()=>{if(roles.includes(el("role").value)){state.role=el("role").value;save();map()}});
 el("hint").addEventListener("click",()=>show(state.phase==="final"?"Read your coast card, then your woodland card, then your highlands card.":state.phase==="quiz"?listings[state.stop].tip:state.phase==="seal"?trailSeals[state.stop].tip:state.found.length&&!state.marks[state.stop].includes(trailSeals[state.stop].witness)?"First inspect "+lensData[state.stop][trailSeals[state.stop].witness].title.toLowerCase()+".":trails[state.stop].hint));
-el("continue").addEventListener("click",()=>{if(state.found.length===3){if(finalReady())goto(3);else showWildlife();return}state.stop=null;state.phase="map";save();render();el("world").querySelector("button").focus()});
+el("continue").addEventListener("click",()=>{if(state.found.length===3){if(finalReady())goto(3);else showWildlife();return}state.stop=null;state.phase="map";save();render();openMap()});
 el("reset").addEventListener("click",()=>{if((state.found.length||state.stars.length||state.wild.length||state.nature.length||state.tags.some(t=>t.stamp)||state.swaps.stamp)&&!confirm("Clear your cards, nature journal, backpack and Travel Bug journeys on this device?"))return;{const player=state.player;state=clean();state.player=player}save();render(true);painted.reset()});
 function paintReady(path,cl){const art=new Image();art.onload=()=>document.documentElement.classList.add(cl);art.src=path;}
 paintReady("moonlight-atlas.webp","atlas-painted");paintReady("moonlight-landscapes.webp","scenes-painted");paintReady("moonlight-real-hides.webp","photo-ready");paintReady("moonlight-chest-open.webp","chest-paint-ready");
@@ -1098,7 +1230,7 @@ const walking=(()=>{
  function find(){if(!active)return;const place=available();if(!place||place.i===3&&!finalReady())return;bigScreen(false);pause();goto(place.i);}
  start.addEventListener("click",()=>{if(active)pause();else enter()});
  el("walk-home").addEventListener("click",()=>{px=0;pz=-9;yaw=0;pitch=-.06;if(!active)enter();else canvas.focus()});
- el("return-walk").addEventListener("click",()=>{if(lastTrailMode==="painted"){el("painted-title").focus();return}el("free-walk-shell").open=true;el("walk-title").focus();enter()});
+ el("return-walk").addEventListener("click",()=>{closeSearch(false);if(lastTrailMode==="painted"){el("painted-title").focus();return}el("free-walk-shell").open=true;el("walk-title").focus();enter()});
  search.addEventListener("click",find);touchFind.addEventListener("click",find);
  function setTouch(on){touchMode=on;walkWindow.classList.toggle("touch-enabled",on);touch.setAttribute("aria-pressed",String(on));if(!on)releaseJoy()}
  function bigScreen(on){immersive=on;el("walk-title").closest(".walk-card").classList.toggle("walk-big",on);document.documentElement.classList.toggle("walk-full-page",on);el("walk-immersive").setAttribute("aria-pressed",String(on));el("walk-immersive").textContent=on?"Exit full view":"Fill screen"}
@@ -1198,8 +1330,9 @@ const painted=(()=>{
  dialog.addEventListener("close",()=>{if(!dialog.open&&el("painted-mount").contains(el("painted-inner")))close()});
  el("painted-reset").addEventListener("click",()=>go("glade"));
  go("glade",false);
- return {refresh:()=>go(at,false),reset:()=>go("glade",false),closeView:()=>close(false),visit:key=>{close(false);go(key,false);el("painted-title").focus()},moonheart:()=>{if(!state.won)return;go("moonheart",false);el("painted-title").focus()}};
+ return {refresh:()=>go(at,false),reset:()=>go("glade",false),closeView:()=>close(false),visit:key=>{close(false);closeSearch(false);closeMap(false);closeAlbum();go(key,false);el("painted-title").focus()},moonheart:()=>{if(!state.won)return;closeSearch(false);go("moonheart",false);el("painted-title").focus()}};
 })();
 
 render();
+if(location.hash==="#album")openAlbum();
 </script></body></html>
