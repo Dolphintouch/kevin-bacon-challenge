@@ -30,10 +30,10 @@
 <style>
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
 </style>
-<link rel="stylesheet" href="moonlight-field-kit.css"><link rel="stylesheet" href="trail-nature-journal.css?v=6"><script src="regional-cache-kit.js?v=1"></script><script src="regional-handheld.js?v=1"></script><script src="trail-nature-journal.js?v=4"></script>
+<link rel="stylesheet" href="moonlight-field-kit.css"><link rel="stylesheet" href="trail-nature-journal.css?v=7"><script src="regional-cache-kit.js?v=2"></script><script src="regional-handheld.js?v=1"></script><script src="trail-nature-journal.js?v=4"></script>
 <script src="wildlife-cues.js?v=3" defer></script>
 <script src="kevin-six.js?v=5"></script>
-<body class="regional"><header><div class="shell"><a href="mistwood-expedition.html?v=cache-and-nature">← The Mistwood Expedition</a><span class="badge">✧ Map III · An American adventure</span></div></header>
+<body class="regional"><header><div class="shell"><a href="mistwood-expedition.html?v=stump-backpack">← The Mistwood Expedition</a><span class="badge">✧ Map III · An American adventure</span></div></header>
 <main class="shell">
 <div class="row"><div><span class="eyebrow">Beyond the Mistwood cache</span><h1>Kevin’s Starlit American Trail</h1></div><span id="count" class="badge" hidden></span></div>
 <p class="intro">Follow three fictional hides from a moonlit Georgia riverbank through the Carolina Sandhills to a Virginia river bluff. Solve the cache locks and collect three postcards and keep a nature journal along the way.</p>
@@ -44,13 +44,13 @@
  <button id="regionalMoreToggle" class="regional-more-toggle" type="button" aria-expanded="false" aria-controls="regionalMore">More</button><div id="regionalMore" class="regional-more">
  <button id="regionalPackOpen" class="cache-pack-open" type="button">▣ Backpack</button><button id="book" type="button" disabled>▧ Postcards & save</button>
  <a class="button" href="trail-of-little-wonders.html">✧ Map I</a>
- <a class="button" href="mistwood-expedition.html?v=cache-and-nature">✧ Map II</a>
+ <a class="button" href="mistwood-expedition.html?v=stump-backpack">✧ Map II</a>
  <button type="button" data-kevin-passport>✦ Six Kevins passport</button>
  <button type="button" id="regionalLast" disabled>⌕ Last cache</button>
  <button type="button" id="regionalSound" aria-pressed="false" aria-label="Wildlife sound off">Sound off</button><button class="regional-mobile-expand" id="regionalMobileExpand" type="button">Fill screen</button>
  </div></nav>
 <section id="atlasView" aria-label="Expedition map"><div class="atlas"><img src="us-atlas.webp" alt="An imagined map of Georgia’s river valley, the Carolina Sandhills and a Virginia river bluff."><div id="pins"></div></div></section>
-<section id="locked" class="panel" hidden><span class="eyebrow">The American trail is locked</span><h2>Open the final Mistwood cache first</h2><p>You can look over the map and read the diary now. Finish Map II and come back in the same browser with the same explorer name to start playing.</p><a class="button strong" href="mistwood-expedition.html?v=cache-and-nature">Return to the Mistwood Expedition</a></section>
+<section id="locked" class="panel" hidden><span class="eyebrow">The American trail is locked</span><h2>Open the final Mistwood cache first</h2><p>You can look over the map and read the diary now. Finish Map II and come back in the same browser with the same explorer name to start playing.</p><a class="button strong" href="mistwood-expedition.html?v=stump-backpack">Return to the Mistwood Expedition</a></section>
 <section id="done" class="panel unlock" hidden><span class="cache-seal" aria-hidden="true">✦</span><h2>Your American trail is complete</h2><p>Three postcards sit safely in your fieldbook. The last light along the James River is shining again.</p><button id="viewSeals" type="button">View my fieldbook</button></section>
 <section id="level" aria-labelledby="location" hidden><div class="row"><div><span id="stageNo" class="eyebrow"></span><h2 id="location" tabindex="-1"></h2></div><span id="gps" class="badge" hidden></span></div><p id="intro"></p><p id="trailNatureGoal" class="trail-nature-goal" role="status"></p><div id="scene" class="scene"><img id="picture" alt=""><span id="fallsPlace" class="falls-place" hidden></span><div id="spots"></div></div><div id="markers" class="toolbar" aria-label="Walk or search this spot"></div><p id="fallsCaption" class="walk-caption" aria-live="polite" hidden></p><p id="fallsClue" class="clue walk-copy" role="status" hidden></p>
 <details class="trail-nature-hints" id="natureHints" hidden><summary>Nature clues</summary><div id="natureOptions" class="toolbar" aria-label="Optional hints for this spot"></div></details>
@@ -61,7 +61,17 @@
  <dialog class="tool-dialog" id="regionalMap" aria-labelledby="regionalMapTitle"><div class="row"><h2 id="regionalMapTitle">Expedition map</h2><button id="regionalMapClose" type="button" autofocus>Close map</button></div></dialog>
  <dialog id="field-gps" class="field-receiver" aria-labelledby="regionalGpsTitle"><h2 class="receiver-sr" id="regionalGpsTitle">Handheld trail GPS</h2><div class="receiver-antenna" aria-hidden="true"></div><div class="gps-casing"><div class="receiver-top"><p class="gps-brand" id="regionalGpsBrand"></p><button id="regionalGpsClose" type="button" class="receiver-power" aria-label="Close GPS" title="Close GPS" autofocus>⏻</button></div><div class="gps-screen"><label for="gps-waypoint">Go to waypoint</label><select id="gps-waypoint"></select><span class="gps-target" id="gps-target"></span><span class="gps-fix-label">Your current fix</span><span class="gps-fix" id="gps-current"></span><div class="gps-compass"><svg class="gps-rose" aria-hidden="true" viewBox="0 0 70 70"><circle cx="35" cy="35" r="30" fill="#c1d69e" stroke="#476049"/><path d="M35 6v7m0 44v7M6 35h7m44 0h7" stroke="#53694d" stroke-width="2"/><g id="gps-arrow" class="gps-arrow"><path d="m35 12 13 38-13-9-13 9z" fill="#27472e" stroke="#173125"/><path d="M35 12v29" stroke="#c6e4a8" opacity=".65"/></g></svg><div><output id="gps-distance" class="gps-distance"></output><span id="gps-bearing" class="gps-bearing"></span><span id="gps-direction" class="gps-bearing"></span></div></div></div><div class="receiver-control-face"><div class="receiver-grille" aria-hidden="true"></div><div class="gps-controls"><button id="gps-walk-next" class="fieldkit-button" type="button"><span aria-hidden="true">▲</span> Walk toward waypoint</button><button id="gps-search-here" class="fieldkit-button" type="button"><span aria-hidden="true">◎</span> Search this waypoint</button></div></div><p class="receiver-virtual">Virtual coordinates · game only</p><p id="gps-message" class="receiver-sr" role="status"></p></div></dialog>
  <dialog id="fallsCache" class="falls-modal" aria-labelledby="fallsCacheTitle"><div class="row"><h2 id="fallsCacheTitle">The trail cache</h2><button id="fallsCacheClose" autofocus type="button">Back to the trail</button></div><button id="walkFieldbook" type="button">Check the fieldbook</button><p id="cacheNote" class="walk-tip"></p></dialog>
-<dialog class="tool-dialog" id="regionalBackpack" aria-labelledby="regionalPackTitle"><div class="row"><h2 id="regionalPackTitle">Trail backpack</h2><button id="regionalPackClose" type="button" autofocus>Close backpack</button></div><div id="regionalPackContents"></div></dialog>
+<dialog id="regionalBackpack" aria-labelledby="regionalPackTitle">
+ <div class="stump-head"><h2 id="regionalPackTitle">Your trail backpack</h2><button id="regionalPackClose" type="button" autofocus>Close backpack</button></div>
+ <div class="stump-scene" id="regionalStump">
+  <img id="regionalStumpPhoto" alt="A canvas backpack on a mossy stump in moonlit woods." data-src="moonlight-backpack-stump.webp">
+  <svg class="stump-lid" aria-hidden="true" viewBox="0 0 720 480" preserveAspectRatio="xMinYMid slice"><defs><clipPath id="stump-background-clip"><path d="M52 32Q63 5 124 1Q186 -7 216 10Q238 32 238 68L248 122L247 181Q226 211 163 222L45 234L14 230L5 198L13 140Z"/></clipPath><clipPath id="stump-body-clip"><path d="M61 51Q79 39 124 43L187 40Q208 49 211 74L227 118L241 162Q248 189 228 199Q102 231 37 211Q16 198 18 174Q22 147 41 119L57 88Z"/></clipPath><clipPath id="stump-flap-clip"><path d="M49 43Q48 19 75 16L158 9Q186 10 199 18Q214 31 214 52L204 63Q169 54 135 63L108 80Q80 77 67 64Z"/></clipPath><linearGradient id="stump-patch-tone" x2="0" y2="1"><stop stop-color="#1a2435" stop-opacity=".17"/><stop offset="1" stop-color="#25172e" stop-opacity="0"/></linearGradient><radialGradient id="stump-contact"><stop stop-color="#27162a" stop-opacity=".75"/><stop offset="1" stop-color="#1b172c" stop-opacity="0"/></radialGradient></defs><g clip-path="url(#stump-background-clip)"><image href="moonlight-backpack-stump.webp" x="-302" y="-8" width="720" height="480"/><rect x="0" y="0" width="258" height="243" fill="url(#stump-patch-tone)"/></g><ellipse class="stump-lid-shadow" cx="134" cy="198" rx="103" ry="38" fill="url(#stump-contact)"/><g class="stump-tipping"><image href="moonlight-backpack-stump.webp" width="720" height="480" clip-path="url(#stump-body-clip)"/><g class="stump-lid-flap"><image href="moonlight-backpack-stump.webp" width="720" height="480" clip-path="url(#stump-flap-clip)"/></g></g></svg>
+  <button class="stump-journal" id="regionalPackJournal" type="button" aria-label="Open the nature journal from the stump"><img src="moonlight-leather-journal.webp" alt="" width="56" height="74" decoding="async"><span>Field journal</span></button>
+  <div class="stump-items" id="regionalStumpItems" role="group" aria-label="Items laid out on the stump"></div>
+ </div>
+ <div class="stump-tip-row"><p class="stump-hint">Tap a piece of gear or open the field journal.</p><button type="button" id="regionalPackSkip" hidden>Skip opening</button></div>
+ <section id="regionalPackContents" aria-label="Selected item"></section>
+</dialog>
 <dialog id="trailJournal" class="trail-journal" aria-labelledby="trailJournalTitle">
  <div class="tj-bar"><h2 id="trailJournalTitle">Nature journal</h2><button id="tj-close" type="button" autofocus>Close journal</button></div>
  <nav id="tj-controls" class="tj-controls" aria-label="Journal pages"><button id="tj-prev" type="button">‹ Back</button><button id="tj-index-button" type="button">Contents</button><output id="tj-count" aria-live="polite"></output><button id="tj-next" type="button">Next ›</button></nav>
@@ -326,6 +336,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&by("level").classLi
 
 const cacheKit=window.RegionalCacheKit({
  chapter:"us",slot,player,records:levels.map(l=>l.name),
+ carriedRewards:()=>saves.seals,soundAllowed:()=>regionSound,
  onSign:(area)=>{if(area!==current||!unlocked(area))return;
    if(saves.seals.length===area)saves.seals.push(area);
    save();drawNature();draw();
