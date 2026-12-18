@@ -40,7 +40,7 @@ let soundGeneration=0;
 const gearNames=new Set(["pack-fabric","pack-buckle","pack-card","pack-tag","pack-swap","pack-book","book-paper","book-cover","book-twine"]);
 function clipFor(name){
  if(!gearClips.has(name)){
-  const clip=new Audio("gear-"+name+".wav");
+  const clip=new Audio("gear-"+name+".wav?v=2");
   clip.preload="auto";clip.loop=false;clip.hidden=true;clip.id="gear-clip-"+name;clip.setAttribute("aria-hidden","true");
   document.body.appendChild(clip);
   gearClips.set(name,clip);
@@ -127,6 +127,7 @@ function play(name,override){
  }catch{return false}
 }
 function prime(){
+ if(q("field-sound-open")&&allowed()){for(const name of ["book-paper","pack-card","pack-tag","pack-swap","pack-book"])clipFor(name);}
  const Audio=window.AudioContext||window.webkitAudioContext;
  if(!Audio||!allowed())return;
  try{soundContext??=new Audio();if(soundContext.state!=="running"&&!resuming)resuming=Promise.resolve(soundContext.resume()).catch(()=>{}).finally(()=>{resuming=null});}catch{}
