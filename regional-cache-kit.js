@@ -164,9 +164,12 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
  }
 
  function displayPack(message="",focusPiece=false){
+  const shared=window.TrailBackpackCharms,owned=shared?.available(player)||[...charms];
+  const portable=owned.map(id=>{const item=shared?.items[id]||charmSpecs[id];return {key:"charm:"+id,charmId:id,kind:"keepsake",name:item.name,where:item.where,img:item.image||"regional-bonus-charm-"+id+".webp"}});
+  shared?.render(scene,player,owned);
   const pieces=[...packItems.map((name,i)=>({key:"swap:"+i,kind:"swap",name,img:tokenArt(name),index:i})),
-    ...(carriedRewards?.()||[]).map(i=>({key:"reward:"+i,kind:"card",name:rewards[i],img:"regional-cache-"+chapter+"-"+i+".webp",area:i})),
-    ...[...charms].map(k=>({key:"charm:"+k,kind:"keepsake",name:charmSpecs[k].name,where:charmSpecs[k].where,img:"regional-bonus-charm-"+k+".webp"}))];
+    ...portable,
+    ...(carriedRewards?.()||[]).map(i=>({key:"reward:"+i,kind:"card",name:rewards[i],img:"regional-cache-"+chapter+"-"+i+".webp",area:i}))];
   function image(src,cl){const n=el("img",null,cl);n.alt="";n.src=src;n.decoding="async";return n}
   const pageSize=6,pages=Math.ceil(pieces.length/pageSize);packPage=Math.min(packPage,pages-1);
   const displayed=pieces.slice(packPage*pageSize,(packPage+1)*pageSize);
@@ -192,9 +195,20 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
      selected="swap:"+i;draw(atCache,(carriedRewards?.()||[]).includes(atCache));displayPack(notice,true);
    }}),button("Leave items as they are",()=>displayPack("You left the cache items where they were.",true)));}
 
-  }else panel.append(el("p",pick.where?pick.where+" It stays with you and cannot be traded.":"A keepsake from "+records[pick.area]+". This one stays with you."));
+  }else{
+   panel.append(el("p",pick.where?pick.where+" This charm is yours to keep, not a swap.":"A keepsake from "+records[pick.area]+". This one stays with you."));
+   if(pick.charmId){
+    const actions=el("div",null,"stump-use-actions");
+    shared?.addControl(actions,{name:player,owned,id:pick.charmId,refresh:()=>shared.available(player),update:msg=>displayPack(msg,true)});
+    panel.append(actions);
+   }
+  }
   if(message){const p=el("p",message,"stump-context");p.setAttribute("role","status");panel.append(p)}
-  if(focusPiece)items.querySelector('[data-piece="'+selected+'"]')?.focus({preventScroll:true});
+  if(focusPiece){
+   const action=pick.charmId&&panel.querySelector(".trail-charm-use");
+   if(action)action.focus();
+   else items.querySelector('[data-piece="'+selected+'"]')?.focus({preventScroll:true});
+  }
  }
  function enableItems(on){for(const n of [items,panel,journal])n.inert=!on}
  function finishOpening(focus=false){const onSkip=document.activeElement===skip;clearTimeout(timer);timer=0;dlg.classList.remove("opening");enableItems(true);skip.hidden=true;if(focus&&onSkip)items.querySelector("button")?.focus({preventScroll:true})}

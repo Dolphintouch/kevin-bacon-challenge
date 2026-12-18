@@ -1,0 +1,96 @@
+"use strict";
+(() => {
+ const items={
+  kangaroo:{name:"Kangaroo charm",image:"moonlight-kangaroo-charm.webp",where:"A keepsake from logging the eastern grey kangaroo at the crossroads."},
+  fox:{name:"Fox Den charm",image:"regional-bonus-charm-fox.webp",where:"A keepsake from watching the red fox kits in Glassroot Hollow."},
+  firefly:{name:"Firefly Lantern charm",image:"regional-bonus-charm-firefly.webp",where:"A keepsake from the lights at Firefly Overlook."}
+ };
+ const slots=[
+  {id:"strap",name:"Shoulder strap",x:54,y:146},
+  {id:"front",name:"Front buckle",x:140,y:170},
+  {id:"side",name:"Side pocket",x:218,y:148}
+ ];
+ const progressKey="dolphintouch-little-wonders-expedition";
+ const svgNS="http://www.w3.org/2000/svg";
+ const el=(t,txt)=>{const n=document.createElement(t);if(txt)n.textContent=txt;return n};
+ const svg=(tag,props)=>{const n=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(props))n.setAttribute(k,v);return n};
+ const button=(label,fn)=>{const b=el("button",label);b.type="button";b.addEventListener("click",fn);return b};
+ const profile=name=>(typeof name==="string"?name.trim().slice(0,40).toLowerCase():"");
+ const suffix=name=>encodeURIComponent(profile(name));
+ const read=key=>{try{return JSON.parse(localStorage.getItem(key)||"null")}catch{return null}};
+ const pinKey=name=>"dolphintouch-trail-backpack-charms-v1:"+suffix(name);
+ function available(name,kangaroo){
+  const first=read(progressKey),people=read("dolphintouch-little-wonders-players-v1");
+  const au=profile(first?.player)===profile(name)?first:Array.isArray(people)?people.find(p=>profile(p?.name)===profile(name))?.progress:null;
+  const b=(region,id)=>{const saved=read("dolphintouch-"+region+"-v1:"+suffix(name)+":cache-kit-v1");return Array.isArray(saved?.charms)&&saved.charms.includes(id)};
+  return [
+   ...((kangaroo??(Array.isArray(au?.nature)&&au.nature.includes(31)))?["kangaroo"]:[]),
+   ...(b("mistwood","fox")?["fox"]:[]),...(b("american","firefly")?["firefly"]:[])
+  ];
+ }
+ function placement(name,owned){
+  const saved=read(pinKey(name)),seen=new Set(),pins={};
+  for(const s of slots){const k=saved?.[s.id];if(!owned.includes(k)||seen.has(k))continue;pins[s.id]=k;seen.add(k)}
+  return pins;
+ }
+ function put(name,owned,id,spot){
+  if(!owned.includes(id)||(spot!==null&&!slots.some(s=>s.id===spot)))return {ok:false,message:"That charm or spot isn’t available."};
+  const p=placement(name,owned),previous=spot&&p[spot];
+  for(const s of slots)if(p[s.id]===id)delete p[s.id];
+  if(spot)p[spot]=id;
+  try{localStorage.setItem(pinKey(name),JSON.stringify(p))}catch{return {ok:false,message:"This browser couldn’t save that change. Your charms haven’t moved."}}
+  const picked=slots.find(s=>s.id===spot);
+  return {ok:true,message:spot?items[id].name+" clipped to the "+picked.name.toLowerCase()+"."+(previous&&previous!==id?" "+items[previous].name+" is back in your backpack.":""):items[id].name+" unclipped and back in your backpack."};
+ }
+ function draw(group,pins){
+  group.replaceChildren();
+  for(const s of slots){
+   const id=pins[s.id];if(!id)continue;
+   const g=svg("g",{"data-charm-slot":s.id,"data-charm":id});
+   g.append(svg("path",{d:`M${s.x-2} ${s.y+3}q-3-10 4-7 4 3 0 7`,stroke:"#ebc786","stroke-width":"2",fill:"none"}),svg("image",{href:items[id].image,x:s.x-15,y:s.y+1,width:33,height:34}));
+   group.append(g);
+  }
+ }
+ function render(scene,name,owned){
+  const tipping=scene?.querySelector(".stump-tipping");if(!tipping)return;
+  let group=tipping.querySelector(".trail-charm-layer");
+  if(!group){group=svg("g",{class:"trail-charm-layer","aria-hidden":"true"});tipping.append(group)}
+  draw(group,placement(name,owned));
+ }
+ function addControl(container,{name,owned,id,update,refresh}){
+  if(!owned.includes(id))return;
+  const key=Object.keys(placement(name,owned)).find(k=>placement(name,owned)[k]===id);
+  const trigger=button(key?"Move on your backpack":"Use on your backpack",()=>choose({name,owned,id,update,refresh,trigger}));trigger.className="trail-charm-use";
+  container.append(trigger);
+ }
+ function choose({name,owned,id,update,refresh,trigger}){
+  const data=items[id],pins=placement(name,owned),dialog=el("dialog");
+  dialog.className="trail-charm-picker";dialog.setAttribute("aria-labelledby","trail-charm-picker-title");
+  const title=el("h2",data.name);title.id="trail-charm-picker-title";
+  const done=button("Cancel",()=>dialog.close());done.autofocus=true;
+  const header=el("header");header.append(title,done);
+  const note=el("p","Choose where to clip it. You can move or unclip it any time.");
+  const status=el("p");status.className="trail-charm-status";status.setAttribute("role","status");
+  const view=el("div");view.className="trail-charm-view";
+  const canvas=svg("svg",{viewBox:"18 0 234 225","aria-hidden":"true"});
+  canvas.append(svg("image",{href:"moonlight-backpack-stump.webp",width:720,height:480}));
+  const icons=svg("g",{class:"trail-charm-layer"});draw(icons,pins);canvas.append(icons);view.append(canvas);
+  const opts=el("div");opts.className="trail-charm-options";
+  const current=slots.find(s=>pins[s.id]===id);
+  function commit(spot){
+   const before=refresh?.()??owned,res=put(name,before,id,spot);
+   if(!res.ok){status.textContent=res.message;return}
+   dialog.close();update(res.message);
+  }
+  slots.forEach((s,i)=>{
+   const old=items[pins[s.id]]?.name,label=s.name+(s===current?" · here now":old?" · move "+old+" back into bag":"");
+   const b=button(label,()=>commit(s.id));b.disabled=s===current;opts.append(b);
+   const spot=button(String(i+1),()=>commit(s.id));spot.className="trail-charm-hotspot";spot.setAttribute("aria-label","Clip to "+label);spot.disabled=s===current;spot.style.left=((s.x-18)/234*100)+"%";spot.style.top=(s.y/225*100)+"%";view.append(spot);
+  });
+  if(current)opts.append(button("Unclip and put in backpack",()=>commit(null)));
+  dialog.append(header,note,view,opts,status);
+  dialog.addEventListener("close",()=>{dialog.remove();if(trigger.isConnected)trigger.focus({preventScroll:true})},{once:true});
+  document.body.append(dialog);dialog.showModal();
+ }
+ window.TrailBackpackCharms={items,available,placement,render,addControl};
+})();
