@@ -4,7 +4,8 @@
 // Optional lantern for the illustrated Australian trail, separate from cache progress.
 const sites={
  "wood-bank":{x:76,y:66,clue:"Try the fern tips on the right bank."},
- "wood-bridge":{x:28,y:68,clue:"Try the ferns to the left of the footbridge."}
+ "wood-bridge":{x:28,y:68,clue:"Try the ferns to the left of the footbridge."},
+ "wood-hollow":{x:40,y:68,clue:"Try the low fern tips at the foot of the ghost gum."}
 };
 let carrying=false,active=null;
 function css(){
