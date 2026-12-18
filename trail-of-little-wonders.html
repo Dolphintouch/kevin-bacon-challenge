@@ -524,7 +524,7 @@ body:has(dialog[open]){overflow:hidden}
 <style>
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
 </style>
-<script src="wildlife-cues.js?v=8" defer></script><link rel="preload" as="image" href="moonlight-leather-journal.webp"><link rel="stylesheet" href="moonlight-field-kit.css"><script src="moonlight-field-kit.js?v=6" defer></script><script src="kevin-six.js?v=5"></script><script src="moonlight-scope.js?v=1" defer></script>
+<script src="wildlife-cues.js?v=8" defer></script><link rel="preload" as="image" href="moonlight-leather-journal.webp"><link rel="stylesheet" href="moonlight-field-kit.css"><script src="moonlight-field-kit.js?v=6" defer></script><script src="kevin-six.js?v=5"></script><script src="moonlight-scope.js?v=1" defer></script><script src="moonlight-lantern.js?v=1" defer></script>
 <style>
 /* A fixed-format field journal; only the parchment leaves scroll. */
 #journal-dialog[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr);box-sizing:border-box;block-size:min(48rem,calc(100vh - 1rem));block-size:min(48rem,calc(100dvh - 1rem));overflow:hidden;overscroll-behavior:contain}
@@ -608,7 +608,7 @@ function profiles(){
 }
 const clean=()=>({player:"",tags:tbSpecs.map((_,i)=>cleanTag(i)),swaps:cleanSwaps(),role:roles[0],found:[],stars:[],wild:[],nature:[],paintings:[],marks:[[],[],[]],seal:[],grove:false,stop:null,phase:"map",won:false});
 const nums=a=>[...new Set((Array.isArray(a)?a:[]).filter(n=>n===0||n===1||n===2))];
-const validNature=a=>[...new Set((Array.isArray(a)?a:[]).filter(n=>Number.isInteger(n)&&n>=0&&n<29))];
+const validNature=a=>[...new Set((Array.isArray(a)?a:[]).filter(n=>Number.isInteger(n)&&n>=0&&n<30))];
 const areaSightings=[
  [["wild",2],["nature",4],["nature",5]],
  [["wild",1],["nature",6],["nature",12]],
@@ -828,6 +828,7 @@ const natureBook=[
  ];
  natureBook.push({where:"coast",view:"coast-cove",name:"Moon-whorl shell",kind:"Shell",hint:"Look for the pearly spiral at the pool’s rim",text:"A tiny spiral shines where the blue tide has slipped away. You make a note and leave the shell where you found it.",x:66.5,y:69});
  natureBook.push({where:"ridge",view:"scope-discovery",name:"Shooting star",kind:"Sky",hint:"Sweep the ridge telescope towards the east",text:"A bright grain draws a silver line across the sky and is gone. You sketch the trail it left in your memory.",x:50,y:50});
+ natureBook.push({where:"wood",view:"wood-bank",name:"Lanternwood night moth",kind:"Wildlife",hint:"Sweep the lantern over the ferns",text:"A small copper-winged moth drifts into the lantern glow. The fern tips catch the gold as it settles.",x:76,y:66,secret:true});
  const viewByNature={4:"coast-shelf",5:"coast-pools",6:"wood-bank",7:"wood-bridge",8:"ridge-track",9:"ridge-ledge",12:"wood-bank",13:"ridge-track",14:"ridge-ledge"};
 for(const [i,key] of Object.entries(viewByNature))natureBook[i].view=key;
 const naturePlace={glade:"Firefly Glade",crossing:"Where the Paths Meet",coast:"Moonwater Coast",wood:"Lanternwood",ridge:"Starlight Ridge",moonheart:"Moonheart Grove"};
@@ -1110,7 +1111,9 @@ const paintPlates={
 const fieldMotifs=["<path d=\"M100 125Q22 102 33 52Q46 33 63 44Q74 23 91 36Q111 21 125 38Q151 29 158 49Q177 53 170 72Q159 111 100 125Z\" fill=\"#d5a28c\"/><path d=\"M100 125L43 58M100 125L65 49M100 125L88 44M100 125L109 43M100 125L134 49M100 125L158 59\" stroke=\"#fff1cd\" fill=\"none\" stroke-width=\"2.5\"/>","<path d=\"M54 112l-19-23m19 23l2-30m-2 30l13-17m35-11L84 58m18 26l2-32m-2 32l14-22m40 50l-20-23m20 23l1-30m-1 30l15-17\" stroke=\"#80644d\" fill=\"none\" stroke-width=\"5\" stroke-linecap=\"round\"/>","<path d=\"M98 130Q61 132 53 109Q23 99 49 82Q24 58 62 56Q58 27 83 41Q98 13 110 43Q135 27 138 55Q174 58 151 80Q180 101 146 113Q136 135 98 130Z\" fill=\"#76a76d\"/><path d=\"M101 126Q84 90 78 48M101 126Q111 78 128 56M101 126Q121 112 151 86M101 126Q76 106 50 91\" fill=\"none\" stroke=\"#cad697\" stroke-width=\"3\"/>","<path d=\"M28 123Q103 90 157 36\" stroke=\"#997759\" stroke-width=\"4\" fill=\"none\"/><path d=\"M46 95q3 36 20 31q16-8 15-28M82 72q4 35 22 30q16-9 13-30M125 50q0 29 15 26q17-5 18-26\" fill=\"#aa805f\" stroke=\"#80614b\" stroke-width=\"2\"/><g fill=\"#735847\" stroke=\"#c6a688\" stroke-width=\"2\"><ellipse cx=\"63\" cy=\"96\" rx=\"17\" ry=\"6\"/><ellipse cx=\"99\" cy=\"72\" rx=\"17\" ry=\"6\"/><ellipse cx=\"141\" cy=\"50\" rx=\"16\" ry=\"5\"/></g>","<path d=\"M46 117q-4-23 21-59q4-5 8-1l-5 25 9-11q6-4 5 3q-16 43-29 49Z M105 93q-7-19 20-60q5-5 8-1l-5 25 9-11q6-4 4 5q-12 37-27 47Z\" fill=\"#89684d\"/><path d=\"M67 129q31-12 67-7\" stroke=\"#a78973\" fill=\"none\" stroke-dasharray=\"5 4\" stroke-width=\"3\"/>","<path d=\"M23 108l18-43 55-27 48 14 31 37-28 32-70 12Z\" fill=\"#8d9393\"/><path d=\"M65 82l-6-11 20-12 14 4 15-9 18 8-4 12 15 9-17 8-7 13-18-6-16 9-6-14-17-3Z\" fill=\"#d2a751\"/><g fill=\"#f5cc69\"><circle cx=\"80\" cy=\"73\" r=\"7\"/><circle cx=\"110\" cy=\"83\" r=\"9\"/><circle cx=\"90\" cy=\"92\" r=\"5\"/><circle cx=\"134\" cy=\"99\" r=\"5\"/><circle cx=\"52\" cy=\"104\" r=\"4\"/></g>"];
 fieldMotifs.push('<path d="M41 111q-15-19 2-48 17-28 53-30 40-4 59 28 11 18-1 37-11 17-41 22l-33 11Z" fill="#ddbf9a" stroke="#a37c64" stroke-width="2"/><path d="M100 108q-38-4-36-28 2-21 28-25 23-3 31 12 8 17-10 24-14 6-21-5-5-9 5-13 7-2 10 4" fill="none" stroke="#f7e9c8" stroke-linecap="round" stroke-width="6"/><path d="M66 120q15-10 20-26m26 31q3-9 1-18m25 7q-3-10-8-16" stroke="#b88a77" fill="none" stroke-width="2"/>');
 fieldMotifs.push('<path d="M10 125Q84 31 161 16Q90 51 125 90Q97 133 10 125Z" fill="#777bb3" opacity=".7"/><path d="M57 39Q103 39 142 83" fill="none" stroke="#b8ddf3" stroke-width="7" stroke-linecap="round"/><path d="M81 47Q114 54 142 83" fill="none" stroke="#ffedc2" stroke-width="2" stroke-linecap="round"/><path d="M142 71q1 10 12 12-11 2-12 12-1-10-12-12 11-2 12-12Z" fill="#fff8db"/><g fill="#f7e7b6"><circle cx="46" cy="72" r="2"/><circle cx="82" cy="113" r="2"/><circle cx="112" cy="25" r="2"/><circle cx="157" cy="45" r="2"/><circle cx="171" cy="103" r="2"/></g>');
+fieldMotifs.push('<path d="M101 80Q86 36 41 31Q18 30 27 47Q34 60 43 68Q24 80 47 95Q70 112 101 90Q132 112 155 95Q178 80 159 68Q168 60 175 47Q184 30 161 31Q116 36 101 80Z" fill="#b98556" stroke="#725343" stroke-width="2"/><path d="M31 39Q69 48 98 85M172 39Q135 48 103 85M47 84Q71 96 92 87M155 84Q131 96 110 87" stroke="#e6bc83" stroke-width="3" fill="none"/><path d="M100 66Q91 46 81 47M102 66Q112 46 121 47" stroke="#654b3e" fill="none" stroke-width="2"/><ellipse cx="101" cy="81" rx="5" ry="24" fill="#664b3b"/><g fill="#8d644c"><circle cx="61" cy="62" r="5"/><circle cx="141" cy="62" r="5"/></g>');
 function paintSpec(kind,i){
+ if(kind==="nature"&&i===24)return {src:"moonlight-paint-gumnuts.webp?v=1",index:0,cols:1,rows:1};
  if(kind==="nature"&&fieldMotifs[i-21]){
   const sketch='<svg xmlns="http://www.w3.org/2000/svg" width="200" height="150" viewBox="0 0 200 150"><ellipse cx="100" cy="79" rx="86" ry="63" fill="#c4c8a2" opacity=".36"/>'+fieldMotifs[i-21]+'</svg>';
   return {src:"data:image/svg+xml;base64,"+btoa(sketch),index:0,cols:1,rows:1,sprite:true};
@@ -2058,14 +2061,14 @@ const painted=(()=>{
   const rec=natureBook[i];
   encounter(aussieMotion("nature",i,rec),marker,rec.x,rec.y,stage.querySelector('[data-nature-sprite="'+i+'"]'),()=>openSighting("nature",i,()=>{
    if(marker){marker.dataset.logged="true";marker.textContent="✓";marker.setAttribute("aria-label","Revisit "+rec.name)}
-   const here=natureBook.map((q,j)=>(q.view||q.where)===(rec.view||rec.where)?j:-1).filter(j=>j>=0);el("nature-summary").textContent="Nature clues · "+here.filter(j=>state.nature.includes(j)).length+"/"+here.length+" logged here";
+   const here=natureBook.map((q,j)=>!q.secret&&(q.view||q.where)===(rec.view||rec.where)?j:-1).filter(j=>j>=0);el("nature-summary").textContent="Nature clues · "+here.filter(j=>state.nature.includes(j)).length+"/"+here.length+" logged here";
    note.textContent=rec.name+" added to your nature journal.";wildlifeMeter(rec.where);
   }));
  }
  function paintNature(key){
   const d=el("nature-hints"),clues=el("nature-clues");d.open=false;clues.replaceChildren();
   for(const a of stage.querySelectorAll(".nature-creature"))a.remove();
-  const set=natureBook.map((rec,i)=>[rec,i]).filter(([rec])=>(rec.view||rec.where)===key);
+  const set=natureBook.map((rec,i)=>[rec,i]).filter(([rec])=>!rec.secret&&(rec.view||rec.where)===key);
   el("nature-summary").textContent="Nature clues · "+set.filter(([,i])=>state.nature.includes(i)).length+"/"+set.length+" logged here";
   for(const [rec,i] of set){
    if(rec.art){const a=element("img","");a.className="nature-creature";a.dataset.natureSprite=i;a.src="moonlight-nature-"+rec.art+".webp";a.alt="";a.setAttribute("aria-hidden","true");a.style.left=rec.x+"%";a.style.top=rec.y+"%";a.style.width=rec.size+"%";stage.appendChild(a);}
@@ -2158,6 +2161,7 @@ const painted=(()=>{
   }
   if(at!=="glade"){const previous=n.parent||(at==="crossing"?"glade":"crossing");control(n.parent?"Back to "+nodes[previous].title:"Take the path back",false,()=>go(previous));}
   paintNature(at);wildlifeMeter(at);
+  window.MoonlightLantern?.mount({site:at,stage,controls:foot,observe:()=>openSighting("nature",29,()=>{note.textContent="Lanternwood night moth added to your nature journal.";}),isLogged:()=>state.nature.includes(29)});
   if(focus){stage.tabIndex=-1;stage.focus({preventScroll:true});if(stage.getBoundingClientRect().bottom<innerHeight*.22)stage.scrollIntoView({block:"start"});}
  }
  expand.addEventListener("click",()=>{if(dialog.open){close();return}el("painted-mount").appendChild(el("painted-inner"));expand.textContent="Exit full view";dialog.showModal();expand.focus()});
