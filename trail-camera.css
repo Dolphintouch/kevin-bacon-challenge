@@ -80,3 +80,8 @@ button.trail-camera-back-art{display:block;width:min(100%,26rem);padding:0;borde
 .trail-camera-composition>img:first-child,.trail-camera-print .trail-camera-composition>img:first-child,.trail-camera-frame .trail-camera-composition>img:first-child{display:block;width:100%;height:100%;object-fit:cover}
 .trail-camera-framing .trail-camera-composition>img.trail-camera-subject{position:absolute;z-index:1;height:auto;max-width:none;aspect-ratio:auto;display:block;object-fit:contain;background:transparent;pointer-events:none;filter:drop-shadow(0 2px 3px #12375260)}
 .trail-camera-wildlife-hint{color:#d7e9e2;font-size:.87rem;margin:0 0 .55rem}
+
+.trail-camera-caption{display:grid;gap:.14rem;overflow-wrap:anywhere}
+.trail-camera-caption strong,.trail-camera-caption-animal{font-family:Georgia,serif}
+.trail-camera-caption-animal{font-style:italic;color:#344e46}
+.trail-camera-frame .trail-camera-caption button{justify-self:start;margin-top:.17rem}

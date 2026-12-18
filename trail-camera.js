@@ -25,8 +25,64 @@ const marineSubjects={
  whale:{file:"moonwater-humpback-swimmer.webp",name:"Humpback whale",scene:"moonlight-painted-reef-whale-arch.webp"},
  dolphin:{file:"moonwater-dolphin-swimmer.webp",name:"Bottlenose dolphin",scene:"moonlight-painted-reef-whale-hall.webp"}
 };
+const landSubjects={
+ kangaroo:{file:"moonlight-nature-kangaroo.webp",name:"Eastern grey kangaroo",match:/^moonlight-painted-crossing\.webp$/},
+ glider:{file:"moonlight-nature-glider.webp",name:"Sugar glider",match:/^moonlight-painted-glade(?:-owl|-empty)?\.webp$/},
+ crab:{file:"moonlight-nature-crab.webp",name:"Moonpool shore crab",match:/^moonlight-painted-coast/},
+ frog:{file:"moonlight-nature-frog.webp",name:"Lanternwood tree frog",match:/^moonlight-painted-wood/},
+ moth:{file:"moonlight-nature-moth.webp",name:"Silvermoth",match:/^moonlight-painted-ridge/},
+ gecko:{file:"moonlight-nature-gecko.webp",name:"Ridge gecko",match:/^moonlight-painted-ridge/},
+ falcon:{file:"mistwood-peregrine-flight.webp",name:"Peregrine falcon",match:/^mistwood-walk-stars-/}
+};
+const animalArt={...marineSubjects,...landSubjects};
+// Painted animals are tied to their artwork, not to a nearby journal marker.
+const paintedAnimals={
+ "moonlight-painted-glade-owl":[["Barn owl",79,40]],
+ "moonlight-painted-glade":[["Barn owl",83,30]],
+ "moonlight-painted-crossing":[["Lantern Fox",72,55]],
+ "moonlight-painted-coast-pools":[["Sea star",55,76]],
+ "moonlight-painted-reef-kelp":[["Eastern blue groper",22,65],["Yellowtail scad",80,39]],
+ "moonlight-painted-reef-dolphin":[["Bottlenose dolphin",42,43]],
+ "moonlight-painted-reef-whale":[["Humpback whale",40,30]],
+ "mistwood-walk-hollow-fox-den":[["Red fox kits",66,54]],
+ "us-walk-savannah-1":[["Great blue heron",43,58]],
+ "us-walk-sandhills-2":[["Red-cockaded woodpecker",29,34]],
+ "us-walk-james-1":[["Bald eagle",87,8]]
+};
+function gamePlace(p){
+ const file=p.file,scene=p.caption||"Along the trail";
+ const area=file.startsWith("moonlight-painted-reef-")?"Moonwater Reef":
+ /moonlight-painted-(coast|secret-cove)/.test(file)?"Moonwater Coast":
+ file.startsWith("moonlight-painted-wood")?"Lanternwood":
+ file.startsWith("moonlight-painted-ridge")?"Starlight Ridge":
+ file.startsWith("mistwood-walk-")?(file.includes("-hollow-")?"Glassroot Hollow":file.includes("-stars-")?"Star Observatory":"Whispering Falls"):
+ file.startsWith("us-walk-")?(file.includes("-savannah-")?"Lanterns on the Savannah":file.includes("-sandhills-")?"Longleaf Lanterns":"Starlight on the James"):"";
+ const region=p.region||(file.startsWith("moonlight-")?"Australia":file.startsWith("mistwood-")?"United Kingdom":"USA");
+ return [...new Set([area,region].filter(v=>v&&v!==scene))].join(" · ");
+}
+function animalNames(p){
+ const f=p.file.replace(/\.webp$/,""),centered=(x,y,pad=0)=>{
+  const z=bounded(p.zoom,1,3,1),left=bounded(p.x,0,100,50)*(1-1/z),top=bounded(p.y,0,100,50)*(1-1/z),span=100/z;
+  return x>=left-pad&&x<=left+span+pad&&y>=top&&y<=top+span;
+ };
+ const natural=(paintedAnimals[f]||[]).filter(([,x,y])=>centered(x,y)).map(([name])=>name);
+ for(const value of [p.subject,...(p.land||[])]){
+  const a=validSubject(value,p.file);
+  if(a&&centered(a.x,a.y,Math.min(a.width*.24,12)))natural.push(animalArt[a.kind].name);
+ }
+ return [...new Set(natural)];
+}
+function photoCaption(p){
+ const box=el("figcaption",null,"trail-camera-caption");
+ box.append(el("strong",p.caption||"Along the trail"),el("span",gamePlace(p),"trail-camera-caption-place"));
+ const animals=animalNames(p);
+ if(animals.length)box.append(el("span","In the photo: "+animals.join(", "),"trail-camera-caption-animal"));
+ return box;
+}
 function validSubject(value,scene){
- if(!value||!Object.hasOwn(marineSubjects,value.kind)||marineSubjects[value.kind].scene!==scene)return null;
+ if(!value||!Object.hasOwn(animalArt,value.kind))return null;
+ const art=animalArt[value.kind];
+ if(art.scene?art.scene!==scene:!art.match.test(scene))return null;
  if(![value.x,value.y,value.width,value.angle,value.opacity].every(Number.isFinite))return null;
  return {kind:value.kind,x:bounded(value.x,-100,200,50),y:bounded(value.y,-100,200,50),width:bounded(value.width,1,150,30),angle:bounded(value.angle,-180,180,0),opacity:bounded(value.opacity,0,1,1)};
 }
@@ -44,13 +100,36 @@ function framedImage(picture,photo){
 function showSubject(frame,photo){
  const composition=frame.firstElementChild;
  composition.querySelector(".trail-camera-subject")?.remove();
- const p=validSubject(photo.subject,photo.file);
- if(!p)return;
+ for(const value of [photo.subject,...(photo.land||[])]){
+ const p=validSubject(value,photo.file);
+ if(!p)continue;
  const subject=el("img",null,"trail-camera-subject");
- subject.src=marineSubjects[p.kind].file;subject.alt=marineSubjects[p.kind].name;subject.draggable=false;
+ subject.src=animalArt[p.kind].file;subject.alt=animalArt[p.kind].name;subject.draggable=false;
  subject.style.left=p.x+"%";subject.style.top=p.y+"%";subject.style.width=p.width+"%";
  subject.style.opacity=p.opacity;subject.style.transform="translate(-50%,-50%) rotate("+p.angle+"deg)";
  composition.append(subject);
+ }
+}
+function sampleLayer(layer,bounds,kind,scene){
+ if(!layer||layer.classList.contains("has-left")||!layer.offsetWidth||!layer.offsetHeight||!layer.complete||!layer.naturalWidth)return null;
+ const style=getComputedStyle(layer),opacity=Number(style.opacity);
+ if(style.visibility!=="visible"||style.display==="none"||opacity<.08)return null;
+ const box=layer.getBoundingClientRect();
+ if(!box.width||!box.height||box.right<=bounds.left||box.left>=bounds.right||box.bottom<=bounds.top||box.top>=bounds.bottom)return null;
+ const matrix=new DOMMatrixReadOnly(style.transform==="none"?undefined:style.transform);
+ return validSubject({kind,x:(box.left+box.width/2-bounds.left)/bounds.width*100,y:(box.top+box.height/2-bounds.top)/bounds.height*100,width:layer.offsetWidth*Math.hypot(matrix.a,matrix.b)/bounds.width*100,angle:Math.atan2(matrix.b,matrix.a)*180/Math.PI,opacity},scene);
+}
+function sampleLand(stage,background,scene){
+ const bounds=background.getBoundingClientRect();
+ if(!bounds.width||!bounds.height)return [];
+ const result=[];
+ for(const [kind,cfg] of Object.entries(landSubjects)){
+  if(!cfg.match.test(scene))continue;
+  const layer=stage.querySelector("img[src='"+cfg.file+"']");
+  const subject=sampleLayer(layer,bounds,kind,scene);
+  if(subject)result.push(subject);
+ }
+ return result;
 }
 function sampleSubject(stage,background,scene){
  const bounds=background.getBoundingClientRect();
@@ -58,13 +137,7 @@ function sampleSubject(stage,background,scene){
  for(const [kind,cfg] of Object.entries(marineSubjects)){
   if(cfg.scene!==scene)continue;
   const layer=stage.querySelector(".reef-swimmer-"+kind);
-  if(!layer||layer.classList.contains("has-left")||!layer.offsetWidth||!layer.offsetHeight)continue;
-  const style=getComputedStyle(layer),opacity=Number(style.opacity);
-  if(style.visibility!=="visible"||style.display==="none"||opacity<.08)continue;
-  const box=layer.getBoundingClientRect();
-  if(!box.width||!box.height||box.right<=bounds.left||box.left>=bounds.right||box.bottom<=bounds.top||box.top>=bounds.bottom)continue;
-  const matrix=new DOMMatrixReadOnly(style.transform==="none"?undefined:style.transform);
-  return validSubject({kind,x:(box.left+box.width/2-bounds.left)/bounds.width*100,y:(box.top+box.height/2-bounds.top)/bounds.height*100,width:layer.offsetWidth*Math.hypot(matrix.a,matrix.b)/bounds.width*100,angle:Math.atan2(matrix.b,matrix.a)*180/Math.PI,opacity},scene);
+  return sampleLayer(layer,bounds,kind,scene);
  }
  return null;
 }
@@ -72,7 +145,8 @@ function normalize(v){
  const photos=(Array.isArray(v?.photos)?v.photos:[]).slice(0,max).map(p=>{
   if(!p)return null;
   const file=photoAsset(p.file),subject=validSubject(p.subject,file);
-  return {file,caption:clean(p.caption,100),region:clean(p.region,28),alt:clean(p.alt,165),zoom:bounded(p.zoom,1,3,1),x:bounded(p.x,0,100,50),y:bounded(p.y,0,100,50),...(subject?{subject}:{})};
+  const land=(Array.isArray(p.land)?p.land:[]).slice(0,7).filter(v=>v&&Object.hasOwn(landSubjects,v.kind)).map(v=>validSubject(v,file)).filter(Boolean);
+  return {file,caption:clean(p.caption,100),region:clean(p.region,28),alt:clean(p.alt,165),zoom:bounded(p.zoom,1,3,1),x:bounded(p.x,0,100,50),y:bounded(p.y,0,100,50),...(subject?{subject}:{}),...(land.length?{land}:{})};
  }).filter(p=>p?.file);
  return {camera:v?.camera===true,photos};
 }
@@ -150,7 +224,7 @@ function mount(){
  function printPicture(photo){
   const print=el("figure",null,"trail-camera-print");
   const picture=el("img");picture.src=photo.file;picture.alt=photo.alt;picture.decoding="async";
-  const name=el("figcaption",photo.caption);print.append(framedImage(picture,photo),name);return print;
+  print.append(framedImage(picture,photo),photoCaption(photo));return print;
  }
  function showPrint(photo,existing){
   draft={photo,owner:slot()};photoEpoch++;
@@ -302,6 +376,7 @@ function mount(){
   aiming={owner:slot(),photo:{file:path,caption:clean(caption.textContent,100)||"Along the trail",alt:clean(img.alt,165),region:where,zoom:1,x:50,y:50}};
   const subject=au?sampleSubject(stage,img,path):null;
   if(subject)aiming.photo.subject=subject;
+  const land=sampleLand(stage,img,path);if(land.length)aiming.photo.land=land;
   showSubject(sceneFrame,aiming.photo);
   wildlifeHint.textContent=!subject&&path===marineSubjects.whale.scene?"The humpback has passed. For a whale photo, lower the camera and return to Humpback Passage from Dolphin Run.":"";
   wildlifeHint.hidden=!wildlifeHint.textContent;
@@ -328,12 +403,12 @@ function mount(){
   note.textContent=v.photos.length?v.photos.length+" of "+max+" photos · Saved on this device for this explorer.":"No photos yet. Use Take a photo on any painted trail scene. Photos don’t log sightings or caches.";
   gallery.replaceChildren();
   v.photos.forEach((p,i)=>{
-   const frame=el("figure",null,"trail-camera-frame"),photo=el("img"),words=el("figcaption"),remove=button("Remove",()=>{
+   const frame=el("figure",null,"trail-camera-frame"),photo=el("img"),words=photoCaption(p),remove=button("Remove",()=>{
     if(remove.dataset.confirm!=="yes"){remove.dataset.confirm="yes";remove.textContent="Confirm remove";remove.setAttribute("aria-label","Confirm removal: "+p.caption);return;}
     const now=get();const at=now.photos.findIndex(q=>q.file===p.file);if(at>=0){now.photos.splice(at,1);put(now);render(i);update();}
    });
    photo.src=p.file;photo.alt=p.alt;photo.loading="lazy";photo.decoding="async";
-   words.append(el("strong",p.caption),el("span",p.region),remove);
+   words.append(remove);
    remove.setAttribute("aria-label","Remove photo: "+p.caption);
    frame.append(framedImage(photo,p),words);gallery.append(frame);
   });
