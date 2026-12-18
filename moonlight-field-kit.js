@@ -105,25 +105,6 @@
  effects.id="field-effects-enabled";
  effects.setAttribute("aria-pressed",String(effectsOn));effects.textContent=effectsOn?"Mute sound effects":"Enable sound effects";
  q("field-sound-tools").append(switcher,effects,hear);
- if(main){
-  const test=mkButton("Test gear sounds",async()=>{
-   const msg=q("field-sound-state");
-   if(!soundEnabled){msg.textContent="Enable trail sounds first, then test the backpack and journal.";return;}
-   if(!effectsOn){msg.textContent="Enable sound effects first. Forest and waves can stay as they are.";return;}
-   if(volume===0){msg.textContent="Raise the trail volume above 0% to hear the test.";return;}
-   test.disabled=true;
-   try{
-    const before=await window.WildlifeCue?.playGear("pack-tag",undefined,true);
-    if(!before){msg.textContent="The browser didn’t start the landing sound. Check this tab isn’t muted, then try again.";return;}
-    msg.textContent="Playing one tag landing on wood, then a page turn…";
-    await new Promise(resolve=>setTimeout(resolve,340));
-    if(!snd.open||!soundEnabled)return;
-    const after=await window.WildlifeCue?.playGear("book-paper",undefined,true);
-    msg.textContent=after?"Both test clips played.":"The landing played, but the journal clip didn’t start.";
-   }finally{test.disabled=false;}
-  });
-  q("field-sound-tools").append(test);
- }
  q("field-volume").addEventListener("input",e=>{volume=Number(e.target.value)/100;applyVolume();});
  document.addEventListener("visibilitychange",()=>{if(document.hidden){bed.pause();owl.pause();clearOwl()}else if(soundEnabled)updateSound(zone)});
  window.setTrailSoundScene=key=>updateSound(key==="coast"?"coast":"wood");
