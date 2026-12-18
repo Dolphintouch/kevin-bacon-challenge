@@ -21,7 +21,7 @@
 <style>
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
 </style>
-<link rel="stylesheet" href="trail-nature-journal.css?v=2"><script src="trail-nature-journal.js?v=2"></script>
+<link rel="stylesheet" href="trail-nature-journal.css?v=3"><script src="trail-nature-journal.js?v=2"></script>
 <script src="wildlife-cues.js?v=3" defer></script>
 <script src="kevin-six.js?v=5"></script>
 <body class="regional"><header><div class="shell"><a href="mistwood-expedition.html">← The Mistwood Expedition</a><span class="badge">✧ Map III · An American adventure</span></div></header>
@@ -32,13 +32,14 @@
  <button id="map" type="button" aria-label="Expedition map">◇ Map</button>
  <button id="regionalGpsOpen" type="button" disabled>GPS</button>
  <button id="natureJournalOpen" type="button" disabled>✦ Nature journal</button>
+ <button id="regionalMoreToggle" class="regional-more-toggle" type="button" aria-expanded="false" aria-controls="regionalMore">More</button><div id="regionalMore" class="regional-more">
  <button id="book" type="button" disabled>▧ Postcards & save</button>
- <a class="button" href="trail-of-little-wonders.html">✧ Map I · Australia</a>
- <a class="button" href="mistwood-expedition.html">✧ Map II · UK</a>
+ <a class="button" href="trail-of-little-wonders.html">✧ Map I</a>
+ <a class="button" href="mistwood-expedition.html">✧ Map II</a>
  <button type="button" data-kevin-passport>✦ Six Kevins passport</button>
  <button type="button" id="regionalLast" disabled>⌕ Last cache</button>
- <button type="button" id="regionalSound" aria-pressed="false">Wildlife sound off</button>
- </nav>
+ <button type="button" id="regionalSound" aria-pressed="false" aria-label="Wildlife sound off">Sound off</button><button class="regional-mobile-expand" id="regionalMobileExpand" type="button">Fill screen</button>
+ </div></nav>
 <section id="atlasView" aria-label="Expedition map"><div class="atlas"><img src="us-atlas.webp" alt="An imagined map of Georgia’s river valley, the Carolina Sandhills and a Virginia river bluff."><div id="pins"></div></div></section>
 <section id="locked" class="panel" hidden><span class="eyebrow">The American trail is locked</span><h2>Open the final Mistwood cache first</h2><p>You can look over the map and read the diary now. Finish Map II and come back in the same browser with the same explorer name to start playing.</p><a class="button strong" href="mistwood-expedition.html">Return to the Mistwood Expedition</a></section>
 <section id="done" class="panel unlock" hidden><span class="cache-seal" aria-hidden="true">✦</span><h2>Your American trail is complete</h2><p>Three postcards sit safely in your fieldbook. The last light along the James River is shining again.</p><button id="viewSeals" type="button">View my fieldbook</button></section>
@@ -115,7 +116,7 @@ function renderAtlas(){
 function enter(i,focus=true){
  if(!unlocked(i))return;if(by("regionalMap").open)by("regionalMap").close();scouting++;pending=-1;current=i;sequence=[];attempts=0;by("atlasView").hidden=true;by("done").hidden=true;by("level").hidden=false;const a=levels[i];set("gps","Fictional grid · "+coords[i]);announce(i);set("stageNo","Level "+(i+1)+" of 3");set("location",a.name);set("intro",a.intro);set("rule",a.rule);set("readout","Inspect each marked place to collect its clue.");set("status","");set("count",saves.seals.length+" / 3 postcards · "+observedCount()+" / "+natureTotal+" nature finds");
  closeOverlays();set("intro",fieldRoutes[i].intro);set("fallsCacheTitle",fieldRoutes[i].cache);set("cacheNote",fieldRoutes[i].cacheNote);
- walkTo(0,false);if(focus)by("location").focus();refreshRegionalControls();
+ walkTo(0,false);if(focus)by("location").focus({preventScroll:true});refreshRegionalControls();
 }
 function drawNature(){
  if(current<0)return;
@@ -223,7 +224,7 @@ function walkTo(stop,focus=true){
  if(f.clue){const [num,x,y,label]=f.clue;action(label,"◇",()=>inspect(num),x,y,num)}
  if(f.hide)action(saves.seals.includes(current)?"Revisit the cache":"Search for the cache","⌕",()=>{rememberRegionalCache();if(!by("fallsCache").open)by("fallsCache").showModal()},...f.hide);
  if(saves.seals.includes(current))action(current===2?"Return to the American atlas":"Continue to "+levels[current+1].name,"",()=>by("next").click());
- drawNature();draw();if(focus){by("fallsCaption").tabIndex=-1;by("fallsCaption").focus({preventScroll:true})}
+ drawNature();draw();fitTrailSoon();if(focus){by("fallsCaption").tabIndex=-1;by("fallsCaption").focus({preventScroll:true})}
  for(const [,k] of f.routes){const preload=new Image();preload.src=trailFile(current,k)}
 }
 by("cachePanel").classList.add("panel");
@@ -258,7 +259,7 @@ function showRegionalGps(){
  set("regionalGpsPlace",levels[current].name+" · "+by("fallsPlace").textContent);
  set("regionalGpsReadout",by("gps").textContent);by("regionalGPS").showModal();
 }
-function setRegionalSound(){by("regionalSound").setAttribute("aria-pressed",String(regionSound));set("regionalSound","Wildlife sound "+(regionSound?"on":"off"))}
+function setRegionalSound(){by("regionalSound").setAttribute("aria-pressed",String(regionSound));set("regionalSound","Sound "+(regionSound?"on":"off"));by("regionalSound").setAttribute("aria-label","Wildlife sound "+(regionSound?"on":"off"))}
 by("regionalSound").onclick=()=>{regionSound=!regionSound;put("dolphintouch-regional-wildlife-sound",regionSound);setRegionalSound()};
 by("regionalMapClose").onclick=()=>by("regionalMap").close();
 by("regionalMap").addEventListener("close",()=>{if(!allowed)by("locked").before(by("atlasView"))});
@@ -269,8 +270,26 @@ by("regionalLast").onclick=()=>{if(rememberedCache>=0&&unlocked(rememberedCache)
 function fillRegional(isFull){by("level").classList.toggle("regional-fill",isFull);by("regionalExpand").setAttribute("aria-pressed",String(isFull));set("regionalExpand",isFull?"Exit full view":"Fill screen");
  if(isFull)by("level").scrollTop=0;
 }
-by("regionalExpand").onclick=()=>fillRegional(!by("level").classList.contains("regional-fill"));
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&by("level").classList.contains("regional-fill")&&!document.querySelector("dialog[open]")){fillRegional(false);by("regionalExpand").focus()}});
+
+by("regionalExpand").onclick=()=>{fillRegional(!by("level").classList.contains("regional-fill"));fitTrailSoon()};
+by("regionalMobileExpand").onclick=()=>{by("regionalMoreToggle").click();by("regionalExpand").click();by("regionalExpand").focus({preventScroll:true})};
+by("regionalMoreToggle").onclick=()=>{const t=by("regionalMoreToggle"),on=t.getAttribute("aria-expanded")!=="true";t.setAttribute("aria-expanded",String(on));by("regionalMore").classList.toggle("is-open",on)};
+document.addEventListener("pointerdown",e=>{if(!by("tools").contains(e.target)&&by("regionalMore").classList.contains("is-open"))by("regionalMoreToggle").click()});
+let fitFrame=0;
+function fitTrailSoon(){
+ if(fitFrame)return;
+ fitFrame=requestAnimationFrame(()=>{
+  fitFrame=0;const level=by("level"),scene=by("scene");if(level.hidden||level.classList.contains("regional-fill"))return;
+  const top=scene.getBoundingClientRect().top+window.scrollY;
+  const reserve=Math.max(58,Math.min(124,by("markers").getBoundingClientRect().height+18));
+  const height=Math.max(innerWidth<651?112:190,innerHeight-top-reserve);
+  level.style.setProperty("--trail-frame-width",Math.floor(height*1.51)+"px");
+ });
+}
+window.addEventListener("resize",fitTrailSoon,{passive:true});
+if(typeof ResizeObserver==="function"){const ro=new ResizeObserver(fitTrailSoon);for(const id of ["tools","markers","intro"])ro.observe(by(id))}
+
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&by("level").classList.contains("regional-fill")&&!document.querySelector("dialog[open]")){fillRegional(false);fitTrailSoon();by("regionalExpand").focus({preventScroll:true})}});
 setRegionalSound();
 mapView();refreshRegionalControls();
 if(allowed){by("regionalMap").append(by("atlasView"));enter(Math.min(saves.seals.length,levels.length-1),false);}

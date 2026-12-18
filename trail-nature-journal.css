@@ -91,3 +91,33 @@ body:has(.regional-fill){overflow:hidden}
 @keyframes tj-page-forward{0%{transform:rotateY(0deg);opacity:1}45%{opacity:.89;box-shadow:-9px 4px 21px #34231570}100%{opacity:0;transform:rotateY(-164deg)}}
 @keyframes tj-page-back{0%{transform:rotateY(0deg);opacity:1}45%{opacity:.89;box-shadow:9px 4px 21px #34231570}100%{opacity:0;transform:rotateY(164deg)}}
 @media(max-width:600px){.trail-journal .tj-flip-leaf{width:100%}}
+
+.regional #level:not(.regional-fill) .scene{width:min(100%,67rem,var(--trail-frame-width,67rem))}
+.regional .regional-more{display:contents}
+.regional .regional-more-toggle,.regional .regional-mobile-expand{display:none}
+.regional #level .toolbar{margin:.45rem 0;gap:.35rem}
+.regional #level .toolbar button{min-height:44px}
+@media(max-height:830px){.regional main{padding-top:.78rem}.regional h1{font-size:clamp(2rem,6.4vw,3.45rem)}.regional #level{padding-top:.77rem}.regional #level p#intro{margin:.24rem 0 .47rem}}
+@media(max-width:650px){
+ .regional .regional-bar{position:relative;top:auto;gap:.29rem;padding:.33rem;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .regional .regional-bar>button{min-width:0;font-size:.83rem;padding:.2rem .24rem}
+ .regional .regional-more-toggle,.regional .regional-mobile-expand{display:inline-flex}
+ .regional .regional-more{display:none}
+ .regional .regional-more.is-open{display:flex;position:absolute;right:0;top:calc(100% + .12rem);width:min(100%,22rem);flex-wrap:wrap;gap:.3rem;padding:.42rem;background:#171d33;border:1px solid #b2a3d7;border-radius:.48rem;box-shadow:0 .3rem 1rem #0c1019cc;z-index:10}
+ .regional main{padding-top:.48rem}
+ .regional header{padding:.55rem 0}
+ .regional header .badge{display:none}
+ .regional h1{font-size:clamp(1.86rem,7vw,2.55rem)}
+ .regional #level{margin:.45rem 0 .6rem}
+ .regional #level .toolbar button{flex:0 1 auto;padding:.25rem .42rem;font-size:.84rem}
+ .regional #level .regional-foot button{font-size:.84rem;padding:.25rem .42rem}
+}
+
+@media(max-width:650px){
+ .regional main>p.intro,.regional #level p#intro{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:.88rem}
+ .regional #level h2{margin:.15rem 0;font-size:1.62rem}
+}
+@media(min-width:651px) and (max-height:850px){
+ .regional main>p.intro{margin:.28rem 0 .38rem}
+ .regional #level h2{margin:.1rem 0}
+}
