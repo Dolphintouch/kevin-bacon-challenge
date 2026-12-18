@@ -30,7 +30,7 @@
 <style>
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
 </style>
-<link rel="stylesheet" href="moonlight-field-kit.css"><link rel="stylesheet" href="trail-nature-journal.css?v=9"><script src="regional-cache-kit.js?v=4"></script><script src="regional-handheld.js?v=1"></script><script src="regional-trail-moments.js?v=1"></script><link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="trail-nature-journal.js?v=5"></script>
+<link rel="stylesheet" href="moonlight-field-kit.css"><link rel="stylesheet" href="trail-nature-journal.css?v=9"><script src="regional-cache-kit.js?v=4"></script><script src="regional-handheld.js?v=2"></script><script src="us-lost-postcard.js?v=1"></script><link rel="stylesheet" href="us-lost-postcard.css?v=2"><script src="regional-trail-moments.js?v=1"></script><link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="trail-nature-journal.js?v=5"></script>
 <script src="wildlife-cues.js?v=3" defer></script>
 <script src="kevin-six.js?v=5"></script>
 <body class="regional"><header><div class="shell"><a href="mistwood-expedition.html?v=55-trail-finds">← The Mistwood Expedition</a><span class="badge">✧ Map III · An American adventure</span></div></header>
@@ -78,6 +78,22 @@
  <div id="tj-stage" class="tj-stage"></div>
 </dialog>
 <dialog id="diary" aria-labelledby="diaryTitle"><div class="row"><h2 id="diaryTitle">American fieldbook</h2><button id="bookClose" type="button" autofocus>Close</button></div><p id="fieldCount" class="muted"></p><div id="notes"></div></dialog>
+<dialog id="lostPostcard" class="lp-dialog" aria-labelledby="lostPostcardTitle">
+ <div class="lp-head"><h2 id="lostPostcardTitle">Kevin’s Lost Postcard</h2><button id="lostPostcardClose" autofocus>Close postcard</button></div>
+ <p id="lostPostcardIntro"></p>
+ <div class="lp-card" id="lostPostcardView">
+  <span class="lp-piece lp-left"><img alt="Watercolour of fireflies and a moonlit bend in the James River"></span>
+  <span class="lp-piece lp-right"><img alt=""></span>
+  <img id="lostPostcardPhoto" src="us-postcard-virginia.webp" loading="lazy" alt="Sunset over wooded ridges from Tye River Overlook in Virginia" hidden>
+ </div>
+ <p class="lp-credit" id="lostPostcardCredit" hidden>Scenery inspiration, not Kevin’s actual stop: Tye River Overlook, James River State Park. <a href="https://commons.wikimedia.org/wiki/File:Tye_River_overlook_at_James_River_State_Park_sunset_below_blue_ridge_mountains_(37351180435).jpg">Photo by Virginia State Parks</a>, resized, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</p>
+ <div class="lp-story" id="lostPostcardStory" hidden>
+  <p>You used a virtual waypoint to join this postcard. On Kevin #5’s real Virginia travels, Beastee shared a memory of meeting Gladys West, whose work modelling Earth helped lay the groundwork for GPS.</p>
+  <p><a href="american-adventure.html#small-town-virginia" target="_blank" rel="noopener">Read Kevin #5’s Virginia diary</a> · <a href="https://www.navsea.navy.mil/Media/News/Article/3591993/dr-gladys-west-honored-with-freedom-of-the-seas-exploration-and-innovation-award/" target="_blank" rel="noopener">Read about Gladys West</a></p>
+ </div>
+ <p class="lp-status" id="lostPostcardStatus" role="status"></p>
+ <footer><button id="lostPostcardAction" type="button"></button><button id="lostPostcardFlip" type="button" hidden>Flip postcard</button><a class="lp-link" id="lostPostcardDownload" download="Kevins-Lost-Postcard.webp" hidden>Save the watercolour</a></footer>
+</dialog>
 <footer><div class="shell">Dolphintouch · Fictional trails and virtual coordinates. No GPS or account is needed. Nature inspiration: <a href="https://dnr.sc.gov/wildlife/rcw.html">South Carolina’s red-cockaded woodpeckers</a> · <a href="https://thejamesriver.org/about-the-james-river/">James River wildlife</a>.</div></footer>
 <script>
 "use strict";
@@ -235,7 +251,7 @@ function sightingCopy(host,scene,j){
  if(url){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=source+" ↗";a.setAttribute("aria-label","Read more from "+source+" (opens in a new tab)");detail.append(document.createTextNode(" "),a);}
 }
 
-function book(){const notes=by("notes");notes.replaceChildren();set("fieldCount","Your cache clues and postcards. Nature finds live in the Nature journal.");levels.forEach((l,i)=>{const h=document.createElement("h3");h.textContent=l.name;notes.append(h);const ul=document.createElement("ul");const item=t=>{const e=document.createElement("li");e.textContent=t;ul.append(e)};for(const j of saves.clues[i])item(l.clues[j][0]+": "+l.clues[j][3]);if(saves.seals.includes(i))item(l.seal+" · "+l.mark);if(!ul.childElementCount)item("No clues collected here yet.");notes.append(ul);});if(!by("diary").open)by("diary").showModal()}
+function book(){const notes=by("notes");notes.replaceChildren();set("fieldCount","Your cache clues and postcards. Nature finds live in the Nature journal.");levels.forEach((l,i)=>{const h=document.createElement("h3");h.textContent=l.name;notes.append(h);const ul=document.createElement("ul");const item=t=>{const e=document.createElement("li");e.textContent=t;ul.append(e)};for(const j of saves.clues[i])item(l.clues[j][0]+": "+l.clues[j][3]);if(saves.seals.includes(i))item(l.seal+" · "+l.mark);if(!ul.childElementCount)item("No clues collected here yet.");notes.append(ul);});lostPostcard?.paintBook(notes);if(!by("diary").open)by("diary").showModal()}
 by("map").onclick=regionalMapOpen;by("book").onclick=by("viewSeals").onclick=book;by("bookClose").onclick=()=>by("diary").close();by("undo").onclick=()=>{sequence.pop();set("status","");draw();if(by("undo").disabled)by("keys").querySelector("button:not(:disabled)")?.focus()};by("clear").onclick=()=>{sequence=[];set("status","");draw();by("keys").querySelector("button:not(:disabled)")?.focus()};by("try").onclick=attempt;by("hint").onclick=()=>{if(current>=0)set("status",levels[current].hint)};by("next").onclick=()=>{if(current===2)mapView(true);else enter(current+1)};
 
 const fieldRoutes=[
@@ -267,7 +283,7 @@ const fieldRoutes=[
 let trailStop=0;
 const trailFile=(level,stop)=>"us-walk-"+["savannah","sandhills","james"][level]+"-"+stop+".webp";
 function closeOverlays(){
- trailJournal?.close();if(by("fallsCache").open)by("fallsCache").close();
+ trailJournal?.close();if(by("fallsCache").open)by("fallsCache").close();if(by("lostPostcard").open)by("lostPostcard").close();
 }
 function walkTo(stop,focus=true){
  scouting++;pending=-1;watch=-1;trailStop=stop;by("natureHints").open=false;const f=fieldRoutes[current].spots[stop], img=by("picture");
@@ -284,7 +300,12 @@ function walkTo(stop,focus=true){
   const b=btn(label,fn);markers.append(b);
   if(x!=null){const pin=btn(icon,fn);pin.className="hotspot";pin.setAttribute("aria-label",label);pin.title=label;pin.style.setProperty("--x",x+"%");pin.style.setProperty("--y",y+"%");if(clueNo!=null)pin.dataset.marker=clueNo;spots.append(pin)}
  }
- f.routes.forEach(([label,k,x,y])=>action(label,"↑",()=>walkTo(k),x,y));
+ f.routes.forEach(([label,k,x,y])=>{if(k!==6||lostPostcard?.hasClue())action(label,"↑",()=>walkTo(k),x,y)});
+ if(current===2&&stop===5){
+  action("Inspect the firefly trail marker","✦",e=>lostPostcard?.openFirst(e),48,65);
+  spots.insertAdjacentHTML("afterbegin",'<svg class="lp-trail-post" viewBox="0 0 76 102" aria-hidden="true"><defs><linearGradient id="lp-oak"><stop stop-color="#533c28"/><stop offset=".55" stop-color="#a67f52"/><stop offset="1" stop-color="#49311c"/></linearGradient></defs><path d="M34 27 41 25 50 98 40 100Z" fill="url(#lp-oak)"/><path d="M11 35 14 15 57 8 66 18 60 36 20 45Z" fill="url(#lp-oak)" stroke="#57432a" stroke-width="2"/><path d="M17 33 59 20M22 38l26-7m-26-8 24-7m-6 33 5 42" fill="none" stroke="#d0ad6e" opacity=".45"/><path d="m35 30 6-6 6 3-6 4z" fill="#f0d38e"/><circle cx="12" cy="13" r="2.2"/><circle cx="63" cy="10" r="2"/><circle cx="69" cy="42" r="2.4"/></svg>');
+ }
+ if(current===2&&stop===6&&lostPostcard?.hasClue())action("Search beneath the loose capstone","⌕",e=>lostPostcard?.openSecond(e),75,65);
  if(f.clue){const [num,x,y,label]=f.clue;action(label,"◇",()=>inspect(num),x,y,num)}
  if(f.hide)action(saves.seals.includes(current)?"Revisit the cache":"Search for the cache","⌕",()=>{rememberRegionalCache();if(!by("fallsCache").open)by("fallsCache").showModal()},...f.hide);
  if(saves.seals.includes(current))action(current===2?"Return to the American atlas":"Continue to "+levels[current+1].name,"",()=>by("next").click());
@@ -296,7 +317,7 @@ function walkTo(stop,focus=true){
  }
 
  drawNature();draw();if(focus){by("fallsCaption").tabIndex=-1;by("fallsCaption").focus({preventScroll:true})}
- for(const [,k] of f.routes){const preload=new Image();preload.src=trailFile(current,k)}
+ for(const [,k] of f.routes){if(k===6&&!lostPostcard?.hasClue())continue;const preload=new Image();preload.src=trailFile(current,k)}
 }
 by("cachePanel").classList.add("panel");
 by("fallsCache").append(by("cachePanel"));
@@ -325,6 +346,8 @@ fieldRoutes[2].spots[4]={"title":"Moonpool Inlet","caption":"Step off the rock s
 fieldRoutes[2].spots[1].routes.push(["Slip down to the moonlit inlet",4,22,78]);
 fieldRoutes[2].spots[5]={"title":"Firefly Overlook","caption":"A short footpath climbs through the hardwoods. One more bend and the whole river opens below, silver in the moonlight.","alt":"Leafy Virginia hardwood trail on a bluff overlooking moonlit bends in the James River.","wide":true,"routes":[["Back to the bluff trail",2,22,78]],"nature":{}};
 fieldRoutes[2].spots[2].routes.push(["Follow the fireflies uphill",5,74,28]);
+fieldRoutes[2].spots[5].routes.push(["Follow the wall toward the hidden bend",6,54,43]);
+fieldRoutes[2].spots[6]={title:"The Hidden Bluff Bend",caption:"The river curves far below. The GPS points to the end of the wall, where a loose capstone rests over a dry space.",alt:"Moonlit Virginia river bluff, fireflies, and a low stone wall with a loose capstone near the path.",wide:true,routes:[["Back to Firefly Overlook",5,30,82]],nature:{}};
 (fieldRoutes[2].spots[4].nature||= {})[8]=[14,31];
 (fieldRoutes[2].spots[4].nature||= {})[9]=[88,46];
 (fieldRoutes[2].spots[4].nature||= {})[10]=[44,72];
@@ -363,14 +386,15 @@ const gpsAreas = levels.map((level,i)=>({name:level.name,spots:fieldRoutes[i].sp
 const gpsGrid = ["B4","D3","F2"];
 function regionalFix(area,key){
  const k=Object.keys(gpsAreas[area].spots).indexOf(String(key)), target=Object.keys(gpsAreas[area].spots).indexOf(String(gpsAreas[area].cacheKey));
- const offsets=[[0,-22],[-10,-12],[12,-7],[4,4],[-21,-6],[-6,-1]], at=offsets[k]||offsets[0], to=offsets[target]||offsets[0];
+ const offsets=[[0,-22],[-10,-12],[12,-7],[4,4],[-21,-6],[-6,-1],[-16,11]], at=offsets[k]||offsets[0], to=offsets[target]||offsets[0];
  const east=at[0]-to[0],north=at[1]-to[1],x=32*area+east,y=25*area+north;
  const readout="Atlas "+gpsGrid[area]+" · E "+(50+east)+" · N "+(50+north);
  return {x,y,readout};
 }
 const handheld=window.RegionalHandheld?.({
  brand:"STARLIT",grid:gpsGrid,areas:gpsAreas,point:regionalFix,current:()=>({area:current,key:trailStop}),
- canEnter:unlocked,enter,walk:walkTo,search:()=>{rememberRegionalCache();by("fallsCache").showModal()}
+ canEnter:unlocked,enter,walk:walkTo,search:()=>{rememberRegionalCache();by("fallsCache").showModal()},
+ extraWaypoint:()=>lostPostcard?.hasClue()&&unlocked(2)?{area:2,spot:6,grid:"F2",name:"Kevin’s Lost Postcard",search:()=>lostPostcard.openSecond()}:null
 });
 by("regionalGpsOpen").onclick=by("regionalSceneGps").onclick=()=>handheld?.open();
 by("regionalReturn").onclick=()=>{if(current>=0)walkTo(0)};
@@ -393,6 +417,7 @@ const cacheKit=window.RegionalCacheKit({
    save();drawNature();draw();
  }
 });
+const lostPostcard=window.USLostPostcard?.({slot,waypoint:regionalFix(2,6).readout,openGps:()=>handheld?.open("postcard"),refresh:()=>walkTo(trailStop,false)});
 setRegionalSound();
 mapView();refreshRegionalControls();
 if(allowed){by("regionalMap").append(by("atlasView"));enter(Math.min(saves.seals.length,levels.length-1),false);}
