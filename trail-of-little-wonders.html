@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="description" content="A three-stop digital treasure trail by Dolphintouch. Solve clues and collect illustrated cards."><meta name="expedition-edition" content="exploration-and-antique-turning-journal-1"><title>The Trail of Little Wonders · Dolphintouch</title>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="description" content="A three-stop digital treasure trail by Dolphintouch. Solve clues and collect illustrated cards."><meta name="expedition-edition" content="fieldbook-two-covers-2"><title>The Trail of Little Wonders · Dolphintouch</title>
 <style>
 :root{color-scheme:dark;--bg:#081525;--panel:#112840;--line:#375369;--ink:#e6f0f3;--muted:#b4cbd7;--gold:#ffda98;--mint:#92e6d4}*{box-sizing:border-box}body{background:radial-gradient(ellipse at 20% 0%,#21465c,transparent 45rem),var(--bg);color:var(--ink);font:1rem/1.55 system-ui,sans-serif;margin:0}button,a{font:inherit;color:var(--mint)}button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:4px}button{cursor:pointer}header,main,footer{width:min(68rem,100%);margin:auto;padding-inline:clamp(1rem,4vw,2.5rem)}header{padding-block:1.15rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}header a,footer a{text-underline-offset:.25em}.badge,.eyebrow{font-size:.82rem;letter-spacing:.11em;text-transform:uppercase;color:var(--gold);font-weight:750}.hero{padding-block:1.5rem 1.4rem}.hero p{margin:0;color:var(--muted);max-width:38rem}h1,h2,h3{font-family:Georgia,serif;color:var(--gold);font-weight:normal;line-height:1.1}h1{font-size:clamp(2.45rem,7vw,4.7rem);margin:.25rem 0 .8rem}h2{font-size:clamp(1.65rem,4vw,2.5rem);margin:.3rem 0 .8rem}.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(17rem,1fr);gap:1.3rem;align-items:start}.panel{overflow:hidden;border-radius:1.25rem;background:var(--panel);border:1px solid var(--line);box-shadow:0 14px 40px #030a1466}.pad{padding:clamp(1rem,3vw,1.55rem)}.visual{width:100%;height:clamp(7rem,27vw,12rem);display:block;background:#163550}.map{display:flex;flex-wrap:wrap;gap:.45rem;padding:0;margin:0 0 1.25rem;list-style:none}.map li{font-size:.87rem;border:1px solid #4d677a;border-radius:2rem;padding:.25rem .65rem;color:var(--muted)}.map li[aria-current]{background:var(--gold);color:#1c2330;border-color:var(--gold);font-weight:750}.map .done{color:var(--mint);border-color:#63a398}.options{display:grid;gap:.55rem}.options button,.continue{padding:.65rem .85rem;min-height:48px;text-align:left;border:1px solid #607c8e;border-radius:.65rem;background:#183750;color:var(--ink);font-weight:650}.options button:hover{background:#254b65}.continue{background:var(--gold);color:#1b2330;border-color:var(--gold);margin-top:.55rem;text-align:center}.quiet{background:none;border:1px solid #587384;padding:.55rem .7rem;border-radius:.55rem;min-height:44px}.status{color:#ffdfae;min-height:1.6em;margin:.7rem 0 0}.card{display:flex;align-items:center;gap:.75rem;border:1px solid var(--line);border-radius:.85rem;padding:.65rem .75rem;margin:.65rem 0;min-height:4.6rem;background:#0c2035}.sigil{display:grid;place-content:center;width:2.7rem;height:2.7rem;flex:0 0 2.7rem;border:1px solid var(--t);color:var(--t);border-radius:50%;font:1.55rem Georgia}.card small,.muted{color:var(--muted)}.locked .sigil{--t:#8ca8bb!important}.reveal{border:1px solid var(--gold);background:linear-gradient(145deg,#24384e,#152b43);padding:1rem;border-radius:.85rem}.reveal p:first-child{margin-top:0}.reveal strong{color:var(--gold)}footer{color:var(--muted);padding-block:1rem 2rem;font-size:.91rem}footer p{margin:.45rem 0}.side h2{font-size:1.65rem}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}[hidden]{display:none!important}@media(max-width:720px){.grid{grid-template-columns:1fr}.hero{padding-top:.5rem}}
 
@@ -351,6 +351,36 @@ body:has(dialog[open]){overflow:hidden}
 .painted-stage.moment-view:after{box-shadow:inset 0 0 3.4rem #08152a8d}
 .painted-stage.moment-view[data-moment="scope"]:after{background:radial-gradient(ellipse at 50% 49%,transparent 37%,#0a102e6b 56%,#070b1cbf 84%)}
 @media(prefers-reduced-motion:reduce){.painted-stage.moment-view #painted-img{transition:none}}
+
+/* Fieldbook covers and full, two-sided parchment turns */
+#journal-dialog[open] .book-pages>.book-page{animation:none}
+#journal-dialog .book-wrap{touch-action:pan-y}
+#journal-dialog .book-pages[hidden],#book-back-cover[hidden]{display:none!important}
+#journal-dialog[data-opening="true"] .book-pages{visibility:hidden}
+#journal-dialog[data-cover="front"] .book-jacket{position:relative;min-height:0}
+.book-jacket{background:radial-gradient(ellipse at 50% 32%,#565068,#1b213b 82%)}
+.jacket-cover{width:min(83%,20rem,56dvh)}
+.book-jacket.running .jacket-twine path{animation:unwind-twine 1.25s .38s cubic-bezier(.35,.03,.52,1) both}
+.book-jacket.running .jacket-cover{animation:swing-journal 1.22s 1.61s cubic-bezier(.4,.02,.58,1) both}
+.book-jacket.running{animation:fade-jacket .48s 2.45s ease both;pointer-events:none}
+.book-jacket.running button{pointer-events:auto}
+#book-back-cover{display:grid;justify-items:center;gap:.85rem;padding:clamp(.8rem,2vw,1.55rem);border-radius:.7rem;background:radial-gradient(ellipse at 50% 30%,#565068,#1b213b 82%)}
+.back-binding{box-sizing:border-box;position:relative;isolation:isolate;display:grid;place-items:center;width:min(83%,20rem,56dvh);aspect-ratio:3/4;border-radius:.65rem .58rem .58rem .65rem;border:3px solid #3c261e;
+ background:radial-gradient(ellipse at 35% 29%,#a4653992,transparent 63%),repeating-linear-gradient(32deg,#fff0 0 3px,#c6975b14 4px 5px),linear-gradient(105deg,#493126,#704229 19%,#6f462e 77%,#402920);
+ box-shadow:inset -9px 0 13px #211611b0,inset 0 0 18px #271911ce,-5px 0 #ae9368,-9px 0 #3d2a25,0 16px 30px #080719aa;animation:cover-arrive .85s ease-out both}
+.back-binding:before,.back-binding:after{content:"";position:absolute;inset:7%;border:1px dashed #e0af73ae;border-radius:.45rem;pointer-events:none}
+.back-binding:after{inset:10%;border:2px solid #301c1492;box-shadow:0 1px #b2804c7c}
+.back-binding svg{width:37%;height:auto;color:#c89557;filter:drop-shadow(0 2px 1px #372319);opacity:.8}
+@keyframes cover-arrive{from{opacity:.45;transform:perspective(800px) rotateY(52deg)}to{opacity:1;transform:none}}
+.book-turn-sheet{position:absolute;z-index:2;pointer-events:none;transform-style:preserve-3d;transform-origin:left center;animation:turn-parchment .92s cubic-bezier(.46,.1,.3,1) both}
+.book-turn-sheet.reverse{transform-origin:right center;animation-name:turn-parchment-back}
+.book-turn-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;border-radius:inherit}
+.book-turn-face .book-page{margin:0;width:100%;height:100%;box-sizing:border-box;border-radius:inherit}
+.book-turn-face.verso{transform:rotateY(180deg);border:1px solid #a17b4e;background:linear-gradient(90deg,#9e7146af,transparent 18%,#fff3ce 71%,#dcb989),repeating-linear-gradient(0deg,#f4e5ba,#f4e5ba 2px,#e9d7ae 3px);box-shadow:inset 0 0 35px #8c602887}
+@keyframes turn-parchment{0%{transform:rotateY(0deg);filter:brightness(1)}43%{filter:brightness(.77)}82%{opacity:1}100%{transform:rotateY(-180deg);opacity:0}}
+@keyframes turn-parchment-back{0%{transform:rotateY(0deg);filter:brightness(1)}43%{filter:brightness(.77)}82%{opacity:1}100%{transform:rotateY(180deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.back-binding,.book-turn-sheet{animation:none!important}}
+
 </style><link rel="preload" as="image" href="moonlight-leather-journal.webp"><link rel="stylesheet" href="moonlight-field-kit.css"><script src="moonlight-field-kit.js" defer></script></head>
 <body><header><a href="./">Dolphintouch · Kevin Bacon Challenge</a><span class="badge">Moonlight expedition</span></header>
 <main><div class="hero"><span class="eyebrow">An enchanted geocaching role-play game</span><h1>The Trail of Little Wonders</h1><p>Choose a role, pick a waypoint and search for a hide. Answer the question inside, sign the logbook, and keep the card you uncover.</p></div><nav class="trail-toolbar" aria-label="Expedition tools"><button type="button" class="quiet" id="map-jump"><span class="tool-sigil" aria-hidden="true">◇</span> Map</button><button type="button" class="quiet" id="pack-jump"><span class="tool-sigil" aria-hidden="true">▣</span> Backpack</button><button type="button" class="quiet" id="journal-jump"><span class="tool-sigil" aria-hidden="true">✧</span> Nature journal</button><button type="button" class="quiet" id="album-jump"><span class="tool-sigil" aria-hidden="true">♧</span> Album &amp; saves</button><a class="quiet chapter-gate" href="mistwood-expedition.html"><span class="tool-sigil" aria-hidden="true">✺</span> Map II</a><button type="button" class="quiet" id="last-cache" hidden><span class="tool-sigil" aria-hidden="true">⌕</span> Last cache</button></nav>
@@ -364,7 +394,7 @@ body:has(dialog[open]){overflow:hidden}
 <p id="walk-intro" class="muted">Walk from base camp to the coast, woodland and ridge. Follow the glow of a trail lantern, then look for the hide when you’re close.</p><div id="walk-ui" hidden>
 <div class="walk-window" id="walk-window"><canvas id="walk-canvas" tabindex="0" aria-label="First-person trail. Move with WASD or up and down. Turn with left and right or drag to look. Press E to search when near a waypoint."></canvas><div class="walk-moon" aria-hidden="true"></div><canvas class="wild-effects" id="wild-effects" aria-hidden="true"></canvas><span class="wild-habitat" id="wild-habitat" aria-hidden="true">Firefly Glade</span><button class="wild-observe" type="button" id="wild-observe" hidden></button><div class="walk-vignette" aria-hidden="true"></div><div class="walk-reticle" aria-hidden="true">+</div><div id="walk-labels" aria-hidden="true"></div><div id="walk-heading" class="walk-heading" aria-hidden="true"></div><div class="touch-hud" id="touch-hud"><div class="touch-joystick" id="walk-joystick" aria-label="Drag the joystick to move" aria-hidden="true"><span class="stick-glyph stick-up">↑</span><span class="stick-glyph stick-left">‹</span><span class="stick-glyph stick-right">›</span><span class="stick-glyph stick-down">↓</span><span class="walk-stick" id="walk-stick"></span></div><div class="touch-right"><span class="look-hint" aria-hidden="true">Drag the scene to look</span><button type="button" class="cache-action walk-near-touch" id="walk-touch-search" disabled>Search nearby</button></div></div></div>
 <div class="walk-lower"><div><p id="walk-status" class="walk-status"></p><p id="wild-caption" class="wild-caption" role="status"></p><p class="walk-help">On touchscreens, drag the left joystick to walk and swipe the scene to turn. On a keyboard, use WASD and the arrow keys.</p></div><div class="walk-actions"><button type="button" class="quiet" id="walk-immersive" aria-pressed="false">Fill screen</button><button type="button" class="quiet" id="walk-touch-toggle" aria-pressed="false">Touch controls</button><button type="button" class="quiet" id="walk-home">Back to base camp</button><button type="button" class="cache-action" id="walk-search" disabled>Search nearby</button></div></div>
-<div class="walk-pad" aria-label="On-screen walking controls"><button class="quiet" type="button" data-walk="left" aria-label="Turn left">↶</button><button class="quiet" type="button" data-walk="up" aria-label="Walk forward">↑</button><button class="quiet" type="button" data-walk="down" aria-label="Walk backward">↓</button><button class="quiet" type="button" data-walk="right" aria-label="Turn right">↷</button></div></div><p id="walk-fallback" class="muted" hidden>The 3D view couldn’t start in this browser. You can still play the full hunt using the Map button.</p></section></details><dialog id="brush-dialog" aria-labelledby="brush-title"><div class="book-title"><h2 id="brush-title">A watercolor for your journal</h2><button type="button" class="quiet" id="close-brush" autofocus>Back to journal</button></div><p class="brush-intro">A little watercolor brush is painting your sighting. You don’t need to draw.</p><div class="paint-studio" id="paint-studio"><canvas id="paint-canvas" width="690" height="460" role="img" aria-label="A watercolor on journal paper"></canvas><svg class="paint-brush" id="paint-brush" viewBox="0 0 102 22" aria-hidden="true" hidden><defs><linearGradient id="brush-wood" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#f1b86e"/><stop offset=".55" stop-color="#99643f"/><stop offset="1" stop-color="#5a3a35"/></linearGradient><linearGradient id="brush-band" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff1b6"/><stop offset=".4" stop-color="#d0a06b"/><stop offset="1" stop-color="#82634d"/></linearGradient></defs><path d="M32 10q26-6 65-6 5 0 3 4-1 7-68 7Z" fill="url(#brush-wood)" stroke="#57392f"/><path d="M22 8 37 9 37 16 21 17Z" fill="url(#brush-band)" stroke="#725b4a"/><path d="M25 8Q18 4 8 8 3 11 1 16 15 18 23 16Z" fill="#685051" stroke="#3f334b"/><path d="M12 11Q5 12 1 16l10 1" fill="none" stroke="#84aac1" stroke-width="2" stroke-linecap="round"/><path d="M26 10v6m4-6v5" stroke="#f0d09a" opacity=".72"/></svg></div><p id="brush-status" role="status"></p><div class="paint-actions"><button type="button" id="skip-brush" class="quiet" hidden>Show finished painting</button><button type="button" id="replay-brush" class="quiet" hidden>Replay the brush</button></div></dialog><dialog id="stump-dialog" aria-labelledby="stump-title"><div class="stump-head"><h2 id="stump-title">Your trail backpack</h2><button type="button" class="quiet" id="close-stump" autofocus>Close backpack</button></div><div class="stump-scene"><img id="stump-photo" alt="An open canvas backpack resting on a mossy tree stump in the moonlit woods." data-src="moonlight-backpack-stump.webp"><div id="stump-items" class="stump-items" role="group" aria-label="Items laid out on the stump"></div></div><p class="stump-hint" id="stump-instruction">Tap something on the stump to use it.</p><section class="stump-use" id="stump-use" aria-label="Selected item"></section><p id="stump-status" class="stump-context" role="status"></p><div class="stump-footer"><details class="pack-ledger-tog"><summary>Travel Bug journey log</summary><ol class="pack-ledger" id="stump-ledger"></ol></details><button type="button" class="quiet" id="stump-cache-back" hidden>Back to cache contents</button></div></dialog><dialog id="item-dialog" aria-labelledby="item-title"><div class="keepsake-dialog-head"><h2 id="item-title">Cache item</h2><button type="button" class="quiet" id="close-item" autofocus>Close item</button></div><img id="item-picture" alt=""><p id="item-type"></p><p id="item-description"></p></dialog><dialog id="journal-dialog" aria-labelledby="book-name"><div class="book-title"><h2 id="book-name">Nature field journal</h2><button type="button" class="quiet" id="close-journal" autofocus>Close journal</button></div><nav class="book-pagination" aria-label="Journal pages"><button type="button" class="quiet" id="book-prev">‹ Back</button><output id="book-count" aria-live="polite"></output><button type="button" class="quiet" id="book-next">Next ›</button></nav><div class="book-wrap"><div class="book-jacket" id="book-jacket" hidden><div class="jacket-cover"><img id="jacket-image" alt="An old leather journal bound with twine" data-src="moonlight-leather-journal.webp"><span class="jacket-copy" aria-hidden="true">Field<br>Journal</span><svg class="jacket-twine" viewBox="0 0 260 340" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M12 183 Q79 180 120 178 Q141 178 147 163 Q155 150 163 155 Q180 164 163 174 Q154 179 137 176 Q123 166 110 158 Q97 153 89 163 Q83 172 98 179 Q111 184 130 178 Q183 183 247 189 M129 177 Q139 191 134 215 M126 178 Q117 198 100 209" stroke="#684827" stroke-width="6"/><path pathLength="1" d="M12 182 Q79 179 120 177 Q141 177 147 162 Q155 149 163 154 Q180 163 163 173 Q154 178 137 175 Q123 165 110 157 Q97 152 89 162 Q83 171 98 178 Q111 183 130 177 Q183 182 247 188 M129 176 Q139 190 134 214 M126 177 Q117 197 100 208" stroke="#e2bb77" stroke-width="3.4"/></svg></div><button type="button" class="quiet" id="skip-jacket">Open the journal now</button></div><div class="book-pages" id="book-pages"><section class="book-page" aria-labelledby="wild-page-name"><span class="eyebrow">Page 1 · Wildlife</span><h3 id="wild-page-name">Sightings checklist</h3><details class="wild-checklist" id="wild-checklist" open><summary id="wild-check-summary">Wildlife checklist</summary><p id="wild-check-total" role="status"></p><div id="wild-check-areas"></div></details></section><section class="book-page" aria-labelledby="nature-journal"><span class="eyebrow">Page 2 · Field notes</span><h3 id="nature-journal">What I found</h3><div class="book-filters" id="book-filters" role="group" aria-label="Filter your field notes"></div><section id="book-sighting" class="book-sighting" aria-labelledby="book-sighting-title" hidden></section><p id="nature-total" class="muted"></p><ol id="nature-records" class="nature-records"></ol><section id="original-wild-notes"><h3>Wildlife field notes</h3><p class="muted" id="wild-count">Some travellers have wings, fins or paws.</p><ul id="wild-entries" class="wild-entries"></ul></section><small class="paper-folio" id="paper-folio" aria-hidden="true"></small></section></div></div></dialog><dialog id="keepsake-dialog" aria-labelledby="keepsake-title"><div class="keepsake-dialog-head"><h2 id="keepsake-title">Keepsake</h2><button type="button" class="quiet" id="keepsake-close" autofocus>Close card</button></div><div id="keepsake-mount"></div><p id="keepsake-narrative"></p><p id="keepsake-word"></p><div id="keepsake-dialog-actions" class="card-tools"></div><p class="keepsake-download-status" id="keepsake-dialog-status" role="status"></p></dialog><dialog id="map-dialog" aria-labelledby="expanded-title"><div class="map-dialog-head"><h2 id="expanded-title">Expedition map</h2><button id="map-close" class="quiet" type="button" autofocus>Close map</button></div><section class="panel pad expedition" aria-labelledby="map-title"><div class="map-head"><div><span class="eyebrow">Expedition map</span><h2 id="map-title" tabindex="-1">Choose your next waypoint</h2></div><div class="map-controls"><label for="role">Your role <select id="role"><option>Trail Scout</option><option>Moon Cartographer</option><option>Keeper of Stories</option></select></label><button id="map-expand" class="quiet" type="button" aria-haspopup="dialog">Expand map</button></div></div><div id="map-home"><div id="map-viewport"><div class="world" id="world" role="group" aria-label="Clickable fictional map with a coordinate grid"></div><p id="mission" class="muted" role="status"></p><p class="atlas-legend"><span aria-hidden="true">✧</span> Pick a glowing waypoint to visit. <span aria-hidden="true">✓</span> A tick marks a cache you’ve logged.</p></div></div></section></dialog><dialog id="cache-dialog" aria-labelledby="puzzle-title"><div class="overlay-head"><p>Cache stop</p><button type="button" id="close-cache" class="quiet" autofocus>Back to exploring</button></div><section class="panel" aria-labelledby="puzzle-title">
+<div class="walk-pad" aria-label="On-screen walking controls"><button class="quiet" type="button" data-walk="left" aria-label="Turn left">↶</button><button class="quiet" type="button" data-walk="up" aria-label="Walk forward">↑</button><button class="quiet" type="button" data-walk="down" aria-label="Walk backward">↓</button><button class="quiet" type="button" data-walk="right" aria-label="Turn right">↷</button></div></div><p id="walk-fallback" class="muted" hidden>The 3D view couldn’t start in this browser. You can still play the full hunt using the Map button.</p></section></details><dialog id="brush-dialog" aria-labelledby="brush-title"><div class="book-title"><h2 id="brush-title">A watercolor for your journal</h2><button type="button" class="quiet" id="close-brush" autofocus>Back to journal</button></div><p class="brush-intro">A little watercolor brush is painting your sighting. You don’t need to draw.</p><div class="paint-studio" id="paint-studio"><canvas id="paint-canvas" width="690" height="460" role="img" aria-label="A watercolor on journal paper"></canvas><svg class="paint-brush" id="paint-brush" viewBox="0 0 102 22" aria-hidden="true" hidden><defs><linearGradient id="brush-wood" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#f1b86e"/><stop offset=".55" stop-color="#99643f"/><stop offset="1" stop-color="#5a3a35"/></linearGradient><linearGradient id="brush-band" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff1b6"/><stop offset=".4" stop-color="#d0a06b"/><stop offset="1" stop-color="#82634d"/></linearGradient></defs><path d="M32 10q26-6 65-6 5 0 3 4-1 7-68 7Z" fill="url(#brush-wood)" stroke="#57392f"/><path d="M22 8 37 9 37 16 21 17Z" fill="url(#brush-band)" stroke="#725b4a"/><path d="M25 8Q18 4 8 8 3 11 1 16 15 18 23 16Z" fill="#685051" stroke="#3f334b"/><path d="M12 11Q5 12 1 16l10 1" fill="none" stroke="#84aac1" stroke-width="2" stroke-linecap="round"/><path d="M26 10v6m4-6v5" stroke="#f0d09a" opacity=".72"/></svg></div><p id="brush-status" role="status"></p><div class="paint-actions"><button type="button" id="skip-brush" class="quiet" hidden>Show finished painting</button><button type="button" id="replay-brush" class="quiet" hidden>Replay the brush</button></div></dialog><dialog id="stump-dialog" aria-labelledby="stump-title"><div class="stump-head"><h2 id="stump-title">Your trail backpack</h2><button type="button" class="quiet" id="close-stump" autofocus>Close backpack</button></div><div class="stump-scene"><img id="stump-photo" alt="An open canvas backpack resting on a mossy tree stump in the moonlit woods." data-src="moonlight-backpack-stump.webp"><div id="stump-items" class="stump-items" role="group" aria-label="Items laid out on the stump"></div></div><p class="stump-hint" id="stump-instruction">Tap something on the stump to use it.</p><section class="stump-use" id="stump-use" aria-label="Selected item"></section><p id="stump-status" class="stump-context" role="status"></p><div class="stump-footer"><details class="pack-ledger-tog"><summary>Travel Bug journey log</summary><ol class="pack-ledger" id="stump-ledger"></ol></details><button type="button" class="quiet" id="stump-cache-back" hidden>Back to cache contents</button></div></dialog><dialog id="item-dialog" aria-labelledby="item-title"><div class="keepsake-dialog-head"><h2 id="item-title">Cache item</h2><button type="button" class="quiet" id="close-item" autofocus>Close item</button></div><img id="item-picture" alt=""><p id="item-type"></p><p id="item-description"></p></dialog><dialog id="journal-dialog" aria-labelledby="book-name"><div class="book-title"><h2 id="book-name">Nature field journal</h2><button type="button" class="quiet" id="close-journal" autofocus>Close journal</button></div><nav class="book-pagination" aria-label="Journal pages"><button type="button" class="quiet" id="book-prev">‹ Back</button><output id="book-count" aria-live="polite"></output><button type="button" class="quiet" id="book-next">Next ›</button></nav><div class="book-wrap"><div class="book-jacket" id="book-jacket" hidden><div class="jacket-cover"><img id="jacket-image" alt="An old leather journal bound with twine" data-src="moonlight-leather-journal.webp"><span class="jacket-copy" aria-hidden="true">Field<br>Journal</span><svg class="jacket-twine" viewBox="0 0 260 340" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M12 183 Q79 180 120 178 Q141 178 147 163 Q155 150 163 155 Q180 164 163 174 Q154 179 137 176 Q123 166 110 158 Q97 153 89 163 Q83 172 98 179 Q111 184 130 178 Q183 183 247 189 M129 177 Q139 191 134 215 M126 178 Q117 198 100 209" stroke="#684827" stroke-width="6"/><path pathLength="1" d="M12 182 Q79 179 120 177 Q141 177 147 162 Q155 149 163 154 Q180 163 163 173 Q154 178 137 175 Q123 165 110 157 Q97 152 89 162 Q83 171 98 178 Q111 183 130 177 Q183 182 247 188 M129 176 Q139 190 134 214 M126 177 Q117 197 100 208" stroke="#e2bb77" stroke-width="3.4"/></svg></div><button type="button" class="quiet" id="skip-jacket">Untie &amp; open journal</button></div><section id="book-back-cover" aria-label="Back cover" hidden><div class="back-binding" role="img" aria-label="Stitched brown leather with an embossed sprig and crescent moon"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M74 13a27 27 0 1 0 19 38A25 25 0 0 1 74 13Z"/><path d="M29 102c17-5 30-17 39-38M39 95q-17 1-21-15 18 1 21 15ZM51 88q1-14-9-19-4 13 9 19ZM58 82q9 5 20-7-13-3-20 7Z"/><path d="M97 18v12m-6-6h12M26 31v12m-6-6h12"/></svg></div><button type="button" class="quiet" id="book-reopen">‹ Reopen to the last page</button></section><div class="book-pages" id="book-pages"><section class="book-page" aria-labelledby="wild-page-name"><span class="eyebrow">Page 1 · Wildlife</span><h3 id="wild-page-name">Sightings checklist</h3><details class="wild-checklist" id="wild-checklist" open><summary id="wild-check-summary">Wildlife checklist</summary><p id="wild-check-total" role="status"></p><div id="wild-check-areas"></div></details></section><section class="book-page" aria-labelledby="nature-journal"><span class="eyebrow">Page 2 · Field notes</span><h3 id="nature-journal">What I found</h3><div class="book-filters" id="book-filters" role="group" aria-label="Filter your field notes"></div><section id="book-sighting" class="book-sighting" aria-labelledby="book-sighting-title" hidden></section><p id="nature-total" class="muted"></p><ol id="nature-records" class="nature-records"></ol><section id="original-wild-notes"><h3>Wildlife field notes</h3><p class="muted" id="wild-count">Some travellers have wings, fins or paws.</p><ul id="wild-entries" class="wild-entries"></ul></section><small class="paper-folio" id="paper-folio" aria-hidden="true"></small></section></div></div></dialog><dialog id="keepsake-dialog" aria-labelledby="keepsake-title"><div class="keepsake-dialog-head"><h2 id="keepsake-title">Keepsake</h2><button type="button" class="quiet" id="keepsake-close" autofocus>Close card</button></div><div id="keepsake-mount"></div><p id="keepsake-narrative"></p><p id="keepsake-word"></p><div id="keepsake-dialog-actions" class="card-tools"></div><p class="keepsake-download-status" id="keepsake-dialog-status" role="status"></p></dialog><dialog id="map-dialog" aria-labelledby="expanded-title"><div class="map-dialog-head"><h2 id="expanded-title">Expedition map</h2><button id="map-close" class="quiet" type="button" autofocus>Close map</button></div><section class="panel pad expedition" aria-labelledby="map-title"><div class="map-head"><div><span class="eyebrow">Expedition map</span><h2 id="map-title" tabindex="-1">Choose your next waypoint</h2></div><div class="map-controls"><label for="role">Your role <select id="role"><option>Trail Scout</option><option>Moon Cartographer</option><option>Keeper of Stories</option></select></label><button id="map-expand" class="quiet" type="button" aria-haspopup="dialog">Expand map</button></div></div><div id="map-home"><div id="map-viewport"><div class="world" id="world" role="group" aria-label="Clickable fictional map with a coordinate grid"></div><p id="mission" class="muted" role="status"></p><p class="atlas-legend"><span aria-hidden="true">✧</span> Pick a glowing waypoint to visit. <span aria-hidden="true">✓</span> A tick marks a cache you’ve logged.</p></div></div></section></dialog><dialog id="cache-dialog" aria-labelledby="puzzle-title"><div class="overlay-head"><p>Cache stop</p><button type="button" id="close-cache" class="quiet" autofocus>Back to exploring</button></div><section class="panel" aria-labelledby="puzzle-title">
 <div id="scenery" class="scenery"></div><div class="pad">
 <ol class="map" id="route" aria-label="Trail progress"></ol><h2 id="puzzle-title" tabindex="-1"></h2><div class="return-links"><button class="quiet return-map" id="return-map" type="button">Back to map</button> <button class="quiet return-map" id="return-walk" type="button">Back to the trail</button></div><p id="clue"></p><p id="bearing" class="magic-note" hidden></p><ol class="field-step" id="field-step" aria-label="Steps at this cache" hidden></ol><figure class="cache-reveal" id="cache-reveal" hidden></figure><p class="cache-narrative" id="cache-narrative" hidden></p><div class="options" id="choices"></div><p class="status" id="feedback" role="status"></p>
 <button class="quiet" id="hint" type="button">Show a hint</button><button class="continue" id="continue" type="button" hidden>Continue the trail</button>
@@ -621,62 +651,117 @@ const natureBook=[
  const viewByNature={4:"coast-shelf",5:"coast-pools",6:"wood-bank",7:"wood-bridge",8:"ridge-track",9:"ridge-ledge",12:"wood-bank",13:"ridge-track",14:"ridge-ledge"};
 for(const [i,key] of Object.entries(viewByNature))natureBook[i].view=key;
 const naturePlace={glade:"Firefly Glade",crossing:"Where the Paths Meet",coast:"Moonwater Coast",wood:"Lanternwood",ridge:"Starlight Ridge",moonheart:"Moonheart Grove"};
- let jacketTimer=0,journalFocus=null,bookFilter="all",bookPage=0;
+let jacketTimer=0,journalFocus=null,bookFilter="all",bookPage=0,bookDestination=0;
 const leaves=[
  ["Wildlife checklist","all","I","Sightings checklist"],["All field notes","all","II","What I found"],
  ["Wildlife","wild","III","Wildlife I've spotted"],["Plants & fungi","plant","IV","Plants & fungi"],["Water, sky & stone","other","V","Water, sky & stone"]
 ];
+const reducedBookMotion=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 function syncBookPage(){
+ const dialog=el("journal-dialog");
+ const front=bookPage===-1,back=bookPage===leaves.length;
+ dialog.setAttribute("data-cover",front?"front":back?"back":"none");
+ dialog.setAttribute("data-page",String(bookPage));
+ el("book-pages").hidden=front||back;el("book-jacket").hidden=!front;el("book-back-cover").hidden=!back;
+ el("book-prev").disabled=front||Boolean(jacketTimer);el("book-next").disabled=back||Boolean(jacketTimer);
+ el("book-prev").textContent=bookPage===0?"‹ Front cover":"‹ Back";
+ el("book-next").textContent=front?"Open ›":bookPage===leaves.length-1?"Back cover ›":"Next ›";
+ if(front||back){el("book-count").textContent=front?"Front cover":"Back cover";return;}
  const [name,filter,folio,title]=leaves[bookPage];
- bookFilter=filter;el("journal-dialog").setAttribute("data-page",String(bookPage));
+ bookFilter=filter;
  el("book-count").textContent=(bookPage+1)+" / "+leaves.length+" · "+name;el("paper-folio").textContent="✦  "+folio+"  ✦";
  el("nature-journal").textContent=bookPage===0?"What I found":title;
- el("book-prev").disabled=bookPage===0;el("book-next").disabled=bookPage===leaves.length-1;
+}
+function makeTurningSheet(direction){
+ const pages=el("book-pages");
+ const visible=[...pages.querySelectorAll(":scope > .book-page")].filter(node=>node.offsetWidth);
+ const outgoing=direction>0?visible.at(-1):visible[0];
+ if(!outgoing)return null;
+ const rect=outgoing.getBoundingClientRect(),parent=pages.getBoundingClientRect();
+ const sheet=document.createElement("div");sheet.className="book-turn-sheet"+(direction<0?" reverse":"");
+ sheet.setAttribute("aria-hidden","true");sheet.inert=true;
+ Object.assign(sheet.style,{left:(rect.left-parent.left)+"px",top:(rect.top-parent.top)+"px",width:rect.width+"px",height:rect.height+"px",borderRadius:getComputedStyle(outgoing).borderRadius});
+ const face=document.createElement("div");face.className="book-turn-face";
+ const copy=outgoing.cloneNode(true);
+ for(const node of [copy,...copy.querySelectorAll("[id]")])node.removeAttribute("id");
+ face.append(copy);
+ const verso=document.createElement("div");verso.className="book-turn-face verso";
+ sheet.append(face,verso);return sheet;
 }
 function turnBook(next,animate=true,clearEntry=true){
- const page=Math.max(0,Math.min(leaves.length-1,next)),previous=bookPage;bookPage=page;
+ const page=Math.max(-1,Math.min(leaves.length,next)),previous=bookPage;
+ if(jacketTimer||((previous===page)&&animate))return;
+ const inside=n=>n>=0&&n<leaves.length;
+ const pages=el("book-pages");
+ pages.querySelector(".book-turn-sheet")?.remove();
+ const sheet=animate&&!reducedBookMotion()&&inside(previous)&&inside(page)?makeTurningSheet(Math.sign(page-previous)):null;
+ const focus=document.activeElement;
+ const focusWasInPages=animate&&pages.contains(focus);
+ bookPage=page;
  if(clearEntry){const e=el("book-sighting");e.hidden=true;e.replaceChildren();el("journal-dialog").setAttribute("data-entry","false");}
- syncBookPage();renderWild();
- if(animate&&previous!==page){
-  const pages=el("book-pages");pages.classList.remove("leaf-left","leaf-right");void pages.offsetWidth;pages.classList.add(page>previous?"leaf-right":"leaf-left");el("journal-dialog").scrollTop=0;
+ if(page===-1)bookDestination=0;
+ syncBookPage();if(inside(page))renderWild();
+ if(sheet){pages.append(sheet);sheet.addEventListener("animationend",()=>sheet.remove(),{once:true});}
+ if(animate){
+  el("journal-dialog").scrollTop=0;
+  if(page===-1)el("skip-jacket").focus({preventScroll:true});
+  else if(page===leaves.length)el("book-reopen").focus({preventScroll:true});
+  else if(focus===el("book-reopen"))el("book-prev").focus({preventScroll:true});
+  else if(focusWasInPages&&!pages.contains(document.activeElement))el(page===leaves.length-1?"book-prev":"book-next").focus({preventScroll:true});
  }
 }
-el("book-prev").addEventListener("click",()=>turnBook(bookPage-1));
-el("book-next").addEventListener("click",()=>turnBook(bookPage+1));
-let finger=null;
-el("book-pages").addEventListener("pointerdown",e=>{if(e.pointerType==="touch")finger={x:e.clientX,y:e.clientY,p:e.pointerId};});
-el("book-pages").addEventListener("pointerup",e=>{if(!finger||finger.p!==e.pointerId)return;const dx=e.clientX-finger.x,dy=e.clientY-finger.y;finger=null;if(Math.abs(dx)>64&&Math.abs(dx)>1.25*Math.abs(dy)){if(e.cancelable)e.preventDefault();turnBook(bookPage+(dx<0?1:-1));}});
-el("book-pages").addEventListener("pointercancel",()=>{finger=null});
-function finishJacket(){
+function finishJacket(reveal=true){
  clearTimeout(jacketTimer);jacketTimer=0;
  const d=el("journal-dialog"),cover=el("book-jacket");
- cover.hidden=true;cover.classList.remove("running");el("book-pages").removeAttribute("inert");d.setAttribute("data-opening","false");
- if(d.open)journalFocus?.focus();
+ cover.classList.remove("running");d.removeAttribute("data-opening");
+ el("skip-jacket").textContent="Untie & open journal";
+ if(!reveal||!d.open)return;
+ turnBook(bookDestination,false,false);d.scrollTop=0;
+ (journalFocus?.isConnected?journalFocus:el("book-next")).focus({preventScroll:true});
 }
-function openBook(focus){
+function startJacket(){
+ if(jacketTimer||bookPage!==-1||!el("journal-dialog").open)return;
+ if(reducedBookMotion()){finishJacket();return;}
+ const d=el("journal-dialog"),cover=el("book-jacket");
+ d.setAttribute("data-opening","true");cover.classList.add("running");
+ el("skip-jacket").textContent="Skip opening";el("skip-jacket").focus({preventScroll:true});
+ jacketTimer=setTimeout(finishJacket,3000);syncBookPage();
+}
+function navigateBook(direction){
+ if(jacketTimer)return;
+ if(bookPage===-1&&direction>0){startJacket();return;}
+ turnBook(bookPage+direction);
+}
+el("book-prev").addEventListener("click",()=>navigateBook(-1));
+el("book-next").addEventListener("click",()=>navigateBook(1));
+el("book-reopen").addEventListener("click",()=>navigateBook(-1));
+let finger=null;
+const swipeBook=el("book-pages").parentElement;
+swipeBook.addEventListener("pointerdown",e=>{if(e.pointerType==="touch")finger={x:e.clientX,y:e.clientY,p:e.pointerId};});
+swipeBook.addEventListener("pointerup",e=>{if(!finger||finger.p!==e.pointerId)return;const dx=e.clientX-finger.x,dy=e.clientY-finger.y;finger=null;if(Math.abs(dx)>64&&Math.abs(dx)>1.25*Math.abs(dy)){if(e.cancelable)e.preventDefault();navigateBook(dx<0?1:-1);}});
+swipeBook.addEventListener("pointercancel",()=>{finger=null});
+el("journal-dialog").addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();navigateBook(e.key==="ArrowRight"?1:-1);}});
+function openBook(focus,automatic=false){
  const d=el("journal-dialog");journalFocus=focus;
  if(d.open){focus?.focus();return;}
- d.showModal();
- if(matchMedia("(prefers-reduced-motion: reduce)").matches){finishJacket();return;}
- const cover=el("book-jacket"),im=el("jacket-image");
+ const im=el("jacket-image");
  if(!im.getAttribute("src"))im.setAttribute("src",im.getAttribute("data-src"));
- const begin=()=>{
-  if(!d.open)return;
-  el("book-pages").setAttribute("inert","");d.setAttribute("data-opening","true");cover.hidden=false;cover.classList.remove("running");
-  void cover.offsetWidth;cover.classList.add("running");el("skip-jacket").focus({preventScroll:true});jacketTimer=setTimeout(finishJacket,1100);
- };
- if(im.complete&&im.naturalWidth){begin();}
- else{
-  // Never delay access to the book if the cover is still arriving on a slow connection.
-  jacketTimer=setTimeout(finishJacket,560);
-  im.addEventListener("load",()=>{if(jacketTimer&&d.open){clearTimeout(jacketTimer);begin();}},{once:true});
-  im.addEventListener("error",finishJacket,{once:true});
+ const destination=bookPage;
+ d.showModal();
+ turnBook(-1,false,false);bookDestination=destination;
+ el("skip-jacket").focus({preventScroll:true});
+ if(automatic){
+  if(im.complete&&im.naturalWidth){startJacket();}
+  else{
+   const intended=focus;
+   im.addEventListener("load",()=>{if(journalFocus===intended&&d.open&&bookPage===-1)startJacket();},{once:true});
+  }
  }
 }
-el("skip-jacket").addEventListener("click",finishJacket);
-el("journal-dialog").addEventListener("close",finishJacket);
+el("skip-jacket").addEventListener("click",()=>jacketTimer?finishJacket():startJacket());
+el("journal-dialog").addEventListener("close",()=>{if(!el("journal-dialog").open)finishJacket(false);});
 function showWildlife(){
- const dialog=el("journal-dialog"),entry=el("book-sighting");entry.hidden=true;entry.replaceChildren();dialog.setAttribute("data-entry","false");el("wild-checklist").open=true;turnBook(0,false);openBook(el("close-journal"));
+ const dialog=el("journal-dialog"),entry=el("book-sighting");entry.hidden=true;entry.replaceChildren();dialog.setAttribute("data-entry","false");el("wild-checklist").open=true;turnBook(0,false);openBook(el("book-next"));
 }
 function openSighting(kind,i,afterLog=()=>{}){
  const record=kind==="wild"?fauna[i]:natureBook[i];if(!record)return;
@@ -692,7 +777,7 @@ function openSighting(kind,i,afterLog=()=>{}){
   log.textContent="✓ Logged";log.disabled=true;status.textContent=record.name+" added to your journal.";if(!actions.querySelector(".paint-entry"))actions.appendChild(paintEntry(kind,i,true));title.focus({preventScroll:true});
  });log.className="cache-action";log.disabled=saved;
  const back=button("Back to the trail",closeJournal);back.className="quiet";actions.append(log,back);if(saved)actions.appendChild(paintEntry(kind,i,true));
- entry.append(label,title,note,actions,status);syncSightingPainting(kind,i);openBook(title);
+ entry.append(label,title,note,actions,status);syncSightingPainting(kind,i);openBook(title,true);
 }
 function closeJournal(){const d=el("journal-dialog");if(d.open)d.close();}
 el("journal-jump").addEventListener("click",showWildlife);el("journal-sidebar").addEventListener("click",showWildlife);el("close-journal").addEventListener("click",closeJournal);
