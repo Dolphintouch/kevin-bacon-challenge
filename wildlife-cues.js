@@ -14,7 +14,7 @@ const volume=()=>{
 };
 function allowed(){
  const main=q("field-sound-open");
- return main?main.getAttribute("aria-pressed")==="true":read(key,"off")==="on";
+ return main?main.getAttribute("aria-pressed")==="true"&&q("field-effects-enabled")?.getAttribute("aria-pressed")!=="false":read(key,"off")==="on";
 }
 function air(to,at,len,hz,peak){
  const c=soundContext;
@@ -35,21 +35,25 @@ function whistle(to,at,len,lo,hi,peak,type="sine"){
  g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(peak,at+.018);g.gain.exponentialRampToValueAtTime(.0001,at+len);
  o.connect(g).connect(to);o.start(at);o.stop(at+len+.01);
 }
-const gearClips=new Map();
+const gearClips=new Map(),lastGear=new Map(),activeWild=new Set();
+let soundGeneration=0;
 const gearNames=new Set(["pack-fabric","pack-buckle","pack-card","pack-tag","pack-swap","pack-book","book-paper","book-cover","book-twine"]);
 function clipFor(name){
  if(!gearClips.has(name)){
   const clip=new Audio("gear-"+name+".wav");
-  clip.preload="auto";clip.hidden=true;clip.id="gear-clip-"+name;clip.setAttribute("aria-hidden","true");
+  clip.preload="auto";clip.loop=false;clip.hidden=true;clip.id="gear-clip-"+name;clip.setAttribute("aria-hidden","true");
   document.body.appendChild(clip);
   gearClips.set(name,clip);
  }
  return gearClips.get(name);
 }
 function clipVolume(){return Math.min(1,volume()*2.05);}
-function playGear(name,override){
+function playGear(name,override,preview=false){
+ if(!preview&&!(name.startsWith("book-")?q("journal-dialog")?.open:q("stump-dialog")?.open))return Promise.resolve(false);
  if(!gearNames.has(name)||!(typeof override==="boolean"?override:allowed())||document.hidden||volume()===0)return Promise.resolve(false);
  try{
+  const now=performance.now();if(!preview&&now-(lastGear.get(name)??-9999)<135)return Promise.resolve(false);
+  lastGear.set(name,now);
   const clip=clipFor(name);
   clip.volume=clipVolume();
   clip.currentTime=0;
@@ -57,8 +61,13 @@ function playGear(name,override){
   return Promise.resolve(clip.play()).then(()=>true,()=>false);
  }catch{return Promise.resolve(false);}
 }
+function stop(prefix){
+ for(const [name,clip] of gearClips){if(!prefix||name.startsWith(prefix)){clip.pause();lastGear.delete(name);}}
+ if(!prefix||prefix==="wild"){soundGeneration++;for(const g of activeWild)g.disconnect();activeWild.clear();}
+}
 function syncGearClips(){
- for(const clip of gearClips.values()){clip.volume=clipVolume();if(!allowed()||document.hidden||volume()===0)clip.pause();}
+ if(!allowed()||document.hidden||volume()===0)stop();
+ for(const clip of gearClips.values())clip.volume=clipVolume();
 }
 function play(name,override){
  if((!kinds.has(name)&&!Object.hasOwn(creatureScores,name))||!(typeof override==="boolean"?override:allowed())||document.hidden||volume()===0)return false;
@@ -67,12 +76,12 @@ function play(name,override){
  if(!Audio)return false;
  try{
   soundContext??=new Audio();
-  const c=soundContext,gear=name.startsWith("pack-")||name.startsWith("book-");
+  const c=soundContext,generation=soundGeneration,gear=name.startsWith("pack-")||name.startsWith("book-");
   const start=()=>{
-  if(!(typeof override==="boolean"?override:allowed())||document.hidden||volume()===0)return;
+  if(generation!==soundGeneration||!(typeof override==="boolean"?override:allowed())||document.hidden||volume()===0)return;
   const t=c.currentTime+.015;
   if(name.startsWith("pack-")||name.startsWith("book-")){if(t-lastPack<.024)return false;lastPack=t;}else{if(t-last<.16)return false;last=t;}
-  const gain=c.createGain();gain.gain.value=volume()*(gear?1.68:.74);gain.connect(c.destination);
+  const gain=c.createGain();gain.gain.value=volume()*(gear?1.68:.74);gain.connect(c.destination);activeWild.add(gain);
   if(gear)window.dispatchEvent(new CustomEvent("trail-gear-cue",{detail:{milliseconds:500}}));
   if(Object.hasOwn(creatureScores,name)){
    for(const [kind,dt,...args] of creatureScores[name]){
@@ -107,7 +116,7 @@ function play(name,override){
   }else{
    air(gain,t,.19,1350,.28);air(gain,t+.13,.23,800,.20);
   }
-  setTimeout(()=>gain.disconnect(),1100);
+  setTimeout(()=>{if(activeWild.delete(gain))gain.disconnect();},1100);
   };
   if(c.state!=="running"){
    // Safari and some suspended tabs need the click to resume Web Audio before its clock can advance.
@@ -122,7 +131,7 @@ function prime(){
  if(!Audio||!allowed())return;
  try{soundContext??=new Audio();if(soundContext.state!=="running"&&!resuming)resuming=Promise.resolve(soundContext.resume()).catch(()=>{}).finally(()=>{resuming=null});}catch{}
 }
-window.WildlifeCue=Object.freeze({play,prime,playGear});
+window.WildlifeCue=Object.freeze({play,prime,playGear,stop});
 document.addEventListener("DOMContentLoaded",()=>{
  const main=q("field-sound-open");
  if(main){
@@ -130,12 +139,14 @@ document.addEventListener("DOMContentLoaded",()=>{
   new MutationObserver(sync).observe(main,{attributes:true,attributeFilter:["aria-pressed"]});
   q("field-volume")?.addEventListener("input",e=>{save(levelKey,e.target.value);syncGearClips();});
   document.addEventListener("visibilitychange",syncGearClips);
+  q("journal-dialog")?.addEventListener("close",()=>stop("book-"));
+  q("field-sound")?.addEventListener("close",()=>{if(!q("journal-dialog")?.open)stop("book-");if(!q("stump-dialog")?.open)stop("pack-");});
   const pack=q("stump-dialog");
   if(pack){
-   document.addEventListener("click",e=>{if(e.target.closest?.("#pack-jump,#open-stump-from-pack,#pack-from-cache"))play("pack-fabric");},true);
+   pack.addEventListener("close",()=>stop("pack-"));
    pack.addEventListener("animationstart",e=>{
-    if(e.animationName==="stump-flap-down")play("pack-fabric");
-    if(e.animationName==="stump-flap-up")play("pack-buckle");
+    if((e.animationName==="stump-tip-in"&&pack.classList.contains("opening"))||(e.animationName==="stump-flap-down"&&pack.classList.contains("closing")))play("pack-fabric");
+    if(e.animationName==="stump-flap-up"&&pack.classList.contains("opening"))play("pack-buckle");
     if(e.animationName==="stump-journal-land")setTimeout(()=>{if(pack.open&&pack.classList.contains("opening"))play("pack-book");},610);
    });
    pack.addEventListener("animationend",e=>{

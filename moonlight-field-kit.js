@@ -10,7 +10,7 @@
  const gps=make("dialog");gps.id="field-gps";gps.setAttribute("aria-labelledby","field-gps-title");
  gps.innerHTML='<div class="field-head"><h2 id="field-gps-title">Handheld trail GPS</h2><button type="button" class="fieldkit-button" id="field-gps-close" autofocus>Close GPS</button></div><div class="gps-casing"><p class="gps-brand">MOONLIGHT RECEIVER · VIRTUAL FIX</p><div class="gps-screen"><label for="gps-waypoint">Go to waypoint</label><select id="gps-waypoint"></select><span class="gps-target" id="gps-target"></span><span class="gps-fix-label">Your current fix</span><span class="gps-fix" id="gps-current"></span><div class="gps-compass"><svg class="gps-rose" aria-hidden="true" viewBox="0 0 70 70"><circle cx="35" cy="35" r="30" fill="#c1d69e" stroke="#476049"/><path d="M35 6v7m0 44v7M6 35h7m44 0h7" stroke="#53694d" stroke-width="2"/><g id="gps-arrow" class="gps-arrow"><path d="m35 12 13 38-13-9-13 9z" fill="#27472e" stroke="#173125"/><path d="M35 12v29" stroke="#c6e4a8" opacity=".65"/></g></svg><div><output id="gps-distance" class="gps-distance"></output><span id="gps-bearing" class="gps-bearing"></span><span id="gps-direction" class="gps-bearing"></span></div></div></div><div class="gps-controls" id="gps-controls"></div></div><p class="field-hint">Game coordinates only. This receiver doesn’t ask for your location or send you to a real cache.</p><p id="gps-message" class="field-state" role="status"></p>';
  const snd=make("dialog");snd.id="field-sound";snd.setAttribute("aria-labelledby","field-sound-title");
- snd.innerHTML='<div class="field-head"><h2 id="field-sound-title">Trail sounds</h2><button type="button" class="fieldkit-button" id="field-sound-close" autofocus>Close sound</button></div><p class="field-hint">Gentle recorded forest sounds or lapping waves follow you from scene to scene. An owl calls from time to time in the woods.</p><div class="field-sound-tools" id="field-sound-tools"></div><label class="field-slider" for="field-volume">Volume <span id="field-volume-text">25%</span><input type="range" id="field-volume" min="0" max="100" value="25" step="1"></label><p class="field-state" id="field-sound-state" role="status">Sound is off.</p><details class="sounds-sources"><summary>Recording credits</summary><ul><li><a href="https://freesound.org/people/Magnesus/sounds/723913/" target="_blank" rel="noopener noreferrer">Forest birds</a> by Magnesus, CC0.</li><li><a href="https://freesound.org/people/Tom_Kaszuba/sounds/659002/" target="_blank" rel="noopener noreferrer">Waves Lapping Shore</a> by Tom_Kaszuba, CC0.</li><li><a href="https://freesound.org/people/Monkey%20Pants/sounds/409436/" target="_blank" rel="noopener noreferrer">Boobook Owl / Mopoke</a> by Monkey Pants, CC0. This is a distant woodland owl, not the pictured barn owl’s call.</li></ul></details>';
+ snd.innerHTML='<div class="field-head"><h2 id="field-sound-title">Trail sounds</h2><button type="button" class="fieldkit-button" id="field-sound-close" autofocus>Close sound</button></div><p class="field-hint">Gentle recorded forest sounds or lapping waves follow you from scene to scene. You can play a distant owl call separately.</p><div class="field-sound-tools" id="field-sound-tools"></div><label class="field-slider" for="field-volume">Volume <span id="field-volume-text">25%</span><input type="range" id="field-volume" min="0" max="100" value="25" step="1"></label><p class="field-state" id="field-sound-state" role="status">Sound is off.</p><details class="sounds-sources"><summary>Recording credits</summary><ul><li><a href="https://freesound.org/people/Magnesus/sounds/723913/" target="_blank" rel="noopener noreferrer">Forest birds</a> by Magnesus, CC0.</li><li><a href="https://freesound.org/people/Tom_Kaszuba/sounds/659002/" target="_blank" rel="noopener noreferrer">Waves Lapping Shore</a> by Tom_Kaszuba, CC0.</li><li><a href="https://freesound.org/people/Monkey%20Pants/sounds/409436/" target="_blank" rel="noopener noreferrer">Boobook Owl / Mopoke</a> by Monkey Pants, CC0. This is a distant woodland owl, not the pictured barn owl’s call.</li></ul></details>';
  document.body.append(gps,snd);
  const gpsBtn=mkButton("GPS",()=>openGPS());gpsBtn.id="field-gps-open";const soundBtn=mkButton("Sound off",()=>{soundLabel();if(!snd.open)snd.showModal()});soundBtn.id="field-sound-open";
  if(main)mount.insertBefore(gpsBtn,q("map-jump").nextSibling);else mount.appendChild(gpsBtn);
@@ -78,38 +78,47 @@
   soundBtn.textContent=soundEnabled?"Sound on":"Sound off";switcher.textContent=soundEnabled?"Mute trail sounds":"Enable trail sounds";
   soundBtn.setAttribute("aria-pressed",String(soundEnabled));q("field-sound-state").textContent=soundEnabled?(zone==="coast"?"Playing quiet waves.":"Playing quiet forest ambience."):"Sound is off.";
  }
- function scheduleOwl(soon=false){
-  clearOwl();if(!soundEnabled||zone==="coast"||document.hidden)return;
-  owlTimer=setTimeout(()=>{if(!soundEnabled||zone==="coast"||document.hidden)return;owl.currentTime=0;owl.play().catch(()=>{});scheduleOwl(false)},soon?8400:41000+Math.random()*22000);
- }
  function updateSound(next=zone,immediate=false){
   const changed=next!==zone;zone=next;applyVolume();if(!soundEnabled){if(changed)soundLabel();return}
   const nextFile=zone==="coast"?"moonlight-sea.mp3":"moonlight-forest.mp3";
   if(changed&&zone==="coast")owl.pause();
   if(clip!==nextFile){bed.pause();clip=nextFile;bed.src=clip;}
   if(!document.hidden&&bed.paused)bed.play().catch(()=>{if(soundEnabled){q("field-sound-state").textContent="The ambience recording couldn’t play. Gear sounds can still work.";switcher.textContent=soundEnabled?"Mute trail sounds":"Enable trail sounds";}});
-  if(changed||immediate||!owlTimer)scheduleOwl(immediate);
+
   soundLabel();
  }
  const switcher=mkButton("Enable trail sounds",()=>{
   soundEnabled=!soundEnabled;
-  if(soundEnabled){updateSound(zone,true);window.WildlifeCue?.prime();}else{bed.pause();owl.pause();clearOwl();soundLabel();}
+  if(soundEnabled){updateSound(zone,true);window.WildlifeCue?.prime();}else{bed.pause();owl.pause();clearOwl();window.WildlifeCue?.stop?.();soundLabel();}
  });
  const hear=mkButton("Hear the owl",()=>{if(!soundEnabled){soundEnabled=true;updateSound(zone,true)}applyVolume();owl.currentTime=0;owl.play().then(()=>{q("field-sound-state").textContent="A distant Boobook owl is calling.";}).catch(()=>{q("field-sound-state").textContent="The owl recording couldn’t play. Try the button again.";});});
- q("field-sound-tools").append(switcher,hear);
+ let effectsOn=true;
+ try{effectsOn=sessionStorage.getItem("dolphintouch-effects-enabled")!=="off";}catch{}
+ const effects=mkButton("Mute sound effects",()=>{
+  effectsOn=!effectsOn;
+  effects.setAttribute("aria-pressed",String(effectsOn));
+  effects.textContent=effectsOn?"Mute sound effects":"Enable sound effects";
+  try{sessionStorage.setItem("dolphintouch-effects-enabled",effectsOn?"on":"off");}catch{}
+  if(!effectsOn)window.WildlifeCue?.stop?.();
+  q("field-sound-state").textContent=effectsOn?"Sound effects are enabled.":"Sound effects are muted. Forest and waves are unchanged.";
+ });
+ effects.id="field-effects-enabled";
+ effects.setAttribute("aria-pressed",String(effectsOn));effects.textContent=effectsOn?"Mute sound effects":"Enable sound effects";
+ q("field-sound-tools").append(switcher,effects,hear);
  if(main){
   const test=mkButton("Test gear sounds",async()=>{
    const msg=q("field-sound-state");
    if(!soundEnabled){msg.textContent="Enable trail sounds first, then test the backpack and journal.";return;}
+   if(!effectsOn){msg.textContent="Enable sound effects first. Forest and waves can stay as they are.";return;}
    if(volume===0){msg.textContent="Raise the trail volume above 0% to hear the test.";return;}
    test.disabled=true;
    try{
-    const before=await window.WildlifeCue?.playGear("pack-buckle");
+    const before=await window.WildlifeCue?.playGear("pack-buckle",undefined,true);
     if(!before){msg.textContent="The browser didn’t start the buckle sound. Check this tab isn’t muted, then try again.";return;}
     msg.textContent="Playing the backpack buckle, then a journal page…";
     await new Promise(resolve=>setTimeout(resolve,340));
     if(!snd.open||!soundEnabled)return;
-    const after=await window.WildlifeCue?.playGear("book-paper");
+    const after=await window.WildlifeCue?.playGear("book-paper",undefined,true);
     msg.textContent=after?"Both test clips played.":"The buckle played, but the journal clip didn’t start.";
    }finally{test.disabled=false;}
   });
