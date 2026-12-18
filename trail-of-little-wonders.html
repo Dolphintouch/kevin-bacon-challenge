@@ -25,6 +25,7 @@ header,main,footer{width:min(86rem,100%)}.hero{padding-block:1.35rem}.expedition
 .hidden-prop{position:absolute;width:calc(13px * var(--magnify,1));height:calc(7px * var(--magnify,1));transform:translate(-54%,-27%) rotate(-11deg);border:1px solid #a7b39e;background:linear-gradient(155deg,#97ad9c 0%,#456651 40%,#2b514d 65%,#263748 100%);box-shadow:0 1px 3px #1a2639c4;border-radius:28%;z-index:1;pointer-events:none;opacity:.78}.lens-stage[data-scene="1"] .hidden-prop{width:calc(10px * var(--magnify,1));height:calc(9px * var(--magnify,1));border-color:#ae8b69;background:repeating-linear-gradient(93deg,#624a39,#7b5e44 2px,#5e483b 3px);transform:translate(-17%,3%) rotate(-12deg);border-radius:35%}.lens-stage[data-scene="2"] .hidden-prop{width:calc(12px * var(--magnify,1));border-color:#aaa0a2;background:linear-gradient(155deg,#b9a8c3,#6d566e 48%,#3a355e);transform:translate(-34%,54%) rotate(12deg)}
 
 .walk-card{margin:0 0 1.4rem;padding:clamp(.8rem,2.5vw,1.6rem);background:linear-gradient(135deg,#302a51,#152641 80%)}.walk-head{display:flex;justify-content:space-between;align-items:center;gap:.75rem 1.4rem;flex-wrap:wrap}.walk-head h2{margin:.2rem 0 .55rem}.walk-head .continue{margin:0}.walk-window{height:clamp(18rem,57vh,39rem);isolation:isolate;position:relative;overflow:hidden;border:1px solid #a68acb;border-radius:.85rem;background:radial-gradient(ellipse at 63% 19%,#8560a0,transparent 28%),radial-gradient(ellipse at 26% 34%,#415d91,transparent 36%),linear-gradient(#171b41 0%,#45497c 48%,#222d4e 74%)}.walk-window canvas{display:block;width:100%;height:100%;z-index:2;position:relative;touch-action:none;cursor:grab}.walk-window canvas:active{cursor:grabbing}.walk-moon{position:absolute;z-index:0;left:66%;top:12%;width:clamp(2.2rem,5vw,4.1rem);aspect-ratio:1;border-radius:50%;background:#ffe8bd;box-shadow:0 0 12px #ffdcac,0 0 46px #d795dfb1;pointer-events:none}.walk-vignette{position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 68px #0a102f96}.walk-reticle{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);font:1.5rem/1 system-ui;color:#fdebba;opacity:.82;text-shadow:0 0 9px #160f31;pointer-events:none}#walk-labels{z-index:4;position:absolute;inset:0;pointer-events:none}.walk-label{position:absolute;transform:translate(-50%,-100%);padding:.2rem .5rem;background:#19203bd9;border:1px solid #e8d0a9a6;border-radius:.45rem;color:#ffebcb;font-size:.76rem;white-space:nowrap}.walk-label.near{background:#eed1a2;color:#291d38;font-weight:750}.walk-heading{position:absolute;left:.65rem;top:.65rem;z-index:4;border:1px solid #bdabc58c;border-radius:.35rem;background:#1b2341c9;padding:.2rem .45rem;color:#ffebbf;font-size:.83rem;pointer-events:none}.walk-lower{display:flex;justify-content:space-between;align-items:center;gap:.55rem 1rem;flex-wrap:wrap;margin:.55rem 0 .2rem}.walk-status{color:#ffe8bf;margin:.25rem 0;font-weight:700}.walk-help{margin:.15rem 0 .55rem;color:#d1c5e7;font-size:.88rem}.walk-actions,.walk-pad{display:flex;gap:.4rem;flex-wrap:wrap}.walk-pad{justify-content:center;margin:.5rem 0 .1rem}.walk-pad button{touch-action:none;user-select:none;min-width:3.1rem;font-size:1.22rem}.walk-actions button:disabled{opacity:.48;cursor:default}.return-links{display:flex;flex-wrap:wrap;gap:.4rem}.chest-cinema{display:none}.chest-paint-ready .chest-cinema{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;margin:.1rem 0 0;background:#282346}.chest-paint-ready .chest-cinema img{width:100%;height:100%;display:block;object-fit:cover;animation:chest-paint 1.2s ease-out both}.chest-paint-ready .chest-cinema:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 42px #2919339a;pointer-events:none}.chest-paint-ready .treasure-open>svg{animation:chest-mini 1.35s ease-out both}@keyframes chest-paint{from{opacity:.2;transform:scale(1.05);filter:brightness(1.45)}to{opacity:1;transform:scale(1);filter:brightness(1)}}@keyframes chest-mini{from{filter:saturate(.9)}to{filter:none}}@media(prefers-reduced-motion:reduce){.chest-cinema img,.treasure-open>svg{animation:none!important}}
+.walk-window .walk-software{position:absolute;inset:0;pointer-events:none;z-index:1}.walk-window.software-mode #walk-canvas{opacity:0;z-index:2}
 </style></head>
 <body><header><a href="./">Dolphintouch · Kevin Bacon Challenge</a><span class="badge">Moonlight expedition</span></header>
 <main><div class="hero"><span class="eyebrow">An enchanted geocaching role-play game</span><h1>The Trail of Little Wonders</h1><p>Choose a role, pick a waypoint and search for a hide. Answer the question inside, sign the logbook, and keep the card you uncover.</p></div>
@@ -276,10 +277,11 @@ const walking=(()=>{
  {x:22,z:18,name:"Starlight Ridge",tone:[.77,.56,1]},
  {x:0,z:43,name:"Final cache",tone:[1,.84,.51]}];
  const canvas=el("walk-canvas"), labels=el("walk-labels"), status=el("walk-status"), search=el("walk-search"), ui=el("walk-ui"), start=el("walk-start");
- let gl, shader, uniforms, count, active=false, frame=0, last=0, hint="", nearest=null, px=0,pz=-9,yaw=0,pitch=-.06,lastStatus="", drag=null;
+ let gl, shader, uniforms, count, software, meshCache, active=false, frame=0, last=0, hint="", nearest=null, px=0,pz=-9,yaw=0,pitch=-.06,lastStatus="", drag=null;
  const keys=new Set(),holds=new Set(), obstacles=[];
  const TAU=Math.PI*2;
  const vert=`
+ precision mediump float;
  attribute vec3 p; attribute vec3 c; attribute float m;
  uniform vec4 camera; uniform float pitch, aspect, now;
  varying vec3 color; varying float depth, material; varying vec2 ground;
@@ -356,10 +358,48 @@ const walking=(()=>{
  gl=canvas.getContext("webgl",{alpha:true,antialias:true,premultipliedAlpha:false});if(!gl)throw Error("WebGL unavailable");
  const make=(type,source)=>{const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s};
  shader=gl.createProgram();gl.attachShader(shader,make(gl.VERTEX_SHADER,vert));gl.attachShader(shader,make(gl.FRAGMENT_SHADER,frag));gl.linkProgram(shader);if(!gl.getProgramParameter(shader,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(shader));gl.useProgram(shader);
- const mesh=buildWorld(),b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,mesh,gl.STATIC_DRAW);count=mesh.length/7;
+ const mesh=meshCache??(meshCache=buildWorld()),b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,mesh,gl.STATIC_DRAW);count=mesh.length/7;
  for(const [key,n,offset] of [["p",3,0],["c",3,12],["m",1,24]]){const a=gl.getAttribLocation(shader,key);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,n,gl.FLOAT,false,28,offset);}
  uniforms=Object.fromEntries(["camera","pitch","aspect","now"].map(k=>[k,gl.getUniformLocation(shader,k)]));gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);
  }
+
+ function softwareStart(){
+  const layer=element("canvas","");layer.className="walk-software";layer.setAttribute("aria-hidden","true");el("walk-window").appendChild(layer);
+  const ctx=layer.getContext("2d");if(!ctx)throw Error("Canvas unavailable");
+  const mesh=meshCache??(meshCache=buildWorld()), faces=[];
+  for(let i=0;i<mesh.length;i+=21){
+    const points=[i,i+7,i+14].map(k=>[mesh[k],mesh[k+1],mesh[k+2]]);
+    const material=mesh[i+6], minY=Math.min(...points.map(p=>p[1])),maxY=Math.max(...points.map(p=>p[1]));
+    const pass=material>2.5?0:material===1||maxY<=.005?1:minY>.005&&maxY<.05?2:3;
+    faces.push({points,material,pass,col:[mesh[i+3],mesh[i+4],mesh[i+5]]});
+  }
+  software={layer,ctx,faces,last:0,w:0,h:0};el("walk-window").classList.add("software-mode");
+ }
+ function paintFallback(now,w,h){
+  const a=software;if(!a)return;if(now-a.last<28&&a.w===w&&a.h===h)return;a.last=now;
+  if(a.w!==w||a.h!==h){a.layer.width=w;a.layer.height=h;a.w=w;a.h=h}
+  const ctx=a.ctx;ctx.clearRect(0,0,w,h);
+  const sn=Math.sin(yaw),cs=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch),s=.63*h, buckets=[[],[],[],[]];
+  for(const f of a.faces){
+   const xyz=[];for(const p of f.points){const x=p[0]-px,z=p[2]-pz,y=p[1]-1.65+(f.material===2?Math.sin(p[0]*1.7+now*.0012)*.12:0);
+    const forward=x*sn+z*cs;xyz.push([x*cs-z*sn,y*cp-forward*sp,y*sp+forward*cp]);}
+   if(xyz.every(p=>p[2]<.13)||xyz.every(p=>p[2]>122))continue;
+   const clipped=[];
+   for(let j=0;j<3;j++){const p=xyz[j],q=xyz[(j+1)%3],inside=p[2]>=.13,after=q[2]>=.13;
+    if(inside)clipped.push(p);if(inside!==after){const k=(.13-p[2])/(q[2]-p[2]);clipped.push([p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k,.13]);}}
+   if(clipped.length<3)continue;
+   const screen=clipped.map(v=>[w*.5+s*v[0]/v[2],h*.5-s*v[1]/v[2]]);
+   if(screen.every(p=>p[0]<-2)||screen.every(p=>p[0]>w+2)||screen.every(p=>p[1]<-2)||screen.every(p=>p[1]>h+2))continue;
+   const depth=clipped.reduce((a,b)=>a+b[2],0)/clipped.length;
+   buckets[f.pass].push({screen,depth,c:f.col,m:f.material});
+  }
+  for(const group of buckets){group.sort((a,b)=>b.depth-a.depth);
+   for(const o of group){const fog=o.m>2.5?0:(1-Math.exp(-o.depth*.024))*.83;const shimmer=o.m===2?.78+.23*Math.sin(now*.003+o.depth):o.m===1?1+.12*Math.sin(o.depth*1.1+now*.002):1;const c=o.c.map((x,j)=>Math.round(255*Math.min(1,Math.max(0,x*shimmer*(1-fog)+[.24,.23,.42][j]*fog))));
+    ctx.fillStyle="rgb("+c.join(",")+")";ctx.beginPath();ctx.moveTo(...o.screen[0]);for(let j=1;j<o.screen.length;j++)ctx.lineTo(...o.screen[j]);ctx.closePath();ctx.fill();
+   }
+  }
+ }
+
  function project(s,aspect){
  const dx=s.x-px,dz=s.z-pz,y=2.48-1.65,sn=Math.sin(yaw),cs=Math.cos(yaw),f=dx*sn+dz*cs,rt=dx*cs-dz*sn,z=y*Math.sin(pitch)+f*Math.cos(pitch),v=y*Math.cos(pitch)-f*Math.sin(pitch);if(z<.8)return null;
  const x=.5+rt*1.26/(aspect*z*2),py=.5-v*1.26/(z*2);return x>.06&&x<.94&&py>.04&&py<.91?[x,py]:null;
@@ -371,9 +411,12 @@ const walking=(()=>{
  if(on("arrowleft","left"))yaw-=dt*1.45;if(on("arrowright","right"))yaw+=dt*1.45;
  const f=Number(on("w","arrowup","up"))-Number(on("s","arrowdown","down")),side=Number(on("d"))-Number(on("a"));
  if(f||side){const step=dt*5.75/Math.max(1,Math.hypot(f,side));const dx=(Math.sin(yaw)*f+Math.cos(yaw)*side)*step,dz=(Math.cos(yaw)*f-Math.sin(yaw)*side)*step;if(can(px+dx,pz))px+=dx;if(can(px,pz+dz))pz+=dz;}
- const ratio=Math.min(1.75,window.devicePixelRatio||1),w=Math.max(2,Math.floor(canvas.clientWidth*ratio)),h=Math.max(2,Math.floor(canvas.clientHeight*ratio));
+ const ratio=Math.min(software?1.25:1.75,window.devicePixelRatio||1),w=Math.max(2,Math.floor(canvas.clientWidth*ratio)),h=Math.max(2,Math.floor(canvas.clientHeight*ratio));
+ const aspect=w/h;
+ if(software){paintFallback(now,w,h)}else{
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}
- const aspect=w/h;gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform4f(uniforms.camera,px,1.65,pz,yaw);gl.uniform1f(uniforms.pitch,pitch);gl.uniform1f(uniforms.aspect,aspect);gl.uniform1f(uniforms.now,now/1000);gl.drawArrays(gl.TRIANGLES,0,count);
+ gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform4f(uniforms.camera,px,1.65,pz,yaw);gl.uniform1f(uniforms.pitch,pitch);gl.uniform1f(uniforms.aspect,aspect);gl.uniform1f(uniforms.now,now/1000);gl.drawArrays(gl.TRIANGLES,0,count);}
+
  nearest=available();
  labelNodes.forEach((n,i)=>{const p=project(spots[i],aspect);n.hidden=!p;if(p){n.style.left=p[0]*100+"%";n.style.top=p[1]*100+"%";n.classList.toggle("near",nearest?.i===i);}});
  const canSearch=nearest&&(nearest.i!==3||state.found.length===3);search.disabled=!canSearch;
@@ -384,7 +427,7 @@ const walking=(()=>{
  if(msg!==lastStatus){lastStatus=msg;status.textContent=msg;}
  frame=requestAnimationFrame(draw);
  }
- function enter(){if(active)return;ui.hidden=false;try{if(!gl)program();}catch{ui.hidden=true;el("walk-fallback").hidden=false;el("map-title").focus();return}
+ function enter(){if(active)return;ui.hidden=false;try{if(!gl&&!software){try{program()}catch{gl=null;softwareStart()}}}catch{ui.hidden=true;el("walk-fallback").hidden=false;el("map-title").focus();return}
   active=true;last=performance.now();hint="";start.textContent="Pause walking";canvas.focus();frame=requestAnimationFrame(draw);}
  function pause(){active=false;keys.clear();holds.clear();if(frame)cancelAnimationFrame(frame);frame=0;start.textContent="Resume walking";}
  function find(){if(!active)return;const place=available();if(!place||place.i===3&&state.found.length<3)return;pause();goto(place.i);}
