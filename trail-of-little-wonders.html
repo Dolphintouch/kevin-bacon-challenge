@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="description" content="A three-stop digital treasure trail by Dolphintouch. Solve clues and collect illustrated cards."><meta name="expedition-edition" content="watch-the-journal-brush-1"><title>The Trail of Little Wonders · Dolphintouch</title>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="description" content="A three-stop digital treasure trail by Dolphintouch. Solve clues and collect illustrated cards."><meta name="expedition-edition" content="gps-sound-and-mistwood-1"><title>The Trail of Little Wonders · Dolphintouch</title>
 <style>
 :root{color-scheme:dark;--bg:#081525;--panel:#112840;--line:#375369;--ink:#e6f0f3;--muted:#b4cbd7;--gold:#ffda98;--mint:#92e6d4}*{box-sizing:border-box}body{background:radial-gradient(ellipse at 20% 0%,#21465c,transparent 45rem),var(--bg);color:var(--ink);font:1rem/1.55 system-ui,sans-serif;margin:0}button,a{font:inherit;color:var(--mint)}button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:4px}button{cursor:pointer}header,main,footer{width:min(68rem,100%);margin:auto;padding-inline:clamp(1rem,4vw,2.5rem)}header{padding-block:1.15rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}header a,footer a{text-underline-offset:.25em}.badge,.eyebrow{font-size:.82rem;letter-spacing:.11em;text-transform:uppercase;color:var(--gold);font-weight:750}.hero{padding-block:1.5rem 1.4rem}.hero p{margin:0;color:var(--muted);max-width:38rem}h1,h2,h3{font-family:Georgia,serif;color:var(--gold);font-weight:normal;line-height:1.1}h1{font-size:clamp(2.45rem,7vw,4.7rem);margin:.25rem 0 .8rem}h2{font-size:clamp(1.65rem,4vw,2.5rem);margin:.3rem 0 .8rem}.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(17rem,1fr);gap:1.3rem;align-items:start}.panel{overflow:hidden;border-radius:1.25rem;background:var(--panel);border:1px solid var(--line);box-shadow:0 14px 40px #030a1466}.pad{padding:clamp(1rem,3vw,1.55rem)}.visual{width:100%;height:clamp(7rem,27vw,12rem);display:block;background:#163550}.map{display:flex;flex-wrap:wrap;gap:.45rem;padding:0;margin:0 0 1.25rem;list-style:none}.map li{font-size:.87rem;border:1px solid #4d677a;border-radius:2rem;padding:.25rem .65rem;color:var(--muted)}.map li[aria-current]{background:var(--gold);color:#1c2330;border-color:var(--gold);font-weight:750}.map .done{color:var(--mint);border-color:#63a398}.options{display:grid;gap:.55rem}.options button,.continue{padding:.65rem .85rem;min-height:48px;text-align:left;border:1px solid #607c8e;border-radius:.65rem;background:#183750;color:var(--ink);font-weight:650}.options button:hover{background:#254b65}.continue{background:var(--gold);color:#1b2330;border-color:var(--gold);margin-top:.55rem;text-align:center}.quiet{background:none;border:1px solid #587384;padding:.55rem .7rem;border-radius:.55rem;min-height:44px}.status{color:#ffdfae;min-height:1.6em;margin:.7rem 0 0}.card{display:flex;align-items:center;gap:.75rem;border:1px solid var(--line);border-radius:.85rem;padding:.65rem .75rem;margin:.65rem 0;min-height:4.6rem;background:#0c2035}.sigil{display:grid;place-content:center;width:2.7rem;height:2.7rem;flex:0 0 2.7rem;border:1px solid var(--t);color:var(--t);border-radius:50%;font:1.55rem Georgia}.card small,.muted{color:var(--muted)}.locked .sigil{--t:#8ca8bb!important}.reveal{border:1px solid var(--gold);background:linear-gradient(145deg,#24384e,#152b43);padding:1rem;border-radius:.85rem}.reveal p:first-child{margin-top:0}.reveal strong{color:var(--gold)}footer{color:var(--muted);padding-block:1rem 2rem;font-size:.91rem}footer p{margin:.45rem 0}.side h2{font-size:1.65rem}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}[hidden]{display:none!important}@media(max-width:720px){.grid{grid-template-columns:1fr}.hero{padding-top:.5rem}}
 
@@ -301,9 +301,9 @@ body:has(dialog[open]){overflow:hidden}
 .book-page .paint-entry{margin:.35rem 0 .25rem;color:#294d3f;background:#fff6df;font-size:.83rem;border-color:#719274b1}
 .paint-mark{display:inline-block;font-size:.7rem;font-weight:750;padding:.08rem .38rem;border-radius:2rem;background:#d9e4bb;color:#355746;margin:.16rem 0 .22rem .32rem}
 @media(prefers-reduced-motion:reduce){.paint-brush{display:none}}
-</style></head>
+</style><link rel="stylesheet" href="moonlight-field-kit.css"><script src="moonlight-field-kit.js" defer></script></head>
 <body><header><a href="./">Dolphintouch · Kevin Bacon Challenge</a><span class="badge">Moonlight expedition</span></header>
-<main><div class="hero"><span class="eyebrow">An enchanted geocaching role-play game</span><h1>The Trail of Little Wonders</h1><p>Choose a role, pick a waypoint and search for a hide. Answer the question inside, sign the logbook, and keep the card you uncover.</p></div><nav class="trail-toolbar" aria-label="Expedition tools"><button type="button" class="quiet" id="map-jump"><span class="tool-sigil" aria-hidden="true">◇</span> Map</button><button type="button" class="quiet" id="pack-jump"><span class="tool-sigil" aria-hidden="true">▣</span> Backpack</button><button type="button" class="quiet" id="journal-jump"><span class="tool-sigil" aria-hidden="true">✧</span> Nature journal</button><button type="button" class="quiet" id="album-jump"><span class="tool-sigil" aria-hidden="true">♧</span> Album &amp; saves</button><button type="button" class="quiet" id="last-cache" hidden><span class="tool-sigil" aria-hidden="true">⌕</span> Last cache</button></nav>
+<main><div class="hero"><span class="eyebrow">An enchanted geocaching role-play game</span><h1>The Trail of Little Wonders</h1><p>Choose a role, pick a waypoint and search for a hide. Answer the question inside, sign the logbook, and keep the card you uncover.</p></div><nav class="trail-toolbar" aria-label="Expedition tools"><button type="button" class="quiet" id="map-jump"><span class="tool-sigil" aria-hidden="true">◇</span> Map</button><button type="button" class="quiet" id="pack-jump"><span class="tool-sigil" aria-hidden="true">▣</span> Backpack</button><button type="button" class="quiet" id="journal-jump"><span class="tool-sigil" aria-hidden="true">✧</span> Nature journal</button><button type="button" class="quiet" id="album-jump"><span class="tool-sigil" aria-hidden="true">♧</span> Album &amp; saves</button><a class="quiet chapter-gate" href="mistwood-expedition.html"><span class="tool-sigil" aria-hidden="true">✺</span> Map II</a><button type="button" class="quiet" id="last-cache" hidden><span class="tool-sigil" aria-hidden="true">⌕</span> Last cache</button></nav>
 <section class="panel pad painted-trail" id="painted-trail" aria-labelledby="painted-title"><span class="eyebrow">An illustrated first-person adventure</span><h2 id="painted-title" tabindex="-1">Step into the moonlit woods</h2><p class="painted-intro">Follow the paths through the paintings. Tap a trail marker to walk closer, look for wildlife, then search for the hide when you arrive.</p><div id="painted-home"><div id="painted-inner">
 <div id="painted-stage" class="painted-stage"><img id="painted-img" alt="Moonlit ghost gums and a path of mossy stepping stones" src="moonlight-painted-glade-owl.webp" fetchpriority="high"><span class="painted-badge" id="painted-badge">Firefly Glade</span><div class="painted-beacons" id="painted-beacons"></div></div>
 <div id="painted-foot" class="painted-foot" aria-label="Trail directions"></div><p class="painted-help" id="painted-help"></p><p class="painted-note" id="painted-note" role="status"></p><div class="wild-route-check" id="wild-route-check" hidden><span id="wild-route-count"></span><button class="quiet" type="button" id="wild-from-scene">Wildlife checklist</button></div><details class="nature-hints" id="nature-hints"><summary id="nature-summary">Nature clues</summary><div class="nature-hint-row" id="nature-clues"></div></details>
@@ -433,7 +433,7 @@ function goto(i,focus=true){
  if(!keep)state.seal=[];
  state.stop=i;
  state.phase=i===3?(state.won?"won":"final"):(state.found.includes(i)?"reward":keep||"spot");
- save();render(false);openSearch(focus);
+ save();render(false);window.setTrailSoundScene?.(i===0?"coast":"wood");openSearch(focus);
 }
 function map(){
  const w=el("world");w.innerHTML=chart+'<svg class="wild-map-life" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="atlas-spark" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4" result="h"/><feMerge><feMergeNode in="h"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g fill="none" opacity=".69" stroke-linecap="round"><path class="current" stroke="#9dfff0" d="M28 9Q55 101 124 136T101 249Q42 338 122 387T286 485"/><path class="current" stroke="#ac9ce9" d="M971 67Q821 43 684 137T454 237Q578 295 688 361T941 493"/></g><g filter="url(#atlas-spark)">'+Array.from({length:42},(_,j)=>'<circle cx="'+(55+(j*137)%895)+'" cy="'+(27+(j*73)%455)+'" r="'+(1.2+j%3*.48)+'" fill="'+['#ffd690','#9dfff1','#e8b7ff'][j%3]+'" style="animation-delay:-'+((j*3)%17)*.23+'s"/>').join("")+'</g></svg>';
@@ -630,7 +630,7 @@ function paintEntry(kind,i,detailed=false){
 const studioW=690,studioH=460;
 let studio=null,studioEpoch=0;
 function stopStudioAnimation(){
- studioEpoch++;if(studio?.raf)cancelAnimationFrame(studio.raf);studio=null;el("paint-brush").hidden=true;
+ studioEpoch++;if(studio?.raf)cancelAnimationFrame(studio.raf);studio=null;el("paint-brush").setAttribute("hidden","");
 }
 el("close-brush").addEventListener("click",()=>el("brush-dialog").close());
 el("brush-dialog").addEventListener("close",stopStudioAnimation);
@@ -679,7 +679,7 @@ function drawStudio(stateArt,finished=false){
 function finishStudio(stateArt){
  if(studio!==stateArt||!stateArt.plate)return;
  if(stateArt.raf)cancelAnimationFrame(stateArt.raf);stateArt.raf=0;
- drawStudio(stateArt,true);el("paint-brush").hidden=true;el("skip-brush").hidden=true;el("replay-brush").hidden=false;
+ drawStudio(stateArt,true);el("paint-brush").setAttribute("hidden","");el("skip-brush").hidden=true;el("replay-brush").hidden=false;
  const k=stateArt.kind+":"+stateArt.i,existing=state.paintings.includes(k);
  if(!existing){state.paintings.push(k);if(!save()){state.paintings=state.paintings.filter(x=>x!==k);el("brush-status").textContent="Painting complete, but this browser couldn’t save it.";return}}
  renderWild();
@@ -692,7 +692,7 @@ function animateStudio(stateArt){
  if(matchMedia("(prefers-reduced-motion: reduce)").matches){finishStudio(stateArt);return}
  if(stateArt.raf)cancelAnimationFrame(stateArt.raf);stateArt.maskCtx.clearRect(0,0,studioW,studioH);
  el("skip-brush").hidden=false;el("replay-brush").hidden=true;
- const brush=el("paint-brush");brush.hidden=false;el("brush-status").textContent="The brush is laying down color…";
+ const brush=el("paint-brush");brush.removeAttribute("hidden");el("brush-status").textContent="The brush is laying down color…";
  let before=0,begin=null;drawStudio(stateArt,false);
  const loop=now=>{
   if(studio!==stateArt||!el("brush-dialog").open)return;
@@ -1058,7 +1058,8 @@ function render(focus=false){
  }else{
   title.textContent="Expedition complete";clue.textContent="All three finds are in your logbook and you’ve opened the final cache.";
   opts.innerHTML='<div class="reveal no-art"><p><strong>Every kindness travels.</strong></p><p>You’re a Keeper of Little Wonders. A little path has appeared beyond the chest.</p></div>';
-  const grove=button("Visit Moonheart Grove",()=>painted.moonheart());grove.className="cache-action";opts.appendChild(grove);showCacheContents(3,opts);
+  const grove=button("Visit Moonheart Grove",()=>painted.moonheart());grove.className="cache-action";opts.appendChild(grove);
+  const chapter=element("a","Enter Map II · Mistwood Expedition");chapter.className="quiet chapter-gate";chapter.href="mistwood-expedition.html";opts.appendChild(chapter);showCacheContents(3,opts);
  }
  if(focus)title.focus();
 }
@@ -1093,7 +1094,7 @@ function openSearch(focus=true){
  if(focus){d.scrollTop=0;el("puzzle-title").focus({preventScroll:true});}
 }
 function closeSearch(restore=true){
- const d=el("cache-dialog");if(d.open)d.close();
+ const d=el("cache-dialog");if(d.open){d.close();window.setTrailSoundScene?.(painted.gpsFix().site)}
  if(restore)el("painted-title").focus({preventScroll:true});
 }
 function openAlbum(){const d=el("album-dialog");if(!d.open)d.showModal();}
@@ -1180,7 +1181,7 @@ const walking=(()=>{
   }
   if(seen!==observed){observed=seen;observe.hidden=seen<0;if(seen>=0)observe.textContent=state.wild.includes(seen)?fauna[seen].name+" · noted":"Observe "+fauna[seen].name;}
   const place=px<-13?"Moonwater Coast":px>12?"Starlight Ridge":pz>34?"The Moonheart Grove":pz>13?"Lanternwood":"Firefly Glade";
-  if(place!==habitat){habitat=place;wildTitle.textContent=place}
+  if(place!==habitat){habitat=place;wildTitle.textContent=place;window.setTrailSoundScene?.(place==="Moonwater Coast"?"coast":"wood");}
   let angle=(((yaw+Math.PI)%TAU)+TAU)%TAU-Math.PI;
   walkWindow.style.setProperty("--wild-sky-x",-(angle/TAU)*1550+"px");
   walkWindow.style.setProperty("--wild-sky-y",(96-pitch*29)+"%");
@@ -1385,7 +1386,10 @@ const walking=(()=>{
   b.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();if(!active)enter();holds.add(k)}});
   b.addEventListener("keyup",()=>holds.delete(k));b.addEventListener("blur",()=>holds.delete(k));
  }
- return {pause,active:()=>active};
+ return {pause,active:()=>active,
+  gpsFix:()=>({x:px,z:pz,h:yaw}),
+  gpsMove:(action)=>{if(action==="left"||action==="right")yaw+=(action==="left"?-1:1)*Math.PI/12;else{const speed=2.15;for(let n=0;n<5;n++){const xx=px+Math.sin(yaw)*speed/5,zz=pz+Math.cos(yaw)*speed/5;if(can(xx,pz))px=xx;if(can(px,zz))pz=zz;}}return {x:px,z:pz,h:yaw};}
+ };
 })();
 
 const painted=(()=>{
@@ -1397,7 +1401,9 @@ const painted=(()=>{
    ridge:{title:"Starlight Ridge",art:"ridge",alt:"An aurora above the hills and a little brass telescope among rocks and flowers.",text:"An aurora ripples across the sky. The lookout might hold more than a beautiful view.",zone:2,wild:[3,15,48]},
    moonheart:{title:"Moonheart Grove",art:"moonheart",alt:"Ancient ghost gums ring a still pool with a lantern beside the water.",text:"You found the hidden grove. There’s one last little light to kindle."}
  };
- let at="glade";
+ let at="glade",oldBearing=0;
+ const gpsPos={glade:[0,-9],crossing:[0,6],coast:[-21,11],wood:[0,24],ridge:[22,18],moonheart:[0,43]};
+ const gpsKeys=["coast","wood","ridge","moonheart"];
  const img=el("painted-img"),stage=el("painted-stage"),foot=el("painted-foot"),markers=el("painted-beacons"),note=el("painted-note"),dialog=el("painted-dialog"),expand=el("painted-expand");
  function close(restore=true){if(dialog.open)dialog.close();el("painted-home").appendChild(el("painted-inner"));expand.textContent="Fill screen";if(restore)expand.focus()}
  function makeMarker(text,kind,x,y,callback){
@@ -1432,7 +1438,9 @@ const painted=(()=>{
  }
  function go(key,focus=true){
   if(!nodes[key]||(key==="moonheart"&&!state.won))return;
-  stage.querySelector(".moonheart-map")?.remove();at=key;const n=nodes[key];lastTrailMode="painted";if(walking.active())walking.pause();
+  stage.querySelector(".moonheart-map")?.remove();
+  if(key!==at){const from=gpsPos[at],to=gpsPos[key];oldBearing=Math.atan2(to[0]-from[0],to[1]-from[1]);}at=key;
+  window.setTrailSoundScene?.(key==="coast"?"coast":key==="moonheart"?"moonheart":"wood");const n=nodes[key];lastTrailMode="painted";if(walking.active())walking.pause();
   img.src="moonlight-painted-"+n.art+".webp";img.alt=n.alt;el("painted-badge").textContent=n.title;el("painted-help").textContent=n.text;note.textContent="";
   stage.classList.remove("arriving");void stage.offsetWidth;stage.classList.add("arriving");markers.replaceChildren();foot.replaceChildren();
   for(const [id,name,x,y] of n.steps||[]){makeMarker(name,"move",x,y,()=>go(id));control(name,true,()=>go(id));}
@@ -1460,7 +1468,12 @@ const painted=(()=>{
  dialog.addEventListener("close",()=>{if(!dialog.open&&el("painted-mount").contains(el("painted-inner")))close()});
  el("painted-reset").addEventListener("click",()=>go("glade"));
  go("glade",false);
- return {refresh:()=>go(at,false),reset:()=>go("glade",false),closeView:()=>close(false),visit:key=>{close(false);closeSearch(false);closeMap(false);closeAlbum();go(key,false);el("painted-title").focus()},moonheart:()=>{if(!state.won)return;closeSearch(false);go("moonheart",false);el("painted-title").focus()}};
+ return {refresh:()=>go(at,false),reset:()=>go("glade",false),closeView:()=>close(false),gpsFix:()=>({x:gpsPos[at][0],z:gpsPos[at][1],h:oldBearing,site:at}),
+ gpsMove:i=>{const end=gpsKeys[i];if(!end||at===end)return "here";
+  if(at!=="crossing"){go("crossing",false);return "step";}
+  if(i===3&&!state.won){if(finalReady())return "final";return "locked";}
+  go(end,false);return "step";
+ },visit:key=>{close(false);closeSearch(false);closeMap(false);closeAlbum();go(key,false);el("painted-title").focus()},moonheart:()=>{if(!state.won)return;closeSearch(false);go("moonheart",false);el("painted-title").focus()}};
 })();
 
 render();
