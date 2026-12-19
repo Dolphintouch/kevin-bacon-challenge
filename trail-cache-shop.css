@@ -39,7 +39,13 @@
 .trail-shop-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}
 .trail-shop-wares,.trail-workshop-hide{padding:.65rem;border:1px solid #746451;border-radius:.7rem;background:#182639;min-width:0}
 .trail-shop-wares{display:flex;align-items:flex-start;flex-direction:column}
-.trail-shop-wares>.shop-art{width:3.4rem;max-width:100%}
+.trail-shop-wares>.shop-art{
+ display:grid;place-items:center;width:100%;height:clamp(5.8rem,16vw,7.2rem);
+ margin:0 0 .45rem;border-radius:.48rem;
+ background:radial-gradient(ellipse at 47% 68%,#475253 0%,#293849 44%,#192738 78%);
+ box-shadow:inset 0 0 0 1px #cba46b24;
+}
+.trail-shop-wares>.shop-art svg{width:auto;height:100%;max-width:96%;max-height:100%}
 .trail-shop-wares p{font-size:.85rem;color:#dedbcf;flex-grow:1}
 .trail-cache-shop .trail-shop-buy{
  color:#271c1a;background:linear-gradient(155deg,#ffe2a1,#dfab6d);
@@ -76,3 +82,47 @@
  .trail-shop-head{align-items:center}.trail-shop-nav{position:static}
 }
 @media(max-width:345px){.trail-shop-shelf{grid-template-columns:1fr}}
+
+/* The shelves are part of the room, not separate floating cards. */
+.trail-cache-shop:not(.trail-personal-hide){
+ background:radial-gradient(ellipse at 18% 0%,#854d30a6 0%,transparent 43%),
+   repeating-linear-gradient(92deg,#1b151600 0 46px,#09070b46 48px 50px,#b98b5820 51px 52px,#1b151600 53px 95px),
+   linear-gradient(120deg,#3f2c30,#1e2531 70%);
+ border-color:#bc945f;box-shadow:0 1.5rem 5rem #080910c9,inset 0 0 0 3px #654c3f;
+}
+.trail-cache-shop:not(.trail-personal-hide) .trail-shop-head{
+ position:relative;isolation:isolate;align-items:center;padding:.75rem .75rem .75rem 3.5rem;min-height:4.45rem;
+ border:1px solid #9e724b;border-radius:.6rem;
+ background:radial-gradient(ellipse at 0% 52%,#d3844278,transparent 57%),linear-gradient(166deg,#503632,#292432);
+ box-shadow:0 .24rem .45rem #100c18a3,inset 0 1px #e8b47b59;
+}
+.trail-cache-shop:not(.trail-personal-hide) .trail-shop-head::before{
+ content:"";position:absolute;top:50%;left:.67rem;width:2.2rem;height:3.15rem;transform:translateY(-50%);
+ background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 55'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23ebbc79'/%3E%3Cstop offset='1' stop-color='%23633629'/%3E%3C/linearGradient%3E%3CradialGradient id='b'%3E%3Cstop stop-color='%23fff9be'/%3E%3Cstop offset='.65' stop-color='%23ffc261'/%3E%3Cstop offset='1' stop-color='%23bc653b'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M15 11V7a4 4 0 0 1 8 0v4' fill='none' stroke='%23cc9c65' stroke-width='2'/%3E%3Cpath d='M8 18 14 11h10l6 7-2 25H10Z' fill='url(%23a)' stroke='%2365432a'/%3E%3Cpath d='m12 20 2 19h10l2-19Z' fill='url(%23b)' stroke='%238a5a35'/%3E%3Cpath d='M20 24q-7 8-5 12 4 5 8 0 2-4-3-9 1 4-2 5Z' fill='%23fff0a8'/%3E%3Cpath d='M10 17h18m-9 2v21M9 43h20l3 5H6Z' stroke='%23b58550' fill='none' stroke-width='2'/%3E%3C/svg%3E");
+ filter:drop-shadow(0 0 .55rem #ffc873a3);
+}
+.trail-cache-shop .trail-shop-shelf{
+ padding:.5rem;border-radius:.58rem;border:1px solid #977351;
+ background:linear-gradient(180deg,#21191b,#403036 91%,#21171b);
+ box-shadow:inset 0 .3rem .7rem #100d19b3,0 .32rem 0 -.1rem #755139,0 .6rem .7rem #0e0b15a8;
+}
+.trail-cache-shop .trail-shop-wares{
+ background:linear-gradient(175deg,#2d2529,#241e29);border-color:#8f6954;
+ box-shadow:inset 0 1px #c192672b;
+}
+.trail-cache-shop .trail-shop-wares>.shop-art{
+ position:relative;overflow:hidden;
+ background:radial-gradient(ellipse at 47% 39%,#ffd69a43 0%,#aa633398 42%,transparent 78%),
+ linear-gradient(180deg,#251722 0%,#38292c 73%,#916244 74%,#51313a 100%);
+}
+.trail-cache-shop .trail-shop-wares>.shop-art::after{
+ content:"";position:absolute;bottom:0;left:0;right:0;height:.36rem;pointer-events:none;
+ background:linear-gradient(180deg,#db9b63 0%,#8f5839 27%,#4f2e26 100%);
+}
+.trail-cache-shop .trail-shop-wares>.shop-art svg{z-index:1}
+.trail-cache-shop .trail-shop-body>h3{margin-top:1.15rem;text-shadow:0 2px #19121d}
+@media(max-width:560px){
+ .trail-cache-shop:not(.trail-personal-hide) .trail-shop-head{padding:.5rem .48rem .52rem 2.8rem}
+ .trail-cache-shop:not(.trail-personal-hide) .trail-shop-head::before{left:.32rem;width:2rem}
+ .trail-cache-shop .trail-shop-shelf{padding:.35rem;gap:.4rem}
+}
