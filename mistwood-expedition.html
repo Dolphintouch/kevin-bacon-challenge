@@ -36,7 +36,9 @@
 <script src="wildlife-cues.js?v=3" defer></script><script src="wildlife-departure.js?v=1"></script>
 <script src="kevin-six.js?v=5"></script>
 <link rel="stylesheet" href="trail-toolbar-art.css?v=colour-buttons-3"><link rel="stylesheet" href="trail-binoculars.css?v=1"><script src="trail-binoculars.js?v=2" defer></script>
+<link rel="stylesheet" href="trail-seasonal-travellers.css?v=1"><script src="trail-seasonal-travellers.js?v=1"></script>
 <link rel="stylesheet" href="trail-discovery-recap.css?v=1"><script src="trail-discovery-recap.js?v=1"></script>
+<link rel="stylesheet" href="trail-travelling-tags.css?v=1"><script src="trail-travelling-tags.js?v=1"></script>
 <link rel="stylesheet" href="trail-camera.css?v=9"><link rel="stylesheet" href="trail-scrapbook-tumble.css?v=both-books-3"><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-camera.js?v=photo-memory-1" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
 <link rel="stylesheet" href="trail-backpack-style.css?v=canvas-2"><script src="trail-backpack-style.js?v=canvas-2" defer></script><link rel="stylesheet" href="trail-backpack-charms.css?v=dangle-1"><script src="trail-backpack-charms.js?v=ember-1"></script>
 <link rel="stylesheet" href="mistwood-wayfarer-ember.css?v=roof-2"><script src="mistwood-wayfarer-ember.js?v=roof-3"></script>
@@ -215,6 +217,7 @@ function draw(){
  else if(opened)set("status","The latch clicked open. Now you can see inside.");
  else {if(g.length<3)set("status","You’ve read "+g.length+" of 3 clues. Walk the trail to find the rest.");else if(by("status").textContent.startsWith("You’ve read"))set("status","");}
  cacheKit.draw(current,found);
+ window.TrailTravellingTags?.cache(by("next"),"uk",current,found);
  refreshTrailRecap?.();
  window.KevinSix?.reward(found?(current===0?2:current===2?3:-1):-1,by("six-kevin-reward"));
  document.querySelectorAll("[data-marker]").forEach(e=>e.dataset.reading=String(g.includes(+e.dataset.marker)));
@@ -347,6 +350,7 @@ function walkFalls(key,focus=true){
   by("spots").append(pin);by("markers").append(btn("Search the bonus trail marker",run));
  }
 
+ window.TrailTravellingTags?.scene({region:"uk",area:current,stop:key,spots,controls:markers});
  const matchLevel=current;
  window.RegionalHiddenMatches?.render({region:"uk",level:matchLevel,stop:key,arrival:"arrival",spots,markers,kit:cacheKit,active:()=>current===matchLevel&&fallsStop===key&&unlocked(matchLevel)});
  const sideCache=sideCaches?.at(current,key);

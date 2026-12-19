@@ -568,7 +568,9 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:560px){.stump-scene:is([data-rows="4"],[data-rows="5"],[data-rows="6"]){min-height:calc(18rem + var(--swag-stump-extra,0rem))}.stump-scene[data-rows="4"]{--swag-stump-extra:13rem}.stump-scene[data-rows="5"]{--swag-stump-extra:19rem}.stump-scene[data-rows="6"]{--swag-stump-extra:25rem}}
 </style>
 <link rel="stylesheet" href="trail-toolbar-art.css?v=colour-buttons-3"><link rel="stylesheet" href="trail-binoculars.css?v=1"><script src="trail-binoculars.js?v=2" defer></script>
+<link rel="stylesheet" href="trail-seasonal-travellers.css?v=1"><script src="trail-seasonal-travellers.js?v=1"></script>
 <link rel="stylesheet" href="trail-discovery-recap.css?v=1"><script src="trail-discovery-recap.js?v=1"></script>
+<link rel="stylesheet" href="trail-travelling-tags.css?v=1"><script src="trail-travelling-tags.js?v=1"></script>
 <link rel="stylesheet" href="trail-camera.css?v=9"><link rel="stylesheet" href="trail-scrapbook-tumble.css?v=both-books-3"><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-camera.js?v=photo-memory-1" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
 <link rel="stylesheet" href="trail-backpack-style.css?v=canvas-2"><script src="trail-backpack-style.js?v=canvas-2" defer></script><link rel="stylesheet" href="trail-backpack-charms.css?v=dangle-1"><script src="trail-backpack-charms.js?v=ember-1"></script>
 </head>
@@ -1882,6 +1884,7 @@ function render(focus=false){
   const grove=button("Visit Moonheart Grove",()=>painted.moonheart());grove.className="cache-action";opts.appendChild(grove);
   const chapter=element("a","Enter Map II · Mistwood Expedition");chapter.className="quiet chapter-gate";chapter.href="mistwood-expedition.html?v=55-trail-finds";opts.appendChild(chapter);showCacheContents(3,opts);
  }
+ window.TrailTravellingTags?.cache(el("continue"),"au",i,state.phase==="reward"||state.phase==="won");
  refreshTrailRecap?.();
  if(focus)title.focus();
 }
@@ -2454,6 +2457,8 @@ const painted=(()=>{
    control("Put together the whale picture",false,onRock);
   }
   if(key==="coast-photo-cove")window.MoonwaterPhotoMemory?.mountCache({stage,markers,foot,note,name:state.player});
+  window.TrailSeasonalTravellers?.mount({site:at,markers,foot,player:()=>state.player});
+  window.TrailTravellingTags?.scene({region:"au",area:0,stop:key,spots:markers,controls:foot});
   window.MoonlightLantern?.mount({site:at,stage,controls:foot,observe:()=>openSighting("nature",29,()=>{note.textContent="Lanternwood night moth added to your nature journal.";}),isLogged:()=>state.nature.includes(29)});
   if(focus){stage.tabIndex=-1;stage.focus({preventScroll:true});if(stage.getBoundingClientRect().bottom<innerHeight*.22)stage.scrollIntoView({block:"start"});}
  }
