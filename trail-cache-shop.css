@@ -126,3 +126,41 @@
  .trail-cache-shop:not(.trail-personal-hide) .trail-shop-head::before{left:.32rem;width:2rem}
  .trail-cache-shop .trail-shop-shelf{padding:.35rem;gap:.4rem}
 }
+
+
+/* The hut is a full scene object, not an inventory icon. */
+#painted-beacons .trail-shop-hut{
+ position:absolute;left:65%;top:76%;transform:translate(-50%,-50%);
+ display:grid;place-items:center;width:clamp(64px,17%,170px);aspect-ratio:1;
+ min-height:44px;padding:0;border:0;border-radius:.65rem;background:transparent;
+ box-shadow:none;cursor:pointer;pointer-events:auto;z-index:2;color:#fff1cc;
+}
+#painted-beacons .trail-shop-hut img{
+ width:100%;height:100%;object-fit:contain;pointer-events:none;
+ filter:drop-shadow(0 .32rem .35rem #101013d9);
+}
+#painted-beacons .trail-shop-hut span{
+ position:absolute;bottom:-.5em;padding:.12em .5em;border:1px solid #e0a764;
+ border-radius:.3em;background:#2c211bea;font-size:clamp(.65rem,1.4vw,.91rem);
+ white-space:nowrap;pointer-events:none
+}
+#painted-beacons .trail-shop-hut:hover img{filter:brightness(1.15) drop-shadow(0 .25rem .35rem #18120fe0)}
+#painted-beacons .trail-shop-hut:focus-visible{outline:2px solid #ffeaac;outline-offset:.26rem}
+#trail-cache-shop{width:min(58rem,calc(100% - .85rem));scroll-padding-top:.65rem}
+.trail-shop-counter{
+ position:relative;isolation:isolate;overflow:hidden;margin:.65rem 0 .5rem;
+ border:1px solid #a7784d;border-radius:.72rem;background:#39291e;
+}
+.trail-shop-counter>img{display:block;width:100%;aspect-ratio:3/2;max-height:48dvh;object-fit:cover;object-position:center 46%}
+.trail-shop-greeting{
+ position:absolute;bottom:0;inset-inline:0;padding:clamp(.6rem,2.6vw,1.4rem);
+ background:linear-gradient(0deg,#20150ff7 0%,#20150fdd 56%,#20150f00 100%)
+}
+.trail-shop-greeting h3{margin:.3rem 0}.trail-shop-greeting p{margin:.15rem 0;max-width:50ch}
+#trail-cache-shop .trail-shop-nav{top:0}.trail-shop-body:focus{outline:none}
+@media(max-width:620px){
+ .trail-shop-counter>img{aspect-ratio:3/2;max-height:none}
+ .trail-shop-greeting{position:static;background:#2b2019}
+ #trail-cache-shop .trail-shop-nav button{flex:1 1 8rem}
+}
+

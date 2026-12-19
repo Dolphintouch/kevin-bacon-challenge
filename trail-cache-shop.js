@@ -111,18 +111,25 @@ const sceneLabel=k=>spaces[k]?spaces[k].name+" · "+spaces[k].place:"";
  * explorer changed or storage is blocked. The game owns all backpack records.
  */
 function mount(ctx) {
- const sharedHides=window.TrailSharedHides?.mount({name:ctx.name});
+ const sharedHides=!ctx.retailOnly&&window.TrailSharedHides?.mount({name:ctx.name});
  const shop=words("dialog",null,"trail-cache-shop");shop.setAttribute("aria-labelledby","trail-shop-title");shop.id="trail-cache-shop";
- const heading=words("h2","Crossroads Cache Shop");heading.id="trail-shop-title";
+ const heading=words("h2",ctx.title||"Crossroads Cache Shop");heading.id="trail-shop-title";
  const header=words("header",null,"trail-shop-head"),closeShop=btn("Back to the trail",()=>shop.close(),"quiet");
  header.append(heading,closeShop);
- const purse=words("p",null,"trail-shop-purse"),lead=words("p","Find geocoins along the trail or earn them by recording nature finds, wildlife, and main caches. Your hides stay private unless you share a public copy. Choose “Look for shared explorer hides” at Lanternwood Creek Bank, Moonwater Shoreline or Starlight Wildflower Track.","trail-shop-lead");
+ const purse=words("p",null,"trail-shop-purse"),lead=words("p",ctx.lead||"Find geocoins along the trail or earn them by recording nature finds, wildlife, and main caches. Your hides stay private unless you share a public copy. Choose “Look for shared explorer hides” at Lanternwood Creek Bank, Moonwater Shoreline or Starlight Wildflower Track.","trail-shop-lead");
  const status=words("p",null,"trail-shop-status");status.setAttribute("role","status");status.tabIndex=-1;
  const nav=words("div",null,"trail-shop-nav"),body=words("div",null,"trail-shop-body");
- const tabs=["Browse the shop","Stock and place your hides"];
- const tabButtons=tabs.map((t,i)=>btn(t,()=>{tab=i;status.textContent="";renderShop();},"quiet"));
+ const counter=words("section",null,"trail-shop-counter");
+ const interior=words("img");if(ctx.art?.src||!ctx.retailOnly)interior.src=ctx.art?.src||"crossroads-possum-shop.webp";
+ interior.alt=ctx.art?.alt||"A smiling brushtail possum in a green apron waits behind a timber counter in a glowing thatched hut.";
+ const greeting=words("div",null,"trail-shop-greeting");
+ greeting.append(words("h3",ctx.art?.title||"Meet the possum shopkeeper"),words("p",ctx.art?.greeting||"“Welcome in! There are things to tuck in a cache, and empty hides ready for a trail of their own.”"));
+ if(interior.hasAttribute("src"))counter.append(interior,greeting);
+ const tabs=["Browse the shelves","Stock and place your hides"];
+ const tabButtons=tabs.map((t,i)=>btn(t,()=>{tab=i;status.textContent="";renderShop();body.focus({preventScroll:true});nav.scrollIntoView({block:"start",behavior:"instant"});},"quiet"));
  nav.append(...tabButtons);
- shop.append(header,purse,lead,nav,body,status);
+ body.tabIndex=-1;
+ shop.append(header,purse);if(counter.hasChildNodes())shop.append(counter);if(!ctx.retailOnly)shop.append(nav);shop.append(lead,body,status);
  document.body.append(shop);
  const visitor=words("dialog",null,"trail-cache-shop trail-personal-hide");visitor.setAttribute("aria-labelledby","trail-personal-hide-title");
  document.body.append(visitor);
@@ -314,7 +321,7 @@ function mount(ctx) {
   body.replaceChildren();if(tab===0)renderStore(data,credit);else renderWorkshop(data);
   shop.scrollTop=sc;
  }
- shop.addEventListener("close",()=>{if(opener?.isConnected)opener.focus({preventScroll:true});opener=null;});
+ shop.addEventListener("close",()=>{const returnTo=opener?.isConnected?opener:at==="crossing"?(markers?.querySelector(".trail-shop-hut")||foot?.querySelector(".trail-shop-scene-action")):null;if(returnTo?.isConnected)returnTo.focus({preventScroll:true});opener=null;});
  function openHide(key,e){
   const src=get().hides.find(h=>h.at===key);
   if(!src||visitor.open)return;
@@ -363,7 +370,10 @@ function mount(ctx) {
   at=key;foot=actions;markers=pins;
   for(const box of [foot,markers])box.querySelectorAll("[data-shop-hook]").forEach(n=>n.remove());
   if(key==="crossing"){
-   marker(markers,"Visit the Crossroads Cache Shop","chest",63,84,openShop);
+   const hut=btn(null,openShop,"trail-shop-hut");
+   hut.dataset.shopHook="1";hut.setAttribute("aria-label","Visit the Crossroads Cache Shop");
+   const exterior=words("img");exterior.src="crossroads-cache-hut.webp";exterior.alt="";exterior.draggable=false;
+   hut.append(exterior,words("span","Cache Shop"));markers.append(hut);
    sceneAction("Visit the Crossroads Cache Shop",openShop);
   }
   const data=get(),coin=foundCoins[key],found=data.earned.includes("loose-"+key);
@@ -395,7 +405,8 @@ function mount(ctx) {
   if(dialog)new MutationObserver(()=>{if(dialog.open)updatePurse()}).observe(dialog,{attributes:true,attributeFilter:["open"]});
   updatePurse();
  }
- return {renderScene,pack,updatePurse,beforeReset:()=>sharedHides?.beforeReset()};
+ return {open:openShop,renderScene,pack,updatePurse,beforeReset:()=>sharedHides?.beforeReset()};
 }
 window.TrailCacheShop={read,mount};
 })();
+

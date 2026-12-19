@@ -1,0 +1,75 @@
+(() => {
+"use strict";
+const AU="dolphintouch-little-wonders-expedition",PROFILES="dolphintouch-little-wonders-players-v1";
+const configs={
+ uk:{stop:"arrival", title:"Hazel’s Stone Cottage", host:"Hazel the red squirrel", exterior:"mistwood-stone-cottage.webp",interior:"mistwood-squirrel-shop.webp", x:77,y:36,
+ alt:"A smiling red squirrel in a tweed waistcoat serves at the stone cottage counter.",
+ greeting:"Welcome to Hazel’s stone cottage. Your geocoins and purchases are the same ones you carry on the Australian trail."},
+ us:{stop:0,title:"Clover’s Cedar Cabin",host:"Clover the raccoon",exterior:"american-cedar-cabin.webp",interior:"american-raccoon-shop.webp",x:79,y:37,
+ alt:"A smiling raccoon in denim overalls serves at the lantern-lit cedar cabin counter.",
+ greeting:"Welcome to Clover’s cedar cabin. Bring the same explorer’s geocoins and see what’s on the shelves."}
+};
+const make=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
+const nameKey=v=>typeof v==="string"?v.replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g,"").trim().replace(/\s+/g," ").slice(0,40).toLowerCase():"";
+const fail=message=>({ok:false,message});
+const active=(name)=>{
+ try{const p=JSON.parse(localStorage.getItem(AU)||"null");return p&&nameKey(p.player)===nameKey(name)?p:null;}catch{return null;}
+};
+function transaction(player,expected,run){
+ if(expected!==nameKey(player))return fail("Your explorer changed. Reopen the shop.");
+ let before,after=null,wrote=false;
+ try{
+  before=localStorage.getItem(AU);const p=JSON.parse(before||"null");
+  if(!p||nameKey(p.player)!==expected)return fail("Another explorer is active. Reopen your expedition before shopping.");
+  // Regional shop is retail only. It must never modify swaps, placement or public sharing.
+  const result=run(p.shop, null,p);
+  if(!result?.shop)return result||fail("Nothing changed.");
+  const stamp=Number.isSafeInteger(p.shopStamp)?p.shopStamp:0;
+  const updated={...p,shop:result.shop,shopStamp:Math.max(Date.now(),stamp+1)};
+  let list=null,oldProfiles=null;
+  if(expected){
+   oldProfiles=localStorage.getItem(PROFILES);
+   list=JSON.parse(oldProfiles||"[]");
+   if(!Array.isArray(list))return fail("Your explorer list couldn’t be read. Nothing changed.");
+   const index=list.findIndex(v=>nameKey(v?.name)===expected),entry={name:p.player,progress:updated};
+   if(index<0){if(list.length>=20)return fail("Your explorer slots are full. Nothing changed.");list.push(entry);}
+   else list[index]={...list[index],...entry};
+  }
+  if(localStorage.getItem(AU)!==before||(list!==null&&localStorage.getItem(PROFILES)!==oldProfiles))return fail("Your saved trail changed. Try that again.");
+  after=JSON.stringify(updated);localStorage.setItem(AU,after);wrote=true;
+  if(list!==null)localStorage.setItem(PROFILES,JSON.stringify(list));
+  return {ok:true,message:result.message};
+ }catch{
+  if(wrote){try{if(localStorage.getItem(AU)===after)localStorage.setItem(AU,before);}catch{}}
+  return fail("This browser couldn’t save your purchase. Nothing was charged by the shop.");
+ }
+}
+let ownerKit=null,ownerConfig=null;
+function render({region,area,stop,spots,controls,player}={}){
+ const cfg=configs[region];
+ if(!cfg||area!==0||stop!==cfg.stop||!spots||!controls)return;
+ for(const host of [spots,controls])host.querySelectorAll("[data-trail-regional-shop]").forEach(e=>e.remove());
+ const open=e=>{
+  if(!ownerKit){
+   const mount=window.TrailCacheShop?.mount;
+   if(typeof mount!=="function")return;
+   ownerConfig=cfg;
+   ownerKit=mount({
+    name:()=>player,shop:()=>active(player)?.shop,progress:()=>active(player),retailOnly:true,title:cfg.title,
+    lead:"These shelves use your explorer’s shared geocoins and inventory. To stock, place or share a personal hide, visit the Crossroads Cache Shop in Australia (Map I). No real money is used.",
+    art:{src:cfg.interior,alt:cfg.alt,title:cfg.host,greeting:cfg.greeting},
+    transact:(expected,run)=>transaction(player,expected,run),listSwaps:()=>[],isClipped:()=>false,describe:()=>null,
+    visit:()=>{},say:()=>{},focusStage:()=>{}
+   });
+  }
+  if(ownerConfig===cfg)ownerKit?.open?.(e);
+ };
+ const label="Visit "+cfg.title;
+ const pin=make("button",null,"regional-shop-facade");pin.type="button";pin.dataset.trailRegionalShop="1";pin.style.left=cfg.x+"%";pin.style.top=cfg.y+"%";
+ pin.setAttribute("aria-label",label);pin.title=label;
+ const facade=make("img");facade.src=cfg.exterior;facade.alt="";facade.draggable=false;pin.append(facade);
+ const small=make("span",cfg.title);pin.append(small);pin.addEventListener("click",open);spots.append(pin);
+ const text=make("button",label,"quiet");text.type="button";text.dataset.trailRegionalShop="1";text.addEventListener("click",open);controls.append(text);
+}
+window.TrailRegionalShops=Object.freeze({render});
+})();
