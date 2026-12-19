@@ -1,6 +1,6 @@
 "use strict";
 (() => {
- const logIds=["gear","kelp","cave","fern","ridge"], loot={
+ const logIds=["gear","kelp","cave","fern","ridge","dingo"], loot={
   kelp:[["kelp-token","Kelp Leaf Token","A tiny green enamel token, stamped with a curl of kelp.","kelp-token"]],
   cave:[["dolphin-charm","Silver Dolphin Charm","A curved silver dolphin, polished bright by the moon.","dolphin"],["blue-seaglass","Blue Sea-glass Pebble","A smooth piece of deep-blue sea glass, frosted by the sea.","glass"],["amber-shell","Amber Shell Token","An amber token with a tiny scallop shell set inside.","shell"],["moon-spiral","Moon-white Spiral","A pearly keepsake copied from a spiral in the cave wall.","spiral"]],
   fern:[["fern-medallion","Fernlight Medallion","A copper medallion with a fern pressed into its face.","fern-medallion"]],
@@ -43,6 +43,7 @@
   kelp:["The Kelpkeeper Micro","A little screw-top capsule sits in a crevice beside the kelp. Inside is a rolled log and a compartment for a swap.","kelp"],
   cave:["Moonpool Cave Bonus Cache","The brass clasp lets go over a dry logbook and a compartment for swaps.","cave"],
   fern:["Fernlight Letterbox Cache","A small copper box is fitted beneath a root. A fern is stamped into the lid, with room for a logbook and a swap inside.","fern"],
+  dingo:["The Sleeping Dingo Cache","A rolled logbook hides beneath the painted dingo. Sign it, then tuck it back without waking the sleeper.","dingo"],
   ridge:["Stargazer’s Stone Cache","A loose-looking stone lifts to reveal a weatherproof tin. Behind the stone there’s room for a dry little logbook and a swap.","ridge"]
  };
  const closed={
@@ -50,6 +51,7 @@
   kelp:["There’s a tiny screw-top capsule wedged into the pale sandstone.","A closed waterproof capsule tucked in the kelp."],
   cave:["The scallop on the lid is just visible. The brass clasp is still shut.","A closed brass-edged geocache on a dry shelf in Moonpool Cave."],
   fern:["A small copper box fits neatly beneath the fern roots.","A closed copper box with a fern stamped into the lid."],
+  dingo:["Something russet is curled up on the bark. Look closer: this little dingo is painted, and its stump is the hide.","Dolphintouch’s hand-painted sleeping dingo on its textured stump."],
   ridge:["Under the loose stone there’s a small tin with a tightly fitted lid.","A closed violet tin tucked under the sandstone."]
  };
  const openAlt={
@@ -64,6 +66,7 @@
   kelp:["MW-02","Traditional · Micro","The kelp fronds hide the opening, but the capsule rests against pale sandstone near the bottom of the scene."],
   cave:["MW-03","Multi-cache final · Small","Watch the humpback enter the lower arch, then follow the dolphin’s rings upward. Inside the game cave, look for a brass glint on the right."],
   fern:["LW-01","Traditional · Small","Follow the old root down past the ferns. The lid is the colour of wet bark."],
+  dingo:["LW-02","Traditional · Micro","Look on the mossy stones just above the creek, left of the lantern-lit path. This sleeper never moves."],
   ridge:["SR-01","Traditional · Micro","Look for the loose stone at the bend, where the wildflowers meet the bare rock."]
  };
  // The gear, journal inventory and fair-swap screens share the same painted item files.
@@ -91,6 +94,23 @@
    const s=get(),signed=s.logs.includes(cached);heading.textContent=c[0];
    const listing=el("p",info[0]+" · "+info[1],"reef-cache-listing");
    if(!opened){
+    if(cached==="dingo"){
+     const face=pic("dingo-face.webp",closed.dingo[1],"reef-cache-art dingo-cache-photo");
+     const caption=el("p","Original photos · Dingo hand-painted by Dolphintouch.","dingo-cache-credit");
+     let other=false;
+     const turn=button("See the other side",()=>{
+      other=!other;face.src=other?"dingo-back.webp":"dingo-face.webp";
+      face.alt=other?"The other side of the sleeping dingo and painted bark hide.":closed.dingo[1];
+      turn.textContent=other?"Back to the first view":"See the other side";
+     });
+     const lift=button("Lift the sleeping dingo lid",()=>{
+      opened=true;draw();content.querySelector(".reef-cache-actions button:not(:disabled)")?.focus({preventScroll:true});
+     },true);
+     const actions=el("div",null,"reef-cache-actions");actions.append(turn,lift);
+     content.replaceChildren(listing,face,el("p",closed.dingo[0]),caption,actions);
+     status.textContent=signed?"Previously logged · look inside again any time.":"Found the painted hide.";
+     return;
+    }
     const [copy,alt]=closed[cached],image=pic("moonwater-close-"+cached+".webp",alt,"reef-cache-art");
     const lead=el("div",null,"reef-cache-lead");lead.append(image,el("p",copy));
     const lift=button(cached==="kelp"?"Unscrew the lid":"Open the cache",()=>{
@@ -100,6 +120,23 @@
     },true);
     const tail=el("div",null,"reef-cache-actions");tail.append(lift);
     content.replaceChildren(listing,lead,tail);status.textContent=signed?"Previously logged · you can open it again.":"Container found · open it to look inside.";
+    return;
+   }
+   if(cached==="dingo"){
+    const log=el("div",null,"dingo-cache-log"),title=el("strong","Sleeping Dingo Logbook");
+    const line=el("p",signed?"✓ "+(player()||"Trail explorer")+" · Found it":"Your name goes on the next line.");
+    log.append(title,line);
+    const sign=button(signed?"✓ Logbook signed":"Sign the logbook",()=>{
+     const live=get();if(live.logs.includes("dingo"))return;
+     live.logs.push("dingo");
+     if(save()===false){live.logs.pop();status.textContent="Your browser couldn’t save the log. Try again.";return;}
+     packChanged();
+     document.querySelector("[data-dingo-pin]")?.replaceChildren("✓");
+     draw("Found it! Signed as "+(player()||"Trail explorer")+".");close.focus({preventScroll:true});
+    },true);sign.disabled=signed;
+    const tail=el("div",null,"reef-cache-actions");tail.append(sign,button("Look at the painted hide again",()=>{opened=false;draw();content.querySelector("button")?.focus();}));
+    content.replaceChildren(listing,el("p",meta.dingo[1]),log,tail);
+    status.textContent=message||(signed?"Already logged · optional side cache.":"Just a logbook in this one. No swap needed.");
     return;
    }
    const image=pic(cached==="cave"?"moonwater-cache-open.webp":"moonwater-inside-"+cached+".webp",openAlt[cached],"reef-cache-art");
@@ -167,12 +204,12 @@
    draw();if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
    content.querySelector("button")?.focus({preventScroll:true});
   }
-  function cancel(stage){clearTimeout(busy);busy=0;stage.querySelectorAll(".reef-wake,.reef-shore-log,.reef-swimmer").forEach(e=>e.remove());stage.removeAttribute("data-underwater");}
+  function cancel(stage){clearTimeout(busy);busy=0;stage.querySelectorAll(".reef-wake,.reef-shore-log,.reef-swimmer,.dingo-trail-hide").forEach(e=>e.remove());stage.removeAttribute("data-underwater");}
   function controls(at,{stage,foot,marker,control,note}){
    const s=get();
    const find=(key,label,x,y)=>{
     const run=e=>open(key,e), b=marker(label,"search",x,y,run);
-    b.classList.add("reef-hide-pin");if(s.logs.includes(key))b.textContent="✓";
+    b.classList.add("reef-hide-pin");if(key==="dingo")b.dataset.dingoPin="";if(s.logs.includes(key))b.textContent="✓";
     control("Hint · "+field[key][0],false,()=>{note.textContent=field[key][2];});
     control(label,false,run);
    };
@@ -183,7 +220,12 @@
     if(s.gear===3)control("Snorkel into Moonwater Reef",true,()=>visit("coast-reef-kelp"));
    }
    if(at==="coast-reef-kelp")find("kelp","Search the tiny kelp hide",41,82);
-   if(at==="wood-hollow")find("fern","Search the hollow under the fern roots",64,81);
+   if(at==="wood-hollow"){
+    find("fern","Search the hollow under the fern roots",64,81);
+    const dingo=pic("dingo-face.webp","","dingo-trail-hide");
+    dingo.setAttribute("aria-hidden","true");stage.append(dingo);
+    find("dingo","Inspect the sleeping dingo",39,75);
+   }
    if(at==="ridge-track")find("ridge","Search the loose stone by the track",88,79);
    if(at==="coast-reef-cave")find("cave","Inspect the Moonpool cave cache",77,54);
    const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
