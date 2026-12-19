@@ -71,6 +71,8 @@ function mount({parent,isAvailable,onBack}){
  controls.append(move,start,pause,easy);
  const status=el("p","Ready when you are.","sleigh-message");status.setAttribute("role","status");
  panel.append(top,how,hud,field,controls,status);parent.after(panel);
+ const prizes=button("Open presents",e=>window.TrailSleighLoot?.open(e.currentTarget),"sleigh-prizes");prizes.hidden=true;controls.append(prizes);
+ let prizeOwner="",prizeFailed=0;
  let running="idle",raf=0,previous=0,elapsed=0,gifts=[],score=0,pos=.5,nextSpawn=0,keyHeld=0,buttonHeld=0,drag=null,owner="",lastTally=-1,lastTime=-1;
  function stats(force=false){
   const left=Math.ceil(Math.max(0,ROUND_SECONDS-elapsed));
@@ -93,11 +95,11 @@ function mount({parent,isAvailable,onBack}){
  }
  function reset(){
   cancelAnimationFrame(raf);running="idle";previous=elapsed=score=0;keyHeld=buttonHeld=0;drag=null;gifts=[];flakes.replaceChildren();panel.dataset.flight="idle";setPosition(.5);stats(true);
-  pause.hidden=true;start.hidden=false;start.textContent="Start catching";easy.disabled=false;status.textContent="Ready when you are.";
+  prizeFailed=0;prizes.hidden=true;pause.hidden=true;start.hidden=false;start.textContent="Start catching";easy.disabled=false;status.textContent="Ready when you are.";
  }
  function begin(){
   if(!isAvailable())return hide();
-  reset();running="playing";panel.dataset.flight="playing";owner=bestKey();nextSpawn=.2;start.hidden=true;pause.hidden=false;pause.textContent="Pause";easy.disabled=true;
+  reset();running="playing";panel.dataset.flight="playing";owner=bestKey();prizeOwner=window.TrailSleighLoot?.owner();nextSpawn=.2;start.hidden=true;pause.hidden=false;pause.textContent="Pause";easy.disabled=true;
   status.textContent="Presents are falling. Steer under them!";
   stats(true);field.focus({preventScroll:true});raf=requestAnimationFrame(frame);
  }
@@ -118,7 +120,10 @@ function mount({parent,isAvailable,onBack}){
   if(high&&owner===bestKey())try{localStorage.setItem(owner,String(score));saved=true}catch{}
   stats(true);pause.hidden=true;start.hidden=false;start.textContent="Play again";easy.disabled=false;
   status.textContent=(score===1?"You caught 1 present.":"You caught "+score+" presents.")+(saved?" New personal best!":"");
-  if(panel.contains(document.activeElement))start.focus({preventScroll:true});
+  const count=window.TrailSleighLoot?.pending();
+  prizes.hidden=!count;
+  status.textContent+=(count?" There "+(count===1?"is 1 wrapped present":"are "+count+" wrapped presents")+" waiting in your Christmas pocket.":"")+(prizeFailed?" Some parcels couldn’t be saved. Your score still counts.":"");
+  if(panel.contains(document.activeElement))(prizes.hidden?start:prizes).focus({preventScroll:true});
  }
  function spawn(){
   const x=.09+Math.random()*.82,i=Math.floor(Math.random()*colours.length),p=colours[i];
@@ -143,7 +148,7 @@ function mount({parent,isAvailable,onBack}){
    item.y+=item.speed*dt;
    if(!item.checked&&item.y>=.818){
     item.checked=true;
-    if(Math.abs(item.x-pos)<=.119){item.catch=true;score++;item.node.remove();}
+    if(Math.abs(item.x-pos)<=.119){item.catch=true;score++;item.node.remove();if(window.TrailSleighLoot&&!window.TrailSleighLoot.addCatch(prizeOwner))prizeFailed++;}
    }
    if(item.catch||item.y>1.12){item.node.remove();item.expired=true;continue;}
    item.node.style.top=item.y*100+"%";

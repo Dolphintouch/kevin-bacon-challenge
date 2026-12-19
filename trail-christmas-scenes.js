@@ -38,6 +38,26 @@ const ids=(key=userKey())=>{try{const v=JSON.parse(localStorage.getItem(key)||"[
 let mount,invite,trail,stage,markers,legend,result,headline,bodyText,tabs,headerCount,art,theme,selected,dialogOpen=false,deadline,sleigh,sleighButton;
 let stamp=0;
 const packs=new WeakMap();
+const containerArt={tube:"christmas-cache-tube.webp",tin:"christmas-cache-tin.webp",box:"christmas-cache-box.webp"};
+const goodieArt=new Map([
+ ["Moonwater Sand Dollar","christmas-goodie-sand-dollar.webp"],
+ ["Golden Tide Bell","christmas-goodie-tide-bell.webp"]
+]);
+function gameImage(file,cls){
+ const img=make("img",null,cls);img.alt="";img.decoding="async";img.draggable=false;
+ img.src=file;return img;
+}
+function goodie(name,tag){
+ const item=make(tag,null,"xmas-goodie");
+ const file=goodieArt.get(name);
+ if(file){
+  item.classList.add("xmas-goodie-illustrated");
+  const img=gameImage(file,"xmas-goodie-image");
+  img.addEventListener("error",()=>{img.remove();item.classList.remove("xmas-goodie-illustrated")},{once:true});
+  item.append(img);
+ }
+ item.append(make("span",name,"xmas-goodie-name"));return item;
+}
 const here=()=>location.pathname.endsWith("mistwood-expedition.html")?"uk":location.pathname.endsWith("starlit-american-expedition.html")?"us":"au";
 function packView(pack){
  if(!pack.open)return;
@@ -53,7 +73,12 @@ function packView(pack){
  detail.dataset.entries=key;detail.firstElementChild.textContent="Christmas goodies · "+list.length*2;
  detail.lastElementChild.replaceChildren(...list.map(h=>{
   const l=make("li");
-  l.append(make("strong",h.items.join(" + ")),make("small",h.region+" · "+h.name));return l;
+  if(h.items.some(name=>goodieArt.has(name))){
+   const tray=make("div",null,"xmas-goodies-tray");
+   tray.append(...h.items.map(name=>goodie(name,"div")));
+   l.append(tray);
+  }else l.append(make("strong",h.items.join(" + ")));
+  l.append(make("small",h.region+" · "+h.name));return l;
  }));
 }
 function hideArt(h){
@@ -63,7 +88,15 @@ function hideArt(h){
   '<path d="M23 32q0-13 12-13h55q10 0 10 13v18q0 12-10 12H35Q23 62 23 50Z" fill="url(#'+id+')" stroke="#4d4a49" stroke-width="2"/><path d="M84 20v41m7-40v40M33 28h45m-45 27h45" stroke="#e7d7a3" fill="none"/><path d="M101 30q24-12 22 11-4 14-22 7" fill="none" stroke="#c5a46e" stroke-width="4"/>' : h.format==="box"?
   '<path d="M17 30 31 16h76l16 12v31l-11 10H28L17 58Z" fill="url(#'+id+')" stroke="#4f3128" stroke-width="2.5"/><path d="M18 29h104m-97 9h91m-84 22h77" stroke="#edd59f" fill="none"/><path d="M68 31h13v20H68Z" fill="#e1ad6d" stroke="#4f342b" stroke-width="2"/><path d="M72 40h5" stroke="#5b3731" stroke-width="2"/>' :
   '<ellipse cx="70" cy="30" rx="50" ry="16" fill="#e6c584" stroke="#514435" stroke-width="2"/><path d="M20 30C20 49 20 60 26 64q43 14 87 0 8-4 7-34-8 14-50 14-42 0-50-14Z" fill="url(#'+id+')" stroke="#514435" stroke-width="2"/><path d="M30 50q39 11 80 0M54 30q16-10 32 0-16 8-32 0Z" fill="none" stroke="#efdaa7" stroke-width="1.7"/>';
- box.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 85"><defs><linearGradient id="'+id+'" x2="85%" y2="100%"><stop stop-color="#eaca87"/><stop offset=".34" stop-color="#a87856"/><stop offset="1" stop-color="#654e58"/></linearGradient></defs><ellipse cx="70" cy="74" rx="52" ry="6" fill="#100a20" opacity=".55"/>'+v+'</svg>';return box;
+ box.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 85"><defs><linearGradient id="'+id+'" x2="85%" y2="100%"><stop stop-color="#eaca87"/><stop offset=".34" stop-color="#a87856"/><stop offset="1" stop-color="#654e58"/></linearGradient></defs><ellipse cx="70" cy="74" rx="52" ry="6" fill="#100a20" opacity=".55"/>'+v+'</svg>';
+ const file=containerArt[h.format];
+ if(file){
+  const img=gameImage(file,"xmas-cache-image");img.hidden=true;
+  img.addEventListener("load",()=>{if(img.naturalWidth){img.hidden=false;box.querySelector("svg")?.remove()}},{once:true});
+  img.addEventListener("error",()=>img.remove(),{once:true});
+  box.append(img);
+ }
+ return box;
 }
 const close=()=>{if(!trail)return;dialogOpen=false;sleigh?.hide();trail.hidden=true;result.replaceChildren();invite?.focus({preventScroll:true});};
 function build(){
@@ -104,7 +137,7 @@ function inspect(h){
  const status=make("p",taken?"✓ Already logged. Your goodies are in your backpack.":"Inside are two small Christmas surprises. Both are yours to keep.");
  status.setAttribute("role","status");
  const gifts=make("ul",null,"xmas-cache-gifts");
- gifts.append(...h.items.map(x=>make("li",x)));
+ gifts.append(...h.items.map(name=>goodie(name,"li")));
  const take=button("Sign and keep both goodies",()=>{
   if(!isOpen()){tick();return;}
   if(who!==userKey()){status.textContent="Your explorer changed. Reopen this cache to claim it.";return;}
@@ -124,9 +157,12 @@ function drawHides(){
  const p=pics[theme],claimed=new Set(ids());
  headerCount.textContent=p.hides.filter(h=>claimed.has(h.id)).length+" / "+p.hides.length+" Christmas caches found";
  markers.replaceChildren();legend.replaceChildren();
+ const lit=window.TrailSleighLoot?.lanternOn()?p.hides.find(h=>!claimed.has(h.id)):null;
+ if(lit)legend.append(make("p","Your Christmas lantern is lighting one unfound hide.","xmas-lantern-note"));
  for(const h of p.hides){
   const done=claimed.has(h.id),spot=button(done?"✓":"",()=>inspect(h),"xmas-hide-spot");
   spot.dataset.hide=h.id;spot.dataset.done=String(done);
+  if(lit?.id===h.id)spot.dataset.lanternHint="true";
   spot.setAttribute("aria-label",done?"Revisit "+h.name:h.hint);spot.style.left=h.x+"%";spot.style.top=h.y+"%";
   if(!done)spot.append(make("span",null,"xmas-hide-thread"));
   markers.append(spot);
@@ -162,9 +198,11 @@ function boot(){
  for(const pack of document.querySelectorAll("#stump-dialog,#regionalBackpack"))
   new MutationObserver(()=>packView(pack)).observe(pack,{attributes:true,attributeFilter:["open"]});
  tick();
+ document.addEventListener("sleigh-present-options",()=>{if(dialogOpen)drawHides()});
  window.addEventListener("pageshow",tick);
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});
  window.addEventListener("storage",e=>{if(e.key===null||e.key===progress||e.key?.startsWith(prefix)){if(dialogOpen){if(e.key===progress){close();return;}drawHides();if(selected){const old=pics[theme].hides.find(h=>h.id===selected);if(old)inspect(old);}}document.querySelectorAll("#stump-dialog,#regionalBackpack").forEach(packView);}});
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
 })();
+

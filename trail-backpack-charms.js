@@ -1,6 +1,7 @@
 "use strict";
 (() => {
  const items={
+  "sleigh-bell":{name:"Sleigh Bell Charm",image:"christmas-sleigh-prize-bell.webp",where:"A brass bell unwrapped in Santa’s Sleigh Catch."},
   pinecone:{name:"Brass Pinecone Charm",image:"us-pineglade-pinecone-charm.webp",where:"An old brass keepsake from the little cache under the flat rock in Lantern Pine Glade."},
   ember:{name:"Ember Charm",image:"mistwood-ember-charm.svg",where:"An amber keepsake from the Wayfarer’s Ember cache on the observatory footpath."},
   kangaroo:{name:"Kangaroo charm",image:"moonlight-kangaroo-charm.webp",where:"A keepsake from logging the eastern grey kangaroo at the crossroads."},
@@ -36,6 +37,7 @@
   const au=profile(first?.player)===profile(name)?first:Array.isArray(people)?people.find(p=>profile(p?.name)===profile(name))?.progress:null;
   const b=(region,id)=>{const saved=read("dolphintouch-"+region+"-v1:"+suffix(name)+":cache-kit-v1");return Array.isArray(saved?.charms)&&saved.charms.includes(id)};
   return [
+   ...(window.TrailSleighLoot?.unlocked("bell",name)?["sleigh-bell"]:[]),
    ...((kangaroo??(au?.keptKangaroo===true||Array.isArray(au?.nature)&&au.nature.includes(31)))?["kangaroo"]:[]),
    ...((dolphin??ownsDolphin(au))?["dolphin"]:[]),
    ...((brooch??ownsBrooch(au))?["amethyst"]:[]),
@@ -132,3 +134,4 @@
  }
  window.TrailBackpackCharms={items,available,placement,render,addControl,ownsDolphin,dolphinSwapId,ownsBrooch,broochSwapId,worn,tradeCharm,inUseList,removeLabel,remove:(name,owned,id)=>put(name,owned,id,null)};
 })();
+
