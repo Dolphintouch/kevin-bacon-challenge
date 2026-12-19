@@ -136,8 +136,8 @@ function mount(ctx) {
  let owner="",tab=0,opener,hideOpener,at="",foot,markers;
  const get=()=>read(ctx.shop());
  const update=()=>{if(at&&foot&&markers)renderScene(at,foot,markers);updatePurse();};
- function openShop(e){
-  if(shop.open)return;owner=keyFor(ctx.name());tab=0;opener=e?.currentTarget||document.activeElement;
+ function openShop(e,initialTab=0){
+  if(shop.open)return;owner=keyFor(ctx.name());tab=initialTab;opener=e?.currentTarget||document.activeElement;
   status.textContent="";renderShop();shop.showModal();shop.scrollTop=0;closeShop.focus();
  }
  function assign(message){status.textContent=message||"";renderShop();update();status.focus({preventScroll:true});}
@@ -393,20 +393,53 @@ function mount(ctx) {
  let purseLine,goBtn;
  function updatePurse(){
   if(!purseLine)return;
-  const data=get(),credit=stockBalance(data,ctx.progress(),keyFor(ctx.name()));
-  purseLine.textContent=money(credit)+" available"+(data.hides.length?" · "+data.hides.length+" personal "+(data.hides.length===1?"hide":"hides"):"");
+  purseLine.closest("details")?.dispatchEvent(new Event("trail-pouch-refresh"));
  }
  function pack(anchor){
   if(!anchor||purseLine)return;
-  const box=words("div",null,"trail-shop-pack-purse");
-  purseLine=words("strong");goBtn=btn("Go to the cache shop",()=>ctx.visit("crossing"),"quiet");
-  box.append(picture("coin"),purseLine,goBtn);anchor.after(box);
-  const dialog=box.closest("dialog");
-  if(dialog)new MutationObserver(()=>{if(dialog.open)updatePurse()}).observe(dialog,{attributes:true,attributeFilter:["open"]});
+  const setup=packPouch(anchor,()=>({data:get(),coins:stockBalance(get(),ctx.progress(),keyFor(ctx.name()))}),e=>openShop(e,1));
+  purseLine=setup?.summary;goBtn=setup?.go;
   updatePurse();
  }
- return {open:openShop,renderScene,pack,updatePurse,beforeReset:()=>sharedHides?.beforeReset()};
+ return {open:openShop,openWorkshop:e=>openShop(e,1),renderScene,pack,updatePurse,beforeReset:()=>sharedHides?.beforeReset()};
 }
-window.TrailCacheShop={read,mount};
+function packPouch(anchor,load,action){
+ if(!anchor||anchor.parentElement.querySelector(":scope > .trail-pack-shop-pouch"))return;
+ const details=words("details",null,"trail-pack-shop-pouch"),summary=words("summary");
+ const status=words("small"), title=words("strong","Shop pouch"), grid=words("ul",null,"trail-pouch-grid");
+ summary.append(picture("chest"),title,status);details.append(summary,grid);
+ const go=typeof action==="string"?words("a","Open the Map I cache workshop","quiet trail-pouch-go"):btn("Open the cache workshop",action,"quiet trail-pouch-go");
+ if(typeof action==="string")go.href=action;
+ details.append(go);anchor.after(details);
+ function refresh(){
+  const info=load()||{},data=read(info.data),loose=data.hides.filter(h=>!h.at),placed=data.hides.filter(h=>h.at);
+  const swag=Object.entries(data.stock).filter(([,count])=>count>0);
+  const n=loose.length+swag.reduce((sum,[,count])=>sum+count,0);
+  status.textContent=n+" in pouch"+(Number.isFinite(info.coins)?" · "+money(info.coins):"");
+  const row=(art,name,note)=>{const li=words("li"),copy=words("div");copy.append(words("strong",name),words("small",note));li.append(picture(art),copy);grid.append(li);};
+  grid.replaceChildren();
+  for(const h of loose)row(shopItems[h.kind].art,hideName(h),h.stuff.length?h.stuff.length+" packed inside":"Empty container");
+  for(const [key,count] of swag)row(shopItems[key].art,shopItems[key].name,count+" loose");
+  if(!n)grid.append(words("li","Nothing loose in your pouch yet."));
+  if(placed.length){
+   const li=words("li",null,"trail-pouch-placed"),list=words("ul");
+   li.append(words("strong","On the trail, not in your backpack"),list);
+   for(const h of placed)list.append(words("li",hideName(h)+" · "+spaces[h.at].place));
+   grid.append(li);
+  }
+ }
+ details.addEventListener("trail-pouch-refresh",refresh);details.addEventListener("toggle",()=>{if(details.open)refresh();});
+ const dialog=details.closest("dialog");
+ if(dialog)new MutationObserver(()=>{if(dialog.open)refresh()}).observe(dialog,{attributes:true,attributeFilter:["open"]});
+ window.addEventListener("storage",()=>{if(dialog?.open)refresh()});
+ refresh(); return {summary:status,go};
+}
+function regionalPouch(anchor,player){
+ packPouch(anchor,()=>{
+  try{const p=JSON.parse(localStorage.getItem("dolphintouch-little-wonders-expedition")||"null");if(p&&keyFor(p.player)===keyFor(player))return {data:p.shop,coins:stockBalance(read(p.shop),p,keyFor(player))};}catch{}
+  return {};
+ },"trail-of-little-wonders.html#cache-workshop");
+}
+window.TrailCacheShop={read,mount,regionalPouch};
 })();
 

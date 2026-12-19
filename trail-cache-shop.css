@@ -164,3 +164,21 @@
  #trail-cache-shop .trail-shop-nav button{flex:1 1 8rem}
 }
 
+
+/* One shared shop pouch in the backpack on all three trails. */
+.trail-pack-shop-pouch{
+ margin:.5rem 0 .75rem;padding:.14rem .66rem;color:#fff0cf;background:#182638;
+ border:1px solid #aa8f61;border-radius:.62rem;
+}
+.trail-pack-shop-pouch summary{min-height:44px;cursor:pointer;line-height:normal;align-content:center;padding:.1rem 0}
+.trail-pack-shop-pouch summary .shop-art{width:1.7rem;margin-inline:.24rem .36rem}
+.trail-pack-shop-pouch small{display:block;color:#e1d6b8;font-size:.8rem}
+.trail-pack-shop-pouch summary small{display:inline;margin-inline-start:.6rem}
+.trail-pack-shop-pouch .trail-pouch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:.42rem;list-style:none;padding:0;margin:.3rem 0}
+.trail-pouch-grid>li{display:flex;align-items:center;gap:.45rem;border-radius:.48rem;background:#26364a;padding:.34rem .55rem}
+.trail-pouch-grid>li .shop-art{width:2.45rem}
+.trail-pouch-grid>li.trail-pouch-placed{display:block;grid-column:1/-1}
+.trail-pouch-placed ul{margin:.25rem 0;padding-inline-start:1.25rem;font-size:.88rem}
+.trail-pack-shop-pouch .trail-pouch-go{display:inline-flex;align-items:center;min-height:44px;margin:.3rem 0;color:inherit}
+.trail-pack-shop-pouch summary:focus-visible,.trail-pouch-go:focus-visible{outline:2px solid #ffde8f;outline-offset:2px}
+

@@ -1,8 +1,7 @@
-/* Replacement canvas and flap are mounted inside the original animation. */
-.trail-pack-native-art{display:none;pointer-events:none}
-[data-pack-style="teal"] [data-native-pack="teal"],
-[data-pack-style="plum"] [data-native-pack="plum"]{display:inline}
-:is([data-pack-style="teal"],[data-pack-style="plum"]) :is(.stump-tipping > image,.stump-lid-flap > image){display:none}
+/* Pigment is a masked overlay on the original shaded canvas. */
+.trail-pack-fabric{display:none;pointer-events:none}
+[data-pack-style="teal"] [data-pack-fabric="teal"],
+[data-pack-style="plum"] [data-pack-fabric="plum"]{display:inline}
 
 /* The same animation names and clocks retain the buckle/scrapbook cues.
    Contact compresses the body, then it slowly relaxes without bouncing. */
@@ -12,10 +11,6 @@
  }
  :is(#stump-dialog,#regionalBackpack).opening .stump-lid-flap{
   animation-timing-function:linear;
- }
- :is(#stump-dialog,#regionalBackpack).opening .trail-pack-soft-strap{
-  transform-origin:61px 69px;transform-box:view-box;
-  animation:trail-pack-strap-settle 1.13s ease-out both;
  }
  @keyframes stump-tip-in {
   0%{transform:translate(0,0) rotate(0deg) scale(1);animation-timing-function:cubic-bezier(.51,.02,.7,1)}
@@ -36,12 +31,7 @@
   78%{transform:translate(90px,28px) scale(1.47,.7);opacity:.84}
   100%{transform:translate(87px,25px) scale(1.35,.77);opacity:.74}
  }
- @keyframes trail-pack-strap-settle{
-  0%,24%{transform:none}
-  66%{transform:rotate(-10deg) scaleX(.95)}
-  81%{transform:rotate(4deg)}
-  100%{transform:none}
- }
+
 }
 .trail-pack-style-bar{display:flex;align-items:center;gap:.58rem;flex-wrap:wrap;margin:.23rem 0 .65rem}
 .trail-pack-style-toggle{min-height:44px}

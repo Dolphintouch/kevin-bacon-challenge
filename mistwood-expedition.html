@@ -41,9 +41,9 @@
 <link rel="stylesheet" href="trail-discovery-recap.css?v=1"><script src="trail-discovery-recap.js?v=1"></script>
 <link rel="stylesheet" href="trail-travelling-tags.css?v=1"><script src="trail-travelling-tags.js?v=1"></script>
 <link rel="stylesheet" href="trail-camera.css?v=9"><link rel="stylesheet" href="trail-scrapbook-tumble.css?v=both-books-3"><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-camera.js?v=photo-memory-1" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
-<link rel="stylesheet" href="trail-backpack-style.css?v=canvas-2"><script src="trail-backpack-style.js?v=canvas-2" defer></script><link rel="stylesheet" href="trail-backpack-charms.css?v=dangle-1"><script src="trail-backpack-charms.js?v=ember-1"></script>
+<link rel="stylesheet" href="trail-backpack-style.css?v=real-canvas-1"><script src="trail-backpack-style.js?v=real-canvas-1" defer></script><link rel="stylesheet" href="trail-backpack-charms.css?v=dangle-1"><script src="trail-backpack-charms.js?v=ember-1"></script>
 <link rel="stylesheet" href="mistwood-wayfarer-ember.css?v=roof-2"><script src="mistwood-wayfarer-ember.js?v=roof-3"></script>
-<link rel="stylesheet" href="trail-cache-shop.css?v=trading-posts-1"><link rel="stylesheet" href="trail-regional-shops.css?v=painted-1"><script src="trail-cache-shop.js?v=trading-posts-1"></script><script src="trail-regional-shops.js?v=painted-1"></script>
+<link rel="stylesheet" href="trail-cache-shop.css?v=shop-pouch-1"><link rel="stylesheet" href="trail-regional-shops.css?v=painted-1"><script src="trail-cache-shop.js?v=shop-pouch-1"></script><script src="trail-regional-shops.js?v=painted-1"></script>
 <body class="regional"><header><div class="shell"><a href="trail-of-little-wonders.html">← The Trail of Little Wonders</a><span class="badge">✧ Map II · A British woodland adventure</span></div></header>
 <main class="shell">
 <div class="row"><div><span class="eyebrow">Beyond the Moonlight Chest</span><h1>The Mistwood Expedition</h1></div><span id="count" class="badge" hidden></span></div>
@@ -353,6 +353,7 @@ function walkFalls(key,focus=true){
  }
 
  window.TrailTravellingTags?.scene({region:"uk",area:current,stop:key,spots,controls:markers});
+ window.TrailCacheShop?.regionalPouch(document.querySelector("#regionalBackpack .stump-head"),player);
  window.TrailRegionalShops?.render({region:"uk",area:current,stop:key,spots,controls:markers,player});
  const matchLevel=current;
  window.RegionalHiddenMatches?.render({region:"uk",level:matchLevel,stop:key,arrival:"arrival",spots,markers,kit:cacheKit,active:()=>current===matchLevel&&fallsStop===key&&unlocked(matchLevel)});
