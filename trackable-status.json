@@ -6,12 +6,13 @@
       "name": "Kevin #1",
       "subtitle": "The Adventure Begins",
       "ref": "TBBD905",
-      "state": "awaiting",
-      "place": "Awaiting confirmation",
-      "note": "Mailed overseas; no pickup has been logged.",
-      "date": "2026-10-22",
-      "lat": null,
-      "lon": null
+      "state": "travelling",
+      "place": "Netherlands",
+      "note": "In the hands of Secretbox, who plans to take Kevin to the USA. No US cache drop has been logged.",
+      "date": "2026-12-19",
+      "lat": 52.1,
+      "lon": 5.3,
+      "log": "TL28AHRP6"
     },
     {
       "id": "2",
