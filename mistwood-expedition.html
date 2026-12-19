@@ -31,7 +31,7 @@
 <style>
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
 </style>
-<link rel="stylesheet" href="moonlight-field-kit.css"><link rel="stylesheet" href="trail-nature-journal.css?v=9"><script src="regional-cache-kit.js?v=starglass-1"></script><script src="regional-handheld.js?v=clue-compass-1"></script><link rel="stylesheet" href="mistwood-clue-compass.css?v=1"><script src="regional-trail-moments.js?v=1"></script><link rel="stylesheet" href="mistwood-moonrise.css?v=1"><script src="mistwood-moonrise.js?v=1"></script><link rel="stylesheet" href="mistwood-captain-bramble.css?v=1"><script src="mistwood-captain-bramble.js?v=1"></script><link rel="stylesheet" href="mistwood-balloon.css?v=moonrise-post-1"><script src="mistwood-balloon.js?v=moonrise-post-1"></script><link rel="stylesheet" href="mistwood-golden-flight.css?v=1"><script src="mistwood-golden-flight.js?v=1"></script><link rel="stylesheet" href="mistwood-lantern-cache.css?v=1"><script src="mistwood-lantern-cache.js?v=2"></script><link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="trail-nature-journal.js?v=5"></script><link rel="stylesheet" href="regional-hidden-matches.css?v=stump-2"><script src="regional-hidden-matches.js?v=stump-2"></script>
+<link rel="stylesheet" href="moonlight-field-kit.css"><link rel="stylesheet" href="trail-nature-journal.css?v=9"><script src="regional-cache-kit.js?v=starglass-1"></script><script src="regional-handheld.js?v=clue-compass-1"></script><link rel="stylesheet" href="mistwood-clue-compass.css?v=1"><script src="regional-trail-moments.js?v=1"></script><link rel="stylesheet" href="mistwood-moonveil.css?v=1"><script src="mistwood-moonveil.js?v=1"></script><link rel="stylesheet" href="mistwood-moonrise.css?v=1"><script src="mistwood-moonrise.js?v=1"></script><link rel="stylesheet" href="mistwood-captain-bramble.css?v=1"><script src="mistwood-captain-bramble.js?v=1"></script><link rel="stylesheet" href="mistwood-balloon.css?v=moonrise-post-1"><script src="mistwood-balloon.js?v=moonrise-post-1"></script><link rel="stylesheet" href="mistwood-golden-flight.css?v=1"><script src="mistwood-golden-flight.js?v=1"></script><link rel="stylesheet" href="mistwood-lantern-cache.css?v=1"><script src="mistwood-lantern-cache.js?v=2"></script><link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="trail-nature-journal.js?v=5"></script><link rel="stylesheet" href="regional-hidden-matches.css?v=stump-2"><script src="regional-hidden-matches.js?v=stump-2"></script>
 <link rel="stylesheet" href="mistwood-side-caches.css?v=2"><script src="mistwood-side-caches.js?v=3"></script>
 <script src="wildlife-cues.js?v=3" defer></script><script src="wildlife-departure.js?v=1"></script>
 <script src="kevin-six.js?v=6"></script>
@@ -371,6 +371,7 @@ function walkFalls(key,focus=true){
  if(f.cache)action(saves.seals.includes(current)?"Revisit this cache":cacheWalk[current][2],"⌕",()=>{rememberRegionalCache();if(!by("fallsCache").open)by("fallsCache").showModal()},...f.cache);
  const moment=optionalMoments[current];window.installTrailMoment?.(by("scene"),by("markers"),moment?.key===key?moment.spec:null);
  window.MistwoodMoonrise?.install(stage,markers,key==="moonrise-ridge");
+ window.MistwoodMoonveil?.install(stage,markers,current===0&&key==="moonveil-hollow");
  mistwoodBalloon?.install(key);window.MistwoodGoldenFlight?.install(stage,markers,key);
  window.MistwoodCaptainBramble?.install(stage,markers,key);
  if(moment?.key===key&&window.openTrailSwagPuzzle){
@@ -545,7 +546,7 @@ function refreshRegionalControls(){
 }
 function canRegionalTravel(i,key){
  if(!unlocked(levels.length-1)||!unlocked(i)||!Object.hasOwn(walkScenes[i],key))return false;
- if(key==="lantern-grotto"){try{return localStorage.getItem(slot+":lantern-cache-v1")==="found";}catch{return false;}}
+ if(key==="lantern-grotto"||key==="moonveil-hollow"){try{return localStorage.getItem(slot+":lantern-cache-v1")==="found";}catch{return false;}}
  return true;
 }
 function spotsForFastTravel(i){
@@ -574,7 +575,7 @@ const gpsGrid = ["B2","D4","F2"];
 function regionalFix(area,key){
  const k=Object.keys(gpsAreas[area].spots).indexOf(String(key)), target=Object.keys(gpsAreas[area].spots).indexOf(String(gpsAreas[area].cacheKey));
  const offsets=[[0,-22],[-10,-12],[12,-7],[4,4],[-20,-3],[18,9],[11,-15]], at=key==="lantern-grotto"?[offsets[target][0]+2,offsets[target][1]+3]:offsets[k]||offsets[0], to=offsets[target]||offsets[0];
- const sideFix={"pool-roots":[-3,12],"coppice-rail":[18,18],"star-terrace":[1,20],"lantern-grotto":[14,-4],"tarn-lookout":[24,17],"moonrise-ridge":[31,27],"balloon-mooring":[37,33],"balloon-day":[41,39],"balloon-sunset":[41,39]};
+ const sideFix={"pool-roots":[-3,12],"coppice-rail":[18,18],"star-terrace":[1,20],"lantern-grotto":[14,-4],"moonveil-hollow":[19,-1],"tarn-lookout":[24,17],"moonrise-ridge":[31,27],"balloon-mooring":[37,33],"balloon-day":[41,39],"balloon-sunset":[41,39]};
  const fix=sideFix[key]||at;
  const east=fix[0]-to[0],north=fix[1]-to[1],x=32*area+east,y=25*area+north;
  const m=coords[area].match(/N (\d+)° ([\d.]+)′ · W (\d+)° ([\d.]+)′/);const lat=+m[2]+north*60/111320,lon=+m[4]-east*60/(111320*Math.cos((+m[1]+(+m[2])/60)*Math.PI/180));const readout="N "+m[1]+"° "+lat.toFixed(3)+"′ · W "+m[3]+"° "+lon.toFixed(3)+"′";
@@ -622,7 +623,14 @@ const cacheKit=window.RegionalCacheKit({
    save();drawNature();draw();
  }
 });
-walkScenes[0]["lantern-grotto"]={title:"The Lantern Grotto",caption:"The roar softens to a hush. On the right, your lantern catches the spiral of an ammonite in a fitted piece of slate.",alt:"A quiet grotto behind silver falling water. Amber lantern light picks out an ammonite carving in the right-hand slate wall.",wide:true,routes:[["Step back through the spray","ledge",28,76]],nature:{}};
+walkScenes[0]["lantern-grotto"]={title:"The Lantern Grotto",caption:"The roar softens to a hush. On the right, your lantern catches the spiral of an ammonite in a fitted piece of slate.",alt:"A quiet grotto behind silver falling water. Amber lantern light picks out an ammonite carving in the right-hand slate wall.",wide:true,routes:[["Step back through the spray","ledge",28,76],["Follow the dry ledge deeper","moonveil-hollow",47,62]],nature:{}};
+walkScenes[0]["lantern-grotto"].caption+=" The dry ledge keeps going around the bend.";
+walkScenes[0]["moonveil-hollow"]={
+ title:"Moonveil Hollow",
+ caption:"Behind the last curtain of spray lies a still pool. The moon rests in its reflection, and pale lights hover over the water.",
+ alt:"A cave opens over a still pool reflecting the moon, with silver spray and a dry ledge along the left.",
+ wide:true,nature:{},routes:[["Back along the ledge to the Lantern Grotto","lantern-grotto",23,75]]
+};
 const lanternCache=window.MistwoodLanternCache?.({stage:by("scene"),spots:by("spots"),markers:by("markers"),caption:by("fallsCaption"),slot,player,soundAllowed:()=>regionSound,walk:walkFalls});
 const sideCaches=window.MistwoodSideCaches?.({scenes:walkScenes,slot,player,cacheKit});
 const mistwoodBalloon=window.MistwoodBalloon?.({stage:by("scene"),spots:by("spots"),markers:by("markers"),slot,player,soundAllowed:()=>regionSound});
