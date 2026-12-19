@@ -2,7 +2,7 @@
 "use strict";
 const AU="dolphintouch-little-wonders-expedition",PROFILES="dolphintouch-little-wonders-players-v1";
 const configs={
- uk:{stop:"arrival", title:"Hazel’s Stone Cottage", host:"Hazel the red squirrel", exterior:"mistwood-stone-cottage.webp",interior:"mistwood-hazel-shop.webp", x:77,y:36,
+ uk:{stop:"arrival", title:"Hazel’s Stone Cottage", host:"Hazel the red squirrel", exterior:"mistwood-stone-cottage.webp",interior:"mistwood-hazel-shop.webp", x:22.8,y:62.7,grounded:true,
  alt:"Hazel the red squirrel wears a tweed waistcoat and little brass acorn earrings behind her stone cottage counter.",
  greeting:"Welcome to Hazel’s stone cottage. Your geocoins and purchases are the same ones you carry on the Australian trail."},
  us:{stop:0,title:"Clover’s Cedar Cabin",host:"Clover the raccoon",exterior:"american-cedar-cabin.webp",interior:"american-clover-shop.webp",x:79,y:37,
@@ -55,7 +55,7 @@ function render({region,area,stop,spots,controls,player}={}){
    if(typeof mount!=="function")return;
    ownerConfig=cfg;
    ownerKit=mount({
-    name:()=>player,shop:()=>active(player)?.shop,progress:()=>active(player),retailOnly:true,title:cfg.title,
+    name:()=>player,shop:()=>active(player)?.shop,progress:()=>active(player),retailOnly:true,region,title:cfg.title,
     lead:"These shelves use your explorer’s shared geocoins and inventory. To stock, place or share a personal hide, visit the Crossroads Cache Shop in Australia (Map I). No real money is used.",
     art:{src:cfg.interior,alt:cfg.alt,title:cfg.host,greeting:cfg.greeting},
     transact:(expected,run)=>transaction(player,expected,run),listSwaps:()=>[],isClipped:()=>false,describe:()=>null,
@@ -65,7 +65,9 @@ function render({region,area,stop,spots,controls,player}={}){
   if(ownerConfig===cfg)ownerKit?.open?.(e);
  };
  const label="Visit "+cfg.title;
- const pin=make("button",null,"regional-shop-facade");pin.type="button";pin.dataset.trailRegionalShop="1";pin.style.left=cfg.x+"%";pin.style.top=cfg.y+"%";
+ const pin=make("button",null,"regional-shop-facade");pin.type="button";pin.dataset.trailRegionalShop="1";
+ if(cfg.grounded){pin.classList.add("regional-shop-on-bank");pin.style.setProperty("--shop-x",cfg.x+"%");pin.style.setProperty("--shop-y",cfg.y+"%");}
+ else{pin.style.left=cfg.x+"%";pin.style.top=cfg.y+"%";}
  pin.setAttribute("aria-label",label);pin.title=label;
  const facade=make("img");facade.src=cfg.exterior;facade.alt="";facade.draggable=false;pin.append(facade);
  const small=make("span",cfg.title);pin.append(small);pin.addEventListener("click",open);spots.append(pin);

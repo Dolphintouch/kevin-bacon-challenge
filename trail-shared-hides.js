@@ -128,7 +128,8 @@ function mount({name}) {
   const preview=node("p",null,"trail-share-preview-line");
   const along=node("p",cap+" at "+slots[h.at]+".");
   const contents=node("p",visibleGoods.length?"Visitors can see: "+visibleGoods.join(", ")+".":"Visitors can see the container and a blank log. No shop swag is listed.");
-  const privacy=node("p","Your private hide name, backpack swaps, progress and real-world information aren’t shared. Listed shop swag is for display only. Public listings expire after 30 days.");
+  const includesPrivateSwag=h.stuff.some(s=>s.from==="shop"&&!own(goods,s.id));
+  const privacy=node("p",(includesPrivateSwag?"Shop exclusives stay in your private hide and aren’t shown in the public copy. ":"")+"Your private hide name, backpack swaps, progress and real-world information aren’t shared. Listed shop swag is for display only. Public listings expire after 30 days.");
   privacy.classList.add("trail-share-copy");
   const refreshLabel=()=>{
    const typed=cleanPlacer(maker.value);

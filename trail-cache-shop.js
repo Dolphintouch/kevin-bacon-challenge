@@ -12,6 +12,9 @@ const shopItems={
  marble:{name:"Sea-glass marble",price:1,detail:"A tiny blue gleam from the coast.",kind:"swag",art:"marble"},
  badge:{name:"Wattle badge",price:2,detail:"A little golden flowering branch.",kind:"swag",art:"badge"},
  pebble:{name:"Painted moon pebble",price:3,detail:"A smooth stone with a silver crescent.",kind:"swag",art:"pebble"},
+ dingo:{name:"Pam’s Sleeping Dingo Keepsake",price:4,detail:"A russet dingo curled up on a carved gumwood medallion, inspired by the sleeping dingo hide on the Australian trail.",kind:"swag",art:"dingo",region:"au"},
+ acorn:{name:"Hazel’s Brass Acorn",price:4,detail:"A pocket-sized brass acorn with a knobbly cap and a tiny oak leaf, inspired by Mistwood’s old oaks.",kind:"swag",art:"acorn",region:"uk"},
+ "cedar-compass":{name:"Clover’s Cedar Compass",price:4,detail:"A brass compass set into warm cedar, a souvenir of the American forest trails.",kind:"swag",art:"cedar-compass",region:"us"},
 };
 const spaces={
  "wood-bank":{name:"Creekside root",place:"Lanternwood Creek Bank",x:77,y:74},
@@ -101,7 +104,7 @@ function vectorPicture(which){
  n.innerHTML=svg.replace(/id="([\w-]+)"|url\(#([\w-]+)\)/g,(_,id,ref)=>id?'id="'+prefix+id+'"':'url(#'+prefix+ref+')');
  return n;
 }
-const renderedWares=new Set(["tin","wood","chest","marble","badge","pebble"]);
+const renderedWares=new Set(Object.values(shopItems).map(item=>item.art));
 function picture(which){
  if(!renderedWares.has(which))return vectorPicture(which);
  const slot=words("span",null,"shop-art"),img=words("img",null,"trail-ware-render");
@@ -120,6 +123,8 @@ const sceneLabel=k=>spaces[k]?spaces[k].name+" · "+spaces[k].place:"";
  * explorer changed or storage is blocked. The game owns all backpack records.
  */
 function mount(ctx) {
+ const storeRegion=ctx.retailOnly?ctx.region:"au";
+ const available=item=>!!item&&(!item.region||item.region===storeRegion);
  const sharedHides=!ctx.retailOnly&&window.TrailSharedHides?.mount({name:ctx.name});
  const shop=words("dialog",null,"trail-cache-shop");shop.setAttribute("aria-labelledby","trail-shop-title");shop.id="trail-cache-shop";
  const heading=words("h2",ctx.title||"Crossroads Cache Shop");heading.id="trail-shop-title";
@@ -163,7 +168,8 @@ function mount(ctx) {
   const result=transaction(action);assign(result.message);return result.ok;
  }
  function buy(k) {
-  const item=shopItems[k];
+  const item=own(shopItems,k)?shopItems[k]:null;
+  if(!available(item)){assign("That keepsake is only sold in its home shop.");return;}
   run((data,swaps,credit)=>{
    if(credit<item.price)return {ok:false,message:"You need "+money(item.price-credit)+" more."};
    if(item.kind==="hide"){
@@ -178,12 +184,19 @@ function mount(ctx) {
   });
  }
  function renderStore(data,credit){
-  const groups=[["Cache hides","hide"],["Swag for your own hides","swag"]];
-  for(const [label,kind] of groups){
+  const groups=[
+   ["Shop exclusive",item=>Boolean(item.region)],
+   ["Cache hides",item=>item.kind==="hide"],
+   ["Swag for your own hides",item=>item.kind==="swag"&&!item.region]
+  ];
+  const wares=Object.entries(shopItems).filter(([,item])=>available(item));
+  for(const [label,includesItem] of groups){
+   const items=wares.filter(([,item])=>includesItem(item));
+   if(!items.length)continue;
    body.append(words("h3",label));
    const shelf=words("div",null,"trail-shop-shelf");
-   for(const [key,item] of Object.entries(shopItems)){
-    if(item.kind!==kind)continue;
+   for(const [key,item] of items){
+    const kind=item.kind;
     const card=words("article",null,"trail-shop-wares");
     const h=words("h4",item.name),p=words("p",item.detail),owned=kind==="hide"&&data.hides.some(d=>d.kind===key);
     const count=kind==="swag"?data.stock[key]:0;
@@ -191,6 +204,7 @@ function mount(ctx) {
     add.disabled=owned||credit<item.price||count>=8;
     add.setAttribute("aria-label",owned?item.name+" in your workshop":"Buy "+item.name+" for "+money(item.price));
     card.append(picture(item.art),h,p,add);
+    if(item.region)card.append(words("small","Keep it in your pouch or pack it into a personal hide."));
     if(count)card.append(words("small",count+" in your shop swag pouch"));
     shelf.append(card);
    }
