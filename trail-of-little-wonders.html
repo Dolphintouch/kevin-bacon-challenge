@@ -2500,6 +2500,7 @@ const painted=(()=>{
    const name=element("span","♪ CachePie");name.className="cachepie-bird-name";pin.replaceChildren(bird,name);
    control("Meet CachePie",false,meet);
    control("Explore the Roseglass Trail",true,()=>location.assign("mythical-places.html?region=au"),"map");
+   control("Take the Natural Magic walk",false,()=>location.assign("natural-magic.html"),"map");
    if(state.won)control("Visit Moonheart Grove",false,()=>go("moonheart"));
   }
   if(at==="moonheart"){
@@ -2613,7 +2614,7 @@ if(location.hash==="#moonwater-photo-memory"){
 }else if(location.hash==="#cache-workshop"){
  history.replaceState(null,"",location.pathname+location.search);
  painted.openShopWorkshop();
-}else if(location.hash==="#roseglass-return"){
+}else if(location.hash==="#roseglass-return"||location.hash==="#natural-magic-return"){
  history.replaceState(null,"",location.pathname+location.search);
  painted.visit("crossing");el("painted-title").scrollIntoView({block:"start"});
 }else if(location.hash==="#album")openAlbum();else firstTrailWelcome();
