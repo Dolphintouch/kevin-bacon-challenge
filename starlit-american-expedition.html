@@ -266,7 +266,7 @@ const fieldRoutes=[
  {intro:"Take the sandy paths through the longleaf pines. Three clues will help you put the lanterns back in order.",cache:"The pinewood gate cache",cacheNote:"A small pine-and-brass box sits at the hinge post. The four lanterns need to go back in the right order.",
  spots:[
   {title:"Sandhills trailhead",caption:"The sand holds the last warmth of the day. Follow the open path or wander under the pines.",alt:"Two sandy paths branch through longleaf pines at moonrise.",routes:[["Take the sandy fork",1,34,67],["Walk among the old pines",2,68,62]],nature:{4:[59,81],6:[22,48]}},
-  {title:"Sandy fork",caption:"The wind has drawn lines in the sand. A small trail marker tells you something about the lanterns ahead.",alt:"A sandy fork with wind ripples and long pine needles.",routes:[["Follow the shade to the old pine",2,61,46],["Back to the trailhead",0]],clue:[0,79,51,"Check the sandy-fork marker"],nature:{1:[19,26],3:[55,70]}},
+  {title:"Sandy fork",caption:"The wind has drawn lines in the sand. A small trail marker tells you something about the lanterns ahead.",alt:"A sandy fork with wind ripples and long pine needles.",routes:[["Take the left path to the old pine",2,27,52],["Back to the trailhead",0]],clue:[0,79,51,"Check the sandy-fork marker"],nature:{1:[19,26],3:[55,70]}},
   {title:"Old woodpecker tree",caption:"A flicker of black and white climbs the bark. The lanterns are brighter where the pines thin out.",alt:"A woodpecker clings to a longleaf pine above a carpet of needles and a fallen cone.",routes:[["Walk up to the pinewood gate",3,55,75],["Back to the sandy fork",1]],clue:[1,19,59,"Read the marker on the old pine"],nature:{0:[31,33],2:[80,41],7:[33,82]}},
   {title:"Pinewood gate",caption:"The gate throws long shadows over the sand. Look behind the little stack of wood beside its hinge.",alt:"An old gate with hanging lanterns beside a small wooden cache.",routes:[["Back to the woodpecker tree",2,24,77]],clue:[2,53,48,"Inspect the lantern by the hinge"],hide:[83,68],nature:{5:[34,86]},pricklyPear:true}
  ]},
@@ -279,21 +279,27 @@ const fieldRoutes=[
  ]}
 ];
 
-let trailStop=0;
+let trailStop=0,pineGateOpen=false;
+const gatePic="us-walk-sandhills-gate-open.webp";
 const trailFile=(level,stop)=>"us-walk-"+["savannah","sandhills","james"][level]+"-"+stop+".webp";
 function closeOverlays(){
  trailJournal?.close();sideCaches?.close();if(by("fallsCache").open)by("fallsCache").close();if(by("lostPostcard").open)by("lostPostcard").close();
 }
 function walkTo(stop,focus=true){
  scouting++;pending=-1;watch=-1;window.TrailWildlifeDeparture?.cancel(by("scene"));trailStop=stop;by("natureHints").open=false;const f=fieldRoutes[current].spots[stop], img=by("picture");
- img.src=trailFile(current,stop);img.alt=f.alt;
+ const gate=current===1&&stop===3;
+ img.src=gate&&pineGateOpen?gatePic:trailFile(current,stop);
+ img.alt=gate&&pineGateOpen?"The wooden gate is open to a moonlit trail between lantern-lit posts.":f.alt;
+ if(gate&&!pineGateOpen){const preload=new Image();preload.src=gatePic;}
+ if(gate&&pineGateOpen){const preload=new Image();preload.src=trailFile(current,6);}
+
  const stage=by("scene");stage.dataset.fitArt=String(!!f.wide);
  if(f.wide){const fit=()=>{if(stage.dataset.fitArt==="true"&&img.naturalWidth&&img.naturalHeight)stage.style.setProperty("--art-ratio",String(img.naturalWidth/img.naturalHeight))};
    if(img.complete&&img.naturalWidth)fit();else img.addEventListener("load",fit,{once:true});}
 
- if(!matchMedia("(prefers-reduced-motion: reduce)").matches)img.animate?.([{opacity:.22,transform:"scale(1.035)"},{opacity:1,transform:"scale(1)"}],{duration:420,easing:"ease-out"});
+ if(!matchMedia("(prefers-reduced-motion: reduce)").matches)img.animate?.(gate?[{opacity:.62},{opacity:1}]:[{opacity:.22,transform:"scale(1.035)"},{opacity:1,transform:"scale(1)"}],{duration:gate?320:420,easing:"ease-out"});
  for(const id of ["fallsPlace","fallsCaption"])by(id).hidden=false;
- set("fallsPlace",f.title);set("fallsCaption",f.caption);by("fallsClue").hidden=true;
+ set("fallsPlace",f.title);set("fallsCaption",gate&&pineGateOpen?"The gate is open. A sandy path leads into pines dotted with fireflies.":f.caption);by("fallsClue").hidden=true;
  const spots=by("spots"),markers=by("markers");spots.replaceChildren();markers.replaceChildren();
  if(f.pricklyPear){
   const pear=document.createElement("img");pear.className="nature-creature pinewood-prickly-pear";
@@ -304,8 +310,25 @@ function walkTo(stop,focus=true){
  function action(label,icon,fn,x,y,clueNo){
   const b=btn(label,fn);if(icon==="↑")b.dataset.trailTone="map";else if(icon==="⌕")b.dataset.trailTone="find";else if(icon)b.dataset.trailTone="read";markers.append(b);
   if(x!=null){const pin=btn(icon,fn);pin.className="hotspot";pin.setAttribute("aria-label",label);pin.title=label;pin.style.setProperty("--x",x+"%");pin.style.setProperty("--y",y+"%");if(clueNo!=null)pin.dataset.marker=clueNo;spots.append(pin)}
+  return b;
  }
- f.routes.forEach(([label,k,x,y])=>{if(k!==6||lostPostcard?.hasClue())action(label,"↑",()=>walkTo(k),x,y)});
+ f.routes.forEach(([label,k,x,y])=>{if(current!==2||k!==6||lostPostcard?.hasClue())action(label,"↑",()=>walkTo(k),x,y)});
+ if(gate){
+  const label=pineGateOpen?"Close the gate":"Open the gate";
+  const toggle=action(label,pineGateOpen?"↶":"↷",(e)=>{
+   const moved=e.currentTarget.classList.contains("hotspot");
+   pineGateOpen=!pineGateOpen;
+   walkTo(3,false);
+   const target=pineGateOpen?(moved?spots:markers):markers;
+   target.querySelector(pineGateOpen?'[data-pine-walk]':'[data-pine-toggle]')?.focus({preventScroll:true});
+  },pineGateOpen?70:34,pineGateOpen?46:39);
+  toggle.dataset.pineToggle="";
+  if(pineGateOpen){
+   action("Walk through the gate","↑",()=>walkTo(6),54,66).dataset.pineWalk="";
+   spots.lastElementChild.dataset.pineWalk="";
+  }
+ }
+
  if(current===2&&stop===5){
   action("Inspect the firefly trail marker","✦",e=>lostPostcard?.openFirst(e),48,65);
   spots.insertAdjacentHTML("afterbegin",'<svg class="lp-trail-post" viewBox="0 0 76 102" aria-hidden="true"><defs><linearGradient id="lp-oak"><stop stop-color="#533c28"/><stop offset=".55" stop-color="#a67f52"/><stop offset="1" stop-color="#49311c"/></linearGradient></defs><path d="M34 27 41 25 50 98 40 100Z" fill="url(#lp-oak)"/><path d="M11 35 14 15 57 8 66 18 60 36 20 45Z" fill="url(#lp-oak)" stroke="#57432a" stroke-width="2"/><path d="M17 33 59 20M22 38l26-7m-26-8 24-7m-6 33 5 42" fill="none" stroke="#d0ad6e" opacity=".45"/><path d="m35 30 6-6 6 3-6 4z" fill="#f0d38e"/><circle cx="12" cy="13" r="2.2"/><circle cx="63" cy="10" r="2"/><circle cx="69" cy="42" r="2.4"/></svg>');
@@ -329,7 +352,7 @@ function walkTo(stop,focus=true){
  const sideCache=sideCaches?.forStop(current,stop);
   if(sideCache){action(sideCache.label,sideCache.icon,sideCache.run,sideCache.x,sideCache.y);spots.lastElementChild.classList.add("us-side-pin");}
   drawNature();draw();if(focus){by("fallsCaption").tabIndex=-1;by("fallsCaption").focus({preventScroll:true})}
- for(const [,k] of f.routes){if(k===6&&!lostPostcard?.hasClue())continue;const preload=new Image();preload.src=trailFile(current,k)}
+ for(const [,k] of f.routes){if(current===2&&k===6&&!lostPostcard?.hasClue())continue;const preload=new Image();preload.src=trailFile(current,k)}
 }
 by("cachePanel").classList.add("panel");
 by("fallsCache").append(by("cachePanel"));
@@ -354,6 +377,13 @@ fieldRoutes[1].spots[1].routes.push(["Follow the trickle to the seep",5,72,70]);
 (fieldRoutes[1].spots[5].nature||= {})[15]=[51,83];
 (fieldRoutes[1].spots[5].nature||= {})[16]=[75,47];
 (fieldRoutes[1].spots[5].nature||= {})[17]=[93,54];
+fieldRoutes[1].spots[6]={
+ title:"Lantern Pine Glade",
+ caption:"Beyond the gate, a sandy path winds between the tall pines. Fireflies drift above the grass beneath a deep blue sky.",
+ alt:"A moonlit longleaf pine glade with a dry sandy trail, low grasses and golden fireflies.",
+ wide:true,nature:{},routes:[["Back to the Pinewood gate",3,39,83]]
+};
+
 fieldRoutes[2].spots[4]={"title":"Moonpool Inlet","caption":"Step off the rock shelf and the river hushes to a whisper. Watch the shadows by the reeds and the branches over the water.","alt":"Moonlit Virginia river inlet seen from a muddy path among reeds, with purple pickerelweed, a turtle and birds.","wide":true,"routes":[["Back to the river shelf",1,20,85]],"nature":{}};
 fieldRoutes[2].spots[1].routes.push(["Slip down to the moonlit inlet",4,22,78]);
 fieldRoutes[2].spots[5]={"title":"Firefly Overlook","caption":"A short footpath climbs through the hardwoods. One more bend and the whole river opens below, silver in the moonlight.","alt":"Leafy Virginia hardwood trail on a bluff overlooking moonlit bends in the James River.","wide":true,"routes":[["Back to the bluff trail",2,22,78]],"nature":{}};
@@ -386,7 +416,7 @@ function refreshRegionalControls(){
  by("regionalGpsOpen").disabled=current<0;by("natureJournalOpen").disabled=!allowed;by("book").disabled=!allowed;by("regionalLast").disabled=rememberedCache<0;
 }
 function canRegionalTravel(i,key){
- return unlocked(levels.length-1)&&unlocked(i)&&Number.isInteger(key)&&!!fieldRoutes[i].spots[key]&&(key!==6||lostPostcard?.hasClue());
+ return unlocked(levels.length-1)&&unlocked(i)&&Number.isInteger(key)&&!!fieldRoutes[i].spots[key]&&(i!==2||key!==6||lostPostcard?.hasClue());
 }
 function spotsForFastTravel(i){
  return fieldRoutes[i].spots.flatMap((n,key)=>canRegionalTravel(i,key)?[{key:i+":"+key,name:n.title,count:Object.keys(n.nature||{}).filter(j=>!saves.nature[i].includes(Number(j))).length}]:[]);
@@ -413,7 +443,7 @@ const gpsAreas = levels.map((level,i)=>({name:level.name,spots:fieldRoutes[i].sp
 const gpsGrid = ["B4","D3","F2"];
 function regionalFix(area,key){
  const k=Object.keys(gpsAreas[area].spots).indexOf(String(key)), target=Object.keys(gpsAreas[area].spots).indexOf(String(gpsAreas[area].cacheKey));
- const offsets=[[0,-22],[-10,-12],[12,-7],[4,4],[-21,-6],[-6,-1],[-16,11]], at=offsets[k]||offsets[0], to=offsets[target]||offsets[0];
+ const offsets=[[0,-22],[-10,-12],[12,-7],[4,4],[-21,-6],[-6,-1],[-16,11]], at=area===1&&key===6?[14,16]:offsets[k]||offsets[0], to=offsets[target]||offsets[0];
  const east=at[0]-to[0],north=at[1]-to[1],x=32*area+east,y=25*area+north;
  const readout="Atlas "+gpsGrid[area]+" · E "+(50+east)+" · N "+(50+north);
  return {x,y,readout};
