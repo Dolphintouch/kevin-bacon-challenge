@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-19",
+  "checked": "2026-12-20",
   "travellers": [
     {
       "id": "1",
@@ -58,12 +58,12 @@
       "subtitle": "The Music Connection",
       "ref": "TBBD912",
       "state": "travelling",
-      "place": "North Carolina, USA",
-      "note": "Visited Shopping?? with Beastee, who still has Kevin.",
-      "date": "2026-12-18",
-      "lat": 35.5,
-      "lon": -79,
-      "log": "TL28AFY34"
+      "place": "South Carolina, USA",
+      "note": "Visited 20/20 Cachesight Exit 71 with Beastee, who still has Kevin.",
+      "date": "2026-12-19",
+      "lat": 33.9,
+      "lon": -80.9,
+      "log": "TL28AQ9BK"
     },
     {
       "id": "6",
