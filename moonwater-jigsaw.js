@@ -10,9 +10,10 @@
     const isSolved=a=>a.every((tile,i)=>tile===i);
     let saved={};
     try{saved=JSON.parse(localStorage.getItem(key))||{};}catch{}
-    let board=Array.isArray(saved.board)&&saved.board.length===9&&new Set(saved.board).size===9&&saved.board.every(n=>Number.isInteger(n)&&n>=0&&n<9)?saved.board.slice():start.slice();
     let claimed=saved.claimed===true;
-    if(claimed) board=[0,1,2,3,4,5,6,7,8];
+    const validBoard=Array.isArray(saved.board)&&saved.board.length===9&&new Set(saved.board).size===9&&saved.board.every(n=>Number.isInteger(n)&&n>=0&&n<9);
+    // The reward and tile layout are independent: starting another round never clears the claim.
+    let board=validBoard?saved.board.slice():claimed?[0,1,2,3,4,5,6,7,8]:start.slice();
     let claimedNow=false, picked=-1, showNumbers=false, returnTo=document.activeElement;
     function save(){try{localStorage.setItem(key,JSON.stringify({board,claimed}));}catch{}}
     const rock=document.createElement("div");
@@ -40,8 +41,8 @@
         if(picked===i){picked=-1; render("Tile deselected.");return;}
         if(picked<0){picked=i;render("Tile selected. Choose a second tile to swap.");return;}
         [board[picked],board[i]]=[board[i],board[picked]];picked=-1;save();
-        render(isSolved(board)?"Picture complete! Take your swap item when you’re ready.":"Tiles swapped.");
-        if(isSolved(board))take.focus();
+        if(isSolved(board)){render();(claimed?reset:take).focus();}
+        else render("Tiles swapped.");
       });
       b.addEventListener("keydown",e=>{
         let next=i;
@@ -66,16 +67,16 @@
       });
       // Screen reader players always have equivalent access to piece identities.
       take.hidden=!solved||claimed;
-      reset.hidden=solved;
+      reset.textContent=solved?"Play again":"Restart jigsaw";
       hint.setAttribute("aria-pressed",String(showNumbers));
       hint.textContent=showNumbers?"Hide numbered hint":"Show numbered hint";
       if(message) status.textContent=message;
-      else if(claimed)status.textContent=claimedNow?"Swap item added to your backpack.":"You’ve already collected this explorer’s swap item.";
+      else if(claimed)status.textContent=claimedNow?"Swap item added to your backpack. Play again any time.":solved?"Picture complete! You’ve already collected this explorer’s swap item.":"Replay for fun. You’ve already collected this explorer’s swap item.";
       else if(solved)status.textContent="Picture complete! Take your swap item when you’re ready.";
       else status.textContent="";
     }
     hint.addEventListener("click",()=>{showNumbers=!showNumbers;render(showNumbers?"Put tile 1 at the top left, then count across each row to tile 9 at the bottom right.":"Numbered hint hidden.");});
-    reset.addEventListener("click",()=>{board=start.slice();picked=-1;save();render("Jigsaw restarted.");tiles[0].focus();});
+    reset.addEventListener("click",()=>{board=start.slice();picked=-1;claimedNow=false;save();render(claimed?"Pieces reset. This round is just for fun.":"Pieces reset. Your first-solve prize is still available.");tiles[0].focus();});
     take.addEventListener("click",()=>{
       if(claimed||!isSolved(board))return;
       if(typeof award==="function"&&award()===true){claimed=claimedNow=true;save();render();$(".mw-jig-close").focus();}
