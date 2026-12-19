@@ -18,7 +18,7 @@ window.MistwoodWayfarerEmber=({stage,spots,markers,slot,player,soundAllowed})=>{
   try{const v=localStorage.getItem(storeKey);return v==="signed"||v==="open"?v:"hidden"}catch{return "hidden"}
  }
  function persist(value){try{localStorage.setItem(storeKey,value);return true}catch{return false}}
- let layer,controls,notice,marker,link,latch,cache,launch,pattern,readout,plant,light,locks;
+ let layer,controls,notice,marker,link,latch,cache,launch,replay,pattern,readout,plant,light,locks;
  let selected=2,index=0,angle=0,solvedThisVisit=false,timer=0,active=false;
  const unlocked=()=>solvedThisVisit||current()!=="hidden";
  const sound=kind=>{if(soundAllowed())window.WildlifeCue?.play?.(kind,true)};
@@ -88,7 +88,9 @@ window.MistwoodWayfarerEmber=({stage,spots,markers,slot,player,soundAllowed})=>{
   latch.title="Open the brass latch";
   layer.append(marker,latch);
   launch=button(unlocked()?"Revisit the Ember cache":"Inspect the glow above the stone",()=>unlocked()?openCache():openDial(),"ember-link");
-  markers.append(launch);
+  replay=button("Replay the starlight",()=>{if(!active&&unlocked())reveal(current()!=="hidden",true)},"ember-replay");
+  replay.hidden=!unlocked();
+  markers.append(launch,replay);
   controls=node("section","ember-controls");
   controls.hidden=true;controls.setAttribute("aria-label","Wayfarer’s Ember puzzle");
   notice=node("p","ember-notice");notice.hidden=true;notice.setAttribute("role","status");
@@ -160,11 +162,14 @@ window.MistwoodWayfarerEmber=({stage,spots,markers,slot,player,soundAllowed})=>{
   ccw.focus({preventScroll:true});
   if(controls.getBoundingClientRect().bottom>innerHeight)controls.scrollIntoView({block:"nearest",behavior:reduced()?"instant":"smooth"});
  }
- function reveal(saved){
+ function reveal(saved,again=false){
   active=true;
   launch.textContent="Follow the starlight to the latch";
   launch.disabled=true;
+  replay.disabled=true;
   marker.hidden=true;
+  latch.hidden=true;
+  notice.hidden=false;
   layer.classList.add("ember-revealing");
   sound("fireflies");
   if(stage.getBoundingClientRect().top<0||stage.getBoundingClientRect().bottom>innerHeight)stage.scrollIntoView({block:"nearest",behavior:reduced()?"instant":"smooth"});
@@ -174,8 +179,9 @@ window.MistwoodWayfarerEmber=({stage,spots,markers,slot,player,soundAllowed})=>{
    if(!layer||!active)return;
    active=false;latch.hidden=false;layer.classList.remove("ember-revealing");layer.classList.add("ember-found");
    launch.textContent="Open the brass latch";launch.disabled=false;
+   replay.hidden=false;replay.disabled=false;
    say("The observatory’s shutters slide closed again. In the last of the light, you spot a brass latch in the stone."+(!saved?" The latch is open for this visit.":""));
-   if(!document.querySelector("dialog[open]")&&(document.activeElement===document.body||document.activeElement===launch))latch.focus({preventScroll:true});
+   if(!document.querySelector("dialog[open]")&&(document.activeElement===document.body||document.activeElement===launch))(again?replay:latch).focus({preventScroll:true});
   }
   if(reduced())finish();else timer=setTimeout(finish,4260);
  }
@@ -212,8 +218,8 @@ window.MistwoodWayfarerEmber=({stage,spots,markers,slot,player,soundAllowed})=>{
  function reset(){
   clearTimeout(timer);timer=0;active=false;
   if(layer)endDial(false);
-  layer?.remove();controls?.remove();notice?.remove();launch?.remove();cache?.remove();
-  layer=controls=notice=launch=cache=null;
+  layer?.remove();controls?.remove();notice?.remove();launch?.remove();replay?.remove();cache?.remove();
+  layer=controls=notice=launch=replay=cache=null;
  }
  return {render,reset};
 };
