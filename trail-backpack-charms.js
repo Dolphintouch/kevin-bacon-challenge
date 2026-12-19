@@ -2,6 +2,7 @@
 (() => {
  const items={
   kangaroo:{name:"Kangaroo charm",image:"moonlight-kangaroo-charm.webp",where:"A keepsake from logging the eastern grey kangaroo at the crossroads."},
+  dolphin:{name:"Silver Dolphin Charm",image:"moonwater-item-dolphin-painted.webp",where:"A keepsake from the Moonpool Cave bonus cache."},
   fox:{name:"Fox Den charm",image:"regional-bonus-charm-fox.webp",where:"A keepsake from watching the red fox kits in Glassroot Hollow."},
   firefly:{name:"Firefly Lantern charm",image:"regional-bonus-charm-firefly.webp",where:"A keepsake from the lights at Firefly Overlook."}
  };
@@ -19,12 +20,13 @@
  const suffix=name=>encodeURIComponent(profile(name));
  const read=key=>{try{return JSON.parse(localStorage.getItem(key)||"null")}catch{return null}};
  const pinKey=name=>"dolphintouch-trail-backpack-charms-v1:"+suffix(name);
- function available(name,kangaroo){
+ function available(name,kangaroo,dolphin){
   const first=read(progressKey),people=read("dolphintouch-little-wonders-players-v1");
   const au=profile(first?.player)===profile(name)?first:Array.isArray(people)?people.find(p=>profile(p?.name)===profile(name))?.progress:null;
   const b=(region,id)=>{const saved=read("dolphintouch-"+region+"-v1:"+suffix(name)+":cache-kit-v1");return Array.isArray(saved?.charms)&&saved.charms.includes(id)};
   return [
    ...((kangaroo??(Array.isArray(au?.nature)&&au.nature.includes(31)))?["kangaroo"]:[]),
+   ...((dolphin??(Array.isArray(au?.reef?.kept)&&au.reef.kept.includes("dolphin-charm")))?["dolphin"]:[]),
    ...(b("mistwood","fox")?["fox"]:[]),...(b("american","firefly")?["firefly"]:[])
   ];
  }

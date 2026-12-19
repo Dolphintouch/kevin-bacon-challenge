@@ -569,7 +569,7 @@ body:has(dialog[open]){overflow:hidden}
 </style>
 <link rel="stylesheet" href="trail-binoculars.css?v=1"><script src="trail-binoculars.js?v=2" defer></script>
 <link rel="stylesheet" href="trail-camera.css?v=6"><script src="trail-camera.js?v=6" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
-<link rel="stylesheet" href="trail-backpack-charms.css?v=1"><script src="trail-backpack-charms.js?v=1"></script>
+<link rel="stylesheet" href="trail-backpack-charms.css?v=1"><script src="trail-backpack-charms.js?v=2"></script>
 </head>
 <body><header><a href="./">Dolphintouch · Kevin Bacon Challenge</a><span class="badge">Moonlight expedition</span></header>
 <main><div class="hero"><span class="eyebrow">An enchanted geocaching role-play game</span><h1>The Trail of Little Wonders</h1><p>Choose a role, pick a waypoint and search for a hide. Answer the question inside, sign the logbook, and keep the card you uncover.</p></div><nav class="trail-toolbar" aria-label="Expedition tools"><button type="button" class="quiet" id="map-jump"><span class="tool-sigil" aria-hidden="true">◇</span> Map</button><button type="button" class="quiet" id="pack-jump"><span class="tool-sigil" aria-hidden="true">▣</span> Backpack</button><button type="button" class="quiet" id="journal-jump"><span class="tool-sigil" aria-hidden="true">✧</span> Nature journal</button><button type="button" class="quiet" id="album-jump"><span class="tool-sigil" aria-hidden="true">♧</span> Album &amp; saves</button><a class="quiet chapter-gate" href="mistwood-expedition.html?v=55-trail-finds"><span class="tool-sigil" aria-hidden="true">✺</span> Map II</a><a class="quiet chapter-gate" href="starlit-american-expedition.html?v=55-trail-finds"><span class="tool-sigil" aria-hidden="true">✦</span> Map III</a><button type="button" class="quiet" data-kevin-passport><span aria-hidden="true">✦</span> Six Kevins passport</button><button type="button" class="quiet" id="last-cache" hidden><span class="tool-sigil" aria-hidden="true">⌕</span> Last cache</button></nav>
@@ -1571,13 +1571,14 @@ function renderStump(message="",focusControls=false){
  for(const i of state.found)carried.push({k:"card:"+i,kind:"card",i,name:trails[i].name,image:"moonlight-keepsake-"+keepsakeFiles[i]+".webp"});
  state.swaps.puzzleStash.forEach((i,j)=>carried.push({k:"prize:"+j,kind:"prize",i,j,name:slotItems[i],image:swapImage(i)}));
  const shared=window.TrailBackpackCharms,hasKangaroo=()=>state.nature.includes(kangarooIndex);
- const owned=shared?.available(state.player,hasKangaroo())||(hasKangaroo()?["kangaroo"]:[]);
+ const getOwned=()=>shared?.available(state.player,hasKangaroo(),state.reef.kept.includes("dolphin-charm"))||(hasKangaroo()?["kangaroo"]:[]);
+ const owned=getOwned();
  for(const id of owned){
   const item=shared?.items[id]||{name:kangarooCharmName,image:kangarooCharmArt,where:"A keepsake from the eastern grey kangaroo."};
   carried.push({k:id+"-charm",charmId:id,kind:"charm",...item});
  }
  shared?.render(slots.closest(".stump-scene"),state.player,owned);
- carried.push(...(window.MoonwaterSnorkel?.inventory(state.reef)||[]));
+ carried.push(...(window.MoonwaterSnorkel?.inventory(state.reef)||[]).filter(item=>item.k!=="reef:dolphin-charm"||!owned.includes("dolphin")));
  const selected=carried.find(x=>x.k===stumpSelected);if(!selected)stumpSelected="";
  const itemButtons=carried.map((thing,j)=>{
    const b=button("",()=>{stumpSelected=thing.k;renderStump("",true)}),im=element("img",""),label=element("span",thing.name);
@@ -1611,7 +1612,7 @@ function renderStump(message="",focusControls=false){
   if(selected.gear&&state.reef.gear===3)control("Use snorkelling gear",()=>{closeStump();painted.visit("coast-reef-kelp");},true);
  }else if(selected.kind==="charm"){
   desc.textContent=selected.where+" This charm is yours to keep, not a swap.";
-  shared?.addControl(actions,{name:state.player,owned,id:selected.charmId,refresh:()=>shared.available(state.player,hasKangaroo()),update:msg=>renderStump(msg,true)});
+  shared?.addControl(actions,{name:state.player,owned,id:selected.charmId,refresh:getOwned,update:msg=>renderStump(msg,true)});
  }else if(selected.kind==="card"){
   desc.textContent="A keepsake from "+cacheNames[selected.i]+". Open it to see the artwork or download it.";
   control("View or download card",()=>openKeepsake(selected.i),true);
