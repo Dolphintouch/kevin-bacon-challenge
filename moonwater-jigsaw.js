@@ -2,8 +2,10 @@
   "use strict";
   const start=[3,1,6,0,4,2,7,5,8];
   let active=null;
-  window.openMoonwaterJigsaw=({slot="guest",award,art="moonwater-paint-whale.webp"}={})=>{
-    if(active?.open){active.focus();return;}
+  window.closeMoonwaterJigsaw=()=>active?.close(false);
+  window.openMoonwaterJigsaw=({stage,foot,markers,slot="guest",award,art="moonwater-paint-whale.webp"}={})=>{
+    if(!stage||!foot)return;
+    if(active){active.focus();return;}
     const key="moonwater-jigsaw-v1:"+String(slot);
     const isSolved=a=>a.every((tile,i)=>tile===i);
     let saved={};
@@ -13,12 +15,23 @@
     if(claimed) board=[0,1,2,3,4,5,6,7,8];
     let claimedNow=false, picked=-1, showNumbers=false, returnTo=document.activeElement;
     function save(){try{localStorage.setItem(key,JSON.stringify({board,claimed}));}catch{}}
-    const d=document.createElement("dialog");active=d;
-    d.className="mw-jig";
-    d.setAttribute("aria-labelledby","mw-jig-title");
-    d.innerHTML='<div class="mw-jig-head"><div><p>Upper Moonpool Cave · Optional puzzle</p><h2 id="mw-jig-title">The Whale in Pieces</h2></div><button type="button" class="mw-jig-close" aria-label="Close jigsaw">Close</button></div><p id="mw-jig-instructions">The whale pieces are spread out on a flat sandstone rock. Tap two pieces to swap them.</p><div class="mw-jig-rock"><div class="mw-jig-layout"><div class="mw-jig-board" role="group" aria-label="Three by three whale jigsaw on the sandstone rock" aria-describedby="mw-jig-instructions"></div><figure><img alt="Reference picture for the completed whale watercolour"><figcaption>Completed picture</figcaption></figure></div></div><div class="mw-jig-actions"><button type="button" class="mw-jig-hint" aria-pressed="false">Show numbered hint</button><button type="button" class="mw-jig-reset">Restart jigsaw</button><button type="button" class="mw-jig-award" hidden>Take swap item</button></div><p class="mw-jig-status" aria-live="polite" aria-atomic="true"></p>';
-    const $=s=>d.querySelector(s), box=$(".mw-jig-board"), status=$(".mw-jig-status"), take=$(".mw-jig-award"), hint=$(".mw-jig-hint"), reset=$(".mw-jig-reset");
+    const rock=document.createElement("div");
+    rock.className="mw-jig-inline";rock.tabIndex=-1;rock.setAttribute("aria-label","Whale jigsaw on the Moonpool Cave rock");
+    rock.innerHTML='<div class="mw-jig-board" role="group" aria-label="Three by three whale jigsaw" aria-describedby="mw-jig-instructions"></div>';
+    const d=document.createElement("section");d.className="mw-jig-tools";d.setAttribute("aria-labelledby","mw-jig-title");
+    d.innerHTML='<div class="mw-jig-inline-head"><div><h3 id="mw-jig-title">The Whale in Pieces</h3><p id="mw-jig-instructions">Tap two pieces on the rock to swap them.</p></div><button type="button" class="mw-jig-close">Step back from the rock</button></div><div class="mw-jig-actions"><button type="button" class="mw-jig-hint" aria-pressed="false">Show numbered hint</button><button type="button" class="mw-jig-reset">Restart jigsaw</button><button type="button" class="mw-jig-award" hidden>Take swap item</button><details class="mw-jig-reference"><summary>See the finished whale</summary><img alt="The completed whale watercolour"></details></div><p class="mw-jig-status" aria-live="polite" aria-atomic="true"></p>';
+    const $=s=>d.querySelector(s),box=rock.querySelector(".mw-jig-board"),status=$(".mw-jig-status"),take=$(".mw-jig-award"),hint=$(".mw-jig-hint"),reset=$(".mw-jig-reset");
     $("img").src=art;
+    const previousHidden=!!markers?.hidden;
+    function close(restoreFocus=true){
+      if(active?.close!==close)return;
+      active=null;rock.remove();d.remove();stage.classList.remove("moonwater-jig-active");
+      if(markers)markers.hidden=previousHidden;
+      if(restoreFocus&&returnTo?.isConnected)returnTo.focus({preventScroll:true});
+    }
+    active={close,focus:()=>rock.focus({preventScroll:true})};
+    rock.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();close();}});
+    d.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();close();}});
     const tiles=Array.from({length:9},(_,i)=>{
       const b=document.createElement("button"); b.type="button";b.className="mw-jig-tile"; b.innerHTML='<span class="mw-jig-num" aria-hidden="true"></span>';
       b.style.backgroundImage="url("+JSON.stringify(art)+")";
@@ -68,8 +81,9 @@
       if(typeof award==="function"&&award()===true){claimed=claimedNow=true;save();render();$(".mw-jig-close").focus();}
       else render("There’s no room for the reward right now. Make room in your backpack, then come back. Your completed puzzle is saved.");
     });
-    $(".mw-jig-close").addEventListener("click",()=>d.close());
-    d.addEventListener("close",()=>{active=null;d.remove();if(returnTo?.isConnected)returnTo.focus();});
-    (document.fullscreenElement||document.body).append(d);render();d.showModal();$(".mw-jig-close").focus();
+    $(".mw-jig-close").addEventListener("click",()=>close());
+    stage.classList.add("moonwater-jig-active");if(markers)markers.hidden=true;
+    stage.append(rock);foot.after(d);render();
+    rock.focus({preventScroll:true});stage.scrollIntoView({block:"nearest"});
   };
 })();
