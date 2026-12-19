@@ -13,6 +13,7 @@
 @media(prefers-reduced-motion:reduce){.moonheart-cert-first canvas{animation:none}.moonheart-cert-chest{display:none}}
 @media print{
  @page {size:landscape;margin:10mm;}
+ html:has(body.moonheart-cert-printing){background:#fff!important;color-scheme:light!important}
  body.moonheart-cert-printing{display:block!important;margin:0!important;padding:0!important;background:#fff!important}
  body.moonheart-cert-printing>*:not(.moonheart-certificate),body.moonheart-cert-printing .moonheart-certificate>*:not(.moonheart-cert-reveal),body.moonheart-cert-printing .moonheart-cert-chest{display:none!important}
  body.moonheart-cert-printing .moonheart-certificate{position:static!important;inset:auto!important;width:100%!important;max-width:none!important;max-height:none!important;overflow:visible!important;margin:0!important;border:0!important;padding:0!important;background:none!important;box-shadow:none!important}
