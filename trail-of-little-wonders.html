@@ -538,7 +538,7 @@ body:has(dialog[open]){overflow:hidden}
 <style>
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
 </style>
-<link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="wildlife-cues.js?v=8" defer></script><script src="wildlife-departure.js?v=1"></script><link rel="stylesheet" href="moonwater-snorkel.css?v=3"><script src="moonwater-snorkel.js?v=worn-1"></script><script src="moonwater-tide.js?v=2"></script><link rel="stylesheet" href="moonwater-jigsaw.css?v=onsite-3"><script src="moonwater-jigsaw.js?v=replay-4"></script><script src="moonheart-treasure.js?v=3"></script><link rel="preload" as="image" href="moonlight-leather-journal.webp"><link rel="stylesheet" href="moonlight-field-kit.css"><script src="moonlight-field-kit.js?v=6" defer></script><script src="kevin-six.js?v=5"></script><script src="moonlight-scope.js?v=1" defer></script><script src="moonlight-lantern.js?v=2" defer></script>
+<link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="wildlife-cues.js?v=8" defer></script><script src="wildlife-departure.js?v=1"></script><link rel="stylesheet" href="moonwater-snorkel.css?v=3"><script src="moonwater-snorkel.js?v=worn-1"></script><script src="moonwater-tide.js?v=2"></script><link rel="stylesheet" href="moonwater-jigsaw.css?v=onsite-3"><script src="moonwater-jigsaw.js?v=replay-4"></script><script src="moonheart-treasure.js?v=3"></script><link rel="stylesheet" href="moonheart-certificate.css?v=1"><script src="moonheart-certificate.js?v=1"></script><link rel="preload" as="image" href="moonlight-leather-journal.webp"><link rel="stylesheet" href="moonlight-field-kit.css"><script src="moonlight-field-kit.js?v=6" defer></script><script src="kevin-six.js?v=5"></script><script src="moonlight-scope.js?v=1" defer></script><script src="moonlight-lantern.js?v=2" defer></script>
 <style>
 /* A fixed-format field journal; only the parchment leaves scroll. */
 #journal-dialog[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr);box-sizing:border-box;block-size:min(48rem,calc(100vh - 1rem));block-size:min(48rem,calc(100dvh - 1rem));overflow:hidden;overscroll-behavior:contain}
@@ -2412,8 +2412,29 @@ const painted=(()=>{
     control("Check the old stump",false,stump);
     control("Inspect the brass glint under the roots",false,inspect);
    }
-   const kindle=()=>{if(state.grove)return;state.grove=true;save();go("moonheart",false);stage.querySelector(".moonheart-map")?.classList.add("just-lit");};
-   if(state.grove){heartSky();note.textContent="The Moonheart constellation is lit. You left a little light for the next traveller.";}
+   let certificate;
+   const claimCertificate=(celebrate=false)=>{
+    if(at!=="moonheart"||!state.won||!state.grove)return;
+    window.MoonheartCertificate?.open({name:state.player,nature:groveJournalCount(),opener:certificate,celebrate});
+   };
+   const kindle=()=>{
+    if(state.grove)return;
+    state.grove=true;save();go("moonheart",false);stage.querySelector(".moonheart-map")?.classList.add("just-lit");
+    const turn=encounterTurn,owner=playerKey(state.player);
+    const show=()=>{
+     if(encounterTurn!==turn||playerKey(state.player)!==owner||document.querySelector("dialog[open]:not(#painted-dialog)"))return;
+     const here=foot.querySelector("[data-moonheart-certificate]");if(!here)return;
+     here.focus({preventScroll:true});here.dispatchEvent(new Event("moonheart-celebrate"));
+    };
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches)show();else setTimeout(show,1900);
+   };
+   if(state.grove){
+    heartSky();note.textContent="The Moonheart constellation is lit. You left a little light for the next traveller.";
+    if(window.MoonheartCertificate){
+     certificate=control("View your trail certificate",true,()=>claimCertificate());
+     certificate.dataset.moonheartCertificate="";certificate.addEventListener("moonheart-celebrate",()=>claimCertificate(true));
+    }
+   }
    else{makeMarker("Light the lantern","move",36,59,kindle);control("Light the lantern",true,kindle);}
   }
   if(at!=="glade"){const previous=n.parent||(at==="crossing"?"glade":"crossing");control(n.parent?"Back to "+nodes[previous].title:"Take the path back",false,()=>go(previous));}
