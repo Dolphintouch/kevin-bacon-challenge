@@ -79,3 +79,23 @@ button.trail-pack-style-choice[aria-pressed="true"]{border-color:#ffda91;backgro
  .trail-pack-style-options{grid-template-columns:1fr}
  button.trail-pack-style-choice{min-height:46px;padding:.34rem .55rem}
 }
+
+/* The style chooser is a clean comparison shelf: the exact cloth art,
+   never the scene, tools or clipped charms, appears in each choice. */
+.trail-pack-style-menu .trail-pack-style-choice{
+ display:grid;justify-items:center;align-content:start;text-align:center;gap:.24rem;
+ padding:.48rem .45rem .58rem;
+}
+.trail-pack-style-menu .trail-pack-style-preview{
+ width:min(100%,6.6rem);height:auto;aspect-ratio:1;
+ filter:drop-shadow(0 6px 6px #0b1119c4);
+}
+.trail-pack-style-choice > span{width:100%;min-width:0}
+.trail-pack-style-choice strong{display:block;line-height:1.2}
+.trail-pack-style-choice small{margin-top:.24rem}
+@media(max-width:530px){
+ .trail-pack-style-menu .trail-pack-style-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem}
+ .trail-pack-style-menu .trail-pack-style-choice{padding:.3rem .16rem .45rem;font-size:clamp(.62rem,2.7vw,.82rem)}
+ .trail-pack-style-menu .trail-pack-style-preview{width:min(100%,5.3rem)}
+ .trail-pack-style-menu .trail-pack-style-choice small{display:none}
+}

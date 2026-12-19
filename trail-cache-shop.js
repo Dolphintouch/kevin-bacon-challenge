@@ -38,7 +38,7 @@ const read=x=>{
    if(o?.from==="trail"&&Number.isInteger(o.id)&&o.id>=0&&o.id<100)return [{from:"trail",id:o.id}];
    return [];
   });
-  n.hides.push({kind:h.kind,label:goodName(h.label),at:stuff.length?at:"",stuff,signed:h.signed===true});
+  n.hides.push({kind:h.kind,label:goodName(h.label),at:stuff.length?at:"",stuff,signed:h.signed===true,signedName:h.signed===true?goodName(h.signedName):""});
  }
  return n;
 };
@@ -343,19 +343,22 @@ function mount(ctx) {
   const artBox=words("div",null,"trail-visit-art");artBox.append(picture(shopItems[src.kind].art));
   const list=words("ul",null,"trail-hide-contents");
   openContents(list,src,false);
-  const note=words("p",src.signed?"Your name is already in the log.":"A little cache you stocked yourself.","trail-shop-status");
-  note.setAttribute("role","status");
-  const sign=btn("Sign my hide’s log",()=>{
+  visitor.append(h,words("p",sceneLabel(key)+" · Personal virtual hide"),artBox,list);
+  const signPersonal=nickname=>{
+   const name=goodName(nickname);
+   if(!name)return {ok:false,message:"Choose a trail nickname to keep in your log."};
    const r=transaction(m=>{
-    const ownHide=m.hides.find(q=>q.at===key);
-    if(!ownHide)return {ok:false,message:"This hide is no longer here."};
-    if(ownHide.signed)return {ok:true,message:"Your name is already in the log."};
-    ownHide.signed=true;return {ok:true,message:(ctx.name()||"Trail Explorer")+" signed the log."};
+    const target=m.hides.find(q=>q.at===key&&q.kind===src.kind);
+    if(!target)return {ok:false,message:"This hide is no longer here."};
+    if(target.signed)return {ok:false,message:"This hide was signed earlier. Reopen the log to view it."};
+    target.signed=true;target.signedName=name;return {ok:true,message:"Your nickname is saved in your personal log."};
    },expected);
-   note.textContent=r.message;
-   if(r.ok){sign.hidden=true;close.focus();update();}
-  },"trail-shop-buy");sign.hidden=src.signed;
-  visitor.append(h,words("p",sceneLabel(key)+" · Personal virtual hide"),artBox,list,note,sign);
+   if(r.ok){update();return {...r,entry:{nickname:name}};}return r;
+  };
+  const parchment=window.TrailHideScroll?.mount({host:visitor,nickname:ctx.name(),validate:goodName,
+   localEntry:src.signed&&src.signedName?{nickname:src.signedName}:null,legacy:src.signed&&!src.signedName,
+   current:()=>visitor.open&&keyFor(ctx.name())===expected,sign:signPersonal});
+  if(!parchment)visitor.append(words("p","The logbook couldn’t open. Reload the trail and try again.","trail-shop-status"));
   visitor.showModal();close.focus();
  }
  visitor.addEventListener("close",()=>{if(hideOpener?.isConnected)hideOpener.focus({preventScroll:true});hideOpener=null;});

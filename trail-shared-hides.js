@@ -251,6 +251,10 @@ function mount({name}) {
    const next=visitorNotes(key);if(!next.hidden.includes(h.id))next.hidden.push(h.id);
    if(visitorWrite(key,next))visitorHome(at,key,list,body);else stat.textContent="This device couldn’t hide the listing.";
   }));
+  window.TrailHideScroll?.mount({host:body,publicLog:true,
+   current:()=>current(key)&&!!visitDialog?.open,validate:cleanPlacer,
+   load:()=>api("/log?id="+encodeURIComponent(h.id)),
+   sign:nickname=>api("/sign","",{id:h.id,nickname})});
   body.append(action,stat);
   const focus=sign.disabled?action.children[1]:sign;focus.focus();
  }

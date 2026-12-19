@@ -1,6 +1,14 @@
+/* Keep two landing lanes on the wood outside the clickable gear grid.
+   The reserved space remains even when the bag holds another row of loot. */
+:is(#stump-dialog,#regionalBackpack) .stump-scene{
+ --book-lane:clamp(4.75rem,17%,8.25rem);
+ --book-gap:.45rem;
+ --stump-album-width:clamp(3.6rem,11vw,6.6rem);
+ --stump-journal-flight:clamp(7.3rem,39vw,25rem);
+}
 /* A real album on the wood, not a control floating over the forest. */
 .stump-scene button.trail-camera-stump-book{
- top:43%;left:7%;width:clamp(3.6rem,11vw,6.6rem);min-height:44px;
+ top:43%;left:calc((var(--book-lane) - var(--stump-album-width)) / 2);width:var(--stump-album-width);min-height:44px;
  display:grid;justify-items:center;gap:.25rem;padding:.2rem .1rem;
  border:0;background:none;box-shadow:none;color:#ffe9c4;
 }
@@ -14,7 +22,7 @@
  background:#2a1b17ee;white-space:nowrap;font-size:clamp(.62rem,1.7vw,.81rem);
 }
 @media(max-width:560px){
- .stump-scene button.trail-camera-stump-book{left:4%;top:41%}
+ .stump-scene button.trail-camera-stump-book{top:41%}
 }
 @media(prefers-reduced-motion:no-preference){
  dialog.opening button.trail-camera-stump-book{
@@ -37,13 +45,24 @@
  to{opacity:0;transform:translate(clamp(4rem,17vw,17rem),-1.4rem) rotate(27deg) scale(.58)}
 }
 
-/* Map I lays more gear across the stump; keep the album clear of that grid. */
-#stump-dialog .stump-items{margin-left:20%}
-@media(max-width:560px){#stump-dialog .stump-items{margin-left:25%}}
+/* All rows of gear remain in the centre; the journal and album do not
+   share a column with the Kelp Leaf Token or any other movable item. */
+#stump-dialog .stump-scene .stump-items{
+ margin-left:max(20%,calc(var(--book-lane) + var(--book-gap)));
+ margin-right:calc(var(--book-lane) + var(--book-gap));
+}
+#regionalBackpack .stump-scene[data-rows] .stump-items{
+ left:max(32%,calc(var(--book-lane) + var(--book-gap)));
+ right:calc(var(--book-lane) + var(--book-gap));
+}
+@media(max-width:560px){
+ #stump-dialog .stump-scene .stump-items{margin-left:max(24%,calc(var(--book-lane) + var(--book-gap)))}
+ #regionalBackpack .stump-scene[data-rows] .stump-items{left:max(26%,calc(var(--book-lane) + var(--book-gap)))}
+}
 
 /* Both books read as objects resting on the stump, with small name labels. */
 :is(#stump-dialog,#regionalBackpack) .stump-scene button.stump-journal{
- left:62%;top:49%;width:clamp(3.9rem,10vw,6.2rem);
+ left:calc(100% - var(--book-lane) / 2);top:49%;width:clamp(3.9rem,10vw,6.2rem);
  display:grid;justify-items:center;gap:.25rem;padding:.2rem .1rem;
  border:0;background:none;box-shadow:none!important;color:#ffe9c4;
 }
@@ -59,5 +78,19 @@
 :is(#stump-dialog,#regionalBackpack) .stump-scene .stump-journal:not(:focus-visible){outline:none}
 :is(#stump-dialog,#regionalBackpack) .stump-scene .stump-journal:hover img{filter:brightness(1.1)}
 @media(max-width:560px){
- :is(#stump-dialog,#regionalBackpack) .stump-scene button.stump-journal{left:81%;top:48%}
+ :is(#stump-dialog,#regionalBackpack) .stump-scene button.stump-journal{top:48%}
+}
+
+
+/* Same settle and pickup beats as before; the longer flight follows the
+   new journal position without appearing out of the empty right edge. */
+@keyframes stump-journal-land{
+ 0%{opacity:0;transform:translate(calc(-50% - var(--stump-journal-flight)),-90%) rotate(-24deg) scale(.66)}
+ 26%{opacity:1}
+ 74%{transform:translate(-50%,-44%) rotate(4deg) scale(1.025)}
+ 89%{transform:translate(-50%,-53%) rotate(-1deg)}
+ 100%{transform:translate(-50%,-50%) rotate(0)}
+}
+@keyframes stump-journal-return{
+ to{opacity:0;transform:translate(calc(-50% - var(--stump-journal-flight)),-90%) rotate(-22deg) scale(.66)}
 }
