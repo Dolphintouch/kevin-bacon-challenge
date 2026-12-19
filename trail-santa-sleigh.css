@@ -1,0 +1,68 @@
+.xmas-bonus-trail button.sleigh-open{
+ display:block;width:max-content;max-width:100%;min-height:44px;margin:.62rem 0;
+ padding:.45rem .75rem;border-radius:.55rem;background:#754053;border:1px solid #f1c595;color:#fff1d3;font-weight:750;
+}
+.xmas-bonus-trail .sleigh-open[hidden],.sleigh-catch[hidden],.sleigh-catch [hidden]{display:none!important}
+.sleigh-catch{
+ width:100%;margin:1.1rem 0 .4rem;border:1px solid #ddbf8c;border-radius:.74rem;
+ padding:clamp(.63rem,2.5vw,1.05rem);
+ background:linear-gradient(132deg,#2c2a47,#262237 70%);color:#fff3dd;
+}
+.sleigh-catch-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:.45rem .7rem}
+.sleigh-catch-top h2{margin:.03rem 0;color:#ffe3ab;font:650 clamp(1.32rem,4vw,1.91rem)/1.12 Georgia,serif}
+.sleigh-catch-top h2:focus{outline:none}
+.sleigh-how{margin:.5rem 0 .64rem;font-size:.92rem;line-height:1.4}
+.sleigh-hud{
+ display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem .8rem;
+ font:700 .84rem/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums;
+ padding:.52rem .7rem;background:#18253f;color:#ffe6b5;border-radius:.55rem .55rem 0 0;border:1px solid #8d83a878;border-bottom:0;
+}
+.sleigh-field{
+ position:relative;isolation:isolate;overflow:hidden;aspect-ratio:2.04;width:100%;min-height:207px;max-height:350px;
+ border:1px solid #c6a98196;border-radius:0 0 .58rem .58rem;
+ background:radial-gradient(ellipse at 74% 66%,#735580 0%,transparent 64%),linear-gradient(#172448 2%,#3c4167 57%,#917087 91%);
+}
+.sleigh-catch[data-region="au"] .sleigh-field{
+ background:radial-gradient(ellipse at 24% 81%,#f6aa78 0%,transparent 49%),linear-gradient(#25365b 6%,#786392 57%,#a77f8e 91%);
+}
+.sleigh-field:focus-visible{outline:2px solid #fff0ad;outline-offset:3px}
+.sleigh-catch[data-flight="playing"] .sleigh-field{touch-action:none;cursor:grab}
+.sleigh-catch[data-flight="playing"] .sleigh-field:active{cursor:grabbing}
+.sleigh-stars,.sleigh-gifts{position:absolute;inset:0;pointer-events:none}
+.sleigh-stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#ffeede}
+.sleigh-stars i.sleigh-big-star{height:4px;width:4px;box-shadow:0 0 5px #ffccb6}
+.sleigh-moon{position:absolute;left:77%;top:11%;width:clamp(1.4rem,5vw,2.9rem);aspect-ratio:1;
+ border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff6da,#ffd08a);
+ box-shadow:0 0 1.5rem #ffe09b78;pointer-events:none}
+.sleigh-horizon{position:absolute;inset:auto 0 0;height:31%;opacity:.86;pointer-events:none}
+.sleigh-horizon svg{display:block;width:100%;height:100%}
+.sleigh-figure{position:absolute;width:22.5%;min-width:3.7rem;max-width:10.9rem;left:50%;bottom:2%;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(.12rem .28rem .3rem #0d1229ac)}
+.sleigh-figure svg{display:block;width:100%;height:auto}
+.sleigh-present{position:absolute;top:-8%;width:clamp(1rem,5.8%,2.05rem);aspect-ratio:1.04;
+ border:1px solid #3c2946;background:linear-gradient(140deg,var(--gleam),var(--wrap) 77%);
+ border-radius:.18rem;transform:translate(-50%,-50%);box-shadow:.12rem .22rem .33rem #15233e80;
+}
+.sleigh-present i,.sleigh-present b{position:absolute;background:var(--ribbon);pointer-events:none}
+.sleigh-present i{left:42%;width:17%;top:0;bottom:0}
+.sleigh-present b{top:42%;height:16%;left:0;right:0}
+.sleigh-present em{
+ position:absolute;top:-17%;left:25%;width:48%;height:32%;
+ border:2px solid var(--ribbon);border-radius:70% 70% 34% 32%;background:none;transform:rotate(-9deg);
+}
+.sleigh-catch[data-flight="paused"] .sleigh-field::after{
+ content:"Paused";position:absolute;z-index:3;inset:0;display:grid;place-items:center;
+ background:#151c3890;color:#fff1d0;font:700 1.28rem Georgia,serif;pointer-events:none
+}
+.sleigh-steering,.sleigh-controls{display:flex;flex-wrap:wrap;gap:.4rem}
+.sleigh-controls{align-items:center;margin:.6rem 0 .48rem}
+.sleigh-steering{margin-right:auto}
+.sleigh-catch button{
+ min-height:44px;border:1px solid #a99ac1;border-radius:.5rem;padding:.43rem .65rem;
+ font-weight:650;background:#364765;color:#fff1da;touch-action:manipulation;
+}
+.sleigh-steering>button{min-width:5rem;user-select:none;touch-action:none}
+.sleigh-catch .sleigh-start{background:#f4d190;border-color:#ffe7b2;color:#2c2340;font-weight:800}
+.sleigh-catch .sleigh-gentle[aria-pressed="true"]{background:#365a52;border-color:#c1d9b9}
+.sleigh-catch button:disabled{opacity:.58}
+.sleigh-message{min-height:1.45rem;margin:0;color:#f3d7ad}
+@media(max-width:430px){.sleigh-controls{gap:.32rem}.sleigh-steering{width:100%;margin:0}.sleigh-steering>button{flex:1}.sleigh-how{font-size:.86rem}}

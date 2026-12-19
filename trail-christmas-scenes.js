@@ -1,6 +1,8 @@
 (() => {
 "use strict";
 const CHRISTMAS_FROM=Date.parse("2026-12-19T00:00:00+10:00");
+const SLEIGH_END=Date.parse("2026-12-26T00:00:00+10:00");
+const sleighTime=()=>isOpen()&&Date.now()<SLEIGH_END;
 const CHRISTMAS_END=Date.parse("2026-12-27T00:00:00+10:00");
 const progress="dolphintouch-little-wonders-expedition";
 const prefix="dolphintouch-christmas-goodies-v1:";
@@ -33,7 +35,7 @@ const make=(tag,value,cls)=>{const n=document.createElement(tag);if(value)n.text
 const button=(text,action,cls)=>{const b=make("button",text,cls);b.type="button";b.addEventListener("click",action);return b};
 const userKey=()=>{let name="";try{name=JSON.parse(localStorage.getItem(progress)||"null")?.player||""}catch{}return prefix+encodeURIComponent(String(name).trim().replace(/\s+/g," ").slice(0,40).toLowerCase());};
 const ids=(key=userKey())=>{try{const v=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(v)?[...new Set(v.filter(id=>catalog.some(h=>h.id===id)))]:[]}catch{return []}};
-let mount,invite,trail,stage,markers,legend,result,headline,bodyText,tabs,headerCount,art,theme,selected,dialogOpen=false,deadline;
+let mount,invite,trail,stage,markers,legend,result,headline,bodyText,tabs,headerCount,art,theme,selected,dialogOpen=false,deadline,sleigh,sleighButton;
 let stamp=0;
 const packs=new WeakMap();
 const here=()=>location.pathname.endsWith("mistwood-expedition.html")?"uk":location.pathname.endsWith("starlit-american-expedition.html")?"us":"au";
@@ -63,7 +65,7 @@ function hideArt(h){
   '<ellipse cx="70" cy="30" rx="50" ry="16" fill="#e6c584" stroke="#514435" stroke-width="2"/><path d="M20 30C20 49 20 60 26 64q43 14 87 0 8-4 7-34-8 14-50 14-42 0-50-14Z" fill="url(#'+id+')" stroke="#514435" stroke-width="2"/><path d="M30 50q39 11 80 0M54 30q16-10 32 0-16 8-32 0Z" fill="none" stroke="#efdaa7" stroke-width="1.7"/>';
  box.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 85"><defs><linearGradient id="'+id+'" x2="85%" y2="100%"><stop stop-color="#eaca87"/><stop offset=".34" stop-color="#a87856"/><stop offset="1" stop-color="#654e58"/></linearGradient></defs><ellipse cx="70" cy="74" rx="52" ry="6" fill="#100a20" opacity=".55"/>'+v+'</svg>';return box;
 }
-const close=()=>{if(!trail)return;dialogOpen=false;trail.hidden=true;result.replaceChildren();invite?.focus({preventScroll:true});};
+const close=()=>{if(!trail)return;dialogOpen=false;sleigh?.hide();trail.hidden=true;result.replaceChildren();invite?.focus({preventScroll:true});};
 function build(){
  if(trail)return;
  trail=make("section",null,"xmas-bonus-trail");trail.id="christmas-bonus-trail";trail.hidden=true;trail.setAttribute("aria-labelledby","xmas-bonus-title");
@@ -86,7 +88,11 @@ function build(){
  hints.append(make("summary","Hints for the three hides"));
  legend=make("div",null,"xmas-hint-options");hints.append(legend);
  result=make("div",null,"xmas-bonus-result");
- trail.append(row,tabs,bodyText,stage,headerCount,hints,result);
+ sleighButton=button("Play Santa’s Sleigh Catch",()=>sleigh?.show(theme),"sleigh-open");
+ sleighButton.hidden=!sleighTime();
+ trail.append(row,tabs,sleighButton,bodyText,stage,headerCount,hints,result);
+ sleigh=window.TrailSantaSleigh?.mount({parent:sleighButton,isAvailable:sleighTime,onBack:()=>sleighButton.focus({preventScroll:true})});
+ if(!sleigh)sleighButton.hidden=true;
  mount.after(trail);
 }
 function inspect(h){
@@ -129,7 +135,7 @@ function drawHides(){
 }
 function show(key){
  if(!isOpen()){tick();return;}
- build();theme=key;dialogOpen=true;selected=null;
+ build();sleigh?.hide();theme=key;dialogOpen=true;selected=null;
  const p=pics[key];trail.dataset.region=key;trail.hidden=false;
  headline.textContent=p.name;bodyText.textContent=p.lead;art.src=p.file;art.alt=p.alt;
  for(const n of tabs.children)n.setAttribute("aria-pressed",String(n.dataset.region===key));
@@ -146,7 +152,8 @@ function tick(){
   mount.append(invite);
  }
  clearTimeout(deadline);
- const now=Date.now(),next=now<CHRISTMAS_FROM?CHRISTMAS_FROM:now<CHRISTMAS_END?CHRISTMAS_END:null;
+ if(sleighButton){sleighButton.hidden=!sleighTime()||!sleigh;if(sleighButton.hidden)sleigh?.hide();}
+ const now=Date.now(),next=[CHRISTMAS_FROM,SLEIGH_END,CHRISTMAS_END].filter(t=>t>now).sort((a,b)=>a-b)[0];
  if(next)deadline=setTimeout(tick,Math.min(next-now+35,2147483647));
 }
 function boot(){
