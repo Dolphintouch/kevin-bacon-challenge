@@ -1314,6 +1314,35 @@ el("save-progress").addEventListener("click",()=>{
  el("progress-status").textContent="Progress file download started.";
 });
 el("load-progress").addEventListener("click",()=>el("progress-file").click());
+function shopHasActivity(shop){
+ return Boolean(shop?.spent||shop?.earned?.length||shop?.hides?.length||Object.values(shop?.stock||{}).some(n=>n>0));
+}
+function applyImportedShop(incoming){
+ const from=incoming.shop;
+ if(!shopHasActivity(from))return "";
+ const activeOwner=playerKey(state.player);
+ if(!activeOwner||activeOwner!==playerKey(incoming.player))return " Shop items weren’t imported. Open the same named explorer as the one in the file.";
+ const live=latestShopProgress();
+ const normalize=window.TrailCacheShop?.read;
+ const current=normalize?.(live?.shop||state.shop);
+ if(!current)return "";
+ if(shopHasActivity(current)){
+  return JSON.stringify(current)===JSON.stringify(from)
+   ?" Your shop items are already here."
+   :" Your existing shop purchases and hides were kept. The two shops weren’t combined.";
+ }
+ const packed=from.hides.flatMap(h=>h.stuff.filter(o=>o.from==="trail").map(o=>o.id));
+ const latestSwaps=readSwaps(live?.swaps);
+ if(packed.length&&(new Set(packed).size!==packed.length||packed.some(id=>state.swaps.puzzleStash.includes(id)||incoming.swaps.puzzleStash.includes(id)||
+   (latestSwaps.stamp>incoming.swaps.stamp&&latestSwaps.puzzleStash.includes(id))))){
+  return " Shop items weren’t imported because a packed swap conflicts with the receiving backpack.";
+ }
+ // Restore the validated local snapshot only. Account-free public listings
+ // and their separate publishing keys are deliberately never imported.
+ state.shop=from;
+ state.shopStamp=Math.max(Date.now(),packTime(live?.shopStamp)+1,packTime(state.shopStamp)+1);
+ return from.hides.length?" Shop purchases and personal hides restored.":" Shop purchases restored.";
+}
 el("progress-file").addEventListener("change",async e=>{
  const file=e.target.files?.[0];e.target.value="";if(!file)return;
  const message=el("progress-status");
@@ -1328,12 +1357,17 @@ el("progress-file").addEventListener("change",async e=>{
   state.tags=readTags(state.tags.map((tag,i)=>incoming.tags[i].stamp>tag.stamp?incoming.tags[i]:tag),state.won);
   const groveClaims=[...new Set([...(state.swaps.groveClaims||[]),...(incoming.swaps.groveClaims||[])])];
   const groveSolved=[...new Set([...(state.swaps.groveSolved||[]),...(incoming.swaps.groveSolved||[])])];
-  if(incoming.swaps.stamp>state.swaps.stamp)state.swaps=incoming.swaps;
+  const localShop=window.TrailCacheShop?.read((latestShopProgress()||state).shop);
+  const packedHere=new Set((localShop?.hides||[]).flatMap(h=>h.stuff.filter(v=>v.from==="trail").map(v=>v.id)));
+  const keepLocalSwaps=incoming.swaps.stamp>state.swaps.stamp&&incoming.swaps.puzzleStash.some(id=>packedHere.has(id));
+  if(incoming.swaps.stamp>state.swaps.stamp&&!keepLocalSwaps)state.swaps=incoming.swaps;
   state.swaps.groveClaims=groveClaims;state.swaps.groveSolved=groveSolved;
   if(!state.player&&incoming.player&&!profiles().some(p=>playerKey(p.name)===playerKey(incoming.player)))state.player=incoming.player;
   if(prior===0&&incoming.found.length>0){state.role=incoming.role;if(state.stop===null){state.stop=incoming.stop;state.phase=incoming.phase;state.seal=incoming.seal;}}
   if(state.stop===3&&state.won)state.phase="won";else if(state.found.includes(state.stop))state.phase="reward";
-  save();render();profileView(true);painted.refresh();message.textContent="Progress merged. Your existing finds are still here.";
+  const shopNote=applyImportedShop(incoming)+(keepLocalSwaps?" Your existing backpack swaps were kept because a swap is already packed in a hide.":"");
+  const saved=save();render();profileView(true);painted.refresh();
+  message.textContent=saved?"Progress merged. Your existing finds are still here."+shopNote:"The progress could not be saved in this browser. Keep your original file and try again.";
  }catch{message.textContent="That isn’t a Little Wonders progress file. Nothing was changed.";}
 });
 async function saveKeepsake(i,message){
