@@ -1,0 +1,11 @@
+.hotspot.regional-folio-pin{min-width:44px;min-height:44px;width:44px;height:44px;padding:0;border:0;background:transparent;box-shadow:none;color:#ffeac1;font-size:1.35rem;text-shadow:0 1px 3px #100d0a,0 0 4px #100d0a;opacity:.76;z-index:2}
+.hotspot.regional-folio-pin:is(:hover,:focus-visible){opacity:1;background:#20180ca8;outline:2px solid #f0d8a3;outline-offset:-2px}
+.regional-folio-hint{font-size:.84rem;flex-basis:100%;padding:.3rem .1rem;color:#dfd3bb}
+.regional-folio-hint summary{cursor:pointer;width:fit-content}
+.regional-folio-hint p{margin:.25rem 0 0}
+.regional-folio-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.regional-folio-column{display:flex;flex-direction:column;gap:.35rem}
+.regional-folio-column h3{font-size:1rem;margin:.25rem 0}
+.regional-folio-column button{min-height:44px;text-align:left;overflow-wrap:anywhere;padding:.35rem .5rem}
+.regional-folio-column button[aria-pressed="true"]{border-color:#ffe198;box-shadow:0 0 0 1px #ffe198}
+.regional-folio-column button.is-matched{opacity:1;color:#bde5ba}

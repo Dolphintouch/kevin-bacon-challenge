@@ -15,7 +15,7 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
    typeof row.name!=="string"||!row.name.trim()||tokens.includes(row.name)||
    [...bonusSpecs.values()].some(x=>x.name===row.name)||!Number.isSafeInteger(row.points)||row.points<1||
    typeof row.art!=="string"||!/^(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.(?:webp|png|jpe?g|svg)$/.test(row.art))continue;
-  bonusSpecs.set(row.key,{key:row.key,name:row.name,points:row.points,art:row.art,initial:row.initial});
+  bonusSpecs.set(row.key,{key:row.key,name:row.name,points:row.points,art:row.art,initial:row.initial,rewardOnly:row.rewardOnly===true});
  }
  const machineKey=token=>token?.startsWith?.("bonus:")?token.slice(6):null;
  const known=token=>typeof token==="string"&&(tokens.includes(token)||bonusSpecs.has(machineKey(token)));
@@ -38,7 +38,7 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
 
  const legacy=Array.isArray(data?.items)&&data.items.length===4&&new Set(data.items).size===4&&data.items.every(t=>tokens.includes(t))?data.items.slice():tokens.slice();
  const valid=(row,n)=>Array.isArray(row)&&row.length===n&&Array.from(row).every(known);
- const validPack=row=>Array.isArray(row)&&row.length>=3&&row.length<=6&&Array.from(row).every(known);
+ const validPack=row=>Array.isArray(row)&&row.length>=3&&row.length<=9&&Array.from(row).every(known);
  const extras=chapter==="uk"?[2,0,1]:[2,3,1];
  const packItems=validPack(data?.stock?.pack)?data.stock.pack.slice():[
    legacy[0],...[1,2,3].filter(v=>v!==value(legacy[0])).map(v=>tokens[tiers.indexOf(v)])
@@ -50,6 +50,7 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
  const bonusStock=Object.create(null);
  function loadBonus(saved){
   for(const [key,spec] of bonusSpecs){
+   if(spec.rewardOnly)continue;
    const initial=tokens.includes(spec.initial)?spec.initial:(bonusSpecs.has(spec.initial)?"bonus:"+spec.initial:"bonus:"+key);
    bonusStock[key]=known(saved?.[key])?saved[key]:initial;
   }
@@ -58,7 +59,8 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
  const charmSpecs={fox:{name:"Fox Den charm",where:"A keepsake from watching red fox kits in Glassroot Hollow."},
    firefly:{name:"Firefly Lantern charm",where:"A keepsake from the lights at Firefly Overlook."}};
  const nativeCharm=chapter==="uk"?"fox":"firefly";
- const swagLevels=new Set(Array.isArray(data?.swagLevels)?data.swagLevels.filter(i=>Number.isInteger(i)&&i>=0&&i<3):[]);
+ const validSwagKey=i=>Number.isInteger(i)&&i>=0&&i<3||typeof i==="string"&&/^match-[012]$/.test(i);
+ const swagLevels=new Set(Array.isArray(data?.swagLevels)?data.swagLevels.filter(validSwagKey):[]);
  const charms=new Set(Array.isArray(data?.charms)?data.charms.filter(k=>k===nativeCharm):[]);
  let shown=-1;
 
@@ -73,13 +75,13 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
    if(valid(saved.stock?.caches?.[i],2))caches[i]=saved.stock.caches[i].slice();
   }
   if(validPack(saved.stock?.pack))packItems.splice(0,packItems.length,...saved.stock.pack);
-  if(Array.isArray(saved.swagLevels))for(const i of saved.swagLevels)if(Number.isInteger(i)&&i>=0&&i<3)swagLevels.add(i);
+  if(Array.isArray(saved.swagLevels))for(const i of saved.swagLevels)if(validSwagKey(i))swagLevels.add(i);
   if(Array.isArray(saved.charms)&&saved.charms.includes(nativeCharm))charms.add(nativeCharm);
   loadBonus(saved.stock?.bonus);
   return true;
  }
  function bonusContents(key){
-  if(!bonusSpecs.has(key)||!refresh())return null;
+  if(!bonusSpecs.has(key)||bonusSpecs.get(key).rewardOnly||!refresh())return null;
   const wanted=bonusStock[key];
   return {
    item:meta(wanted),
@@ -88,7 +90,7 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
  }
  function tradeBonus(key,index,expectedName,expectedOfferName){
   const fail=reason=>({ok:false,reason});
-  if(!bonusSpecs.has(key))return fail("That cache could not be found.");
+  if(!bonusSpecs.has(key)||bonusSpecs.get(key).rewardOnly)return fail("That cache could not be found.");
   if(!refresh())return fail("This browser couldn’t read the saved backpack.");
   const wanted=bonusStock[key],offered=itemAt(packItems,index);
   if(nameOf(wanted)!==expectedName)return fail("The cache contents changed. Check what’s inside and choose again.");
@@ -291,7 +293,18 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
   open(i){refresh();if(!opened.includes(i)){opened.push(i);persist()}},
   bonusContents,
   tradeBonus,
-  awardSwag(index,level){if(!Number.isInteger(index)||!tokens[index]||!Number.isInteger(level)||level<0||level>2)return false;if(!refresh())return false;if(swagLevels.has(level))return true;if(packItems.length>=6)return false;packItems.push(tokens[index]);swagLevels.add(level);if(persist())return true;packItems.pop();swagLevels.delete(level);return false},
+  hasSwag(key){return validSwagKey(key)&&refresh()&&swagLevels.has(key)},
+  awardSwag(index,level,key=level){
+   if(!Number.isInteger(level)||level<0||level>2||(key!==level&&key!=="match-"+level))return false;
+   const matching=typeof key==="string",reward=matching?(bonusSpecs.get(key)?.rewardOnly?"bonus:"+key:null):Number.isInteger(index)?tokens[index]:null;
+   if(!reward||!refresh())return false;
+   if(swagLevels.has(key))return true;
+   const extra=[...swagLevels].filter(k=>typeof k==="string").length;
+   if(packItems.length>=6+extra+Number(matching))return false;
+   packItems.push(reward);swagLevels.add(key);
+   if(persist())return true;
+   packItems.pop();swagLevels.delete(key);return false;
+  },
   keepCharm(k){if(k!==nativeCharm||!refresh()||charms.has(k))return false;charms.add(k);if(persist())return true;charms.delete(k);return false},
   draw,
  };
