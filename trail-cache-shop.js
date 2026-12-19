@@ -63,12 +63,13 @@ function rewardIds(progress,owner){
  });
  return ids;
 }
-const validCredit=/^(?:[aus]-cache-[0-2]|[aus]-nature-(?:[abc]-)?\d{1,2}|a-wild-[0-3]|a-spark-[0-2]|a-last-0)$/;
+const gladeStars=["a-glade-star-0","a-glade-star-1"];
+const validCredit=/^(?:[aus]-cache-[0-2]|[aus]-nature-(?:[abc]-)?\d{1,2}|a-wild-[0-3]|a-spark-[0-2]|a-last-0|a-glade-star-[01])$/;
 const validEarned=k=>(validCredit.test(k)||k.startsWith("loose-")&&own(foundCoins,k.slice(6)));
-const weigh=k=>k.startsWith("loose-")||k.includes("-spark-")?2:k==="a-last-0"?7:k.includes("-cache-")?4:1;
+const weigh=k=>gladeStars.includes(k)?0:k.startsWith("loose-")||k.includes("-spark-")?2:k==="a-last-0"?7:k.includes("-cache-")?4:1;
 function stockBalance(data,progress,owner){
  data.earned=[...new Set([...data.earned,...rewardIds(progress,owner)])].filter(validEarned);
- return Math.max(0,data.earned.reduce((total,tag)=>total+weigh(tag),0)-data.spent);
+ return Math.max(0,data.earned.reduce((total,tag)=>total+weigh(tag),0)+Number(gladeStars.every(id=>data.earned.includes(id)))-data.spent);
 }
 const words=(tag,t,cls)=>{const n=document.createElement(tag);if(t)n.textContent=t;if(cls)n.className=cls;return n};
 const btn=(t,run,cls="")=>{const b=words("button",t,cls);b.type="button";b.addEventListener("click",run);return b;};
@@ -393,6 +394,47 @@ function mount(ctx) {
  function sceneAction(label,fn){
   const a=btn(label,fn,"quiet trail-shop-scene-action");a.dataset.shopHook="1";foot.append(a);
  }
+ function renderGladeStars(actions,pins){
+  let found=gladeStars.map(id=>get().earned.includes(id));
+  const glow=gladeStars.map((_,i)=>{
+   const light=words("span",null,"glade-star-light");
+   light.dataset.shopHook="1";light.dataset.star=String(i);
+   light.setAttribute("aria-hidden","true");pins.append(light);return light;
+  });
+  const count=()=>found.filter(Boolean).length;
+  function refresh(){
+   found=gladeStars.map(id=>get().earned.includes(id));
+   glow.forEach((light,i)=>light.classList.toggle("collected",found[i]));
+   action.textContent=count()===2?"Trail stars collected · 2/2":"Collect a trail star · "+count()+"/2";
+   hit.title=count()===2?"Both trail stars are collected":"Tap either gold star in the path";
+  }
+  function collect(i){
+   if(at!=="glade")return;
+   refresh();
+   if(i<0){i=found.indexOf(false);}
+   if(i<0){ctx.say("Both trail stars are already in your collection.");return;}
+   if(found[i]){ctx.say(count()===2?"Both trail stars are already in your collection.":"You’ve collected that one. Look for the other gold star.");return;}
+   const result=transaction(m=>{
+    if(m.earned.includes(gladeStars[i]))return {ok:false,message:"You’ve already collected that trail star."};
+    m.earned.push(gladeStars[i]);
+    const complete=gladeStars.every(id=>m.earned.includes(id));
+    return {ok:true,message:complete?"2 of 2 trail stars collected. 1 geocoin added to your backpack’s shop pouch.":"Trail star collected! Find the other one to earn a geocoin."};
+   },keyFor(ctx.name()));
+   refresh();
+   ctx.say(result.message||"The trail star couldn’t be saved.");
+   if(result.ok){
+    const box=glow[i];box.classList.remove("picked");void box.offsetWidth;box.classList.add("picked");updatePurse();
+   }
+  }
+  const hit=btn(null,e=>{
+   if(!e.detail){collect(-1);return;}
+   const bounds=pins.getBoundingClientRect(), y=(e.clientY-bounds.top)/bounds.height;
+   collect(y<.93?0:1);
+  },"glade-star-hit");
+  hit.dataset.shopHook="1";hit.setAttribute("aria-label","Collect a gold trail star from the stepping stones");pins.append(hit);
+  const action=btn("",()=>collect(-1),"quiet glade-star-action");action.dataset.shopHook="1";actions.append(action);
+  refresh();
+ }
  function renderScene(key,actions,pins){
   at=key;foot=actions;markers=pins;
   for(const box of [foot,markers])box.querySelectorAll("[data-shop-hook]").forEach(n=>n.remove());
@@ -415,6 +457,7 @@ function mount(ctx) {
    marker(markers,"Open your hide: "+hideName(here),shopItems[here.kind].art,where.x,where.y,see);
    sceneAction("Open your hide: "+hideName(here),see);
   }
+  if(key==="glade")renderGladeStars(foot,markers);
   sharedHides?.scene(key,foot,markers);
  }
  let purseLine,goBtn;
