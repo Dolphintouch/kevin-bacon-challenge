@@ -142,3 +142,21 @@ button.trail-camera-back-art{display:block;width:min(100%,26rem);padding:0;borde
 .trail-camera-spread-count{color:#ffdfa3;text-align:center;font-size:.84rem}
 .trail-camera-book-nav button:disabled{opacity:.62}
 @media(max-width:570px){.trail-camera-gallery{grid-template-columns:1fr}.trail-camera-leaf{padding-inline:clamp(.85rem,5vw,1.5rem)}}
+/* An actual little leather album on the stump, separate from the field journal. */
+button.trail-camera-stump-book{
+ position:absolute;z-index:4;top:clamp(.65rem,3vw,1.5rem);left:clamp(.5rem,3vw,1.5rem);
+ display:flex;align-items:center;gap:.43rem;padding:.34rem .57rem .38rem .42rem;min-height:44px;
+ border:1px solid #daba8888;border-radius:.55rem;background:#271c26e8;color:#ffe3aa;
+ font:700 clamp(.71rem,2.5vw,.88rem) system-ui,sans-serif;cursor:pointer;touch-action:manipulation;
+ box-shadow:0 .3rem .7rem #1e151ab3;
+}
+.trail-camera-stump-cover{
+ position:relative;display:grid;place-items:center;flex:none;width:clamp(1.64rem,5vw,2.55rem);aspect-ratio:4/5;
+ background:radial-gradient(ellipse at 16% 12%,#b47c563d,transparent 42%),linear-gradient(90deg,#40232b 12%,#744c3d 16%,#623a33 95%,#382225);
+ border:1px solid #a87753;border-radius:.2rem .28rem .28rem .18rem;transform:rotate(-8deg);
+ box-shadow:1px 2px 0 #bd9d6b,2px 3px 0 #7b5550,3px 5px 5px #130d12b3;
+}
+.trail-camera-stump-cover::before{content:"";position:absolute;inset:12% 12% 12% 22%;border:1px solid #dfaf687f;border-radius:.14rem}
+.trail-camera-stump-medallion{color:#e2b86c;font-size:.8rem;margin-left:8%}
+button.trail-camera-stump-book:is(:focus-visible,:hover){outline:2px solid #ffe9a5;outline-offset:2px}
+.opening .trail-camera-stump-book,.closing .trail-camera-stump-book{visibility:hidden}
