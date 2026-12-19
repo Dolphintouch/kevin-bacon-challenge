@@ -28,6 +28,9 @@
 #lockPickCount{margin-left:.3rem;font-size:.84rem}
 /* A visible, low-growing cactus beside the gate, separate from its journal marker. */
 #scene .pinewood-prickly-pear{position:absolute;left:27.7%;bottom:8%;transform:translateX(-50%);width:11.8%;height:auto;object-fit:contain;pointer-events:none;z-index:1;filter:drop-shadow(1px 4px 2px #3d302aa8)}
+/* Panoramic glade: move the arrow clear of low nature and cache markers on narrow screens. */
+@media(max-width:640px){.scene .hotspot.glade-onward-pin{left:47%;top:37%}}
+@media(max-width:390px){.scene:has(.glade-onward-pin) .falls-place{left:auto;right:.45rem;top:.45rem;padding:.24rem .5rem;font-size:.73rem}}
 </style>
 <style>
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
@@ -312,7 +315,12 @@ function walkTo(stop,focus=true){
   if(x!=null){const pin=btn(icon,fn);pin.className="hotspot";pin.setAttribute("aria-label",label);pin.title=label;pin.style.setProperty("--x",x+"%");pin.style.setProperty("--y",y+"%");if(clueNo!=null)pin.dataset.marker=clueNo;spots.append(pin)}
   return b;
  }
- f.routes.forEach(([label,k,x,y])=>{if(current!==2||k!==6||lostPostcard?.hasClue())action(label,"↑",()=>walkTo(k),x,y)});
+ f.routes.forEach(([label,k,x,y])=>{
+  if(current!==2||k!==6||lostPostcard?.hasClue()){
+   action(label,"↑",()=>walkTo(k),x,y);
+   if(current===1&&stop===4&&k===3)spots.lastElementChild?.classList.add("glade-onward-pin");
+  }
+ });
  if(gate){
   const label=pineGateOpen?"Close the gate":"Open the gate";
   const toggle=action(label,pineGateOpen?"↶":"↷",(e)=>{
@@ -363,7 +371,7 @@ by("readout").parentElement.hidden=true;
 by("walkFieldbook").onclick=book;
 by("fallsCacheClose").onclick=()=>by("fallsCache").close();
 
-fieldRoutes[1].spots[4]={"title":"Moonlit Sand Glade","caption":"Loose sand muffles your steps. The cliff of darkness between the pines turns out to be a low wall of scrub oak, with plenty of life close to the ground.","alt":"Eye-level path through a moonlit longleaf pine and scrub oak clearing on pale sand.","wide":true,"routes":[["Back to the lantern pines",2,28,79]],"nature":{}};
+fieldRoutes[1].spots[4]={"title":"Moonlit Sand Glade","caption":"Loose sand muffles your steps. The cliff of darkness between the pines turns out to be a low wall of scrub oak, with plenty of life close to the ground. The pale path ahead leads to Pinewood Gate.","alt":"Eye-level path through a moonlit longleaf pine and scrub oak clearing on pale sand.","wide":true,"routes":[["Follow the sandy path to Pinewood Gate",3,52,64],["Back to the lantern pines",2,28,79]],"nature":{}};
 fieldRoutes[1].spots[2].routes.push(["Step into the sandy glade",4,76,59]);
 fieldRoutes[1].spots[5]={"title":"Pitcher-Plant Seep","caption":"Follow the quiet trickle to a little seep where the sand stays wet. Take a close look at the plants without stepping off the path.","alt":"Eye-level view into a wet Carolina pine seep with sedges, golden pitcher plants, and fern fronds.","wide":true,"routes":[["Back to the sandy fork",1,28,79]],"nature":{}};
 fieldRoutes[1].spots[1].routes.push(["Follow the trickle to the seep",5,72,70]);
