@@ -20,3 +20,25 @@ dialog{width:min(43rem,calc(100% - 1.35rem));max-height:calc(100dvh - 1.3rem);ov
 .trail-leg{margin:.7rem 0 1rem}.trail-leg button{max-width:100%;overflow-wrap:anywhere}
 .journal-leg-title{font-size:1.18rem;margin:.85rem 0 .45rem}
 .journal-entry h4{font:1.04rem Georgia,serif;color:var(--gold);margin:.13rem 0}
+
+.stage.wearing::after {
+ content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 45%,#f0b8dc0c,#97094d24);
+ mix-blend-mode:screen
+}
+#rose-glimpse{
+ position:absolute;inset:0;z-index:2;opacity:0;pointer-events:none;
+ -webkit-mask-image:radial-gradient(ellipse var(--shadow-w,0%) var(--shadow-h,0%) at var(--shadow-x,50%) var(--shadow-y,50%),#000 38%,#000b 60%,transparent 100%);
+ mask-image:radial-gradient(ellipse var(--shadow-w,0%) var(--shadow-h,0%) at var(--shadow-x,50%) var(--shadow-y,50%),#000 38%,#000b 60%,transparent 100%);
+}
+#rose-markers{position:absolute;inset:0;z-index:3;pointer-events:none}
+#rose-markers .rose-pin{pointer-events:auto}
+.stage .rose-shadow-tip,.stage .rose-shadow-tip[data-logged=true]{
+ background:transparent;border-color:transparent;box-shadow:none;color:#fce3ef;
+}
+.rose-shadow-tip::after{
+ content:"";width:6px;height:6px;transform:rotate(45deg);
+ background:#ffe7efc9;box-shadow:0 0 .5rem #feaad7c4;border-radius:1px;
+}
+.rose-shadow-tip:hover::after,.rose-shadow-tip:focus-visible::after{background:#fff;box-shadow:0 0 .72rem #ffe6f2}
+.mythical-portrait.watercolor img{inset:0;width:100%;height:100%;object-fit:contain;transform:none;background:#eee1c9}

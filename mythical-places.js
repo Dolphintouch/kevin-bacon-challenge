@@ -28,7 +28,7 @@ function fromStore(){
  for(const r of Object.keys(regions))finds[r]=[...new Set(Array.isArray(s?.finds?.[r])?s.finds[r].filter(j=>Number.isInteger(j)&&j>=0&&j<totalPerCountry):[])];
  return {glasses:s?.glasses===true,finds};
 }
-let state=fromStore(),lens=false,page=current,focusBack=null,encounter=-1,turn=0,path=params.get("scene")==="2"?1:0;
+let state=fromStore(),lens=false,page=current,focusBack=null,encounter=-1,currentGlimpses=null,path=params.get("scene")==="2"?1:0;
 const str=(id,value)=>q(id).textContent=value;
 function persist(mutate){
  if(person(read(auKey)?.player)!==owner)return "The active explorer changed. Return to the trail and reopen this area.";
@@ -68,44 +68,118 @@ function follow(next,fromBottom=false){
  const url=new URL(location.href);
  if(path===0)url.searchParams.delete("scene");else url.searchParams.set("scene","2");
  history.replaceState(null,"",url);
- str("rose-status",lens?"Your rose glasses are still on. Look for something unfamiliar.":!state.glasses&&path===1?"The rose glasses are waiting on the first path.":"You’ve reached "+place(current,path)+".");
+ str("rose-status",lens?"Keep still. Something may move in the shadows.":!state.glasses&&path===1?"The rose glasses are waiting on the first path.":"You’ve reached "+place(current,path)+".");
  if(fromBottom){const target=pathButtons[path];target.focus({preventScroll:true});target.scrollIntoView({block:"nearest"});}
- const preload=new Image();preload.src=idFor(current,lens?"plain":"revealed",path);
+ const preload=new Image();preload.src=idFor(current,"revealed",path);
+}
+const motion=matchMedia("(prefers-reduced-motion: reduce)");
+const maskXY={
+ au:[[9,13],[16,8],[11,15],[9,16],[12,11]],
+ uk:[[9,14],[12,17],[10,12],[12,9],[14,13]],
+ us:[[8,12],[11,16],[11,17],[13,9],[12,14]]
+};
+function spotLabel(i){
+ return state.finds[current].includes(i)?"Look closer: "+entry(current,i)[0]:"Look closer at the shadow";
+}
+function syncSpot(el,i){
+ if(!el)return;
+ const logged=state.finds[current].includes(i),label=spotLabel(i);
+ el.dataset.logged=String(logged);
+ if(el.classList.contains("rose-pin"))el.setAttribute("aria-label",label);
+ else el.textContent=(logged?"✓ ":"")+label;
+}
+function glimpses(){
+ const plate=q("rose-glimpse"),anchors=q("rose-markers"),controls=q("sighting-controls");
+ const order=(path===0?[1,0,2]:[4,3]).filter(i=>entry(current,i));
+ if(!order.length)return null;
+ const wait=button("Wait for another glimpse",()=>show(true));
+ wait.className="rose-wait quiet";controls.append(wait);
+ const reduced=motion.matches;
+ let cursor=0,timer,fade,held=false,finished=false,available=false,pin,action;
+ plate.hidden=false;plate.src=idFor(current,"revealed",path);
+ function hide(){
+  fade?.cancel();fade=null;plate.style.opacity="0";
+  pin?.remove();pin=null;
+ }
+ function later(ms){
+  clearTimeout(timer);
+  if(!finished&&!held&&!document.hidden)timer=setTimeout(()=>show(false),ms);
+ }
+ function show(manual){
+  if(finished||document.hidden)return;
+  if(!manual&&(journal.open||detail.open||document.activeElement===action||document.activeElement===pin)){later(1000);return;}
+  if(manual)clearTimeout(timer);
+  hide();held=manual||reduced;
+  const i=order[cursor++%order.length],row=entry(current,i),[x,y]=coordinate(row,i);
+  const [rx,ry]=maskXY[current][i];
+  plate.style.setProperty("--shadow-x",x+"%");plate.style.setProperty("--shadow-y",y+"%");
+  plate.style.setProperty("--shadow-w",rx+"%");plate.style.setProperty("--shadow-h",ry+"%");
+  pin=button("",e=>openSighting(i,e.currentTarget));pin.className="rose-pin rose-shadow-tip";
+  pin.dataset.creature=String(i);syncSpot(pin,i);
+  pin.style.setProperty("--x",Math.min(92,Math.max(8,x))+"%");pin.style.setProperty("--y",Math.max(12,Math.min(88,y+7))+"%");
+  anchors.append(pin);
+  action?.remove();action=button("",e=>openSighting(i,e.currentTarget));
+  action.dataset.creature=String(i);syncSpot(action,i);controls.append(action);
+  if(available){
+   if(reduced)plate.style.opacity=".56";
+   else if(held){
+    plate.style.opacity=".62";
+    fade=plate.animate?.([{opacity:0},{opacity:.62}],{duration:1150,easing:"ease-out"});
+   }else{
+    fade=plate.animate?.([{opacity:0},{opacity:.61,offset:.39},{opacity:.53,offset:.71},{opacity:0}],
+     {duration:6200,easing:"ease-in-out",fill:"both"});
+   }
+  }
+  if(manual)str("rose-status","A shadow pauses. Choose Look closer whenever you’re ready.");
+  if(!held)timer=setTimeout(()=>{
+   if(journal.open||detail.open||document.activeElement===action||document.activeElement===pin){
+    plate.style.opacity=available?".45":"0";fade?.cancel();fade=null;held=true;return;
+   }
+   hide();later([1200,2350,1700][cursor%3]);
+  },6300);
+ }
+ function visibility(){
+  if(document.hidden){
+   clearTimeout(timer);
+   if(!held){hide();action?.remove();action=null;}
+  }else if(!held)later(1600);
+ }
+ document.addEventListener("visibilitychange",visibility);
+ plate.decode().then(()=>{
+  if(finished)return;
+  available=true;
+  if(held)plate.style.opacity=".62";
+  else if(!action)later(2250);
+ },()=>{
+  if(!finished&&!held&&!action)later(2250);
+ });
+ return {
+  remove(){
+   finished=true;clearTimeout(timer);document.removeEventListener("visibilitychange",visibility);
+   hide();plate.hidden=true;plate.removeAttribute("src");
+  }
+ };
 }
 function paint(){
- const step=++turn,isOn=lens;
+ currentGlimpses?.remove();currentGlimpses=null;
  const picture=q("rose-picture");
  counts();
  q("pick").hidden=state.glasses||path!==0;q("wear").hidden=!state.glasses;
  q("wear").setAttribute("aria-pressed",String(lens));str("wear",lens?"Take off the rose glasses":"Put on the rose glasses");
  q("rose-stage").classList.toggle("wearing",lens);
- picture.src=idFor(current,lens?"revealed":"plain",path);
- picture.alt=lens?"A rose-tinted illustration of "+place(current,path)+".":place(current,path)+" at dusk.";
+ picture.src=idFor(current,"plain",path);
+ picture.alt=lens?"A softly rose-tinted illustration of "+place(current,path)+".":place(current,path)+" at dusk.";
  q("rose-markers").replaceChildren();q("sighting-controls").replaceChildren();
- if(!lens){
-  if(!state.glasses&&path===0){
-   const pin=button("",take);
-   const glasses=make("img");glasses.src="mythical-rose-glasses.webp";glasses.alt="";pin.append(glasses);
-   pin.className="rose-pin rose-pickup";pin.setAttribute("aria-label","Take the rose glasses");
-   const pair=lore.pickups?.[current]||[23,76];
-   pin.style.setProperty("--x",pair[0]+"%");pin.style.setProperty("--y",pair[1]+"%");q("rose-markers").append(pin);
-  }
-  return;
+ if(lens){currentGlimpses=glimpses();return;}
+ if(!state.glasses&&path===0){
+  const pin=button("",take);
+  const glasses=make("img");glasses.src="mythical-rose-glasses.webp";glasses.alt="";pin.append(glasses);
+  pin.className="rose-pin rose-pickup";pin.setAttribute("aria-label","Take the rose glasses");
+  const pair=lore.pickups?.[current]||[23,76];
+  pin.style.setProperty("--x",pair[0]+"%");pin.style.setProperty("--y",pair[1]+"%");q("rose-markers").append(pin);
  }
- const reveal=()=>{
-  if(turn!==step||!isOn||!lens||!picture.naturalWidth)return;
-  scenePlan[path].forEach(i=>{
-   const row=entry(current,i);if(!row)return;
-   const name=row[0], logged=state.finds[current].includes(i), pin=button(logged?"✓":"✦",e=>openSighting(i,e.currentTarget));
-   const [x,y]=coordinate(row,i);
-   pin.className="rose-pin";pin.setAttribute("aria-label","Look closer: "+name);pin.dataset.logged=String(logged);pin.dataset.creature=String(i);
-   pin.style.setProperty("--x",x+"%");pin.style.setProperty("--y",Math.min(91,y+10)+"%");q("rose-markers").append(pin);
-   const action=button((logged?"✓ ":"")+"Look closer: "+name,e=>openSighting(i,e.currentTarget));
-   action.dataset.creature=String(i);q("sighting-controls").append(action);
-  });
- };
- picture.decode().then(reveal,()=>{if(turn===step&&lens)str("rose-status","The painted reveal couldn’t load. Take the glasses off and try again.");});
 }
+motion.addEventListener?.("change",()=>{if(lens&&access(current))paint()});
 function take(){
  const error=persist(s=>{s.glasses=true;});
  if(error){str("rose-status",error);return;}
@@ -116,13 +190,20 @@ q("pick").onclick=take;
 q("wear").onclick=()=>{
  if(!state.glasses)return;
  lens=!lens;paint();
- str("rose-status",lens?"Look for a glint where the painting has changed.":"You’re looking at the ordinary trail again.");
+ str("rose-status",lens?"Take your time. A shadow might pass through the scene.":"You’re looking at the ordinary trail again.");
 };
 const journal=q("mythical-journal"), detail=q("mythical-sighting");
 function portrait(r,row,i){
  const frame=make("figure",null,"mythical-portrait"),pic=make("img");
  const [x,y]=coordinate(row,i);
- pic.src=idFor(r,"revealed",sceneFor(i));pic.alt="Illustrated detail: "+row[0];pic.loading="lazy";
+ pic.alt=row[0]+" in watercolor";pic.loading="lazy";
+ frame.classList.add("watercolor");
+ pic.addEventListener("error",()=>{
+  frame.classList.remove("watercolor");
+  pic.alt="Illustrated detail: "+row[0];
+  pic.src=idFor(r,"revealed",sceneFor(i));
+ },{once:true});
+ pic.src="mythical-"+r+"-watercolor-"+i+".webp";
  frame.style.setProperty("--crop-x",Math.max(10,Math.min(90,x))+"%");
  frame.style.setProperty("--crop-y",Math.max(10,Math.min(90,y))+"%");
  frame.append(pic);return frame;
@@ -144,8 +225,7 @@ q("sighting-save").onclick=()=>{
  if(error){str("sighting-feedback",error);return}
  counts();
  const pin=q("rose-markers").querySelector('[data-creature="'+i+'"]'), row=q("sighting-controls").querySelector('[data-creature="'+i+'"]');
- if(pin){pin.dataset.logged="true";pin.textContent="✓"}
- if(row)row.textContent="✓ Look closer: "+entry(current,i)[0];
+ syncSpot(pin,i);syncSpot(row,i);
  focusBack=wasPin?pin:row;
  str("sighting-feedback","Added to your separate Mythical Journal.");q("sighting-save").disabled=true;str("sighting-save","✓ Logged in the Mythical Journal");
  detail.querySelector('form button').focus({preventScroll:true});
