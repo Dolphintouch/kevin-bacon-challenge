@@ -40,3 +40,24 @@
 /* Map I lays more gear across the stump; keep the album clear of that grid. */
 #stump-dialog .stump-items{margin-left:20%}
 @media(max-width:560px){#stump-dialog .stump-items{margin-left:25%}}
+
+/* Both books read as objects resting on the stump, with small name labels. */
+:is(#stump-dialog,#regionalBackpack) .stump-scene button.stump-journal{
+ left:62%;top:49%;width:clamp(3.9rem,10vw,6.2rem);
+ display:grid;justify-items:center;gap:.25rem;padding:.2rem .1rem;
+ border:0;background:none;box-shadow:none!important;color:#ffe9c4;
+}
+:is(#stump-dialog,#regionalBackpack) .stump-scene .stump-journal img{
+ width:clamp(1.9rem,4.5vw,3.4rem);height:auto;max-height:none;
+ transform:perspective(10rem) rotateX(23deg) rotate(10deg);
+ box-shadow:1px 2px 0 #be956f,3px 6px 6px #2b190fb8;
+}
+:is(#stump-dialog,#regionalBackpack) .stump-scene .stump-journal span{
+ padding:.02rem .27rem .09rem;border-radius:.22rem;background:#2a1b17ee;
+ white-space:nowrap;font:700 clamp(.62rem,1.7vw,.81rem) system-ui,sans-serif;text-shadow:none;
+}
+:is(#stump-dialog,#regionalBackpack) .stump-scene .stump-journal:not(:focus-visible){outline:none}
+:is(#stump-dialog,#regionalBackpack) .stump-scene .stump-journal:hover img{filter:brightness(1.1)}
+@media(max-width:560px){
+ :is(#stump-dialog,#regionalBackpack) .stump-scene button.stump-journal{left:81%;top:48%}
+}
