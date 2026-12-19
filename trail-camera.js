@@ -487,6 +487,7 @@ function mount(){
    remove.setAttribute("aria-label","Remove photo: "+p.caption);
    frame.append(framedImage(photo,p),words);tapeCorners(frame.firstElementChild);
    leaf.append(frame,remove,el("span",String(i+1),"trail-camera-folio"));
+   window.MoonwaterPhotoMemory?.decorate({photo:p,frame,album:dialog,au});
   }
   if(returnIndex>=0){
    const removals=gallery.querySelectorAll("button");

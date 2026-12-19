@@ -1,11 +1,48 @@
-/* Keep new finishes inside the moving cloth masks and below the real charms. */
-[data-pack-style="teal"] .stump-tipping > image,
-[data-pack-style="teal"] .stump-lid-flap > image{filter:url(#trail-pack-dye-teal)}
-[data-pack-style="plum"] .stump-tipping > image,
-[data-pack-style="plum"] .stump-lid-flap > image{filter:url(#trail-pack-dye-plum)}
-.trail-pack-fresh-stitch{display:none;pointer-events:none}
-[data-pack-style="teal"] .trail-pack-fresh-stitch{display:inline;stroke:#cce6d7;opacity:.57}
-[data-pack-style="plum"] .trail-pack-fresh-stitch{display:inline;stroke:#efcee1;opacity:.56}
+/* Replacement canvas and flap are mounted inside the original animation. */
+.trail-pack-native-art{display:none;pointer-events:none}
+[data-pack-style="teal"] [data-native-pack="teal"],
+[data-pack-style="plum"] [data-native-pack="plum"]{display:inline}
+:is([data-pack-style="teal"],[data-pack-style="plum"]) :is(.stump-tipping > image,.stump-lid-flap > image){display:none}
+
+/* The same animation names and clocks retain the buckle/scrapbook cues.
+   Contact compresses the body, then it slowly relaxes without bouncing. */
+@media(prefers-reduced-motion:no-preference){
+ :is(#stump-dialog,#regionalBackpack).opening .stump-tipping{
+  animation-timing-function:linear;
+ }
+ :is(#stump-dialog,#regionalBackpack).opening .stump-lid-flap{
+  animation-timing-function:linear;
+ }
+ :is(#stump-dialog,#regionalBackpack).opening .trail-pack-soft-strap{
+  transform-origin:61px 69px;transform-box:view-box;
+  animation:trail-pack-strap-settle 1.13s ease-out both;
+ }
+ @keyframes stump-tip-in {
+  0%{transform:translate(0,0) rotate(0deg) scale(1);animation-timing-function:cubic-bezier(.51,.02,.7,1)}
+  63%{transform:translate(88px,18px) rotate(61deg) scale(1,.91);animation-timing-function:ease-in}
+  78%{transform:translate(95px,27px) rotate(70.5deg) scale(1.032,.72);animation-timing-function:ease-out}
+  91%{transform:translate(96px,23px) rotate(67.2deg) scale(1.008,.805);animation-timing-function:ease-in-out}
+  100%{transform:translate(96px,22px) rotate(68deg) scale(1,.79)}
+ }
+ @keyframes stump-flap-up{
+  0%{transform:translate(5px,39px) rotate(6deg) scaleY(1.34);animation-timing-function:cubic-bezier(.26,.56,.47,1)}
+  68%{transform:translate(-2px,-4px) rotate(-5deg) scaleY(1.04);animation-timing-function:ease-in-out}
+  89%{transform:translate(1px,1.2px) rotate(1.5deg) scaleY(.98);animation-timing-function:ease-out}
+  100%{transform:none}
+ }
+ @keyframes stump-shadow {
+  0%{transform:none;opacity:.5}
+  63%{transform:translate(81px,20px) scale(1.18,.76);opacity:.62}
+  78%{transform:translate(90px,28px) scale(1.47,.7);opacity:.84}
+  100%{transform:translate(87px,25px) scale(1.35,.77);opacity:.74}
+ }
+ @keyframes trail-pack-strap-settle{
+  0%,24%{transform:none}
+  66%{transform:rotate(-10deg) scaleX(.95)}
+  81%{transform:rotate(4deg)}
+  100%{transform:none}
+ }
+}
 .trail-pack-style-bar{display:flex;align-items:center;gap:.58rem;flex-wrap:wrap;margin:.23rem 0 .65rem}
 .trail-pack-style-toggle{min-height:44px}
 .trail-pack-style-current{color:#e9d5b2;font-size:.88rem}
@@ -17,7 +54,10 @@
 button.trail-pack-style-choice{width:100%;display:flex;align-items:center;text-align:left;min-width:0;min-height:50px;gap:.55rem;color:#ffe9c4;background:#202e44;border:1px solid #927b69}
 button.trail-pack-style-choice[aria-pressed="true"]{border-color:#ffda91;background:#403746;box-shadow:inset 0 0 0 1px #ffda91}
 .trail-pack-style-choice small{display:block;font-size:.74rem;line-height:1.24;color:#e2dbdc;margin-top:.12rem}
-.trail-pack-style-swatch{width:1.3rem;height:1.65rem;border-radius:.38rem .38rem .32rem .32rem;flex:none;background:linear-gradient(135deg,#fff5,#0005),var(--pack-swatch);border:1px solid #e9d6bd9c;box-shadow:inset 0 -.32rem 0 #28213260}
+.trail-pack-thumbnail{display:block;flex:none;aspect-ratio:1;overflow:visible}
+.trail-pack-style-preview{width:2.28rem;height:2.28rem;filter:drop-shadow(0 1px 2px #0b1119ad)}
+.trail-pack-style-toggle{display:inline-flex;gap:.35rem;align-items:center}
+.trail-pack-button-art{width:1.35rem;height:1.35rem}
 .trail-pack-style-toggle:focus-visible,.trail-pack-style-choice:focus-visible{outline:2px solid #ffeaac;outline-offset:2px}
 @media(max-width:530px){
  .trail-pack-style-options{grid-template-columns:1fr}

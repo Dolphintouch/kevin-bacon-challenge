@@ -1,0 +1,60 @@
+/* Animate inside the original taped print, never around the page or caption. */
+.photo-memory-print .photo-memory-tide{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.photo-memory-print .photo-memory-wide{
+ animation:photo-memory-unfurl 1.1s .58s ease-out both;
+}
+.photo-memory-wash{mix-blend-mode:screen;animation:photo-memory-ebb 3.7s .5s ease-in-out both}
+.photo-memory-foam{stroke:#cbefe9;stroke-width:3.2;stroke-dasharray:34 13 6 14;animation:photo-memory-foam 3.8s .45s ease-out both}
+.photo-memory-foam-soft{opacity:.6;stroke-width:2.1;animation-delay:.63s}
+.photo-memory-glint{animation:photo-memory-catch .8s 2.65s both}
+.trail-camera-frame .photo-memory-enter{position:absolute;z-index:3;inset:0;width:100%;height:100%;display:block;padding:0;border:0;background:transparent;box-shadow:none;cursor:zoom-in;border-radius:0}
+.trail-camera-frame .photo-memory-enter:focus-visible{outline:3px solid #ffe2a1;outline-offset:-5px}
+.trail-camera-frame .photo-memory-caption{position:relative;display:grid;grid-template-areas:"message";margin:.26rem auto 0;padding:0 .46rem;line-height:1.5;width:max-content;max-width:100%;cursor:pointer;min-height:1.5em}
+.photo-memory-caption>span{grid-area:message;text-align:center}
+.photo-memory-first{color:#345962;animation:photo-memory-whisper 2.9s both}
+.photo-memory-last{color:#194e52;text-decoration:underline;text-underline-offset:.16em;font-weight:750;animation:photo-memory-read .55s 2.58s both}
+@keyframes photo-memory-unfurl{to{transform:scale(1)}}
+@keyframes photo-memory-ebb{
+ 0%{opacity:0;transform:translate(-3%,0%)}
+ 23%{opacity:.84;transform:translate(0,1%)}
+ 62%{opacity:.5;transform:translate(-3%,-2%)}
+ 100%{opacity:0;transform:translate(-8%,-4%)}
+}
+@keyframes photo-memory-foam{
+ 0%{opacity:0;stroke-dashoffset:59;transform:translate(0,0)}
+ 26%{opacity:.82;transform:translate(0,1.3%)}
+ 100%{opacity:0;stroke-dashoffset:-38;transform:translate(-8%,-3%)}
+}
+@keyframes photo-memory-catch{0%{opacity:0}43%{opacity:1;filter:drop-shadow(0 0 4px #ffe09b)}100%{opacity:.87}}
+@keyframes photo-memory-whisper{0%{opacity:0}18%,78%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes photo-memory-read{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
+#painted-stage .photo-memory-hide{
+ position:absolute;z-index:5;left:76%;top:72.3%;transform:translate(-50%,-50%);display:grid;place-items:center;
+ width:max(44px,8%);height:max(44px,7%);background:transparent;border:1px solid transparent;border-radius:.42rem;
+ box-shadow:none;padding:0;cursor:zoom-in;pointer-events:auto;
+}
+#painted-stage .photo-memory-hide[hidden],.photo-memory-hint[hidden],.photo-memory-cache [hidden]{display:none}
+.photo-memory-latch{display:block;width:clamp(11px,2.6vw,26px);height:5px;border-radius:3px 3px 2px 2px;
+ background:linear-gradient(110deg,#372d22,#d1a16a 40%,#fff1b5 48%,#785637 80%,#453327);
+ transform:rotate(1deg);box-shadow:0 2px 4px #070503;}
+#painted-stage .photo-memory-hide:is(:hover,:focus-visible,.photo-memory-hint-on){
+ outline:2px solid #ffdea0;outline-offset:2px;background:#efce8340;box-shadow:0 0 1.1rem #f7c66c82;
+}
+.photo-memory-cache{
+ display:grid;grid-template-columns:minmax(4.8rem,8rem) minmax(0,1fr);align-items:center;gap:clamp(.45rem,2.7vw,1.2rem);
+ width:100%;margin:.56rem 0 0;padding:clamp(.65rem,2vw,1.15rem);
+ border:1px solid #ccaf747a;border-radius:.75rem;background:linear-gradient(125deg,#182438,#192637 60%,#203545);
+ color:#fff0d8;animation:photo-cache-arrive .4s ease-out;
+}
+@keyframes photo-cache-arrive{from{opacity:0;transform:translateY(.4rem)}to{opacity:1;transform:translate(0)}}
+.photo-memory-cache-art svg{display:block;width:100%;height:auto}
+.photo-memory-cache-id{margin:0;color:#e6c790;font-size:.69rem;letter-spacing:.09em}
+.photo-memory-cache-copy h3{margin:.1rem 0;color:#ffe5ab;font:600 clamp(1.25rem,3.2vw,1.85rem) Georgia,serif}
+.photo-memory-cache-copy p:not(.photo-memory-cache-id){margin:.3rem 0 .55rem}
+.photo-memory-cache-copy button{margin:0 .34rem .32rem 0;min-height:44px}
+@media(max-width:470px){.photo-memory-cache{grid-template-columns:1fr}.photo-memory-cache-art{width:5rem}}
+@media(prefers-reduced-motion:reduce){
+ .photo-memory-print .photo-memory-wide{animation:none;transform:scale(1)}
+ .photo-memory-wash,.photo-memory-foam,.photo-memory-first{display:none}
+ .photo-memory-glint,.photo-memory-last,.photo-memory-cache{animation:none}
+}

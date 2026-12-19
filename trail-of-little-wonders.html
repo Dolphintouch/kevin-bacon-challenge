@@ -567,9 +567,9 @@ body:has(dialog[open]){overflow:hidden}
 .pack-charm-thumb{width:3.4rem;height:3.4rem;object-fit:contain;flex:none}
 @media(max-width:560px){.stump-scene:is([data-rows="4"],[data-rows="5"],[data-rows="6"]){min-height:calc(18rem + var(--swag-stump-extra,0rem))}.stump-scene[data-rows="4"]{--swag-stump-extra:13rem}.stump-scene[data-rows="5"]{--swag-stump-extra:19rem}.stump-scene[data-rows="6"]{--swag-stump-extra:25rem}}
 </style>
-<link rel="stylesheet" href="trail-binoculars.css?v=1"><script src="trail-binoculars.js?v=2" defer></script>
-<link rel="stylesheet" href="trail-camera.css?v=9"><link rel="stylesheet" href="trail-scrapbook-tumble.css?v=both-books-3"><script src="trail-camera.js?v=9" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
-<link rel="stylesheet" href="trail-backpack-style.css?v=1"><script src="trail-backpack-style.js?v=1" defer></script><link rel="stylesheet" href="trail-backpack-charms.css?v=dangle-1"><script src="trail-backpack-charms.js?v=ember-1"></script>
+<link rel="stylesheet" href="trail-toolbar-art.css?v=1"><link rel="stylesheet" href="trail-binoculars.css?v=1"><script src="trail-binoculars.js?v=2" defer></script>
+<link rel="stylesheet" href="trail-camera.css?v=9"><link rel="stylesheet" href="trail-scrapbook-tumble.css?v=both-books-3"><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-camera.js?v=photo-memory-1" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
+<link rel="stylesheet" href="trail-backpack-style.css?v=canvas-2"><script src="trail-backpack-style.js?v=canvas-2" defer></script><link rel="stylesheet" href="trail-backpack-charms.css?v=dangle-1"><script src="trail-backpack-charms.js?v=ember-1"></script>
 </head>
 <body><header><a href="./">Dolphintouch · Kevin Bacon Challenge</a><span class="badge">Moonlight expedition</span></header>
 <main><div class="hero"><span class="eyebrow">An enchanted geocaching role-play game</span><h1>The Trail of Little Wonders</h1><p>Choose a role, pick a waypoint and search for a hide. Answer the question inside, sign the logbook, and keep the card you uncover.</p><nav class="hero-tools" aria-label="Ways to play"><a class="cache-action" href="#painted-trail" style="display:inline-flex;align-items:center;text-decoration:none">Play solo</a><a class="quiet" href="https://lanternwood-trail-lobby.gleamingknoll128.chatgpt.site/" style="display:inline-flex;align-items:center;text-decoration:none">Play together · Trail Lobby</a></nav></div><nav class="trail-toolbar" aria-label="Expedition tools"><button type="button" class="quiet" id="map-jump"><span class="tool-sigil" aria-hidden="true">◇</span> Map</button><button type="button" class="quiet" id="pack-jump"><span class="tool-sigil" aria-hidden="true">▣</span> Backpack</button><button type="button" class="quiet" id="journal-jump"><span class="tool-sigil" aria-hidden="true">✧</span> Nature journal</button><button type="button" class="quiet" id="album-jump"><span class="tool-sigil" aria-hidden="true">♧</span> Album &amp; saves</button><a class="quiet chapter-gate" href="mistwood-expedition.html?v=55-trail-finds"><span class="tool-sigil" aria-hidden="true">✺</span> Map II</a><a class="quiet chapter-gate" href="starlit-american-expedition.html?v=55-trail-finds"><span class="tool-sigil" aria-hidden="true">✦</span> Map III</a><button type="button" class="quiet" data-kevin-passport><span aria-hidden="true">✦</span> Six Kevins passport</button><button type="button" class="quiet" id="last-cache" hidden><span class="tool-sigil" aria-hidden="true">⌕</span> Last cache</button></nav>
@@ -2237,6 +2237,7 @@ const painted=(()=>{
    "coast-pools":{title:"Tidal Rock Pools",art:"coast-pools",alt:"Moonlit pools with a sea star among the rocks and a turtle in the deeper water.",parent:"coast",text:"Look through the shallows. See what stayed behind when the tide slipped out.",moment:["Peer into the pool","Step back from the water","Beneath the ripples, a sea star holds fast to the rock.",50,69,"pool"],wild:[2,79,51],steps:[["coast-shore","Follow the water to the beach",18,55],["coast-shelf","Climb the dry stones",85,62]]},
    "coast-shore":{title:"Moonwater Shoreline",art:"coast-shore",alt:"Luminous waves curve along a beach scattered with shells and dune grasses.",parent:"coast",text:"Follow the silver edge of the water. The grass at the dune is full of tiny seed heads.",steps:[["coast-pools","Follow the rock pools",23,54],["coast-shelf","Take the path up to the ledge",73,50]]},
    "coast-cove":{title:"The Cove the Tide Forgot",art:"secret-cove",alt:"A moonlit sandstone arch shelters a still tidal pool. Blue light follows the wet sand to a tiny spiral shell.",parent:"coast-shore",text:"The sea sounds farther away here. Look at the little things the tide has left behind.",steps:[]},
+   "coast-photo-cove":{title:"The Borrowed Tide",art:"photo-cove",alt:"A narrow moonlit beach with blue waves on the left and a flat sandstone ledge above a dark gap on the right.",parent:"coast-shore",text:"The paper gives way to a sliver of beach. The tide has left the sandstone dry. Something catches the moonlight under a flat rock.",steps:[]},
    "coast-shelf":{title:"Sandstone Shelf",art:"coast-shelf",alt:"Dry amber sandstone ridges overlook the luminous pools.",parent:"coast",text:"Above the tide, the rock is dry. This is a good place to look for the cache without standing in the water.",zone:0,steps:[["coast-pools","Step down toward the pools",29,66]]},
    wood:{title:"Lanternwood",art:"wood",alt:"A crooked wooden footbridge under gums, ferns and fireflies.",text:"Go down beside the creek for wildlife, or cross the old bridge to read the trail signs.",wild:[1,9,39],steps:[["wood-bank","Follow the creek bank",32,67],["wood-bridge","Cross the old footbridge",70,61]]},
    "wood-bank":{title:"Lanternwood Creek Bank",art:"wood-bank",alt:"Fireflies and ferns beside an amber-lit creek and mossy stones.",parent:"wood",text:"The moss is wet and the night is busy. Get close to the bank without stepping into the creek.",moment:["Pause beside the creek","Step back from the creek","Fireflies blink above the water, while the creek slips over the mossy stones.",40,65,"creek"],steps:[["wood-bridge","Walk up to the bridge",70,56],["wood-hollow","Follow the creek deeper into Lanternwood",53,47]]},
@@ -2249,7 +2250,7 @@ const painted=(()=>{
  };
  let at="glade",oldBearing=0,encounterTurn=0,encounterPending=false,owlLeft=false,tideKnown=false,tideCancel=null;
  const emptyGlade=new Image();emptyGlade.src="moonlight-painted-glade-empty.webp";
- const gpsPos={glade:[0,-9],crossing:[0,6],coast:[-21,11],"coast-pools":[-23,9],"coast-shore":[-26,13],"coast-cove":[-31,15],"coast-shelf":[-19,12],"coast-reef-kelp":[-28,8],"coast-reef-dolphin":[-30,5],"coast-reef-whale":[-33,3],"coast-reef-hall":[-35,1],"coast-reef-cave":[-34,0],wood:[0,24],"wood-bank":[-3,22],"wood-hollow":[-6,31],"wood-bridge":[1,25],ridge:[22,18],"ridge-track":[20,15],"ridge-ledge":[24,19],moonheart:[0,43]};
+ const gpsPos={glade:[0,-9],crossing:[0,6],coast:[-21,11],"coast-pools":[-23,9],"coast-shore":[-26,13],"coast-cove":[-31,15],"coast-photo-cove":[-32,17],"coast-shelf":[-19,12],"coast-reef-kelp":[-28,8],"coast-reef-dolphin":[-30,5],"coast-reef-whale":[-33,3],"coast-reef-hall":[-35,1],"coast-reef-cave":[-34,0],wood:[0,24],"wood-bank":[-3,22],"wood-hollow":[-6,31],"wood-bridge":[1,25],ridge:[22,18],"ridge-track":[20,15],"ridge-ledge":[24,19],moonheart:[0,43]};
  const gpsKeys=["coast","wood","ridge","moonheart"];
  const img=el("painted-img"),stage=el("painted-stage"),foot=el("painted-foot"),markers=el("painted-beacons"),note=el("painted-note"),dialog=el("painted-dialog"),expand=el("painted-expand");
  const reef=window.MoonwaterSnorkel?.mount({get:()=>state.reef,save,visit:key=>go(key),packChanged:renderPack,player:()=>state.player,refresh:()=>go(at,false),trade:{contents:bonusOffer,commit:bonusExchange,removeWear:removeSwapWear}});
@@ -2301,6 +2302,7 @@ const painted=(()=>{
  }
  function canVisit(key){
   if(!Object.hasOwn(nodes,key)||(key==="moonheart"&&!state.won))return false;
+  if(key==="coast-photo-cove"&&!window.MoonwaterPhotoMemory?.hasPhoto(state.player))return false;
   if(key.startsWith("coast-reef-")&&state.reef.gear!==3)return false;
   if(key==="coast-reef-hall"&&!state.reef.guide)return false;
   if(key==="coast-reef-cave"&&(!state.reef.dolphin&&!state.reef.logs.includes("cave")))return false;
@@ -2449,6 +2451,7 @@ const painted=(()=>{
    pin.classList.add("mw-jig-rock-marker");pin.textContent="🧩";
    control("Put together the whale picture",false,onRock);
   }
+  if(key==="coast-photo-cove")window.MoonwaterPhotoMemory?.mountCache({stage,markers,foot,note,name:state.player});
   window.MoonlightLantern?.mount({site:at,stage,controls:foot,observe:()=>openSighting("nature",29,()=>{note.textContent="Lanternwood night moth added to your nature journal.";}),isLogged:()=>state.nature.includes(29)});
   if(focus){stage.tabIndex=-1;stage.focus({preventScroll:true});if(stage.getBoundingClientRect().bottom<innerHeight*.22)stage.scrollIntoView({block:"start"});}
  }
@@ -2466,5 +2469,19 @@ const painted=(()=>{
 })();
 
 render();
-if(location.hash==="#album")openAlbum();else firstTrailWelcome();
+function enterMoonwaterPhoto(){
+ const feature=window.MoonwaterPhotoMemory;
+ if(!feature?.hasPhoto(state.player))return false;
+ closeStump();
+ painted.visit(feature.scene);
+ requestAnimationFrame(()=>document.getElementById("painted-stage").scrollIntoView({block:"start",behavior:"auto"}));
+ return true;
+}
+window.addEventListener("moonwater-photo-memory-enter",enterMoonwaterPhoto);
+if(location.hash==="#moonwater-photo-memory"){
+ document.addEventListener("DOMContentLoaded",()=>{
+  history.replaceState(null,"",location.pathname+location.search);
+  if(!enterMoonwaterPhoto())firstTrailWelcome();
+ },{once:true});
+}else if(location.hash==="#album")openAlbum();else firstTrailWelcome();
 </script></body></html>
