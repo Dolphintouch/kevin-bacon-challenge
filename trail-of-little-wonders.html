@@ -156,6 +156,7 @@ html .scenery .foundpin{inset:auto;left:var(--find-x,50%);top:var(--find-y,60%);
 /* Little discoveries are optional, and never hide the main trail controls. */
 .painted-marker[data-kind="nature"]{background:transparent;border:none;box-shadow:none;color:#eaffbc;font-size:1.04rem;text-shadow:0 0 4px #050d14,0 0 11px #d3f68e,0 0 19px #e5d593}
 .painted-marker[data-kind="nature"]:hover,.painted-marker[data-kind="nature"]:focus-visible{background:#192530b0;box-shadow:0 0 0 1px #d9f8ae,0 0 17px #a4e4bd90}
+.painted-marker[data-kind="nature"].aurora-find-spot{width:44px;height:44px;border:1px solid #b4feeb;background:#11283de8;color:#d8fff4;box-shadow:0 0 .75rem #aae5dc9e}
 .painted-marker[data-kind="nature"][data-logged="true"]{color:#bbf6df;text-shadow:0 0 10px #8feec490}
 .painted-stage .nature-creature{position:absolute;z-index:1;pointer-events:none;transform:translate(-50%,-50%);height:auto;max-height:16%;max-width:none;object-fit:contain!important;filter:drop-shadow(1px 2px 2px #07151acc)}
 .painted-stage.arriving .nature-creature{animation:forest-detail .55s ease-out both}
@@ -567,7 +568,7 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:560px){.stump-scene:is([data-rows="4"],[data-rows="5"],[data-rows="6"]){min-height:calc(18rem + var(--swag-stump-extra,0rem))}.stump-scene[data-rows="4"]{--swag-stump-extra:13rem}.stump-scene[data-rows="5"]{--swag-stump-extra:19rem}.stump-scene[data-rows="6"]{--swag-stump-extra:25rem}}
 </style>
 <link rel="stylesheet" href="trail-binoculars.css?v=1"><script src="trail-binoculars.js?v=2" defer></script>
-<link rel="stylesheet" href="trail-camera.css?v=6"><script src="trail-camera.js?v=6" defer></script>
+<link rel="stylesheet" href="trail-camera.css?v=6"><script src="trail-camera.js?v=6" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
 <link rel="stylesheet" href="trail-backpack-charms.css?v=1"><script src="trail-backpack-charms.js?v=1"></script>
 </head>
 <body><header><a href="./">Dolphintouch · Kevin Bacon Challenge</a><span class="badge">Moonlight expedition</span></header>
@@ -1819,7 +1820,7 @@ function choose(j){
 function closeMap(restore=true){const d=el("map-dialog");if(d.open)d.close();if(restore)el("map-jump").focus({preventScroll:true});}
 function openMap(){
  closeSearch(false);
- const d=el("map-dialog");if(!d.open)d.showModal();
+ const d=el("map-dialog");painted.travelMap(d);if(!d.open)d.showModal();
 }
 function openSearch(focus=true){
  if(state.stop===null)return;
@@ -2201,6 +2202,7 @@ const painted=(()=>{
    const named=state.nature.includes(i),markerLabel=named?"Revisit "+rec.name:isWhale?"Observe the humpback whale":rec.hint;
    const b=makeMarker(markerLabel,"nature",isWhale?21:rec.x,isWhale?48:rec.y,()=>showNature(i,b));
    if(isWhale){b.classList.add("whale-flipper-spot");control("Observe the humpback whale",false,()=>showNature(i,b));}
+   if(rec.name==="Curtain of light")b.classList.add("aurora-find-spot");
    b.textContent=named?"✓":"✦";b.dataset.logged=String(named);if(rec.art)b.classList.add("animal-hit");if(i===kangarooIndex)b.classList.add("roo-spot");
    const access=button(rec.hint,()=>showNature(i,b));access.className="quiet";clues.appendChild(access);
    b.addEventListener("click",()=>{el("nature-summary").textContent="Nature clues · "+set.filter(([,j])=>state.nature.includes(j)).length+"/"+set.length+" logged here"});
@@ -2211,11 +2213,31 @@ const painted=(()=>{
   spark.innerHTML='<svg viewBox="0 0 800 530" preserveAspectRatio="none" width="100%" height="100%"><defs><radialGradient id="moonheart-lantern"><stop stop-color="#fff7cb" stop-opacity=".96"/><stop offset=".37" stop-color="#ffc781" stop-opacity=".61"/><stop offset="1" stop-color="#ffc781" stop-opacity="0"/></radialGradient></defs><circle class="lantern-glow" cx="286" cy="314" r="49" style="fill:url(#moonheart-lantern)"/><path pathLength="1" class="sky-line" d="M395 163L330 113 304 80 322 54 358 52 395 80 433 52 471 56 489 84 458 119Z"/><g class="sky-star">'+[[395,163],[330,113],[304,80],[322,54],[358,52],[395,80],[433,52],[471,56],[489,84],[458,119]].map(([x,y],j)=>sparkle(x,y,j%4===0?5:3.4,"#fff3cd")).join("")+'</g></svg>';
   stage.appendChild(spark);
  }
+ function canVisit(key){
+  if(!Object.hasOwn(nodes,key)||(key==="moonheart"&&!state.won))return false;
+  if(key.startsWith("coast-reef-")&&state.reef.gear!==3)return false;
+  if(key==="coast-reef-hall"&&!state.reef.guide)return false;
+  if(key==="coast-reef-cave"&&(!state.reef.dolphin&&!state.reef.logs.includes("cave")))return false;
+  return true;
+ }
+ function canFastTravel(key){return state.won&&canVisit(key)&&(key!=="coast-cove"||tideKnown||state.nature.includes(27));}
+ function travelMap(dialog){
+  const labels=[
+   ["Trailhead",["glade","crossing"]],
+   ["Moonwater Coast",["coast","coast-pools","coast-shore","coast-shelf","coast-cove"]],
+   ["Moonwater Reef",["coast-reef-kelp","coast-reef-dolphin","coast-reef-whale","coast-reef-hall","coast-reef-cave"]],
+   ["Lanternwood",["wood","wood-bank","wood-bridge","wood-hollow"]],
+   ["Starlight Ridge",["ridge","ridge-track","ridge-ledge"]],
+   ["Moonheart",["moonheart"]]
+  ];
+  const count=key=>natureBook.filter((rec,i)=>!rec.secret&&(rec.view||rec.where)===key&&!state.nature.includes(i)).length+(nodes[key].wild&&!state.wild.includes(nodes[key].wild[0])?1:0);
+  window.TrailFastTravel?.show({dialog,after:dialog.querySelector(".map-dialog-head"),ready:state.won,lockedText:"Open the Moonlight Chest to unlock fast travel on this map.",current:at,
+   groups:labels.map(([label,keys])=>({label,places:keys.filter(canFastTravel).map(key=>({key,name:nodes[key].title,count:count(key)}))})),
+   onTravel:key=>{if(canFastTravel(key))painted.visit(key);}
+  });
+ }
  function go(key,focus=true){
-  if(!nodes[key]||(key==="moonheart"&&!state.won))return;
-  if(key.startsWith("coast-reef-")&&state.reef.gear!==3)return;
-  if(key==="coast-reef-hall"&&!state.reef.guide)return;
-  if(key==="coast-reef-cave"&&!state.reef.dolphin&&!state.reef.logs.includes("cave"))return;
+  if(!canVisit(key))return;
   reef?.cancel(stage);
   encounterTurn++;encounterPending=false;window.TrailWildlifeDeparture?.cancel(stage);
   tideCancel?.();tideCancel=null;
@@ -2311,7 +2333,7 @@ const painted=(()=>{
  dialog.addEventListener("close",()=>{if(!dialog.open&&el("painted-mount").contains(el("painted-inner")))close()});
  el("painted-reset").addEventListener("click",()=>go("glade"));
  go("glade",false);
- return {refresh:()=>go(at,false),reset:()=>go("glade",false),closeView:()=>close(false),gpsFix:()=>({x:gpsPos[at][0],z:gpsPos[at][1],h:oldBearing,site:at}),
+ return {travelMap,refresh:()=>go(at,false),reset:()=>go("glade",false),closeView:()=>close(false),gpsFix:()=>({x:gpsPos[at][0],z:gpsPos[at][1],h:oldBearing,site:at}),
  gpsMove:i=>{const end=gpsKeys[i];if(!end||at===end)return "here";
   if(nodes[at].parent){go(nodes[at].parent,false);return "step";}
   if(at!=="crossing"){go("crossing",false);return "step";}

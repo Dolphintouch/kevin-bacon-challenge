@@ -36,7 +36,7 @@
 <script src="wildlife-cues.js?v=3" defer></script><script src="wildlife-departure.js?v=1"></script>
 <script src="kevin-six.js?v=5"></script>
 <link rel="stylesheet" href="trail-binoculars.css?v=1"><script src="trail-binoculars.js?v=2" defer></script>
-<link rel="stylesheet" href="trail-camera.css?v=6"><script src="trail-camera.js?v=6" defer></script>
+<link rel="stylesheet" href="trail-camera.css?v=6"><script src="trail-camera.js?v=6" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
 <link rel="stylesheet" href="trail-backpack-charms.css?v=1"><script src="trail-backpack-charms.js?v=1"></script>
 <body class="regional"><header><div class="shell"><a href="trail-of-little-wonders.html">← The Trail of Little Wonders</a><span class="badge">✧ Map II · A British woodland adventure</span></div></header>
 <main class="shell">
@@ -387,9 +387,26 @@ function rememberRegionalCache(){rememberedCache=current;refreshRegionalControls
 function refreshRegionalControls(){
  by("regionalGpsOpen").disabled=current<0;by("natureJournalOpen").disabled=!allowed;by("book").disabled=!allowed;by("regionalLast").disabled=rememberedCache<0;
 }
+function canRegionalTravel(i,key){
+ if(!unlocked(levels.length-1)||!unlocked(i)||!Object.hasOwn(walkScenes[i],key))return false;
+ if(key==="lantern-grotto"){try{return localStorage.getItem(slot+":lantern-cache-v1")==="found";}catch{return false;}}
+ return true;
+}
+function spotsForFastTravel(i){
+ return Object.entries(walkScenes[i]).filter(([key])=>canRegionalTravel(i,key)).map(([key,n])=>({key:i+":"+key,name:n.title,count:Object.keys(n.nature||{}).filter(j=>!saves.nature[i].includes(Number(j))).length}));
+}
 function regionalMapOpen(){
- renderAtlas();by("regionalMap").append(by("atlasView"));by("atlasView").hidden=false;
- if(!by("regionalMap").open)by("regionalMap").showModal();
+ const dialog=by("regionalMap");
+ const ready=unlocked(levels.length-1);
+ const groups=levels.map((l,i)=>({label:l.name,places:spotsForFastTravel(i)}));
+ window.TrailFastTravel?.show({dialog,after:by("regionalMapTitle").parentElement,ready,lockedText:"Unlock the last level on this map to fast travel between trail spots.",groups,current:current+":"+fallsStop,onTravel:value=>{
+  const [area,key]=value.split(":");const i=Number(area);
+  if(!canRegionalTravel(i,key))return;
+  if(i!==current)enter(i,false);else dialog.close();
+  walkFalls(key);by("scene").scrollIntoView({block:"nearest"});
+ }});
+ renderAtlas();dialog.append(by("atlasView"));by("atlasView").hidden=false;
+ if(!dialog.open)dialog.showModal();
 }
 function setRegionalSound(){by("regionalSound").setAttribute("aria-pressed",String(regionSound));set("regionalSound","Sound "+(regionSound?"on":"off"));by("regionalSound").setAttribute("aria-label","Wildlife sound "+(regionSound?"on":"off"))}
 by("regionalSound").onclick=()=>{regionSound=!regionSound;put("dolphintouch-regional-wildlife-sound",regionSound);setRegionalSound();lanternCache?.toggleSound()};
