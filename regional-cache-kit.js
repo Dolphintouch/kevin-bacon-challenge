@@ -198,7 +198,7 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
    }}),button("Leave items as they are",()=>displayPack("You left the cache items where they were.",true)));}
 
   }else{
-   panel.append(el("p",pick.where?pick.where+" This charm is yours to keep, not a swap.":"A keepsake from "+records[pick.area]+". This one stays with you."));
+   panel.append(el("p",pick.where?pick.where+(pick.charmId==="dolphin"?" You can clip it on here. The trade version can still be swapped in Map I.":" This charm is yours to keep, not a swap."):"A keepsake from "+records[pick.area]+". This one stays with you."));
    if(pick.charmId){
     const actions=el("div",null,"stump-use-actions");
     shared?.addControl(actions,{name:player,owned,id:pick.charmId,refresh:()=>shared.available(player),update:msg=>displayPack(msg,true)});

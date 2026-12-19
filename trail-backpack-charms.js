@@ -2,7 +2,7 @@
 (() => {
  const items={
   kangaroo:{name:"Kangaroo charm",image:"moonlight-kangaroo-charm.webp",where:"A keepsake from logging the eastern grey kangaroo at the crossroads."},
-  dolphin:{name:"Silver Dolphin Charm",image:"moonwater-item-dolphin-painted.webp",where:"A keepsake from the Moonpool Cave bonus cache."},
+  dolphin:{name:"Silver Dolphin Charm",image:"moonwater-item-dolphin-painted.webp",where:"A silver dolphin from the Moonpool Cave bonus cache."},
   fox:{name:"Fox Den charm",image:"regional-bonus-charm-fox.webp",where:"A keepsake from watching the red fox kits in Glassroot Hollow."},
   firefly:{name:"Firefly Lantern charm",image:"regional-bonus-charm-firefly.webp",where:"A keepsake from the lights at Firefly Overlook."}
  };
@@ -11,6 +11,9 @@
   {id:"front",name:"Front buckle",x:140,y:170},
   {id:"side",name:"Side pocket",x:218,y:148}
  ];
+ // Existing Australian save ID for the Silver Dolphin Charm (the second reef swap).
+ const dolphinSwapId=6;
+ const ownsDolphin=s=>Boolean(s?.reef?.kept?.includes?.("dolphin-charm")||s?.swaps?.items?.[0]===dolphinSwapId||s?.swaps?.puzzleStash?.includes?.(dolphinSwapId));
  const progressKey="dolphintouch-little-wonders-expedition";
  const svgNS="http://www.w3.org/2000/svg";
  const el=(t,txt)=>{const n=document.createElement(t);if(txt)n.textContent=txt;return n};
@@ -26,7 +29,7 @@
   const b=(region,id)=>{const saved=read("dolphintouch-"+region+"-v1:"+suffix(name)+":cache-kit-v1");return Array.isArray(saved?.charms)&&saved.charms.includes(id)};
   return [
    ...((kangaroo??(Array.isArray(au?.nature)&&au.nature.includes(31)))?["kangaroo"]:[]),
-   ...((dolphin??(Array.isArray(au?.reef?.kept)&&au.reef.kept.includes("dolphin-charm")))?["dolphin"]:[]),
+   ...((dolphin??ownsDolphin(au))?["dolphin"]:[]),
    ...(b("mistwood","fox")?["fox"]:[]),...(b("american","firefly")?["firefly"]:[])
   ];
  }
@@ -94,5 +97,5 @@
   dialog.addEventListener("close",()=>{dialog.remove();if(trigger.isConnected)trigger.focus({preventScroll:true})},{once:true});
   document.body.append(dialog);dialog.showModal();
  }
- window.TrailBackpackCharms={items,available,placement,render,addControl};
+ window.TrailBackpackCharms={items,available,placement,render,addControl,ownsDolphin,dolphinSwapId};
 })();
