@@ -173,8 +173,10 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
     ...portable,
     ...(carriedRewards?.()||[]).map(i=>({key:"reward:"+i,kind:"card",name:rewards[i],img:"regional-cache-"+chapter+"-"+i+".webp",area:i}))];
   function image(src,cl){const n=el("img",null,cl);n.alt="";n.src=src;n.decoding="async";return n}
-  const pageSize=6,pages=Math.ceil(pieces.length/pageSize);packPage=Math.min(packPage,pages-1);
-  const displayed=pieces.slice(packPage*pageSize,(packPage+1)*pageSize);
+  const loose=pieces.filter(t=>!shared?.worn(player,owned,t.charmId));
+  shared?.inUseList(panel,player,owned,id=>{selected="charm:"+id;displayPack("",true)});
+  const pageSize=6,pages=Math.max(1,Math.ceil(loose.length/pageSize));packPage=Math.min(packPage,pages-1);
+  const displayed=loose.slice(packPage*pageSize,(packPage+1)*pageSize);
   scene.dataset.rows=String(Math.ceil(displayed.length/3));
   items.style.setProperty("--stump-cols",Math.min(displayed.length,4));items.style.setProperty("--stump-cols-phone",Math.min(displayed.length,3));
   items.replaceChildren(...displayed.map((t,i)=>{
@@ -198,7 +200,8 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
    }}),button("Leave items as they are",()=>displayPack("You left the cache items where they were.",true)));}
 
   }else{
-   panel.append(el("p",pick.where?pick.where+(pick.charmId==="amethyst"?" You can pin it on here, or trade it at a cache in Map I.":pick.charmId==="dolphin"?" You can clip it on here. The trade version can still be swapped in Map I.":" This charm is yours to keep, not a swap."):"A keepsake from "+records[pick.area]+". This one stays with you."));
+   const spot=shared?.worn(player,owned,pick.charmId);
+   panel.append(el("p",spot?"In use · "+spot.name+(["amethyst","dolphin"].includes(pick.charmId)?". If it’s tradeable, remove it before offering it in Map I.":"."):pick.where?pick.where+(pick.charmId==="amethyst"?" You can pin it on here, or trade it at a cache in Map I.":pick.charmId==="dolphin"?" You can clip it on here. The trade version can still be swapped in Map I.":" This charm is yours to keep, not a swap."):"A keepsake from "+records[pick.area]+". This one stays with you."));
    if(pick.charmId){
     const actions=el("div",null,"stump-use-actions");
     shared?.addControl(actions,{name:player,owned,id:pick.charmId,refresh:()=>shared.available(player),update:msg=>displayPack(msg,true)});
@@ -212,7 +215,7 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
    else items.querySelector('[data-piece="'+selected+'"]')?.focus({preventScroll:true});
   }
  }
- function enableItems(on){for(const n of [items,panel,journal])n.inert=!on}
+ function enableItems(on){for(const n of [items,panel,journal])n.inert=!on;if(panel.previousElementSibling?.classList.contains("trail-in-use"))panel.previousElementSibling.inert=!on}
  function finishOpening(focus=false){const onSkip=document.activeElement===skip;clearTimeout(timer);timer=0;dlg.classList.remove("opening");enableItems(true);skip.hidden=true;if(focus&&onSkip)items.querySelector("button")?.focus({preventScroll:true})}
  function closePack(){
   if(!dlg.open||closing)return;

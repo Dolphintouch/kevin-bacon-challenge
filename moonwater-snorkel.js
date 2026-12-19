@@ -118,7 +118,7 @@
      take.disabled=Boolean(s.gear&(1<<i));label.append(take);row.append(pic(icon(iconKey),""),label);contents.append(row);
     });
    }else if(signed){
-    const {takes,offers}=trade.contents(cached);
+    const {takes,offers,worn=[]}=trade.contents(cached);
     if(!takes.length)contents.append(el("p","Nothing to swap in this cache. Your log is still signed."));
     else{
      contents.classList.add("reef-fair-swap");
@@ -147,6 +147,15 @@
      }
      take.onchange=()=>update(true);offer.onchange=()=>update();update();
      contents.append(lead,label("Take from this cache",take),label("Leave from your backpack",offer),preview,hint,confirm);
+     if(worn.length){
+      const area=el("div");area.append(el("p","On your backpack · In use. Remove an item first if you want to offer it. No swap happens yet."));
+      for(const x of worn)area.append(button(x.action+" "+x.name,()=>{
+       const keep=take.value;
+       draw(trade.removeWear(x.id));
+       const next=content.querySelector("#reef-swap-take");if(next){next.value=keep;next.onchange();next.focus();}
+      }));
+      contents.append(area);
+     }
     }
    }else contents.append(el("p","Sign the logbook to see the swag you can swap."));
    const tail=el("div",null,"reef-cache-actions");tail.append(sign);

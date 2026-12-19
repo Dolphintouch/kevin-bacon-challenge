@@ -538,7 +538,7 @@ body:has(dialog[open]){overflow:hidden}
 <style>
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
 </style>
-<link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="wildlife-cues.js?v=8" defer></script><script src="wildlife-departure.js?v=1"></script><link rel="stylesheet" href="moonwater-snorkel.css?v=3"><script src="moonwater-snorkel.js?v=4"></script><script src="moonwater-tide.js?v=2"></script><link rel="stylesheet" href="moonwater-jigsaw.css?v=onsite-3"><script src="moonwater-jigsaw.js?v=replay-4"></script><script src="moonheart-treasure.js?v=3"></script><link rel="preload" as="image" href="moonlight-leather-journal.webp"><link rel="stylesheet" href="moonlight-field-kit.css"><script src="moonlight-field-kit.js?v=6" defer></script><script src="kevin-six.js?v=5"></script><script src="moonlight-scope.js?v=1" defer></script><script src="moonlight-lantern.js?v=2" defer></script>
+<link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="wildlife-cues.js?v=8" defer></script><script src="wildlife-departure.js?v=1"></script><link rel="stylesheet" href="moonwater-snorkel.css?v=3"><script src="moonwater-snorkel.js?v=worn-1"></script><script src="moonwater-tide.js?v=2"></script><link rel="stylesheet" href="moonwater-jigsaw.css?v=onsite-3"><script src="moonwater-jigsaw.js?v=replay-4"></script><script src="moonheart-treasure.js?v=3"></script><link rel="preload" as="image" href="moonlight-leather-journal.webp"><link rel="stylesheet" href="moonlight-field-kit.css"><script src="moonlight-field-kit.js?v=6" defer></script><script src="kevin-six.js?v=5"></script><script src="moonlight-scope.js?v=1" defer></script><script src="moonlight-lantern.js?v=2" defer></script>
 <style>
 /* A fixed-format field journal; only the parchment leaves scroll. */
 #journal-dialog[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr);box-sizing:border-box;block-size:min(48rem,calc(100vh - 1rem));block-size:min(48rem,calc(100dvh - 1rem));overflow:hidden;overscroll-behavior:contain}
@@ -569,7 +569,7 @@ body:has(dialog[open]){overflow:hidden}
 </style>
 <link rel="stylesheet" href="trail-binoculars.css?v=1"><script src="trail-binoculars.js?v=2" defer></script>
 <link rel="stylesheet" href="trail-camera.css?v=6"><script src="trail-camera.js?v=6" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
-<link rel="stylesheet" href="trail-backpack-charms.css?v=brooch-2"><script src="trail-backpack-charms.js?v=brooch-4"></script>
+<link rel="stylesheet" href="trail-backpack-charms.css?v=brooch-2"><script src="trail-backpack-charms.js?v=worn-1"></script>
 </head>
 <body><header><a href="./">Dolphintouch · Kevin Bacon Challenge</a><span class="badge">Moonlight expedition</span></header>
 <main><div class="hero"><span class="eyebrow">An enchanted geocaching role-play game</span><h1>The Trail of Little Wonders</h1><p>Choose a role, pick a waypoint and search for a hide. Answer the question inside, sign the logbook, and keep the card you uncover.</p></div><nav class="trail-toolbar" aria-label="Expedition tools"><button type="button" class="quiet" id="map-jump"><span class="tool-sigil" aria-hidden="true">◇</span> Map</button><button type="button" class="quiet" id="pack-jump"><span class="tool-sigil" aria-hidden="true">▣</span> Backpack</button><button type="button" class="quiet" id="journal-jump"><span class="tool-sigil" aria-hidden="true">✧</span> Nature journal</button><button type="button" class="quiet" id="album-jump"><span class="tool-sigil" aria-hidden="true">♧</span> Album &amp; saves</button><a class="quiet chapter-gate" href="mistwood-expedition.html?v=55-trail-finds"><span class="tool-sigil" aria-hidden="true">✺</span> Map II</a><a class="quiet chapter-gate" href="starlit-american-expedition.html?v=55-trail-finds"><span class="tool-sigil" aria-hidden="true">✦</span> Map III</a><button type="button" class="quiet" data-kevin-passport><span aria-hidden="true">✦</span> Six Kevins passport</button><button type="button" class="quiet" id="last-cache" hidden><span class="tool-sigil" aria-hidden="true">⌕</span> Last cache</button></nav>
@@ -1436,15 +1436,30 @@ const swapArt=[
 ];
 const tagImage=i=>tagArt[i].src||"moonlight-item-"+tagArt[i].file+".webp";
 const swapImage=i=>swapArt[i].src||"moonlight-item-"+swapArt[i].file+".webp";
+const wornOwned=()=>{const kit=window.TrailBackpackCharms;return kit?.available(state.player,state.nature.includes(kangarooIndex),kit.ownsDolphin(state),kit.ownsBrooch(state))||[]};
+function wornSwap(id){
+ const kit=window.TrailBackpackCharms,k=kit?.tradeCharm(id);
+ return k&&kit.worn(state.player,wornOwned(),k)?k:null;
+}
+function removeSwapWear(id){
+ const kit=window.TrailBackpackCharms,k=wornSwap(id);
+ if(!k)return "";
+ const res=kit.remove(state.player,wornOwned(),k);
+ if(res.ok)renderPack();
+ return res.message;
+}
 function bonusOffer(key){
  const g=state.swaps,stock=g.bonus[key]??window.MoonwaterSnorkel.defaultSwag(key,state.reef.kept);
  const item=(id,slot)=>({id,slot,name:slotItems[id],points:worth(id),src:swapImage(id)});
- return {takes:stock.map(item),offers:[item(g.items[0],-1),...g.puzzleStash.map(item)]};
+ const carried=[item(g.items[0],-1),...g.puzzleStash.map(item)];
+ const worn=carried.flatMap(x=>{const k=wornSwap(x.id);return k?[{...x,action:window.TrailBackpackCharms.removeLabel(k)}]:[]});
+ return {takes:stock.map(item),offers:carried.filter(x=>!wornSwap(x.id)),worn:[...new Map(worn.map(x=>[x.id,x])).values()]};
 }
 function bonusExchange(key,want,offer){
  if(!state.reef.logs.includes(key))return "Sign the log before swapping.";
  const current=bonusOffer(key),a=current.takes.find(o=>o.slot===want.slot),b=current.offers.find(o=>o.slot===offer.slot);
  if(!a||!b||a.id!==want.id||b.id!==offer.id)return "The contents changed. Choose your items again.";
+ if(wornSwap(b.id))return "Unclip or unpin the item before swapping.";
  if(!isFairSwap(b.id,a.id))return "Choose a different item worth the same or more.";
  const prev=state.swaps,g=readSwaps(prev);
  g.bonus[key]=current.takes.map((x,i)=>i===a.slot?b.id:x.id);
@@ -1477,6 +1492,7 @@ function finishStump(restoreFocus=false){
  const restore=restoreFocus&&document.activeElement===skip;
  clearTimeout(stumpTimer);clearTimeout(stumpCloseTimer);stumpTimer=stumpCloseTimer=0;d.classList.remove("opening","closing");
  for(const id of ["stump-items","stump-use","stump-journal"])el(id).removeAttribute("inert");
+ el("stump-use").previousElementSibling?.classList.contains("trail-in-use")&&el("stump-use").previousElementSibling.removeAttribute("inert");
  skip.hidden=true;
  const tip=el("stump-instruction");if(tip.dataset.ready)tip.textContent=tip.dataset.ready;
  if(restore)el("stump-journal").focus({preventScroll:true});
@@ -1490,6 +1506,7 @@ function animateStumpClose(){
  finishStump();d.scrollTop=0;
  d.classList.add("closing");
  for(const id of ["stump-items","stump-use","stump-journal"])el(id).setAttribute("inert","");
+ if(el("stump-use").previousElementSibling?.classList.contains("trail-in-use"))el("stump-use").previousElementSibling.inert=true;
 
  stumpCloseTimer=setTimeout(closeStump,2480);
 }
@@ -1503,6 +1520,7 @@ function showBackpack(cacheIndex=null,selected=""){
   d.showModal();
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
    d.classList.add("opening");for(const id of ["stump-items","stump-use","stump-journal"])el(id).setAttribute("inert","");
+ if(el("stump-use").previousElementSibling?.classList.contains("trail-in-use"))el("stump-use").previousElementSibling.inert=true;
 
    el("stump-skip").hidden=false;stumpTimer=setTimeout(()=>finishStump(true),2600);
   }
@@ -1571,7 +1589,7 @@ function renderStump(message="",focusControls=false){
  for(const i of state.found)carried.push({k:"card:"+i,kind:"card",i,name:trails[i].name,image:"moonlight-keepsake-"+keepsakeFiles[i]+".webp"});
  state.swaps.puzzleStash.forEach((i,j)=>carried.push({k:"prize:"+j,kind:"prize",i,j,name:slotItems[i],image:swapImage(i)}));
  const shared=window.TrailBackpackCharms,hasKangaroo=()=>state.nature.includes(kangarooIndex);
- const getOwned=()=>shared?.available(state.player,hasKangaroo(),shared.ownsDolphin(state),shared.ownsBrooch(state))||(hasKangaroo()?["kangaroo"]:[]);
+ const getOwned=()=>shared?wornOwned():(hasKangaroo()?["kangaroo"]:[]);
  const owned=getOwned();
  const dolphinIsTrade=carried.some(item=>(item.kind==="swap"||item.kind==="prize")&&item.i===shared?.dolphinSwapId);
  for(const id of owned){
@@ -1582,15 +1600,21 @@ function renderStump(message="",focusControls=false){
  shared?.render(slots.closest(".stump-scene"),state.player,owned);
  carried.push(...(window.MoonwaterSnorkel?.inventory(state.reef)||[]).filter(item=>item.k!=="reef:dolphin-charm"||!owned.includes("dolphin")));
  const selected=carried.find(x=>x.k===stumpSelected);if(!selected)stumpSelected="";
- const itemButtons=carried.map((thing,j)=>{
+ const charmOf=thing=>thing.charmId||((thing.kind==="swap"||thing.kind==="prize")&&shared?.tradeCharm(thing.i));
+ const inUse=thing=>shared?.worn(state.player,owned,charmOf(thing));
+ const loose=carried.filter(thing=>!inUse(thing));
+ shared?.inUseList(panel,state.player,owned,id=>{
+  stumpSelected=carried.find(t=>charmOf(t)===id)?.k||"";renderStump("",true);
+ });
+ const itemButtons=loose.map((thing,j)=>{
    const b=button("",()=>{stumpSelected=thing.k;renderStump("",true)}),im=element("img",""),label=element("span",thing.name);
    b.setAttribute("data-kind",thing.kind);b.setAttribute("aria-label","Select "+thing.name);b.setAttribute("aria-pressed",String(thing.k===stumpSelected));
-   b.style.setProperty("--piece-delay",(.12+j*.065)+"s");b.style.setProperty("--piece-x",(-2-j*.45)+"rem");b.style.setProperty("--gather-delay",(Math.max(0,carried.length-1-j)*.035)+"s");b.style.setProperty("--gather-x",(-3-j*1.8)+"rem");
+   b.style.setProperty("--piece-delay",(.12+j*.065)+"s");b.style.setProperty("--piece-x",(-2-j*.45)+"rem");b.style.setProperty("--gather-delay",(Math.max(0,loose.length-1-j)*.035)+"s");b.style.setProperty("--gather-x",(-3-j*1.8)+"rem");
    im.alt="";im.src=thing.image;im.decoding="async";label.className="piece-label";b.append(im,label);return b;
  });
- slots.closest(".stump-scene").dataset.rows=Math.ceil(carried.length/3);
- slots.style.setProperty("--stump-cols",Math.min(6,carried.length));
- slots.style.setProperty("--stump-cols-phone",Math.min(3,carried.length));slots.replaceChildren(...itemButtons);
+ slots.closest(".stump-scene").dataset.rows=Math.ceil(loose.length/3);
+ slots.style.setProperty("--stump-cols",Math.max(1,Math.min(6,loose.length)));
+ slots.style.setProperty("--stump-cols-phone",Math.max(1,Math.min(3,loose.length)));slots.replaceChildren(...itemButtons);
  const tip=el("stump-instruction");tip.dataset.ready=(here?"At "+cacheNames[cache]+" · ":"")+"Tap a piece of gear, or open the field journal on the stump.";if(!stumpTimer)tip.textContent=tip.dataset.ready;
  el("stump-cache-back").hidden=!here;el("stump-status").textContent=message;panel.replaceChildren();
  if(!selected){panel.appendChild(element("p","Your cards, keepsakes, swap and any Travel Bugs you’re carrying are laid out above."));logRows(el("stump-ledger"));return;}
@@ -1608,9 +1632,13 @@ function renderStump(message="",focusControls=false){
  }
  if(shared&&(selected.kind==="swap"||selected.kind==="prize")){
   const id=selected.i===shared.dolphinSwapId?"dolphin":selected.i===shared.broochSwapId?"amethyst":null;
-  if(id)shared.addControl(actions,{name:state.player,owned,id,refresh:getOwned,update:msg=>renderStump(msg,true)});
+  if(id)shared.addControl(actions,{name:state.player,owned,id,refresh:getOwned,update:msg=>{renderStump(msg,true);liveCacheRefresh?.()}});
  }
- if(selected.kind==="prize"){
+ if(inUse(selected)){
+  const id=charmOf(selected);
+  desc.textContent="In use · "+inUse(selected).name+(wornSwap(selected.i)&&selected.kind!=="charm"?". "+shared.removeLabel(id)+" it before swapping.":".");
+  if(selected.kind==="charm")shared.addControl(actions,{name:state.player,owned,id,refresh:getOwned,update:msg=>{renderStump(msg,true);liveCacheRefresh?.()}});
+ }else if(selected.kind==="prize"){
   desc.textContent=swapArt[selected.i].text+" · "+worth(selected.i)+" points. This is in your swap pocket. Carry it as your active swap if you want to trade it at a cache.";
   control("Carry this as your swap item",()=>{const m=useTrailSwag(selected.j);if(m){stumpSelected="swap";renderStump(m,true);}},true);
  }else if(selected.kind==="reef"){
@@ -1618,7 +1646,7 @@ function renderStump(message="",focusControls=false){
   if(selected.gear&&state.reef.gear===3)control("Use snorkelling gear",()=>{closeStump();painted.visit("coast-reef-kelp");},true);
  }else if(selected.kind==="charm"){
   desc.textContent=selected.where+" This charm is yours to keep, not a swap.";
-  shared?.addControl(actions,{name:state.player,owned,id:selected.charmId,refresh:getOwned,update:msg=>renderStump(msg,true)});
+  shared?.addControl(actions,{name:state.player,owned,id:selected.charmId,refresh:getOwned,update:msg=>{renderStump(msg,true);liveCacheRefresh?.()}});
  }else if(selected.kind==="card"){
   desc.textContent="A keepsake from "+cacheNames[selected.i]+". Open it to see the artwork or download it.";
   control("View or download card",()=>openKeepsake(selected.i),true);
@@ -1673,14 +1701,18 @@ function renderPack(){
   const goal=element("p",progressOf(i));goal.className="pack-goal";text.append(element("strong",spec.name),status,element("p",spec.wish),goal);
   item.append(itemLook("tag",i),text);items.appendChild(item);
  });
- const swap=element("div",""),v=element("div","");swap.className="pack-item";v.append(element("strong","Swap: "+slotItems[state.swaps.items[0]]),element("p","Leave one swap to take another. A Travel Bug isn’t a swap."));swap.append(itemLook("swap",state.swaps.items[0]),v);items.appendChild(swap);
- if(state.swaps.puzzleStash.length){const pocket=element("p","Swap pocket: "+state.swaps.puzzleStash.map(i=>slotItems[i]).join(", ")+". Open the backpack to choose your active swap.");pocket.className="muted";items.append(pocket);}
- if(state.nature.includes(kangarooIndex)){
+ const active=state.swaps.items[0],pocketItems=state.swaps.puzzleStash.filter(i=>!wornSwap(i)),kit=window.TrailBackpackCharms;
+ const swap=element("div",""),v=element("div","");swap.className="pack-item";v.append(element("strong",(wornSwap(active)?"In use: ":"Swap: ")+slotItems[active]),element("p",wornSwap(active)?"On your backpack. Remove it before swapping.":"Leave one swap to take another. A Travel Bug isn’t a swap."));swap.append(itemLook("swap",state.swaps.items[0]),v);items.appendChild(swap);
+ if(pocketItems.length){const pocket=element("p","Swap pocket: "+pocketItems.map(i=>slotItems[i]).join(", ")+". Open the backpack to choose your active swap.");pocket.className="muted";items.append(pocket);}
+ if(state.nature.includes(kangarooIndex)&&!kit?.worn(state.player,wornOwned(),"kangaroo")){
   const charm=element("div",""),im=element("img",""),words=element("div","");charm.className="pack-item";im.src=kangarooCharmArt;im.alt="";im.className="pack-charm-thumb";words.append(element("strong",kangarooCharmName),element("p","A keepsake from the eastern grey kangaroo sighting. Yours to keep."));charm.append(im,words);items.append(charm);
  }
  for(const item of window.MoonwaterSnorkel?.inventory(state.reef)||[]){
+  if(item.k==="reef:dolphin-charm"&&kit?.worn(state.player,wornOwned(),"dolphin"))continue;
   const box=element("div",""),im=element("img",""),copy=element("div","");box.className="pack-item";im.src=item.image;im.alt="";im.className="pack-charm-thumb";copy.append(element("strong",item.name),element("p",item.description));box.append(im,copy);items.append(box);
  }
+ const worn=kit?Object.values(kit.placement(state.player,wornOwned())).filter(id=>id!==wornSwap(active)):[];
+ if(worn.length)items.append(element("p","On your backpack · In use: "+worn.map(id=>kit.items[id].name).join(", ")));
  logRows(ledger);
 }
 function availablePack(i){
@@ -1700,7 +1732,7 @@ function moveTag(j,i,action){
 function swapAt(i){
  if(!availablePack(i))return "";
  const g=state.swaps,ours=g.items[0],theirs=g.items[i+1];
- if(!isFairSwap(ours,theirs))return "";
+ if(wornSwap(ours)||!isFairSwap(ours,theirs))return "";
  g.items[0]=theirs;g.items[i+1]=ours;g.stamp=Math.max(Date.now(),g.stamp+1);save();renderPack();
  if(packDialog().open&&liveCacheRefresh)liveCacheRefresh();
  return "You took the "+slotItems[theirs]+" and left the "+slotItems[ours]+".";
@@ -1722,10 +1754,12 @@ function showCacheContents(i,opts){
    row.append(itemLook("tag",j),copy);items.appendChild(row);
   });
   const row=element("div",""),copy=element("div","");row.className="cache-track";copy.className="track-copy";
-  const mine=slotItems[state.swaps.items[0]],found=slotItems[state.swaps.items[i+1]],b=button("Swap "+mine+" for "+found,()=>{const m=swapAt(i);if(m){refresh(m);status.focus({preventScroll:true})}});
-  b.className="quiet";b.disabled=!isFairSwap(state.swaps.items[0],state.swaps.items[i+1]);
-  const offer=element("div",""),offered=element("span","");offer.className="swap-offer";offered.append(element("small","In your backpack · "+worth(state.swaps.items[0])+" pts"),element("strong",mine));offer.append(itemLook("swap",state.swaps.items[0]),offered);
-  copy.append(element("strong","Swap: "+found+" · "+worth(state.swaps.items[i+1])+" pts"),offer,b);if(b.disabled)copy.append(element("p","Leave a different item worth the same or more. Choose one in your backpack."));row.append(itemLook("swap",state.swaps.items[i+1]),copy);items.appendChild(row);
+  const active=state.swaps.items[0],wear=wornSwap(active),mine=slotItems[active],found=slotItems[state.swaps.items[i+1]],b=button("Swap "+mine+" for "+found,()=>{const m=swapAt(i);if(m){refresh(m);status.focus({preventScroll:true})}});
+  b.className="quiet";b.disabled=!!wear||!isFairSwap(active,state.swaps.items[i+1]);
+  const offer=element("div",""),offered=element("span","");offer.className="swap-offer";offered.append(element("small",(wear?"On your backpack · In use":"In your backpack")+" · "+worth(active)+" pts"),element("strong",mine));offer.append(itemLook("swap",state.swaps.items[0]),offered);
+  copy.append(element("strong","Swap: "+found+" · "+worth(state.swaps.items[i+1])+" pts"),offer,b);
+  if(wear)copy.append(button(window.TrailBackpackCharms.removeLabel(wear)+" "+mine,()=>{refresh(removeSwapWear(active));status.focus({preventScroll:true})}));
+  else if(b.disabled)copy.append(element("p","Leave a different item worth the same or more. Choose one in your backpack."));row.append(itemLook("swap",state.swaps.items[i+1]),copy);items.appendChild(row);
   status.textContent=message;
  };
  const jump=button("Open backpack here",()=>showBackpack(i));jump.className="quiet";jump.id="pack-from-cache";
@@ -2218,7 +2252,7 @@ const painted=(()=>{
  const gpsPos={glade:[0,-9],crossing:[0,6],coast:[-21,11],"coast-pools":[-23,9],"coast-shore":[-26,13],"coast-cove":[-31,15],"coast-shelf":[-19,12],"coast-reef-kelp":[-28,8],"coast-reef-dolphin":[-30,5],"coast-reef-whale":[-33,3],"coast-reef-hall":[-35,1],"coast-reef-cave":[-34,0],wood:[0,24],"wood-bank":[-3,22],"wood-hollow":[-6,31],"wood-bridge":[1,25],ridge:[22,18],"ridge-track":[20,15],"ridge-ledge":[24,19],moonheart:[0,43]};
  const gpsKeys=["coast","wood","ridge","moonheart"];
  const img=el("painted-img"),stage=el("painted-stage"),foot=el("painted-foot"),markers=el("painted-beacons"),note=el("painted-note"),dialog=el("painted-dialog"),expand=el("painted-expand");
- const reef=window.MoonwaterSnorkel?.mount({get:()=>state.reef,save,visit:key=>go(key),packChanged:renderPack,player:()=>state.player,refresh:()=>go(at,false),trade:{contents:bonusOffer,commit:bonusExchange}});
+ const reef=window.MoonwaterSnorkel?.mount({get:()=>state.reef,save,visit:key=>go(key),packChanged:renderPack,player:()=>state.player,refresh:()=>go(at,false),trade:{contents:bonusOffer,commit:bonusExchange,removeWear:removeSwapWear}});
  function close(restore=true){encounterTurn++;encounterPending=false;reef?.cancel(stage);tideCancel?.();tideCancel=null;window.TrailWildlifeDeparture?.cancel(stage);if(dialog.open)dialog.close();el("painted-home").appendChild(el("painted-inner"));expand.textContent="Fill screen";if(restore)expand.focus()}
  function makeMarker(text,kind,x,y,callback){
   const b=button(kind==="observe"?"✧":kind==="search"?"⌕":"↑",callback);b.className="painted-marker";b.type="button";b.dataset.kind=kind;b.title=text;b.setAttribute("aria-label",text);b.style.left=x+"%";b.style.top=y+"%";markers.appendChild(b);return b;

@@ -45,6 +45,20 @@
   for(const s of slots){const k=saved?.[s.id];if(!owned.includes(k)||seen.has(k))continue;pins[s.id]=k;seen.add(k)}
   return pins;
  }
+ const worn=(name,owned,id)=>slots.find(s=>placement(name,owned)[s.id]===id);
+ const tradeCharm=id=>id===dolphinSwapId?"dolphin":id===broochSwapId?"amethyst":null;
+ function inUseList(container,name,owned,select){
+  let section=container.previousElementSibling;
+  if(!section?.classList.contains("trail-in-use")){
+   section=el("div");section.className="trail-in-use stump-use-actions";
+   section.setAttribute("role","group");section.setAttribute("aria-label","On your backpack");container.before(section);
+  }
+  const pins=placement(name,owned);
+  const entries=slots.filter(s=>pins[s.id]);
+  section.hidden=!entries.length;section.style.display=entries.length?"":"none";section.inert=container.inert;
+  section.replaceChildren(el("strong","On your backpack · In use"),...entries.map(s=>button(items[pins[s.id]].name+" · "+s.name,()=>select(pins[s.id]))));
+ }
+ const removeLabel=id=>items[id].brooch?"Unpin":"Unclip";
  function put(name,owned,id,spot){
   if(!owned.includes(id)||(spot!==null&&!slots.some(s=>s.id===spot)))return {ok:false,message:"That charm or spot isn’t available."};
   const p=placement(name,owned),previous=spot&&p[spot];
@@ -75,6 +89,10 @@
   const key=Object.keys(placement(name,owned)).find(k=>placement(name,owned)[k]===id);
   const trigger=button(key?"Move on your backpack":items[id].brooch?"Pin to your backpack":"Use on your backpack",()=>choose({name,owned,id,update,refresh,trigger}));trigger.className="trail-charm-use";
   container.append(trigger);
+  if(key)container.append(button(removeLabel(id)+" and put in backpack",()=>{
+   const res=put(name,refresh?.()??owned,id,null);
+   update(res.message);
+  }));
  }
  function choose({name,owned,id,update,refresh,trigger}){
   const data=items[id],pins=placement(name,owned),dialog=el("dialog");
@@ -105,5 +123,5 @@
   dialog.addEventListener("close",()=>{dialog.remove();if(trigger.isConnected)trigger.focus({preventScroll:true})},{once:true});
   document.body.append(dialog);dialog.showModal();
  }
- window.TrailBackpackCharms={items,available,placement,render,addControl,ownsDolphin,dolphinSwapId,ownsBrooch,broochSwapId};
+ window.TrailBackpackCharms={items,available,placement,render,addControl,ownsDolphin,dolphinSwapId,ownsBrooch,broochSwapId,worn,tradeCharm,inUseList,removeLabel,remove:(name,owned,id)=>put(name,owned,id,null)};
 })();
