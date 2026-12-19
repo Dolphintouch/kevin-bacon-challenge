@@ -90,6 +90,11 @@
   <div class="row bronze-dial-controls"><button type="button" id="bronze-left">↶ Turn left</button><button type="button" id="bronze-right">Turn right ↷</button><button type="button" id="bronze-lock">Lock the ring</button><button type="button" id="bronze-fieldbook">Open fieldbook</button></div>
   <p id="bronze-ring-result" role="status"></p>
  </dialog>
+ <dialog id="fallsCarving" class="tool-dialog" aria-labelledby="fallsCarvingTitle" aria-describedby="fallsCarvingText">
+  <div class="row"><h2 id="fallsCarvingTitle">Trail clue</h2><button id="fallsCarvingClose" type="button" autofocus>Back to the trail</button></div>
+  <p id="fallsCarvingText" class="clue"></p>
+  <p class="muted">You can read this clue again in your fieldbook.</p>
+ </dialog>
  <dialog id="fallsCache" class="falls-modal" aria-labelledby="fallsCacheTitle"><div class="row"><h2 id="fallsCacheTitle">The slate cache</h2><button id="fallsCacheClose" autofocus type="button">Back to the trail</button><button id="walkFieldbook" type="button">Open fieldbook</button></div><p class="walk-tip">Behind the spray, a fitted slab conceals a cache. Its lock follows the river’s journey.</p></dialog>
 <dialog id="regionalBackpack" aria-labelledby="regionalPackTitle">
  <div class="stump-head"><h2 id="regionalPackTitle">Your trail backpack</h2><button id="regionalPackClose" type="button" autofocus>Close backpack</button></div>
@@ -187,7 +192,9 @@ function drawNature(){
   }
   const pin=btn("✦",()=>peekNature(j));pin.className="hotspot nature";
   if(current===2&&j===0){pin.classList.add("falcon-spot");pin.title="Look at the falcon out over the valley";}pin.dataset.logged=found;pin.dataset.walkNature=j;pin.dataset.required=String(requiredFinds[current].includes(j));pin.dataset.grade=String(current+1);
-  pin.setAttribute("aria-label",found?"Revisit "+name:"Look closely: "+spot);
+  const markerLabel=found?"Revisit "+name:"Look closely: "+spot;
+  pin.setAttribute("aria-label",markerLabel);
+  if(!pin.title)pin.title=markerLabel;
   pin.style.setProperty("--x",x+"%");pin.style.setProperty("--y",y+"%");spots.append(pin);
   options.append(btn("Look near "+spot,()=>peekNature(j)));
  });
@@ -210,6 +217,14 @@ function showNatureReadout(j){
  if(current>=0)trailJournal?.openSighting(current,j,document.activeElement);
 }
 function inspect(j){if(current<0)return;const a=levels[current];if(!saves.clues[current].includes(j)){saves.clues[current].push(j);save()}set("readout",a.clues[j][0]+": "+a.clues[j][3]);set("fallsClue",a.clues[j][3]);by("fallsClue").hidden=false;draw()}
+const fallsCarving=by("fallsCarving");
+by("fallsCarvingClose").onclick=()=>fallsCarving.close();
+function readTrailClue(j,label){
+ inspect(j);
+ set("fallsCarvingTitle",label);
+ set("fallsCarvingText",levels[current].clues[j][3]);
+ if(!fallsCarving.open)fallsCarving.showModal();
+}
 function draw(){
  if(current<0)return;
  const a=levels[current],found=saves.seals.includes(current),opened=found||cacheKit.isOpen(current),g=saves.clues[current],natureReady=detailGoal(current).ready;
@@ -351,7 +366,7 @@ function walkFalls(key,focus=true){
  },x,y));
  if(current===2&&key==="ring"&&!hasStarglass())action("Take the brass starglass from the shelf","✦",takeStarglass,22,61);
  if(current===2&&key==="skylight"&&hasStarglass())action("Use the brass starglass","◎",openStarglass,64,35);
- if(f.clue){const [num,x,y,label]=f.clue;action(label,"◇",()=>current===2&&num===1?openBronzeRing():inspect(num),x,y,num)}
+ if(f.clue){const [num,x,y,label]=f.clue;action(label,"◇",()=>current===2&&num===1?openBronzeRing():readTrailClue(num,label),x,y,num)}
  if(saves.seals.includes(current))action(current===2?"Return to the Mistwood map":"Continue to "+levels[current+1].name,"",()=>{if(current===2)mapView(true);else enter(current+1)});
  if(f.cache)action(saves.seals.includes(current)?"Revisit this cache":cacheWalk[current][2],"⌕",()=>{rememberRegionalCache();if(!by("fallsCache").open)by("fallsCache").showModal()},...f.cache);
  const moment=optionalMoments[current];window.installTrailMoment?.(by("scene"),by("markers"),moment?.key===key?moment.spec:null);
