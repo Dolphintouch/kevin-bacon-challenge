@@ -11,7 +11,7 @@
 [data-pack-style="eagle"] [data-pack-fabric="eagle"],
 [data-pack-style="badger"] [data-pack-fabric="badger"],
 [data-pack-style="deer"] [data-pack-fabric="deer"]{display:inline}
-.trail-pack-stitches{opacity:.94;filter:drop-shadow(0 1px .45px #36241794)}
+.trail-pack-stitches{opacity:.98;filter:brightness(1.18) saturate(1.08) drop-shadow(0 1px .65px #261b18cd)}
 
 /* Contact compresses the canvas before it gathers into a soft fold. The
    familiar cue names keep the buckle, books and gear on their original beats. */

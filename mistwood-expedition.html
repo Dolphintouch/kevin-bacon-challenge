@@ -41,7 +41,7 @@
 <link rel="stylesheet" href="trail-discovery-recap.css?v=1"><script src="trail-discovery-recap.js?v=1"></script>
 <link rel="stylesheet" href="trail-travelling-tags.css?v=1"><script src="trail-travelling-tags.js?v=1"></script>
 <link rel="stylesheet" href="trail-camera.css?v=9"><link rel="stylesheet" href="trail-scrapbook-tumble.css?v=book-lanes-4"><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-camera.js?v=photo-memory-1" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
-<link rel="stylesheet" href="trail-backpack-style.css?v=animal-embroidery-1"><script src="trail-backpack-style.js?v=animal-embroidery-1" defer></script><link rel="stylesheet" href="trail-backpack-charms.css?v=dangle-1"><script src="trail-backpack-charms.js?v=ember-1"></script>
+<link rel="stylesheet" href="trail-backpack-style.css?v=animal-embroidery-2"><script src="trail-backpack-style.js?v=animal-embroidery-2" defer></script><link rel="stylesheet" href="trail-backpack-charms.css?v=dangle-1"><script src="trail-backpack-charms.js?v=ember-1"></script>
 <link rel="stylesheet" href="mistwood-wayfarer-ember.css?v=roof-2"><script src="mistwood-wayfarer-ember.js?v=roof-3"></script>
 <link rel="stylesheet" href="trail-cache-shop.css?v=hut-scale-2"><link rel="stylesheet" href="trail-regional-shops.css?v=painted-1"><script src="trail-cache-shop.js?v=hide-scroll-1"></script><script src="trail-regional-shops.js?v=painted-1"></script>
 <body class="regional"><header><div class="shell"><a href="trail-of-little-wonders.html">← The Trail of Little Wonders</a><span class="badge">✧ Map II · A British woodland adventure</span></div></header>
@@ -446,6 +446,15 @@ walkScenes[2]["tarn"]={"title":"Stillwater Tarn","caption":"The fell opens out a
 walkScenes[2]["arrival"].routes.push(["Follow the bank to the tarn","tarn",83,57]);
 walkScenes[2]["scree"]={"title":"Moonlit Scree","caption":"A narrow path curves between fallen rocks. In the moonlight, the pale seam in one boulder is much easier to see.","alt":"A rocky Lake District fell path under a violet evening sky","wide":true,"routes":[["Return to the crag","crag",28,79]],"nature":{}};
 walkScenes[2]["crag"].routes.push(["Follow the path across the scree","scree",89,51]);
+walkScenes[2]["tarn"].routes.push(["Follow the stone path uphill","tarn-lookout",86,65]);
+walkScenes[2]["tarn-lookout"]={
+ title:"Stillwater Lookout",
+ caption:"The stone path climbs above the tarn. From here the last light lies across the water, and the first stars are coming out over the fells.",
+ alt:"An elevated view back over Stillwater Tarn at twilight, with a stony footpath winding down among the heather.",
+ wide:true,nature:{},
+ routes:[["Follow the stone path back to Stillwater Tarn","tarn",85,78]]
+};
+
 (walkScenes[2]["tarn"].nature||= {})[8]=[12,73];
 (walkScenes[2]["tarn"].nature||= {})[9]=[49,71];
 (walkScenes[2]["tarn"].nature||= {})[10]=[24,67];
@@ -507,7 +516,7 @@ const gpsGrid = ["B2","D4","F2"];
 function regionalFix(area,key){
  const k=Object.keys(gpsAreas[area].spots).indexOf(String(key)), target=Object.keys(gpsAreas[area].spots).indexOf(String(gpsAreas[area].cacheKey));
  const offsets=[[0,-22],[-10,-12],[12,-7],[4,4],[-20,-3],[18,9],[11,-15]], at=key==="lantern-grotto"?[offsets[target][0]+2,offsets[target][1]+3]:offsets[k]||offsets[0], to=offsets[target]||offsets[0];
- const sideFix={"pool-roots":[-3,12],"coppice-rail":[18,18],"star-terrace":[1,20],"lantern-grotto":[14,-4]};
+ const sideFix={"pool-roots":[-3,12],"coppice-rail":[18,18],"star-terrace":[1,20],"lantern-grotto":[14,-4],"tarn-lookout":[24,17]};
  const fix=sideFix[key]||at;
  const east=fix[0]-to[0],north=fix[1]-to[1],x=32*area+east,y=25*area+north;
  const m=coords[area].match(/N (\d+)° ([\d.]+)′ · W (\d+)° ([\d.]+)′/);const lat=+m[2]+north*60/111320,lon=+m[4]-east*60/(111320*Math.cos((+m[1]+(+m[2])/60)*Math.PI/180));const readout="N "+m[1]+"° "+lat.toFixed(3)+"′ · W "+m[3]+"° "+lon.toFixed(3)+"′";

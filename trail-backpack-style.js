@@ -78,22 +78,21 @@ for(const original of [body,flap].filter(Boolean)){
   fabric.setAttribute("data-pack-fabric",style);original.after(fabric);
  }
 }
-// The embroidery is sewn into the broad canvas panel between the upper
-// leather tabs. It lives in the flap group so it lifts and slumps with the
-// cloth, under the existing separately rendered charm anchors.
-const embroideryClip=svg("clipPath",{id:"trail-pack-embroidery-panel",clipPathUnits:"userSpaceOnUse"});
-embroideryClip.append(svg("path",{d:"M106 16Q129 10 155 12L164 22L176 51L171 53Q142 50 121 60L119 54L116 43Z"}));defs.append(embroideryClip);
+// Sew the crest onto the exposed outer wall of the bag: the old
+// location was nearly edge-on once the lid flipped up. Keep clear of the
+// center buckle and right leather tab as the walls slump.
 function embroidery(motif){
- const frame=svg("g",{"clip-path":"url(#trail-pack-embroidery-panel)","aria-hidden":"true"});
- const art=svg("image",{href:"trail-pack-"+motif+"-patch.webp",x:"114",y:"12",width:"51",height:"44",transform:"rotate(-9 139 34)",preserveAspectRatio:"xMidYMid meet",class:"trail-pack-stitches"});
+ const frame=svg("g",{"aria-hidden":"true"});
+ const art=svg("image",{href:"trail-pack-"+motif+"-patch.webp",x:"143",y:"123",width:"79",height:"75",transform:"rotate(-28 182.5 160.5)",preserveAspectRatio:"xMidYMid meet",class:"trail-pack-stitches"});
  frame.append(art);return frame;
 }
-if(flap)for(const {key,motif} of styles){
+const bodyCrests=[];
+if(body)for(const {key,motif} of styles){
  if(!motif)continue;
  const stitches=embroidery(motif);
  stitches.setAttribute("data-pack-fabric",key);
  stitches.classList.add("trail-pack-fabric");
- flap.parentElement.append(stitches);
+ bodyCrests.push(stitches);
 }
 // Peel the free section of the actual leather shoulder loop away from the
 // painted body only while it settles. The broad textile group (and the charm
@@ -117,17 +116,17 @@ if(body){
  // Keep the original layers in place at rest, on narrow screens, and
  // when the explorer asks for reduced motion.
  const normal=svg("g",{class:"trail-pack-sling-normal"});
- body.before(normal);normal.append(body,...overlays);
- staticBody.append(...Array.from(normal.children).map(layer=>layer.cloneNode(false)));
+ body.before(normal);normal.append(body,...overlays,...bodyCrests);
+ staticBody.append(...Array.from(normal.children).map(layer=>layer.cloneNode(true)));
 }
 function packThumbnail(style,sizeClass=""){
  const mini=svg("svg",{class:"trail-pack-thumbnail "+sizeClass,viewBox:"13 1 232 219","aria-hidden":"true",focusable:"false"});
+ const motif=styles.find(option=>option.key===style)?.motif;
  for(const original of [body,flap].filter(Boolean)){
   mini.append(original.cloneNode(false));
   if(style!=="canvas")mini.append(pigment(original,style));
+  if(motif && original===body)mini.append(embroidery(motif));
  }
- const motif=styles.find(option=>option.key===style)?.motif;
- if(motif && flap)mini.append(embroidery(motif));
  return mini;
 }
 const profileKey = () => {
