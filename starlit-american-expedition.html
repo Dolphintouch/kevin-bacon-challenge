@@ -35,7 +35,7 @@
 <style>
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
 </style>
-<link rel="stylesheet" href="moonlight-field-kit.css"><link rel="stylesheet" href="trail-nature-journal.css?v=9"><script src="regional-cache-kit.js?v=worn-1"></script><script src="regional-handheld.js?v=2"></script><script src="us-lost-postcard.js?v=2"></script><script src="us-side-caches.js?v=3"></script><link rel="stylesheet" href="us-lost-postcard.css?v=3"><script src="regional-trail-moments.js?v=1"></script><link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="trail-nature-journal.js?v=5"></script><link rel="stylesheet" href="regional-hidden-matches.css?v=stump-2"><script src="regional-hidden-matches.js?v=stump-2"></script>
+<link rel="stylesheet" href="moonlight-field-kit.css"><link rel="stylesheet" href="trail-nature-journal.css?v=9"><script src="regional-cache-kit.js?v=worn-1"></script><script src="regional-handheld.js?v=2"></script><script src="us-lost-postcard.js?v=2"></script><script src="us-side-caches.js?v=3"></script><link rel="stylesheet" href="us-lost-postcard.css?v=3"><script src="regional-trail-moments.js?v=1"></script><link rel="stylesheet" href="us-pineglade.css?v=1"><script src="us-pineglade.js?v=1"></script><link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="trail-nature-journal.js?v=5"></script><link rel="stylesheet" href="regional-hidden-matches.css?v=stump-2"><script src="regional-hidden-matches.js?v=stump-2"></script>
 <script src="wildlife-cues.js?v=3" defer></script><script src="wildlife-departure.js?v=1"></script>
 <script src="kevin-six.js?v=6"></script>
 <link rel="stylesheet" href="trail-toolbar-art.css?v=colour-buttons-3"><link rel="stylesheet" href="trail-binoculars.css?v=1"><script src="trail-binoculars.js?v=2" defer></script>
@@ -44,7 +44,7 @@
 <link rel="stylesheet" href="trail-discovery-recap.css?v=1"><script src="trail-discovery-recap.js?v=1"></script>
 <link rel="stylesheet" href="trail-travelling-tags.css?v=1"><script src="trail-travelling-tags.js?v=1"></script>
 <link rel="stylesheet" href="trail-camera.css?v=moonrise-post-1"><link rel="stylesheet" href="trail-scrapbook-tumble.css?v=book-lanes-4"><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-camera.js?v=moonrise-post-1" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
-<link rel="stylesheet" href="trail-backpack-style.css?v=backpack-view-1"><script src="trail-backpack-style.js?v=backpack-view-1" defer></script><link rel="stylesheet" href="trail-backpack-charms.css?v=dangle-1"><script src="trail-backpack-charms.js?v=trail-reset-1"></script>
+<link rel="stylesheet" href="trail-backpack-style.css?v=backpack-view-1"><script src="trail-backpack-style.js?v=backpack-view-1" defer></script><link rel="stylesheet" href="trail-backpack-charms.css?v=dangle-1"><script src="trail-backpack-charms.js?v=pineglade-1"></script>
 <link rel="stylesheet" href="trail-cache-shop.css?v=hut-scale-2"><link rel="stylesheet" href="trail-regional-shops.css?v=painted-1"><script src="trail-shopkeeper-motion.js?v=storybook-wardrobe-1"></script><script src="trail-cache-shop.js?v=regional-keepsakes-1"></script><script src="trail-regional-shops.js?v=regional-keepsakes-1"></script>
 <link rel="stylesheet" href="trail-reset.css?v=1"><script src="trail-reset.js?v=1"></script>
 <body class="regional"><header><div class="shell"><a href="mistwood-expedition.html?v=55-trail-finds">← The Mistwood Expedition</a><span class="badge">✧ Map III · An American adventure</span></div></header>
@@ -345,6 +345,7 @@ function walkTo(stop,focus=true){
  if(f.clue){const [num,x,y,label]=f.clue;action(label,"◇",()=>inspect(num),x,y,num)}
  if(f.hide)action(saves.seals.includes(current)?"Revisit the cache":"Search for the cache","⌕",()=>{rememberRegionalCache();if(!by("fallsCache").open)by("fallsCache").showModal()},...f.hide);
  if(saves.seals.includes(current))action(current===2?"Return to the American atlas":"Continue to "+levels[current+1].name,"",()=>by("next").click());
+ window.PinegladeLantern?.mount({stage,spots,markers,active:current===1&&stop===6,slot,player,button:btn});
  const moment=optionalMoments[current];window.installTrailMoment?.(by("scene"),by("markers"),moment?.key===stop?moment.spec:null,()=>cacheKit.keepCharm("firefly"));
  if(moment?.key===stop&&window.openTrailSwagPuzzle){
   const loc=[22,65],run=()=>window.openTrailSwagPuzzle("us",current,(prize,level)=>cacheKit.awardSwag(prize,level),slot);
@@ -373,6 +374,7 @@ by("fallsCacheClose").onclick=()=>by("fallsCache").close();
 
 fieldRoutes[1].spots[4]={"title":"Moonlit Sand Glade","caption":"Loose sand muffles your steps. The cliff of darkness between the pines turns out to be a low wall of scrub oak, with plenty of life close to the ground. The pale path ahead leads to Pinewood Gate.","alt":"Eye-level path through a moonlit longleaf pine and scrub oak clearing on pale sand.","wide":true,"routes":[["Follow the sandy path to Pinewood Gate",3,52,64],["Back to the lantern pines",2,28,79]],"nature":{}};
 fieldRoutes[1].spots[2].routes.push(["Step into the sandy glade",4,76,59]);
+fieldRoutes[1].spots[4].routes.push(["Follow the path back to Lantern Pine Glade",6,48,63]);
 fieldRoutes[1].spots[5]={"title":"Pitcher-Plant Seep","caption":"Follow the quiet trickle to a little seep where the sand stays wet. Take a close look at the plants without stepping off the path.","alt":"Eye-level view into a wet Carolina pine seep with sedges, golden pitcher plants, and fern fronds.","wide":true,"routes":[["Back to the sandy fork",1,28,79]],"nature":{}};
 fieldRoutes[1].spots[1].routes.push(["Follow the trickle to the seep",5,72,70]);
 (fieldRoutes[1].spots[4].nature||= {})[8]=[26,23];
@@ -387,9 +389,9 @@ fieldRoutes[1].spots[1].routes.push(["Follow the trickle to the seep",5,72,70]);
 (fieldRoutes[1].spots[5].nature||= {})[17]=[93,54];
 fieldRoutes[1].spots[6]={
  title:"Lantern Pine Glade",
- caption:"Beyond the gate, a sandy path winds between the tall pines. Fireflies drift above the grass beneath a deep blue sky.",
+ caption:"Beyond the gate, a sandy path winds between the tall pines. Fireflies drift above the grass. Follow the sandy path between the pines, or look at the lantern on the flat rock.",
  alt:"A moonlit longleaf pine glade with a dry sandy trail, low grasses and golden fireflies.",
- wide:true,nature:{},routes:[["Back to the Pinewood gate",3,39,83]]
+ wide:true,nature:{},routes:[["Follow the sandy path to Moonlit Sand Glade",4,32,53],["Back to the Pinewood gate",3,39,83]]
 };
 
 fieldRoutes[2].spots[4]={"title":"Moonpool Inlet","caption":"Step off the rock shelf and the river hushes to a whisper. Watch the shadows by the reeds and the branches over the water.","alt":"Moonlit Virginia river inlet seen from a muddy path among reeds, with purple pickerelweed, a turtle and birds.","wide":true,"routes":[["Back to the river shelf",1,20,85]],"nature":{}};
