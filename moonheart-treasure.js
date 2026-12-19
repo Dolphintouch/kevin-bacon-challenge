@@ -16,6 +16,7 @@ function open({opener,mode,inventory,locks,unlock,journalCount,claim}){
 .moonheart-treasure::backdrop{background:#090d21d9;backdrop-filter:blur(3px)}
 .moonheart-treasure h2,.moonheart-treasure h3{color:#ffdfa1;font-family:Georgia,serif;margin:0}
 .moonheart-treasure .treasure-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem}
+.moonheart-treasure .treasure-head-actions{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
 .moonheart-treasure p{margin:.35rem 0;line-height:1.4}
 .moonheart-treasure button{min-height:44px;touch-action:manipulation;cursor:pointer}
 .moonheart-treasure button:focus-visible{outline:2px solid #ffebb6;outline-offset:2px}
@@ -68,7 +69,13 @@ function open({opener,mode,inventory,locks,unlock,journalCount,claim}){
  const stumpMode=mode==="stump";
  const title=node("h2",stumpMode?"The Hollow Puzzle Stump":"The Moonheart Treasure Chest");title.id="moonheart-treasure-title";d.setAttribute("aria-labelledby",title.id);
  const close=button("Back to the grove",()=>d.close());close.autofocus=true;
- const head=node("div",null,"treasure-head");head.append(title,close);
+ const head=node("div",null,"treasure-head"),headActions=node("div",null,"treasure-head-actions");
+ const chestLink=button("Open the treasure chest",()=>{
+  d.close();
+  open({opener,mode:"chest",inventory,locks,unlock,journalCount,claim});
+ },"treasure-choice");
+ chestLink.hidden=!stumpMode||!locks().length;
+ headActions.append(chestLink,close);head.append(title,headActions);
  const intro=node("p",stumpMode?"A strip of old bark covers a hollow in the stump. The flat top is clear enough to work on.":"A small cedar chest lies beneath the roots. The clues to its two locks are hidden in the hollow stump across the grove.");
  const art=node("img",null,"treasure-art");art.width=800;art.height=490;
  const body=node("div"),last=node("section",null,"treasure-journal");
@@ -91,12 +98,15 @@ function open({opener,mode,inventory,locks,unlock,journalCount,claim}){
  function seal(i,panel,message){
   const r=unlock(i);note.textContent=r.message;
   if(!r.ok)return false;
-  panel.replaceChildren(node("p",message));panel.tabIndex=-1;panel.focus({preventScroll:true});return true;
+  panel.replaceChildren(node("p",message));
+  chestLink.hidden=false;
+  note.textContent="Choose Open the treasure chest to see your prize.";
+  chestLink.focus();return true;
  }
  function compass(parent){
   const panel=node("section",null,"treasure-lock"),inner=node("div");
   panel.append(node("h3","The brass compass"),inner);parent.append(panel);
-  if(locks().includes(0)){inner.append(node("p","✓ Compass lock open. Visit the treasure chest to collect its drawer."));return;}
+  if(locks().includes(0)){inner.append(node("p","✓ Compass lock open. The compass drawer is ready."));return;}
   const clue=node("p","Scratched into the bark: ‘From the moonlit pool, point halfway between North and East.’");
   const block=node("div",null,"stump-compass"),face=node("div",null,"stump-compass-face");
   face.setAttribute("aria-hidden","true");
@@ -170,6 +180,7 @@ function open({opener,mode,inventory,locks,unlock,journalCount,claim}){
  }
  if(stumpMode){
   art.src="moonlight-backpack-stump.webp";art.alt="A broad sawn stump in the moonlit Australian woods.";
+  if(locks().length)intro.textContent="A drawer is unlocked. Open the treasure chest to see your prizes, or search the stump to check the puzzles.";
   const found=button("Search the hollow stump",()=>{
    found.remove();
    intro.textContent="Inside are a brass compass and a cloth pouch of picture pieces. You lay them out on the stump.";
@@ -192,7 +203,7 @@ function open({opener,mode,inventory,locks,unlock,journalCount,claim}){
   else last.append(node("p",done+" of "+total+" Australian nature finds logged. Finish the journal to earn a "+cards[2].points+"-point "+cards[2].name+"."));
  }
  d.append(head,intro,art,body);if(!stumpMode)d.append(last);d.append(note);document.body.append(d);
- d.addEventListener("close",()=>{d.remove();if(active===d)active=null;if(opener?.isConnected)opener.focus({preventScroll:true});},{once:true});
+ d.addEventListener("close",()=>{d.remove();if(active===d){active=null;if(opener?.isConnected)opener.focus({preventScroll:true});}},{once:true});
  d.showModal();
 }
 window.MoonheartTreasure=Object.freeze({items:()=>cards.map(x=>({...x,alt:x.name})),open});
