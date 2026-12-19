@@ -11,35 +11,48 @@
 .ember-close-view #picture{transform:scale(1.13);transform-origin:8% 47%;filter:saturate(1.12)}
 #scene #picture{transition:transform .5s ease,filter .5s ease}
 .ember-close-view .ember-marker{pointer-events:none}
-.ember-light-ribbon,.ember-trail-light,.ember-beam,.ember-dome,.ember-stone-light,.ember-flying-spark{opacity:0}
+/* Idle/revisited roof is the original painting. The subtle insert only
+   lives through the reveal, then fades over an exactly closed shutter seam. */
+.ember-light-ribbon,.ember-trail-light,.ember-beam,.ember-dome,.ember-dome-light,.ember-stone-light,.ember-flying-spark{opacity:0}
 .ember-light-ribbon{fill:none;stroke:#ffe2a5;stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 4px #ef985d)}
 .ember-trail-light{fill:#ffdd8e;filter:drop-shadow(0 0 7px #ff9f46)}
 .ember-beam{mix-blend-mode:screen;filter:blur(2px)}
-.ember-dome-light,.ember-stone-light{fill:#ffe6b1;filter:blur(5px);mix-blend-mode:screen}
-.ember-dome-door{fill:#252435;stroke:#c6a579;stroke-width:1.1;transform-box:fill-box}
-.ember-dome-left{transform-origin:left bottom}.ember-dome-right{transform-origin:right bottom}
-.ember-found .ember-beam{opacity:.35}.ember-found .ember-stone-light{opacity:.55}
-.ember-found .ember-trail-light{opacity:.38}
-.ember-found .ember-dome{opacity:1}
-.ember-found .ember-dome-left{transform:rotate(-22deg) translateX(-5px)}.ember-found .ember-dome-right{transform:rotate(22deg) translateX(5px)}
+.ember-dome,.ember-dome-light{visibility:hidden}
+.ember-dome-light,.ember-stone-light{fill:#ffe6b1;filter:blur(4px);mix-blend-mode:screen}
+.ember-dome-door{transform-box:view-box}
+.ember-dome-left{transform-origin:421px 123px}.ember-dome-right{transform-origin:457px 123px}
+.ember-copper-leaf{fill:url(#wayfarer-shutter-copper);stroke:#34333b;stroke-width:.65;stroke-linejoin:round}
+.ember-copper-rib,.ember-copper-grip,.ember-dome-sill{fill:none;stroke-linecap:round}
+.ember-copper-rib{stroke:#b19b78;stroke-width:.72;opacity:.65}
+.ember-copper-grip{stroke:#e0c497;stroke-width:.8;opacity:.65}
+.ember-dome-sill{stroke:#93836b;stroke-width:.85;opacity:.56}
 @media(prefers-reduced-motion:no-preference){
  .ember-flame{animation:ember-flicker 2s ease-in-out infinite alternate}
  .ember-revealing .ember-light-ribbon{animation:ember-ribbon 2.25s .22s ease both}
  .ember-revealing .ember-trail-light{animation:ember-trail .66s var(--spark-delay) ease both}
  .ember-revealing .ember-flying-spark{animation:ember-fly 1.63s linear both}
- .ember-revealing .ember-dome{animation:ember-dome-glow 1.2s 1.55s ease both}
- .ember-revealing .ember-dome-left{animation:ember-door-left .92s 1.72s ease-in-out both}
- .ember-revealing .ember-dome-right{animation:ember-door-right .92s 1.72s ease-in-out both}
- .ember-revealing .ember-beam,.ember-revealing .ember-stone-light{animation:ember-return-light .9s 2.58s ease both}
+ .ember-revealing .ember-dome{visibility:visible;animation:ember-observatory-appear 2.54s 1.6s ease both}
+ .ember-revealing .ember-dome-left{animation:ember-shutter-left 2.16s 1.75s ease-in-out both}
+ .ember-revealing .ember-dome-right{animation:ember-shutter-right 2.16s 1.77s ease-in-out both}
+ .ember-revealing .ember-dome-light{visibility:visible;animation:ember-skylight 1.58s 2.14s ease both}
+ .ember-revealing .ember-beam{animation:ember-return-light 1.39s 2.24s ease both}
+ .ember-revealing .ember-stone-light{animation:ember-return-light 1.14s 2.48s ease both}
 }
 @keyframes ember-flicker{0%,100%{transform:rotate(22deg) scale(.83,1.04)}48%{transform:rotate(36deg) scale(1.05,.85)}68%{transform:rotate(15deg) scale(.88,1.15)}}
 @keyframes ember-ribbon{0%{opacity:0;stroke-dashoffset:1}12%{opacity:.92}76%{opacity:.8;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}
-@keyframes ember-trail{0%{opacity:0}65%{opacity:1}100%{opacity:.38}}
+@keyframes ember-trail{0%,100%{opacity:0}40%{opacity:1}66%{opacity:.55}}
 @keyframes ember-fly{0%,100%{opacity:0}12%,89%{opacity:1}}
-@keyframes ember-dome-glow{to{opacity:1}}
-@keyframes ember-door-left{to{transform:rotate(-22deg) translateX(-5px)}}
-@keyframes ember-door-right{to{transform:rotate(22deg) translateX(5px)}}
-@keyframes ember-return-light{0%{opacity:0}43%{opacity:.78}100%{opacity:.45}}
+@keyframes ember-observatory-appear{0%,100%{opacity:0}10%,91%{opacity:1}}
+@keyframes ember-shutter-left{
+ 0%,100%{transform:none}
+ 32%,63%{transform:translate(-7.8px,.12px) skewY(-4.5deg) scaleX(.69)}
+}
+@keyframes ember-shutter-right{
+ 0%,100%{transform:none}
+ 32%,63%{transform:translate(7.3px,.15px) skewY(4deg) scaleX(.7)}
+}
+@keyframes ember-skylight{0%,100%{opacity:0}35%,65%{opacity:.83}}
+@keyframes ember-return-light{0%,100%{opacity:0}35%{opacity:.74}62%{opacity:.56}}
 .ember-controls,.ember-cache{color:#ffedcd;background:radial-gradient(ellipse at 50% 0,#53402f,#242432 68%);border:1px solid #b48a61;border-radius:.92rem;box-shadow:inset 0 0 1.8rem #1c14205e}
 .ember-controls{margin:.55rem 0;padding:.8rem;text-align:center}
 .ember-controls h3,.ember-cache h2{font:normal clamp(1.5rem,5vw,2.45rem) Georgia,serif;color:#ffdda2;margin:.15rem 0}

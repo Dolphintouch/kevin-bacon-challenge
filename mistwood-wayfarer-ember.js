@@ -29,9 +29,9 @@ window.MistwoodWayfarerEmber=({stage,spots,markers,slot,player,soundAllowed})=>{
   const defs=svg("defs",{});
   const ray=svg("linearGradient",{id:"wayfarer-ray",x1:"0%",y1:"100%",x2:"100%",y2:"0%"});
   ray.append(svg("stop",{offset:0,"stop-color":"#ffd486","stop-opacity":".85"}),svg("stop",{offset:1,"stop-color":"#fff8d4","stop-opacity":".16"}));defs.append(ray);vista.append(defs);
-  const trail="M55 253 C117 245 176 274 240 345 Q315 430 447 445 Q506 400 469 340 Q449 309 422 276 Q385 239 358 215 Q372 187 439 137";
+  const trail="M55 253 C117 245 176 274 240 345 Q315 430 447 445 Q506 400 469 340 Q449 309 422 276 Q385 239 358 215 Q372 182 439 118";
   vista.append(svg("path",{d:trail,class:"ember-light-ribbon",pathLength:1}));
-  const dots=[[67,253],[143,258],[202,305],[260,363],[335,410],[419,444],[480,395],[468,338],[424,277],[379,236],[364,204],[406,162]];
+  const dots=[[67,253],[143,258],[202,305],[260,363],[335,410],[419,444],[480,395],[468,338],[424,277],[379,236],[364,204],[407,152]];
   dots.forEach(([cx,cy],i)=>{
    const c=svg("circle",{cx,cy,r:i<7?4.9:3.8,class:"ember-trail-light"});
    c.style.setProperty("--spark-delay",(130+i*105)+"ms");vista.append(c);
@@ -39,12 +39,39 @@ window.MistwoodWayfarerEmber=({stage,spots,markers,slot,player,soundAllowed})=>{
   const spark=svg("circle",{r:4.3,fill:"#fff1bd",class:"ember-flying-spark"});
   spark.append(svg("animateMotion",{path:trail,dur:"1.58s",begin:"indefinite",fill:"freeze",rotate:"auto"}));
   vista.append(spark);
-  vista.append(svg("path",{d:"M428 142 L452 142 L109 318 L55 305 Z",class:"ember-beam",fill:"url(#wayfarer-ray)"}));
+  // The rails, aperture and leaves are registered to the copper ribs already
+  // painted on the observatory roof (about 42–46% across the picture).
+  const roof=svg("clipPath",{id:"wayfarer-roof"});
+  const domeSilhouette="M419 123Q421.5 109.5 438.4 104.6Q454.6 107.4 458.5 123Z";
+  roof.append(svg("path",{d:domeSilhouette}));defs.append(roof);
+  const copper=svg("linearGradient",{id:"wayfarer-shutter-copper",x1:"6%",y1:"0%",x2:"90%",y2:"100%"});
+  [["0%","#a58a6b"],["28%","#69665d"],["53%","#484b52"],["74%","#64615c"],["100%","#33393f"]].forEach(([offset,color])=>
+   copper.append(svg("stop",{offset,"stop-color":color})));
+  const aperture=svg("linearGradient",{id:"wayfarer-open-skylight",x1:"35%",y1:"10%",x2:"68%",y2:"100%"});
+  [["0%","#4c4240"],["38%","#7a645a"],["79%","#ffeac5"],["100%","#cda167"]].forEach(([offset,color])=>
+   aperture.append(svg("stop",{offset,"stop-color":color})));
+  defs.append(copper,aperture);
+  vista.append(svg("path",{d:"M434 121 L444 122 L105 315 Q81 325 55 306 Z",class:"ember-beam",fill:"url(#wayfarer-ray)"}));
   const dome=svg("g",{class:"ember-dome"});
-  dome.append(svg("ellipse",{cx:440,cy:144,rx:21,ry:6,class:"ember-dome-light"}),
-   svg("path",{d:"M419 144Q419 115 440 112L440 144Z",class:"ember-dome-door ember-dome-left"}),
-   svg("path",{d:"M440 112Q462 118 462 144H440Z",class:"ember-dome-door ember-dome-right"}));
-  vista.append(dome,svg("ellipse",{cx:84,cy:307,rx:45,ry:13,class:"ember-stone-light"}));
+  const interior=svg("g",{"clip-path":"url(#wayfarer-roof)"});
+  const opening="M427 123Q429.8 110.8 438.7 105.5Q448.1 110 451 123Z";
+  interior.append(svg("path",{d:opening,fill:"url(#wayfarer-open-skylight)",class:"ember-aperture"}));
+  const left=svg("g",{class:"ember-dome-door ember-dome-left"});
+  const right=svg("g",{class:"ember-dome-door ember-dome-right"});
+  left.append(
+   svg("path",{d:"M423.3 123Q426.7 110.3 438.8 105.4L438.8 123Z",class:"ember-copper-leaf"}),
+   svg("path",{d:"M427.4 122.3Q430.1 111.9 437.5 107.2M432.1 122.4Q433.3 113.5 437.9 110.1M438 108.2V123",class:"ember-copper-rib"}),
+   svg("path",{d:"M433.5 119.5h2.1",class:"ember-copper-grip"})
+  );
+  right.append(
+   svg("path",{d:"M438.8 105.4Q451.1 109.7 455 123H438.8Z",class:"ember-copper-leaf"}),
+   svg("path",{d:"M440.2 107Q447.7 111.5 451.3 122.3M439.8 110.1Q444.6 114.4 446.4 122.4M439.7 108.1V123",class:"ember-copper-rib"}),
+   svg("path",{d:"M442 119.5h2.1",class:"ember-copper-grip"})
+  );
+  interior.append(left,right);
+  dome.append(interior,svg("path",{d:"M420.4 123.1Q439.3 121.7 458.7 123.1",class:"ember-dome-sill"}));
+  vista.append(dome,svg("ellipse",{cx:439,cy:120,rx:7,ry:4.1,class:"ember-dome-light"}),
+   svg("ellipse",{cx:84,cy:307,rx:45,ry:13,class:"ember-stone-light"}));
   return vista;
  }
  function render(visible){
@@ -147,10 +174,10 @@ window.MistwoodWayfarerEmber=({stage,spots,markers,slot,player,soundAllowed})=>{
    if(!layer||!active)return;
    active=false;latch.hidden=false;layer.classList.remove("ember-revealing");layer.classList.add("ember-found");
    launch.textContent="Open the brass latch";launch.disabled=false;
-   say("The observatory sends a beam of starlight back to the stone. There’s a brass latch in the crack."+(!saved?" The latch is open for this visit.":""));
+   say("The observatory’s shutters slide closed again. In the last of the light, you spot a brass latch in the stone."+(!saved?" The latch is open for this visit.":""));
    if(!document.querySelector("dialog[open]")&&(document.activeElement===document.body||document.activeElement===launch))latch.focus({preventScroll:true});
   }
-  if(reduced())finish();else timer=setTimeout(finish,3650);
+  if(reduced())finish();else timer=setTimeout(finish,4260);
  }
  function openCache(){
   if(!layer||!unlocked()||active||cache?.open)return;
