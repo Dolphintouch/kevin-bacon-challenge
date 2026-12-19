@@ -92,6 +92,9 @@ html .scenery .foundpin{inset:auto;left:var(--find-x,50%);top:var(--find-y,60%);
 @keyframes painted-step{from{transform:scale(1.045);filter:brightness(.78)}to{transform:none;filter:none}}
 .painted-badge{position:absolute;z-index:2;top:.6rem;left:.6rem;padding:.31rem .66rem;border-radius:2rem;background:#141631e8;border:1px solid #e2c7f2ad;color:#ffebbd;font-size:.84rem;pointer-events:none}
 .painted-beacons{position:absolute;inset:0;z-index:3;pointer-events:none}
+.painted-beacons.whale-beacons{z-index:4}
+.painted-beacons .painted-marker[data-kind="nature"].whale-flipper-spot{width:44px;height:44px;border:1px solid #b5f9e7;background:#10273bdd;color:#ddfff4;font-size:1.2rem;box-shadow:0 0 1rem #54cbd8a0}
+.painted-beacons .painted-marker[data-kind="nature"].whale-flipper-spot:focus-visible{outline:2px solid #fff1bd;outline-offset:3px}
 .painted-marker{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);width:clamp(44px,5.2vw,62px);height:clamp(44px,5.2vw,62px);display:grid;place-items:center;border:1px solid #ffe5af;border-radius:50%;font-size:1.5rem;line-height:1;color:#fff1c2;background:#24203be0;box-shadow:0 0 .75rem #fbd084db,0 0 2rem #d6b2ffa5;touch-action:manipulation}
 .painted-marker:hover{background:#54446b;box-shadow:0 0 1.4rem #ffd888}
 .painted-marker[data-kind="observe"]{border-color:#a9ecdb;background:#172c40df;color:#b5f9e7;font-size:1rem;box-shadow:0 0 1.25rem #6ee1cca0}
@@ -2188,12 +2191,16 @@ const painted=(()=>{
  }
  function paintNature(key){
   const d=el("nature-hints"),clues=el("nature-clues");d.open=false;clues.replaceChildren();
+  markers.classList.toggle("whale-beacons",key==="coast-reef-whale");
   for(const a of stage.querySelectorAll(".nature-creature"))a.remove();
   const set=natureBook.map((rec,i)=>[rec,i]).filter(([rec])=>!rec.secret&&(rec.view||rec.where)===key);
   el("nature-summary").textContent="Nature clues · "+set.filter(([,i])=>state.nature.includes(i)).length+"/"+set.length+" logged here";
   for(const [rec,i] of set){
    if(rec.art){const a=element("img","");a.className="nature-creature";a.dataset.natureSprite=i;a.src="moonlight-nature-"+rec.art+".webp";a.alt="";a.setAttribute("aria-hidden","true");a.style.left=rec.x+"%";a.style.top=rec.y+"%";a.style.width=rec.size+"%";if(i===kangarooIndex)a.classList.add("roo-sighting");stage.appendChild(a);}
-   const named=state.nature.includes(i),b=makeMarker(named?"Revisit "+rec.name:rec.hint,"nature",rec.x,rec.y,()=>showNature(i,b));
+   const isWhale=key==="coast-reef-whale"&&rec.name==="Humpback whale";
+   const named=state.nature.includes(i),markerLabel=named?"Revisit "+rec.name:isWhale?"Observe the humpback whale":rec.hint;
+   const b=makeMarker(markerLabel,"nature",isWhale?21:rec.x,isWhale?48:rec.y,()=>showNature(i,b));
+   if(isWhale){b.classList.add("whale-flipper-spot");control("Observe the humpback whale",false,()=>showNature(i,b));}
    b.textContent=named?"✓":"✦";b.dataset.logged=String(named);if(rec.art)b.classList.add("animal-hit");if(i===kangarooIndex)b.classList.add("roo-spot");
    const access=button(rec.hint,()=>showNature(i,b));access.className="quiet";clues.appendChild(access);
    b.addEventListener("click",()=>{el("nature-summary").textContent="Nature clues · "+set.filter(([,j])=>state.nature.includes(j)).length+"/"+set.length+" logged here"});
