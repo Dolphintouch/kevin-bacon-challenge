@@ -36,8 +36,9 @@
 <script src="wildlife-cues.js?v=3" defer></script><script src="wildlife-departure.js?v=1"></script>
 <script src="kevin-six.js?v=5"></script>
 <link rel="stylesheet" href="trail-binoculars.css?v=1"><script src="trail-binoculars.js?v=2" defer></script>
-<link rel="stylesheet" href="trail-camera.css?v=9"><script src="trail-camera.js?v=9" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
-<link rel="stylesheet" href="trail-backpack-charms.css?v=dangle-1"><script src="trail-backpack-charms.js?v=dangle-1"></script>
+<link rel="stylesheet" href="trail-camera.css?v=9"><link rel="stylesheet" href="trail-scrapbook-tumble.css?v=1"><script src="trail-camera.js?v=9" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
+<link rel="stylesheet" href="trail-backpack-charms.css?v=dangle-1"><script src="trail-backpack-charms.js?v=ember-1"></script>
+<link rel="stylesheet" href="mistwood-wayfarer-ember.css?v=1"><script src="mistwood-wayfarer-ember.js?v=1"></script>
 <body class="regional"><header><div class="shell"><a href="trail-of-little-wonders.html">← The Trail of Little Wonders</a><span class="badge">✧ Map II · A British woodland adventure</span></div></header>
 <main class="shell">
 <div class="row"><div><span class="eyebrow">Beyond the Moonlight Chest</span><h1>The Mistwood Expedition</h1></div><span id="count" class="badge" hidden></span></div>
@@ -295,6 +296,7 @@ const cacheWalk=[
 let fallsStop="arrival";
 const fallsFile=key=>"mistwood-walk-"+["","hollow-","stars-"][current]+key+".webp";
 function resetFalls(){
+ wayfarerEmber?.reset();
  lanternCache?.reset();
  sideCaches?.reset();
  trailJournal?.close();if(by("fallsCache").open)by("fallsCache").close();
@@ -355,6 +357,7 @@ function walkFalls(key,focus=true){
   action("Read the cache hint","",()=>reveal(sideCache.hint));
  }
  if(current===0)lanternCache?.render(key);else lanternCache?.reset();
+ wayfarerEmber?.render(current===2&&key==="arrival");
  drawNature();draw();handheld?.trailChanged();if(focus){by("fallsCaption").tabIndex=-1;by("fallsCaption").focus({preventScroll:true})}
  for(const [,k] of f.routes){const preload=new Image();preload.src=fallsFile(k)}
 }
@@ -545,6 +548,7 @@ const cacheKit=window.RegionalCacheKit({
 walkScenes[0]["lantern-grotto"]={title:"The Lantern Grotto",caption:"The roar softens to a hush. On the right, your lantern catches the spiral of an ammonite in a fitted piece of slate.",alt:"A quiet grotto behind silver falling water. Amber lantern light picks out an ammonite carving in the right-hand slate wall.",wide:true,routes:[["Step back through the spray","ledge",28,76]],nature:{}};
 const lanternCache=window.MistwoodLanternCache?.({stage:by("scene"),spots:by("spots"),markers:by("markers"),caption:by("fallsCaption"),slot,player,soundAllowed:()=>regionSound,walk:walkFalls});
 const sideCaches=window.MistwoodSideCaches?.({scenes:walkScenes,slot,player,cacheKit});
+const wayfarerEmber=window.MistwoodWayfarerEmber?.({stage:by("scene"),spots:by("spots"),markers:by("markers"),slot,player,soundAllowed:()=>regionSound});
 setRegionalSound();
 mapView();refreshRegionalControls();
 if(allowed){by("regionalMap").append(by("atlasView"));enter(Math.min(saves.seals.length,levels.length-1),false);}

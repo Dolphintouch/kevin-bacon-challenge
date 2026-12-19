@@ -1,0 +1,21 @@
+/* The smaller album follows the journal out of the canvas bag. */
+@media (prefers-reduced-motion:no-preference){
+ dialog.opening button.trail-camera-stump-book{
+  visibility:visible;
+  animation:scrapbook-tumbles-out .83s 1.22s cubic-bezier(.26,.59,.38,1) both;
+ }
+ dialog.closing button.trail-camera-stump-book{
+  visibility:visible;pointer-events:none;
+  animation:scrapbook-tumbles-in .55s ease-in both;
+ }
+}
+@keyframes scrapbook-tumbles-out{
+ 0%{opacity:0;transform:translate(clamp(3rem,16vw,10rem),-1.85rem) rotate(32deg) scale(.55);filter:brightness(.8)}
+ 24%{opacity:1}
+ 62%{transform:translate(-.09rem,.25rem) rotate(-8deg) scale(1.05)}
+ 78%{transform:translate(.06rem,-.13rem) rotate(3deg) scale(1.02)}
+ 100%{opacity:1;transform:none;filter:none}
+}
+@keyframes scrapbook-tumbles-in{
+ to{opacity:0;transform:translate(clamp(3rem,16vw,10rem),-1.4rem) rotate(27deg) scale(.58)}
+}

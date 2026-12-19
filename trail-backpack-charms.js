@@ -1,6 +1,7 @@
 "use strict";
 (() => {
  const items={
+  ember:{name:"Ember Charm",image:"mistwood-ember-charm.svg",where:"An amber keepsake from the Wayfarer’s Ember cache on the observatory footpath."},
   kangaroo:{name:"Kangaroo charm",image:"moonlight-kangaroo-charm.webp",where:"A keepsake from logging the eastern grey kangaroo at the crossroads."},
   dolphin:{name:"Silver Dolphin Charm",image:"moonwater-item-dolphin-painted.webp",where:"A silver dolphin from the Moonpool Cave bonus cache."},
   amethyst:{name:"Amethyst Firefly Brooch",image:"moonheart-swag-firefly.webp",where:"A prize from the hollow stump puzzle in Moonheart Grove.",brooch:true},
@@ -37,6 +38,7 @@
    ...((kangaroo??(Array.isArray(au?.nature)&&au.nature.includes(31)))?["kangaroo"]:[]),
    ...((dolphin??ownsDolphin(au))?["dolphin"]:[]),
    ...((brooch??ownsBrooch(au))?["amethyst"]:[]),
+   ...((()=>{try{return localStorage.getItem("dolphintouch-mistwood-v1:"+suffix(name)+":wayfarer-ember")==="signed"}catch{return false}})()?["ember"]:[]),
    ...(b("mistwood","fox")?["fox"]:[]),...(b("american","firefly")?["firefly"]:[])
   ];
  }

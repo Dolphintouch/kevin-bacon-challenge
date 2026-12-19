@@ -1,0 +1,65 @@
+/* Wayfarer's Ember is drawn into the existing footpath painting. */
+.ember-layer{position:absolute;inset:0;z-index:5;pointer-events:none;isolation:isolate}
+.ember-vista{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none}
+.ember-layer [hidden],.ember-controls[hidden],.ember-notice[hidden],.ember-cache [hidden]{display:none!important}
+.ember-marker,.ember-latch{position:absolute;left:var(--ember-x);top:var(--ember-y);transform:translate(-50%,-50%);pointer-events:auto;min-width:44px;min-height:44px;display:grid;place-items:center;border-radius:50%;padding:0;border:1px solid transparent;background:none;touch-action:manipulation}
+.ember-marker{isolation:isolate}
+.ember-marker::after{position:absolute;inset:5px;border-radius:50%;background:radial-gradient(circle,#ffd38055,transparent 68%);content:"";z-index:-1}
+.ember-marker:hover,.ember-marker:focus-visible,.ember-latch:hover,.ember-latch:focus-visible{outline:2px solid #ffe5a6;outline-offset:2px}
+.ember-flame{display:block;width:11px;height:17px;border-radius:70% 30% 62% 44%;transform:rotate(29deg);transform-origin:50% 85%;background:radial-gradient(ellipse at 35% 73%,#fff1b6 0 27%,#ffc366 43%,#ee7c36 70%,#cc4b4433 92%);box-shadow:0 0 15px #ffd073,0 0 29px #ffa03ca8}
+.ember-latch{border-color:#f6ca79;background:#261d1bd9;color:#ffd696;box-shadow:0 0 1rem #ffc170b0;font:bold 1.25rem Georgia,serif}
+.ember-close-view #picture{transform:scale(1.13);transform-origin:8% 47%;filter:saturate(1.12)}
+#scene #picture{transition:transform .5s ease,filter .5s ease}
+.ember-close-view .ember-marker{pointer-events:none}
+.ember-light-ribbon,.ember-trail-light,.ember-beam,.ember-dome,.ember-stone-light,.ember-flying-spark{opacity:0}
+.ember-light-ribbon{fill:none;stroke:#ffe2a5;stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 4px #ef985d)}
+.ember-trail-light{fill:#ffdd8e;filter:drop-shadow(0 0 7px #ff9f46)}
+.ember-beam{mix-blend-mode:screen;filter:blur(2px)}
+.ember-dome-light,.ember-stone-light{fill:#ffe6b1;filter:blur(5px);mix-blend-mode:screen}
+.ember-dome-door{fill:#252435;stroke:#c6a579;stroke-width:1.1;transform-box:fill-box}
+.ember-dome-left{transform-origin:left bottom}.ember-dome-right{transform-origin:right bottom}
+.ember-found .ember-beam{opacity:.35}.ember-found .ember-stone-light{opacity:.55}
+.ember-found .ember-trail-light{opacity:.38}
+.ember-found .ember-dome{opacity:1}
+.ember-found .ember-dome-left{transform:rotate(-22deg) translateX(-5px)}.ember-found .ember-dome-right{transform:rotate(22deg) translateX(5px)}
+@media(prefers-reduced-motion:no-preference){
+ .ember-flame{animation:ember-flicker 2s ease-in-out infinite alternate}
+ .ember-revealing .ember-light-ribbon{animation:ember-ribbon 2.25s .22s ease both}
+ .ember-revealing .ember-trail-light{animation:ember-trail .66s var(--spark-delay) ease both}
+ .ember-revealing .ember-flying-spark{animation:ember-fly 1.63s linear both}
+ .ember-revealing .ember-dome{animation:ember-dome-glow 1.2s 1.55s ease both}
+ .ember-revealing .ember-dome-left{animation:ember-door-left .92s 1.72s ease-in-out both}
+ .ember-revealing .ember-dome-right{animation:ember-door-right .92s 1.72s ease-in-out both}
+ .ember-revealing .ember-beam,.ember-revealing .ember-stone-light{animation:ember-return-light .9s 2.58s ease both}
+}
+@keyframes ember-flicker{0%,100%{transform:rotate(22deg) scale(.83,1.04)}48%{transform:rotate(36deg) scale(1.05,.85)}68%{transform:rotate(15deg) scale(.88,1.15)}}
+@keyframes ember-ribbon{0%{opacity:0;stroke-dashoffset:1}12%{opacity:.92}76%{opacity:.8;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}
+@keyframes ember-trail{0%{opacity:0}65%{opacity:1}100%{opacity:.38}}
+@keyframes ember-fly{0%,100%{opacity:0}12%,89%{opacity:1}}
+@keyframes ember-dome-glow{to{opacity:1}}
+@keyframes ember-door-left{to{transform:rotate(-22deg) translateX(-5px)}}
+@keyframes ember-door-right{to{transform:rotate(22deg) translateX(5px)}}
+@keyframes ember-return-light{0%{opacity:0}43%{opacity:.78}100%{opacity:.45}}
+.ember-controls,.ember-cache{color:#ffedcd;background:radial-gradient(ellipse at 50% 0,#53402f,#242432 68%);border:1px solid #b48a61;border-radius:.92rem;box-shadow:inset 0 0 1.8rem #1c14205e}
+.ember-controls{margin:.55rem 0;padding:.8rem;text-align:center}
+.ember-controls h3,.ember-cache h2{font:normal clamp(1.5rem,5vw,2.45rem) Georgia,serif;color:#ffdda2;margin:.15rem 0}
+.ember-how{max-width:38rem;margin:.35rem auto .65rem;line-height:1.4}
+.ember-carvings{display:flex;gap:.44rem;justify-content:center;margin:.4rem auto .8rem}
+.ember-carving{min-width:3.5rem;display:grid;place-items:center;padding:.22rem .55rem .36rem;border:1px solid #cd9f65;border-radius:.4rem;color:#ffdc99;background:linear-gradient(135deg,#775341,#372b31);box-shadow:0 .22rem .55rem #100b13a5,inset 0 .14rem .42rem #d9915e5c}
+.ember-carving b{font-size:1.2rem}.ember-carving small{font:700 .72rem system-ui,sans-serif}
+.ember-ring{width:7.4rem;aspect-ratio:1;position:relative;margin:0 auto .4rem;border-radius:50%;background:radial-gradient(circle,#514034 0 28%,#b07c42 29%,#f3ca80 32%,#965f37 36%,#51342b 38%,#d5a16c 52%,#805234 59%,#efc882 65%,#7e4c2c 68%,#c69958 70%,#362628 72%);box-shadow:0 4px 11px #0d0b15b0}
+.ember-ring-wheel{position:absolute;inset:0;transform:rotate(var(--ember-angle,0deg));transition:transform .23s ease-out}
+.ember-ring-wheel span{position:absolute;left:50%;top:50%;color:#302219;font:700 1.2rem Georgia,serif;line-height:1;transform:translate(-50%,-50%) rotate(var(--sector)) translateY(-2.52rem);text-shadow:0 1px #f7d990}
+.ember-ring-needle{position:absolute;top:-.39rem;left:50%;transform:translateX(-50%);font:normal .95rem Georgia,serif;color:#ffe4a3;text-shadow:0 1px 3px #251521}
+.ember-readout{margin:.3rem 0 .12rem;font-weight:700}.ember-locks{color:#efd19e}
+.ember-actions{display:flex;justify-content:center;gap:.38rem;flex-wrap:wrap;margin:.55rem auto 0}
+.ember-actions button,.ember-cache button,.ember-link{min-height:44px;touch-action:manipulation}
+.ember-set,.ember-link{border-color:#e5bc74!important;background:#503524!important;color:#fff0cd!important;font-weight:700}
+.ember-notice{margin:.55rem 0;color:#ffdc9c;line-height:1.45}
+.ember-cache{width:min(32rem,calc(100% - 1rem));box-sizing:border-box;padding:1rem}
+.ember-cache::backdrop{background:#090c1dd9}
+.ember-cache header{display:flex;gap:.65rem;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.ember-cache-id,.ember-cache-note{color:#ffdfa8}.ember-cache p{line-height:1.45}
+.ember-cache-note:empty{display:none}
+.ember-charm-art{display:block;margin:.3rem auto;width:clamp(4.2rem,23vw,7rem);height:auto;filter:drop-shadow(0 2px 8px #f1b45c79)}
+@media(prefers-reduced-motion:reduce){#scene #picture,.ember-ring-wheel{transition:none}}
