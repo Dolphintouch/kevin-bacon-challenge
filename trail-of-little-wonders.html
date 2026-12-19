@@ -2499,6 +2499,7 @@ const painted=(()=>{
    bird.innerHTML='<defs><clipPath id="cachepie-original-cutout"><path d="M101 437 Q103 418 146 372 L159 348 127 351 153 276 Q168 226 202 208 L232 201 Q209 187 200 164 L201 142 208 116 227 85 254 73 266 69 285 55 306 48 291 66 317 54 312 69 346 57 329 77 Q357 86 375 117 L384 166 377 193 366 210 390 207 Q418 193 423 151 L428 137 436 133 Q447 140 438 166 L431 182 454 150 469 137 Q484 134 474 164 L465 184 479 170 Q493 168 483 192 L474 207 485 201 479 221 469 231 480 227 478 243 462 258 494 266 519 271 529 291 530 311 551 321 569 348 582 378 580 401 564 416 537 429 530 450 521 455 417 450 405 425 400 369 398 315 398 298 378 304 370 347 374 361 374 388 357 401 354 432 352 440 370 450 379 469 352 477 323 474 293 474 270 468 247 475 235 487 224 493 209 495 201 485 203 472 183 474 181 464 193 451 206 444 211 429 185 425 153 441 148 450 125 463 106 459 98 447Z"/></clipPath></defs><image href="moonlight-cachepie-original.webp" width="740" height="497" clip-path="url(#cachepie-original-cutout)"/>';
    const name=element("span","♪ CachePie");name.className="cachepie-bird-name";pin.replaceChildren(bird,name);
    control("Meet CachePie",false,meet);
+   control("Explore the Roseglass Trail",true,()=>location.assign("mythical-places.html?region=au"),"map");
    if(state.won)control("Visit Moonheart Grove",false,()=>go("moonheart"));
   }
   if(at==="moonheart"){
@@ -2612,5 +2613,8 @@ if(location.hash==="#moonwater-photo-memory"){
 }else if(location.hash==="#cache-workshop"){
  history.replaceState(null,"",location.pathname+location.search);
  painted.openShopWorkshop();
+}else if(location.hash==="#roseglass-return"){
+ history.replaceState(null,"",location.pathname+location.search);
+ painted.visit("crossing");el("painted-title").scrollIntoView({block:"start"});
 }else if(location.hash==="#album")openAlbum();else firstTrailWelcome();
 </script></body></html>

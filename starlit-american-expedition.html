@@ -346,6 +346,7 @@ function walkTo(stop,focus=true){
  if(f.hide)action(saves.seals.includes(current)?"Revisit the cache":"Search for the cache","⌕",()=>{rememberRegionalCache();if(!by("fallsCache").open)by("fallsCache").showModal()},...f.hide);
  if(saves.seals.includes(current))action(current===2?"Return to the American atlas":"Continue to "+levels[current+1].name,"",()=>by("next").click());
  window.PinegladeLantern?.mount({stage,spots,markers,active:current===1&&stop===6,slot,player,button:btn});
+ if(current===0&&stop===0)action("Explore the Roseglass Trail","↑",()=>location.assign("mythical-places.html?region=us"));
  const moment=optionalMoments[current];window.installTrailMoment?.(by("scene"),by("markers"),moment?.key===stop?moment.spec:null,()=>cacheKit.keepCharm("firefly"));
  if(moment?.key===stop&&window.openTrailSwagPuzzle){
   const loc=[22,65],run=()=>window.openTrailSwagPuzzle("us",current,(prize,level)=>cacheKit.awardSwag(prize,level),slot);
@@ -497,7 +498,13 @@ const refreshTrailRecap=window.TrailDiscoveryRecap?.watch(
  });
 setRegionalSound();
 mapView();refreshRegionalControls();
-if(allowed){by("regionalMap").append(by("atlasView"));enter(Math.min(saves.seals.length,levels.length-1),false);}
+if(allowed){
+ by("regionalMap").append(by("atlasView"));
+ const fromRoseglass=location.hash==="#roseglass-return";
+ if(fromRoseglass)history.replaceState(null,"",location.pathname+location.search);
+ enter(fromRoseglass?0:Math.min(saves.seals.length,levels.length-1),false);
+ if(fromRoseglass){by("fallsCaption").tabIndex=-1;by("fallsCaption").focus({preventScroll:true});by("scene").scrollIntoView({block:"start"});}
+}
 if(allowed)set("saveNote",player?"Playing as "+player+". Your American trail progress saves in this browser.":"Your American trail progress saves in this browser.");
 </script></html>
 

@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Roseglass Trails · Dolphintouch</title><link rel="stylesheet" href="mythical-places.css?v=1"><script src="trail-reset.js?v=1" defer></script><script src="mythical-lore.js?v=1" defer></script><script src="mythical-places.js?v=1" defer></script></head><body>
+<header class="site"><a id="trail-back" href="trail-of-little-wonders.html">← Back to the trail</a><span>Dolphintouch · Roseglass Trails</span></header>
+<main>
+ <div class="eyebrow" id="region-label">An optional folklore walk</div>
+ <h1 id="scene-title">Roseglass Trails</h1>
+ <p class="intro" id="scene-intro">A little detour into folklore and imagination, separate from your real-world nature journal.</p>
+ <button id="journal-open" type="button" class="quiet">Open Mythical Journal</button>
+ <p id="locked" hidden>This part of the Roseglass Trail opens when its country map is unlocked. <a id="locked-back" href="trail-of-little-wonders.html">Return to the trail.</a></p>
+ <section id="explore" aria-label="Explore the painted scene" hidden>
+  <div class="stage" id="rose-stage"><img id="rose-picture" alt=""><div id="rose-markers"></div></div>
+  <div class="actions"><button id="pick" type="button">Take the rose glasses</button><button id="wear" type="button" aria-pressed="false" hidden>Put on the rose glasses</button><span id="find-count" class="status"></span></div>
+  <p id="rose-status" class="status" role="status"></p>
+  <div id="sighting-controls" class="actions" aria-label="Seen through your rose glasses"></div>
+ </section>
+ <p class="notice">These encounters belong to folklore and this game’s imagination. They are not wildlife identifications and do not affect the Nature Journal or trail completion.</p>
+</main>
+<dialog id="mythical-journal" aria-labelledby="journal-title">
+ <div class="journal-head"><div><p class="eyebrow">From the Roseglass Trails</p><h2 id="journal-title">Mythical Journal</h2></div><form method="dialog"><button type="submit" autofocus>Close journal</button></form></div>
+ <nav class="actions journal-pages" aria-label="Countries" id="journal-pages"></nav>
+ <p id="journal-count" class="note"></p><div id="journal-entries"></div>
+</dialog>
+<dialog id="mythical-sighting" aria-labelledby="sighting-title">
+ <div class="journal-head"><h2 id="sighting-title"></h2><form method="dialog"><button type="submit" autofocus>Back to the trail</button></form></div>
+ <div id="sighting-portrait"></div><p id="sighting-description"></p><p class="lore" id="sighting-lore"></p><p><a id="sighting-source" hidden></a></p>
+ <button type="button" id="sighting-save">Log in the Mythical Journal</button><p id="sighting-feedback" role="status"></p>
+</dialog></body></html>

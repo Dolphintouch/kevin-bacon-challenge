@@ -369,6 +369,7 @@ function walkFalls(key,focus=true){
  if(f.clue){const [num,x,y,label]=f.clue;action(label,"◇",()=>current===2&&num===1?openBronzeRing():readTrailClue(num,label),x,y,num)}
  if(saves.seals.includes(current))action(current===2?"Return to the Mistwood map":"Continue to "+levels[current+1].name,"",()=>{if(current===2)mapView(true);else enter(current+1)});
  if(f.cache)action(saves.seals.includes(current)?"Revisit this cache":cacheWalk[current][2],"⌕",()=>{rememberRegionalCache();if(!by("fallsCache").open)by("fallsCache").showModal()},...f.cache);
+ if(current===0&&key==="arrival")action("Explore the Roseglass Trail","↑",()=>location.assign("mythical-places.html?region=uk"));
  const moment=optionalMoments[current];window.installTrailMoment?.(by("scene"),by("markers"),moment?.key===key?moment.spec:null);
  window.MistwoodMoonrise?.install(stage,markers,key==="moonrise-ridge");
  window.MistwoodMoonveil?.install(stage,markers,current===0&&key==="moonveil-hollow");
@@ -646,7 +647,13 @@ const refreshTrailRecap=window.TrailDiscoveryRecap?.watch(
  });
 setRegionalSound();
 mapView();refreshRegionalControls();
-if(allowed){by("regionalMap").append(by("atlasView"));enter(Math.min(saves.seals.length,levels.length-1),false);}
+if(allowed){
+ by("regionalMap").append(by("atlasView"));
+ const fromRoseglass=location.hash==="#roseglass-return";
+ if(fromRoseglass)history.replaceState(null,"",location.pathname+location.search);
+ enter(fromRoseglass?0:Math.min(saves.seals.length,levels.length-1),false);
+ if(fromRoseglass){by("fallsCaption").tabIndex=-1;by("fallsCaption").focus({preventScroll:true});by("scene").scrollIntoView({block:"start"});}
+}
 if(allowed)set("saveNote",player?"Playing as "+player+". Your Mistwood progress saves in this browser.":"Your Mistwood progress saves in this browser.");
 </script></html>
 
