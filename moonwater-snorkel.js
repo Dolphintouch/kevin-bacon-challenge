@@ -96,14 +96,17 @@
    if(!opened){
     if(cached==="dingo"){
      const face=pic("dingo-face.webp",closed.dingo[1],"reef-cache-art dingo-cache-photo");
-     const caption=el("p","Original photos · Dingo hand-painted by Dolphintouch.","dingo-cache-credit");
+     const caption=el("p","Hand-painted and photographed by Dolphintouch. ","dingo-cache-credit");
+     const maker=el("a","See the real stump hide at Just Geocaching ↗");
+     maker.href="https://justgeocaching.com/products/fox-diorama-geocache-hidden-screw-top-stump-container";
+     maker.target="_blank";maker.rel="noopener noreferrer";caption.append(maker);
      let other=false;
      const turn=button("See the other side",()=>{
       other=!other;face.src=other?"dingo-back.webp":"dingo-face.webp";
       face.alt=other?"The other side of the sleeping dingo and painted bark hide.":closed.dingo[1];
       turn.textContent=other?"Back to the first view":"See the other side";
      });
-     const lift=button("Lift the sleeping dingo lid",()=>{
+     const lift=button("Twist open the stump lid",()=>{
       opened=true;draw();content.querySelector(".reef-cache-actions button:not(:disabled)")?.focus({preventScroll:true});
      },true);
      const actions=el("div",null,"reef-cache-actions");actions.append(turn,lift);
