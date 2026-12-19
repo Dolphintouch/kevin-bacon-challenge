@@ -25,3 +25,76 @@
 :is(.trail-toolbar,#tools) :is(a[href^="mistwood-expedition.html"]){--trail-icon-content:"";--trail-tool-art:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%23362651%22%20stroke-width%3D%221.15%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22trail-art-tone%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%3Cstop%20stop-color%3D%22%23fff1e0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d6abe1%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M2%205l6-2%207%203%207-2v15l-7%202-7-3-6%202Z%22%20fill%3D%22url(%23trail-art-tone)%22%2F%3E%3Cpath%20d%3D%22M8%203v15m7-12v15%22%20opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2213%22%20r%3D%226.5%22%20fill%3D%22%23ac83f6%22%2F%3E%3Cpath%20d%3D%22M10%2010v7%22%20stroke%3D%22%23f9e3c9%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M14%2010v7%22%20stroke%3D%22%23f9e3c9%22%20stroke-width%3D%221.5%22%2F%3E%3C%2Fsvg%3E")}
 :is(.trail-toolbar,#tools) :is(a[href^="starlit-american-expedition.html"]){--trail-icon-content:"";--trail-tool-art:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%23412643%22%20stroke-width%3D%221.15%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22trail-art-tone%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%3Cstop%20stop-color%3D%22%23fff5aa%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e8b680%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M2%205l6-2%207%203%207-2v15l-7%202-7-3-6%202Z%22%20fill%3D%22url(%23trail-art-tone)%22%2F%3E%3Cpath%20d%3D%22M8%203v15m7-12v15%22%20opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2213%22%20r%3D%226.5%22%20fill%3D%22%23ef6d96%22%2F%3E%3Cpath%20d%3D%22M8%2010v7%22%20stroke%3D%22%23ffe8ad%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M12%2010v7%22%20stroke%3D%22%23ffe8ad%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M16%2010v7%22%20stroke%3D%22%23ffe8ad%22%20stroke-width%3D%221.5%22%2F%3E%3C%2Fsvg%3E")}
 
+
+/* A consistent family of painted controls wherever the trail leads.
+   Visible words, pictures and focus rings remain; colour is only an extra cue. */
+:is(.trail-toolbar,#tools,#painted-foot,#markers,#nature-clues,#natureOptions,.regional-foot,.painted-last,.trail-camera-controls){
+ --trail-map-top:#254745;--trail-map-bottom:#193234;--trail-map-edge:#73bca5;
+ --trail-optic-top:#274576;--trail-optic-bottom:#1b2c53;--trail-optic-edge:#80b8fc;
+ --trail-read-top:#49365c;--trail-read-bottom:#302641;--trail-read-edge:#bf9cea;
+ --trail-pack-top:#63452c;--trail-pack-bottom:#412e26;--trail-pack-edge:#dbac7d;
+ --trail-save-top:#563756;--trail-save-bottom:#362639;--trail-save-edge:#d696bf;
+ --trail-find-top:#644a27;--trail-find-bottom:#452e20;--trail-find-edge:#f0c076;
+ --trail-sea-top:#254b67;--trail-sea-bottom:#183044;--trail-sea-edge:#7fcde9;
+ --trail-rose-top:#5f3845;--trail-rose-bottom:#3b2636;--trail-rose-edge:#e4a1b1;
+ --trail-neutral-top:#344363;--trail-neutral-bottom:#232b45;--trail-neutral-edge:#9aa9d4;
+}
+:is(.trail-toolbar,#tools) :is(button,a),
+:is(#painted-foot,#markers,#nature-clues,#natureOptions,.regional-foot,.painted-last,.trail-camera-controls) > button{
+ --trail-fill-top:var(--trail-neutral-top);--trail-fill-bottom:var(--trail-neutral-bottom);--trail-fill-edge:var(--trail-neutral-edge);
+}
+:is(.trail-toolbar,#tools) :is(button,a),
+:is(#painted-foot,#markers,#nature-clues,#natureOptions,.regional-foot,.painted-last,.trail-camera-controls) > button{
+ background:linear-gradient(165deg,var(--trail-fill-top),var(--trail-fill-bottom));
+ border-color:var(--trail-fill-edge);
+ color:#fff4df;
+}
+:is(.trail-toolbar,#tools) :is(button,a):where(:hover,:focus-visible):not(:disabled),
+:is(#painted-foot,#markers,#nature-clues,#natureOptions,.regional-foot,.painted-last,.trail-camera-controls) > button:where(:hover,:focus-visible):not(:disabled){
+ box-shadow:inset 0 0 0 1px var(--trail-fill-edge);filter:brightness(1.13);
+}
+:is(.trail-toolbar,#tools,#painted-foot,#markers,#nature-clues,#natureOptions,.regional-foot,.painted-last,.trail-camera-controls) :is(button,a):focus-visible{
+ outline:2px solid #fff0b3;outline-offset:2px;
+}
+:is(.trail-toolbar,#tools) :is(button,a):where(:disabled,[aria-disabled="true"]),
+:is(#painted-foot,#markers,.regional-foot,.trail-camera-controls) > button:disabled{opacity:.56;filter:saturate(.64)}
+:is(.trail-toolbar,#tools) [aria-pressed="true"]{
+ box-shadow:inset 0 0 0 1px var(--trail-fill-edge);
+}
+:is(#painted-foot,#markers,.regional-foot,.painted-last) > button[data-trail-tone]::before{
+ content:"";display:inline-block;width:1.11rem;height:1.11rem;margin-right:.34rem;vertical-align:-.24em;
+ background:var(--trail-action-art) center / contain no-repeat;
+}
+:is(.trail-toolbar,#tools) :is(#map,#map-jump,a[href^="trail-of-little-wonders.html"]),:is(#painted-foot,#markers,.regional-foot,.painted-last) > [data-trail-tone="map"]{--trail-fill-top:var(--trail-map-top);--trail-fill-bottom:var(--trail-map-bottom);--trail-fill-edge:var(--trail-map-edge);}
+:is(.trail-toolbar,#tools) :is(#regionalGpsOpen,#field-gps-open,.trail-optics-open),.regional-foot > #regionalSceneGps{--trail-fill-top:var(--trail-optic-top);--trail-fill-bottom:var(--trail-optic-bottom);--trail-fill-edge:var(--trail-optic-edge);}
+:is(.trail-toolbar,#tools) :is(#natureJournalOpen,#journal-jump),:is(#natureOptions,#nature-clues)>button,:is(#markers,#painted-foot,.regional-foot)>[data-trail-tone="read"],.regional-foot>#regionalClueCompass{--trail-fill-top:var(--trail-read-top);--trail-fill-bottom:var(--trail-read-bottom);--trail-fill-edge:var(--trail-read-edge);}
+:is(.trail-toolbar,#tools) :is(#regionalPackOpen,#pack-jump),.trail-camera-controls > .trail-camera-pick{--trail-fill-top:var(--trail-pack-top);--trail-fill-bottom:var(--trail-pack-bottom);--trail-fill-edge:var(--trail-pack-edge);}
+:is(.trail-toolbar,#tools) :is(#book,#album-jump,[data-kevin-passport]),.trail-camera-controls > button:not(.trail-camera-snap,.trail-camera-pick){--trail-fill-top:var(--trail-save-top);--trail-fill-bottom:var(--trail-save-bottom);--trail-fill-edge:var(--trail-save-edge);}
+:is(.trail-toolbar,#tools) :is(#regionalLast,#last-cache),:is(#painted-foot,#markers)>[data-trail-tone="find"],#markers>.ember-link,#painted-foot>.photo-memory-hint{--trail-fill-top:var(--trail-find-top);--trail-fill-bottom:var(--trail-find-bottom);--trail-fill-edge:var(--trail-find-edge);}
+:is(.trail-toolbar,#tools) :is(a[href^="mistwood-expedition.html"],#regionalSound,#field-sound-open),.trail-camera-controls > .trail-camera-snap{--trail-fill-top:var(--trail-sea-top);--trail-fill-bottom:var(--trail-sea-bottom);--trail-fill-edge:var(--trail-sea-edge);}
+:is(.trail-toolbar,#tools) a[href^="starlit-american-expedition.html"]{--trail-fill-top:var(--trail-rose-top);--trail-fill-bottom:var(--trail-rose-bottom);--trail-fill-edge:var(--trail-rose-edge);}
+:is(#painted-foot,#markers,.regional-foot,.painted-last)>[data-trail-tone="map"]{--trail-action-art:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202l8%2018-8-4-8%204z%22%20fill%3D%22%238ce4c8%22%20stroke%3D%22%2323403b%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M12%205v10l-4%202z%22%20fill%3D%22%23e8fff0%22%2F%3E%3C%2Fsvg%3E")}
+:is(#painted-foot,#markers,.regional-foot,.painted-last)>[data-trail-tone="read"]{--trail-action-art:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%2021V13Q3%2013%203%205q8-1%2010%206%201-7%208-9%202%2010-8%2012v7z%22%20fill%3D%22%23c8a4f4%22%20stroke%3D%22%2346365a%22%20stroke-width%3D%221.2%22%2F%3E%3Cpath%20d%3D%22M8%208l4%205%205-7%22%20fill%3D%22none%22%20stroke%3D%22%23fdf0ff%22%20stroke-width%3D%221.1%22%2F%3E%3C%2Fsvg%3E")}
+:is(#painted-foot,#markers,.regional-foot,.painted-last)>[data-trail-tone="find"]{--trail-action-art:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%2218%22%20height%3D%2214%22%20rx%3D%223%22%20fill%3D%22%23da9a63%22%20stroke%3D%22%234a2b24%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M3%209h18v4H3z%22%20fill%3D%22%23ffe6aa%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2211%22%20width%3D%224%22%20height%3D%225%22%20rx%3D%221%22%20fill%3D%22%2379ddca%22%20stroke%3D%22%2369492c%22%20stroke-width%3D%221.1%22%2F%3E%3C%2Fsvg%3E")}
+:where(#nature-clues,#natureOptions)>button::before,.trail-camera-controls>button::before{
+ content:"";display:inline-block;width:1.06rem;height:1.06rem;margin-right:.3rem;vertical-align:-.23em;
+ background:var(--trail-small-art) center / contain no-repeat;
+}
+:where(#nature-clues,#natureOptions)>button{
+ --trail-small-art:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M11%2021V13Q3%2013%203%205q8-1%2010%206%201-7%208-9%202%2010-8%2012v7z'%20fill='%23c8a4f4'%20stroke='%2346365a'%20stroke-width='1.2'/%3E%3Cpath%20d='M8%208l4%205%205-7'%20fill='none'%20stroke='%23fdf0ff'%20stroke-width='1.1'/%3E%3C/svg%3E");
+}
+.trail-camera-controls>button:is(.trail-camera-snap,.trail-camera-pick){
+ --trail-small-art:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M3%207h5l2-3h5l2%203h4v13H3z'%20fill='%23edb16d'%20stroke='%23433235'%20stroke-width='1.2'/%3E%3Ccircle%20cx='12'%20cy='13'%20r='4.8'%20fill='%235b92c8'%20stroke='%23433235'%20stroke-width='1.2'/%3E%3Ccircle%20cx='11'%20cy='11.8'%20r='1.5'%20fill='%23b1efdb'/%3E%3C/svg%3E");
+}
+.trail-camera-controls>button:not(.trail-camera-snap,.trail-camera-pick){
+ --trail-small-art:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M3%204h15l3%203v13H3z'%20fill='%23dd94b1'%20stroke='%23472c54'%20stroke-width='1.2'/%3E%3Cpath%20d='M7%207h10v10H7z'%20fill='%23ffe7b5'/%3E%3Cpath%20d='M8%2014l3-3%202%202%203-3v6H8z'%20fill='%2355a8a0'/%3E%3C/svg%3E");
+}
+/* Keep the handheld GPS shortcut in the blue family on both toolbars. */
+#tools #regionalGpsOpen,.regional .regional-foot #regionalSceneGps,.trail-toolbar #field-gps-open{
+ background:linear-gradient(165deg,var(--trail-fill-top),var(--trail-fill-bottom));
+ border-color:var(--trail-fill-edge);color:#fff4df;
+}
+.regional #markers>button[data-trail-tone],#painted-foot>button[data-trail-tone]{
+ background:linear-gradient(165deg,var(--trail-fill-top),var(--trail-fill-bottom));
+ border-color:var(--trail-fill-edge);color:#fff4df;
+}

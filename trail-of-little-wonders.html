@@ -567,7 +567,7 @@ body:has(dialog[open]){overflow:hidden}
 .pack-charm-thumb{width:3.4rem;height:3.4rem;object-fit:contain;flex:none}
 @media(max-width:560px){.stump-scene:is([data-rows="4"],[data-rows="5"],[data-rows="6"]){min-height:calc(18rem + var(--swag-stump-extra,0rem))}.stump-scene[data-rows="4"]{--swag-stump-extra:13rem}.stump-scene[data-rows="5"]{--swag-stump-extra:19rem}.stump-scene[data-rows="6"]{--swag-stump-extra:25rem}}
 </style>
-<link rel="stylesheet" href="trail-toolbar-art.css?v=colour-2"><link rel="stylesheet" href="trail-binoculars.css?v=1"><script src="trail-binoculars.js?v=2" defer></script>
+<link rel="stylesheet" href="trail-toolbar-art.css?v=colour-buttons-3"><link rel="stylesheet" href="trail-binoculars.css?v=1"><script src="trail-binoculars.js?v=2" defer></script>
 <link rel="stylesheet" href="trail-camera.css?v=9"><link rel="stylesheet" href="trail-scrapbook-tumble.css?v=both-books-3"><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-camera.js?v=photo-memory-1" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
 <link rel="stylesheet" href="trail-backpack-style.css?v=canvas-2"><script src="trail-backpack-style.js?v=canvas-2" defer></script><link rel="stylesheet" href="trail-backpack-charms.css?v=dangle-1"><script src="trail-backpack-charms.js?v=ember-1"></script>
 </head>
@@ -2258,7 +2258,7 @@ const painted=(()=>{
  function makeMarker(text,kind,x,y,callback){
   const b=button(kind==="observe"?"✧":kind==="search"?"⌕":"↑",callback);b.className="painted-marker";b.type="button";b.dataset.kind=kind;b.title=text;b.setAttribute("aria-label",text);b.style.left=x+"%";b.style.top=y+"%";markers.appendChild(b);return b;
  }
- function control(text,primary,fn){const b=button(text,fn);b.className=primary?"cache-action":"quiet";foot.appendChild(b);return b;}
+ function control(text,primary,fn,tone){const b=button(text,fn);b.className=primary?"cache-action":"quiet";if(tone)b.dataset.trailTone=tone;foot.appendChild(b);return b;}
  function encounter(spec,marker,x,y,sprite,name,finish){
   if(!spec){encounterTurn++;encounterPending=false;finish();return;}
   if(encounterPending||el("journal-dialog").open)return;
@@ -2336,7 +2336,7 @@ const painted=(()=>{
   if(key==="glade")owlLeft=false;
   img.src="moonlight-painted-"+n.art+".webp";img.alt=n.alt;el("painted-badge").textContent=n.title;el("painted-help").textContent=n.text;note.textContent="";
   stage.classList.remove("arriving","moment-view");stage.removeAttribute("data-moment");void stage.offsetWidth;stage.classList.add("arriving");markers.replaceChildren();foot.replaceChildren();
-  for(const [id,name,x,y] of n.steps||[]){makeMarker(name,"move",x,y,()=>go(id));control(name,true,()=>go(id));}
+  for(const [id,name,x,y] of n.steps||[]){makeMarker(name,"move",x,y,()=>go(id));control(name,true,()=>go(id),"map");}
   if(n.moment){
    const [label,undo,desc,x,y,kind]=n.moment,current=n;
    let on=false;const glance=control(label,false,()=>{
@@ -2359,7 +2359,7 @@ const painted=(()=>{
   if(n.zone!==undefined){
    const open=()=>{close(false);lastTrailMode="painted";goto(n.zone);};
    const name="Search "+n.title;
-   makeMarker(name,"search",60,67,open);control(name,true,open);
+   makeMarker(name,"search",60,67,open);control(name,true,open,"find");
   }
   if(n.wild){
    const [j,x,y]=n.wild,label="Observe "+fauna[j].name;
@@ -2379,7 +2379,7 @@ const painted=(()=>{
   }
   if(at==="coast-shore"){
    const enter=()=>go("coast-cove"), label="Follow the exposed sand to the cove";
-   const addRoute=()=>{makeMarker(label,"move",63,42,enter);control(label,true,enter);};
+   const addRoute=()=>{makeMarker(label,"move",63,42,enter);control(label,true,enter,"map");};
    if(tideKnown||state.nature.includes(27)){
     tideCancel=window.MoonwaterTide?.settle({stage,img})||null;
     addRoute();

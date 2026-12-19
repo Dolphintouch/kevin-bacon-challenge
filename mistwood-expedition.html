@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="mistwood-side-caches.css?v=2"><script src="mistwood-side-caches.js?v=3"></script>
 <script src="wildlife-cues.js?v=3" defer></script><script src="wildlife-departure.js?v=1"></script>
 <script src="kevin-six.js?v=5"></script>
-<link rel="stylesheet" href="trail-toolbar-art.css?v=colour-2"><link rel="stylesheet" href="trail-binoculars.css?v=1"><script src="trail-binoculars.js?v=2" defer></script>
+<link rel="stylesheet" href="trail-toolbar-art.css?v=colour-buttons-3"><link rel="stylesheet" href="trail-binoculars.css?v=1"><script src="trail-binoculars.js?v=2" defer></script>
 <link rel="stylesheet" href="trail-camera.css?v=9"><link rel="stylesheet" href="trail-scrapbook-tumble.css?v=both-books-3"><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-camera.js?v=photo-memory-1" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
 <link rel="stylesheet" href="trail-backpack-style.css?v=canvas-2"><script src="trail-backpack-style.js?v=canvas-2" defer></script><link rel="stylesheet" href="trail-backpack-charms.css?v=dangle-1"><script src="trail-backpack-charms.js?v=ember-1"></script>
 <link rel="stylesheet" href="mistwood-wayfarer-ember.css?v=roof-2"><script src="mistwood-wayfarer-ember.js?v=roof-3"></script>
@@ -329,7 +329,7 @@ function walkFalls(key,focus=true){
  by("fallsClue").hidden=true;
  const spots=by("spots"),markers=by("markers");spots.replaceChildren();markers.replaceChildren();markers.setAttribute("aria-label","Walk or search this spot");
  function action(label,icon,fn,x,y,clueNo){
-  const b=btn(label,fn);markers.append(b);
+  const b=btn(label,fn);if(icon==="↑")b.dataset.trailTone="map";else if(icon==="⌕")b.dataset.trailTone="find";else if(icon)b.dataset.trailTone="read";markers.append(b);
   if(x!=null){const pin=btn(icon,fn);pin.className="hotspot";pin.setAttribute("aria-label",label);pin.title=label;pin.style.setProperty("--x",x+"%");pin.style.setProperty("--y",y+"%");if(clueNo!=null)pin.dataset.marker=clueNo;spots.append(pin)}
  }
  f.routes.forEach(([label,k,x,y])=>action(label,"↑",()=>walkFalls(k),x,y));
