@@ -1,0 +1,25 @@
+/* Keep new finishes inside the moving cloth masks and below the real charms. */
+[data-pack-style="teal"] .stump-tipping > image,
+[data-pack-style="teal"] .stump-lid-flap > image{filter:url(#trail-pack-dye-teal)}
+[data-pack-style="plum"] .stump-tipping > image,
+[data-pack-style="plum"] .stump-lid-flap > image{filter:url(#trail-pack-dye-plum)}
+.trail-pack-fresh-stitch{display:none;pointer-events:none}
+[data-pack-style="teal"] .trail-pack-fresh-stitch{display:inline;stroke:#cce6d7;opacity:.57}
+[data-pack-style="plum"] .trail-pack-fresh-stitch{display:inline;stroke:#efcee1;opacity:.56}
+.trail-pack-style-bar{display:flex;align-items:center;gap:.58rem;flex-wrap:wrap;margin:.23rem 0 .65rem}
+.trail-pack-style-toggle{min-height:44px}
+.trail-pack-style-current{color:#e9d5b2;font-size:.88rem}
+.trail-pack-style-menu[hidden]{display:none!important}
+.trail-pack-style-menu{border:1px solid #cfba855e;background:#142439;border-radius:.62rem;padding:.66rem;margin:0 0 .7rem}
+.trail-pack-style-heading{display:flex;flex-wrap:wrap;align-items:baseline;gap:.26rem .55rem;margin:0 0 .55rem;color:#f9e1ba}
+.trail-pack-style-heading span{color:#ddd4d8;font-size:.82rem}
+.trail-pack-style-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
+button.trail-pack-style-choice{width:100%;display:flex;align-items:center;text-align:left;min-width:0;min-height:50px;gap:.55rem;color:#ffe9c4;background:#202e44;border:1px solid #927b69}
+button.trail-pack-style-choice[aria-pressed="true"]{border-color:#ffda91;background:#403746;box-shadow:inset 0 0 0 1px #ffda91}
+.trail-pack-style-choice small{display:block;font-size:.74rem;line-height:1.24;color:#e2dbdc;margin-top:.12rem}
+.trail-pack-style-swatch{width:1.3rem;height:1.65rem;border-radius:.38rem .38rem .32rem .32rem;flex:none;background:linear-gradient(135deg,#fff5,#0005),var(--pack-swatch);border:1px solid #e9d6bd9c;box-shadow:inset 0 -.32rem 0 #28213260}
+.trail-pack-style-toggle:focus-visible,.trail-pack-style-choice:focus-visible{outline:2px solid #ffeaac;outline-offset:2px}
+@media(max-width:530px){
+ .trail-pack-style-options{grid-template-columns:1fr}
+ button.trail-pack-style-choice{min-height:46px;padding:.34rem .55rem}
+}
