@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Roseglass Trails · Dolphintouch</title><link rel="stylesheet" href="mythical-places.css?v=1"><script src="trail-reset.js?v=1" defer></script><script src="mythical-lore.js?v=1" defer></script><script src="mythical-places.js?v=1" defer></script></head><body>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Roseglass Trails · Dolphintouch</title><link rel="stylesheet" href="mythical-places.css?v=2"><script src="trail-reset.js?v=1" defer></script><script src="mythical-lore.js?v=2" defer></script><script src="mythical-places.js?v=2" defer></script></head><body>
 <header class="site"><a id="trail-back" href="trail-of-little-wonders.html">← Back to the trail</a><span>Dolphintouch · Roseglass Trails</span></header>
 <main>
  <div class="eyebrow" id="region-label">An optional folklore walk</div>
@@ -7,10 +7,12 @@
  <button id="journal-open" type="button" class="quiet">Open Mythical Journal</button>
  <p id="locked" hidden>This part of the Roseglass Trail opens when its country map is unlocked. <a id="locked-back" href="trail-of-little-wonders.html">Return to the trail.</a></p>
  <section id="explore" aria-label="Explore the painted scene" hidden>
+  <nav class="path-chooser" id="rose-paths" aria-label="Paths in this country"></nav>
   <div class="stage" id="rose-stage"><img id="rose-picture" alt=""><div id="rose-markers"></div></div>
   <div class="actions"><button id="pick" type="button">Take the rose glasses</button><button id="wear" type="button" aria-pressed="false" hidden>Put on the rose glasses</button><span id="find-count" class="status"></span></div>
   <p id="rose-status" class="status" role="status"></p>
   <div id="sighting-controls" class="actions" aria-label="Seen through your rose glasses"></div>
+  <div class="trail-leg"><button id="rose-onward" type="button"></button></div>
  </section>
  <p class="notice">These encounters belong to folklore and this game’s imagination. They are not wildlife identifications and do not affect the Nature Journal or trail completion.</p>
 </main>

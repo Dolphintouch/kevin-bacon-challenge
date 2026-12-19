@@ -32,6 +32,28 @@ window.MythicalLore={
         84,
         46
       ]
+    ],
+    [
+      "Yowie",
+      "A shaggy figure pauses on the rock shelf, then turns towards the ferns.",
+      "The yowie is a hairy figure in modern Australian bush folklore. These popular accounts have a complicated history and should not be treated as a single Aboriginal tradition. The figure here is this game’s fictional interpretation.",
+      "https://www.abc.net.au/news/2021-08-01/the-real-story-behind-australias-urban-legends/100332654",
+      "ABC: Australia’s urban legends",
+      [
+        23,
+        39
+      ]
+    ],
+    [
+      "Bunyip",
+      "A round, whiskered head breaks the pool’s surface. Look for its reflection in the ripples.",
+      "Bunyip is a name widely used for a water creature in Australian storytelling. Aboriginal accounts differ across communities, and later retellings add their own versions. This painted creature is an invention for the trail, not a traditional likeness.",
+      "https://museum-publications.australian.museum/media/dd/Uploads/Documents/28579/AMS368_V5-6_lowres.82888f6.pdf#page=29",
+      "Australian Museum archive (historical language)",
+      [
+        76,
+        54
+      ]
     ]
   ],
   "uk": [
@@ -66,6 +88,28 @@ window.MythicalLore={
       [
         84,
         49
+      ]
+    ],
+    [
+      "Selkie",
+      "A seal lifts its head on the rocks. Moonlight catches the water on its coat.",
+      "In stories from coastal Scotland and its islands, selkies can live as seals and take human form by shedding their sealskins. Here it stays in seal form, beside the sea.",
+      "https://www.scottishmaritimemuseum.org/here-be-monsters-sea-monsters-of-scottish-folktale-by-shelby-judge/",
+      "Scottish Maritime Museum",
+      [
+        23,
+        57
+      ]
+    ],
+    [
+      "Welsh Red Dragon",
+      "Crimson wings catch the light above the waves. The dragon holds its ground on the headland.",
+      "The red dragon is a symbol of Wales. In a Welsh tale, a red dragon and a white dragon are hidden beneath a hill. The red dragon appears on the Welsh flag today.",
+      "https://cadw.gov.wales/learn/fun-activities/stories-myths-legends/tale-welsh-dragon",
+      "Cadw, Welsh historic environment service",
+      [
+        77,
+        30
       ]
     ]
   ],
@@ -102,6 +146,28 @@ window.MythicalLore={
         86,
         27
       ]
+    ],
+    [
+      "Champ",
+      "A small head and two dark humps leave a wake across the lake.",
+      "Champ is the name given to the lake monster of Lake Champlain folklore. Alleged sightings have kept the story alive on both sides of the lake, but it isn’t a confirmed animal.",
+      "https://www.lakechamplainregion.com/heritage/champ",
+      "Lake Champlain Region",
+      [
+        29,
+        50
+      ]
+    ],
+    [
+      "Hodag",
+      "A low, horned beast peeks out where pine needles meet the rocky path.",
+      "In Rhinelander, Wisconsin, the Hodag became famous through a monster hoax by timber cruiser Eugene Shepard. The fierce creature of his stories went on to become an affectionate local mascot.",
+      "https://rhinelanderhistoricalsociety.org/article/eugene-shepard/",
+      "Rhinelander Historical Society",
+      [
+        78,
+        61
+      ]
     ]
   ],
   "intros": {
@@ -122,5 +188,19 @@ window.MythicalLore={
       26,
       84
     ]
+  },
+  "second": {
+    "au": {
+      "place": "Eucalypt Echo Pool",
+      "intro": "Follow the gums up to a sandstone pool. Through the rose lenses, two more stories are waiting beyond the spray."
+    },
+    "uk": {
+      "place": "Roseglass Sea Arch",
+      "intro": "The glen opens to the sea. Wander under the arch to look for two legends from the coasts and hills of Britain."
+    },
+    "us": {
+      "place": "Gloaming Lake",
+      "intro": "Twilight rests on an imagined Northwoods lake, where two American stories meet at the water’s edge."
+    }
   }
 };
