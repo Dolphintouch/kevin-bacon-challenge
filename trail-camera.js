@@ -16,7 +16,7 @@ function photoAsset(raw){
  try{
   const base=new URL(".",location.href),u=new URL(raw,base);
   const name=u.pathname.slice(base.pathname.length);
-  if(u.origin===base.origin&&u.pathname.startsWith(base.pathname)&&/^[a-z0-9-]+\.(webp|png|jpe?g)$/i.test(name)&&(/^(moonlight-painted-|mistwood-walk-|us-)/.test(name)||/^mistwood-balloon-(mooring|day|sunset)\.webp$/.test(name)))return name;
+  if(u.origin===base.origin&&u.pathname.startsWith(base.pathname)&&/^[a-z0-9-]+\.(webp|png|jpe?g)$/i.test(name)&&(/^(moonlight-painted-|mistwood-walk-|us-)/.test(name)||/^mistwood-balloon-(mooring|day|sunset|golden)\.webp$/.test(name)))return name;
  }catch{}
  return "";
 }
@@ -153,6 +153,27 @@ function normalize(v){
  return {camera:v?.camera===true||photos.length>0,photos};
 }
 function get(){const id=slot();return memory.get(id)||normalize(read(id,{}));}
+function airMail(){
+ const raw=read(AU,{})?.player,name=typeof raw==="string"?raw.trim().slice(0,40):"";
+ const key="dolphintouch-mistwood-v1:"+encodeURIComponent(name.toLowerCase())+":balloon-pigeon-log";
+ const entry=window.MistwoodBalloon?.readLocalAirMail?.(key)||read(key,null);
+ if(typeof entry?.name!=="string"||typeof entry.date!=="string")return null;
+ const recipient=clean(entry.name,40),date=new Date(entry.date);
+ return recipient&&Number.isFinite(date.valueOf())?{recipient,date}:null;
+}
+function airMailCard(post){
+ const card=el("article",null,"trail-airmail-card");
+ card.setAttribute("aria-label","Moonrise Air Mail postcard");
+ const illustration=el("img",null,"trail-airmail-print");illustration.src="mistwood-balloon-day.webp";
+ illustration.alt="A print of the fells and tarn from the Moonrise Ridge balloon.";illustration.decoding="async";
+ const back=el("div",null,"trail-airmail-back"), stamp=el("span", "✦", "trail-airmail-stamp");stamp.setAttribute("aria-hidden","true");
+ const head=el("h3","Moonrise Air Mail");
+ const greeting=el("p",null,"trail-airmail-recipient");
+ greeting.append(el("span","Delivered to"),el("strong",post.recipient));
+ const message=el("p","Carried by pigeon from the basket above Moonrise Ridge.","trail-airmail-message");
+ const time=el("time",post.date.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}),"trail-airmail-date");time.dateTime=post.date.toISOString();
+ back.append(stamp,head,greeting,message,time);card.append(illustration,back);return card;
+}
 function put(v){
  const id=slot();try{localStorage.setItem(id,JSON.stringify(v));memory.delete(id);return true;}catch{memory.set(id,v);return false;}
 }
@@ -317,9 +338,9 @@ function mount(){
  const file=()=>photoAsset(img.getAttribute("src"));
  const cameraSpot=()=>au&&file()==="moonlight-painted-crossing.webp";
  function update(){
-  const v=get(),visible=!!file()&&!stage.closest("[hidden]")&&!!caption.textContent.trim();
+  const v=get(),post=airMail(),visible=!!file()&&!stage.closest("[hidden]")&&!!caption.textContent.trim();
   pin.hidden=take.hidden=!(visible&&cameraSpot()&&!v.camera);
-  capture.hidden=!(visible&&v.camera);book.hidden=!(visible&&v.camera);
+  capture.hidden=!(visible&&v.camera);book.hidden=!(visible&&(v.camera||post));
   toolbar.hidden=take.hidden&&capture.hidden&&book.hidden;
   book.textContent="Scrapbook · "+v.photos.length;
   packCamera.hidden=!v.camera||!visible;
@@ -446,7 +467,7 @@ function mount(){
  function widthInPages(){return smallBook.matches?1:2;}
  function turn(direction){
   const step=widthInPages(),target=pageIndex+direction*step;
-  if(target<0||target>=get().photos.length)return;
+  if(target<0||target>=get().photos.length+Number(!!airMail()))return;
   const sound=q("regionalSound");
   if(!sound||sound.getAttribute("aria-pressed")==="true"){
    window.WildlifeCue?.playGear?.("book-paper",sound?true:undefined,true);
@@ -467,10 +488,10 @@ function mount(){
  }
  function render(returnIndex=-1){
   leafMotion?.cancel();
-  const name=explorer(),v=get(),step=widthInPages(),total=v.photos.length;
+  const name=explorer(),v=get(),post=airMail(),step=widthInPages(),photoCount=v.photos.length,offset=Number(!!post),total=photoCount+offset;
   pageIndex=Math.max(0,Math.min(Math.floor(pageIndex/step)*step,Math.floor((total-1)/step)*step));
   title.textContent=name?name+"’s trail scrapbook":"Trail scrapbook";
-  note.textContent=total?total+" of "+max+" photos · Saved on this device for this explorer.":"No photos yet. Use Take a photo on any painted trail scene.";
+  note.textContent=(photoCount?photoCount+" of "+max+" photos · Saved on this device for this explorer.":"No photos yet. Use Take a photo on any painted trail scene.")+(post?" · 1 postcard":"");
   const end=Math.min(total,pageIndex+step);
   const range=end>pageIndex+1?(pageIndex+1)+"–"+end:String(end);
   const label=total?(end>pageIndex+1?"Pages ":"Page ")+range+" / "+total:"No pages yet";
@@ -478,8 +499,9 @@ function mount(){
   previous.disabled=pageIndex===0;next.disabled=end>=total;
   gallery.replaceChildren();
   for(let i=pageIndex;i<pageIndex+step;i++){
-   const leaf=el("div",null,"trail-camera-leaf"),p=v.photos[i];
+   const leaf=el("div",null,"trail-camera-leaf"),p=v.photos[i-offset];
    gallery.append(leaf);
+   if(post&&i===0){leaf.classList.add("trail-airmail-leaf");leaf.append(airMailCard(post),el("span",String(i+1),"trail-camera-folio"));continue;}
    if(!p){leaf.append(el("p",total?"Room for another adventure.":"Memories from the trail","trail-camera-leaf-note"));continue;}
    const frame=el("figure",null,"trail-camera-frame"),photo=el("img"),words=photoCaption(p),remove=button("Remove photo",()=>{
     if(remove.dataset.confirm!=="yes"){remove.dataset.confirm="yes";remove.textContent="Confirm remove";remove.setAttribute("aria-label","Confirm removal: "+p.caption);return;}
@@ -493,7 +515,7 @@ function mount(){
   }
   if(returnIndex>=0){
    const removals=gallery.querySelectorAll("button");
-   (removals[Math.min(Math.max(0,returnIndex-pageIndex),removals.length-1)]||close).focus({preventScroll:true});
+   (removals[Math.min(Math.max(0,returnIndex-Math.max(offset,pageIndex)),removals.length-1)]||close).focus({preventScroll:true});
   }
  }
  smallBook.addEventListener("change",()=>{if(dialog.open)render();});
@@ -507,6 +529,7 @@ function mount(){
  watch.observe(caption,{subtree:true,childList:true,characterData:true});
  const level=q("level");if(level)watch.observe(level,{attributes:true,attributeFilter:["hidden"]});
  window.addEventListener("storage",()=>{update();if(dialog.open)render();});
+ document.addEventListener("moonrise-airmail-earned",()=>{update();if(dialog.open)render();});
  document.addEventListener("click",()=>queueMicrotask(update),true);
  update();
 }

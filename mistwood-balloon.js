@@ -13,7 +13,8 @@ function button(label,run,cls){
 }
 window.MistwoodBalloon=({stage,spots,markers,slot,player,soundAllowed})=>{
  const key=slot+":balloon-pigeon-log";
- let mounted=[],timer,paperSound,memory,returnTarget;
+ let mounted=[],timer,paperSound,memory,returnTarget,sendOff;
+ window.MistwoodBalloon.readLocalAirMail=expected=>expected===key?record():null;
  const log=node("dialog","mistwood-pigeon-log");
  const title=node("h2",null,"The pigeon’s log sheet");
  title.id="mistwood-pigeon-title";log.setAttribute("aria-labelledby",title.id);
@@ -28,7 +29,8 @@ window.MistwoodBalloon=({stage,spots,markers,slot,player,soundAllowed})=>{
   let saved=true;
   try{localStorage.setItem(key,JSON.stringify(memory))}catch{saved=false}
   renderLog();
-  notice.textContent=saved?"Signed. Your entry is saved on this device.":"Signed for this visit. This browser couldn’t save the entry.";
+  notice.textContent=saved?"Signed! Watch the pigeon carry it away when you return to the basket.":"Signed for this visit. This browser couldn’t save the entry.";
+  document.dispatchEvent(new Event("moonrise-airmail-earned"));
   close.focus();
  });
  const controls=node("div","mistwood-pigeon-actions");
@@ -45,7 +47,11 @@ window.MistwoodBalloon=({stage,spots,markers,slot,player,soundAllowed})=>{
  }
  log.addEventListener("close",()=>{
   hush();
-  if(returnTarget?.isConnected)returnTarget.focus({preventScroll:true});
+  if(returnTarget?.isConnected){
+   if(record())sendOff?.();
+   else returnTarget.focus({preventScroll:true});
+  }
+  returnTarget=null;
  });
  function hush(){if(paperSound){paperSound.pause();paperSound=null}}
  function openLog(event){
@@ -59,6 +65,7 @@ window.MistwoodBalloon=({stage,spots,markers,slot,player,soundAllowed})=>{
  }
  function reset(){
   clearTimeout(timer);
+  returnTarget=null;sendOff=null;
   for(const n of mounted)n.remove();
   mounted=[];
   if(log.open)log.close();
@@ -82,6 +89,16 @@ window.MistwoodBalloon=({stage,spots,markers,slot,player,soundAllowed})=>{
   pin.hidden=read.hidden=true;
   stage.append(pigeon);spots.append(pin);markers.prepend(read);markers.append(live);
   mounted.push(pigeon,pin,read,live);
+  sendOff=()=>{
+   if(!pigeon.isConnected||pigeon.classList.contains("has-left"))return;
+   clearTimeout(timer);
+   pigeon.classList.add("has-left","mistwood-pigeon-departing");
+   pin.hidden=read.hidden=true;
+   const land=Array.from(markers.querySelectorAll("button")).find(b=>b.textContent==="Land at the mooring");
+   land?.focus({preventScroll:true});
+   live.textContent="The pigeon flies away with your scroll. Your Moonrise Air Mail postcard is in the scrapbook.";
+   if(reduced())pigeon.remove();else timer=setTimeout(()=>pigeon.remove(),1550);
+  };
   const reveal=()=>{
    pin.hidden=read.hidden=false;
    live.textContent="A pigeon lands on the basket. There’s a tiny paper roll on its leg.";

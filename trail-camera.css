@@ -160,3 +160,32 @@ button.trail-camera-stump-book{
 .trail-camera-stump-medallion{color:#e2b86c;font-size:.8rem;margin-left:8%}
 button.trail-camera-stump-book:is(:focus-visible,:hover){outline:2px solid #ffe9a5;outline-offset:2px}
 .opening .trail-camera-stump-book,.closing .trail-camera-stump-book{visibility:hidden}
+
+.trail-airmail-leaf {min-width:0;justify-content:center}
+.trail-airmail-card {
+ width:100%;max-width:19rem;margin:auto;padding:.42rem;
+ transform:rotate(-1.6deg);color:#422a24;
+ background:repeating-linear-gradient(-45deg,#843941 0 7px,#e9dbc0 7px 13px,#355a68 13px 20px,#e9dbc0 20px 26px);
+ box-shadow:2px 4px 8px #48261483;border:1px solid #a47e60;
+ font:1rem/1.3 Georgia,serif;overflow-wrap:anywhere;
+}
+.trail-airmail-print {
+ display:block;width:100%;aspect-ratio:16/7;object-fit:cover;object-position:50% 48%;
+ border:2px solid #e9dbc0;border-bottom:none;
+}
+.trail-airmail-back {
+ position:relative;padding:.65rem .68rem .55rem;background:#f0e3c6;
+ background-image:linear-gradient(95deg,#a97a422b,transparent 24%,transparent 83%,#a97a422f);
+ border:1px solid #b39170;
+}
+.trail-airmail-back h3 {margin:0 2.15rem .33rem 0;color:#553327;font:bold clamp(.97rem,2.5vw,1.23rem)/1.15 Georgia,serif}
+.trail-airmail-recipient,.trail-airmail-message {margin:.25em 0}
+.trail-airmail-recipient span {display:block;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:#654338}
+.trail-airmail-recipient strong {display:inline-block;max-width:100%;border-bottom:1px solid #9e7762;color:#78393d;font:bold italic 1rem Georgia,serif}
+.trail-airmail-message {max-width:24ch;font-size:.79rem}
+.trail-airmail-date {display:block;margin-top:.3rem;color:#6b4c3f;font-size:.72rem}
+.trail-airmail-stamp {
+ position:absolute;top:.35rem;right:.35rem;width:1.7rem;height:1.9rem;display:grid;place-items:center;
+ transform:rotate(5deg);border:2px dotted #e3caa4;outline:1px solid #476877;
+ background:#396477;color:#ffedc8;text-shadow:1px 1px #213740;
+}
