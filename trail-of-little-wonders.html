@@ -538,7 +538,7 @@ body:has(dialog[open]){overflow:hidden}
 <style>
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
 </style>
-<link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="wildlife-cues.js?v=8" defer></script><script src="wildlife-departure.js?v=1"></script><link rel="stylesheet" href="moonwater-snorkel.css?v=3"><script src="moonwater-snorkel.js?v=4"></script><script src="moonwater-tide.js?v=2"></script><link rel="stylesheet" href="moonwater-jigsaw.css?v=1"><script src="moonwater-jigsaw.js?v=1"></script><link rel="preload" as="image" href="moonlight-leather-journal.webp"><link rel="stylesheet" href="moonlight-field-kit.css"><script src="moonlight-field-kit.js?v=6" defer></script><script src="kevin-six.js?v=5"></script><script src="moonlight-scope.js?v=1" defer></script><script src="moonlight-lantern.js?v=2" defer></script>
+<link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="wildlife-cues.js?v=8" defer></script><script src="wildlife-departure.js?v=1"></script><link rel="stylesheet" href="moonwater-snorkel.css?v=3"><script src="moonwater-snorkel.js?v=4"></script><script src="moonwater-tide.js?v=2"></script><link rel="stylesheet" href="moonwater-jigsaw.css?v=1"><script src="moonwater-jigsaw.js?v=1"></script><script src="moonheart-treasure.js?v=1"></script><link rel="preload" as="image" href="moonlight-leather-journal.webp"><link rel="stylesheet" href="moonlight-field-kit.css"><script src="moonlight-field-kit.js?v=6" defer></script><script src="kevin-six.js?v=5"></script><script src="moonlight-scope.js?v=1" defer></script><script src="moonlight-lantern.js?v=2" defer></script>
 <style>
 /* A fixed-format field journal; only the parchment leaves scroll. */
 #journal-dialog[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr);box-sizing:border-box;block-size:min(48rem,calc(100vh - 1rem));block-size:min(48rem,calc(100dvh - 1rem));overflow:hidden;overscroll-behavior:contain}
@@ -604,8 +604,10 @@ const tbSpecs=[
 ];
 const cacheNames=[...listings.map(x=>x.label),"Moonlight Chest"];
 const reefSwag=window.MoonwaterSnorkel?.swags()||[];
-const slotItems=["Sea-glass shell","Pressed fern","Moonstone pebble","Star charm","Campfire charm",...reefSwag.map(x=>x.name)];
-const swapPoints=[1,1,2,2,3,...reefSwag.map(x=>x.points)];
+const groveSwag=window.MoonheartTreasure?.items()||[];
+const groveFirstId=5+reefSwag.length;
+const slotItems=["Sea-glass shell","Pressed fern","Moonstone pebble","Star charm","Campfire charm",...reefSwag.map(x=>x.name),...groveSwag.map(x=>x.name)];
+const swapPoints=[1,1,2,2,3,...reefSwag.map(x=>x.points),...groveSwag.map(x=>x.points)];
 const worth=i=>swapPoints[i]||0;
 const isFairSwap=(offer,want)=>offer!==want&&worth(offer)>=worth(want)&&worth(want)>0;
 const packTime=v=>Number.isSafeInteger(v)&&v>0?v:0;
@@ -621,13 +623,14 @@ function readTags(a,won){
   return d;
  });
 }
-const cleanSwaps=()=>({items:[4,0,1,2,3],stamp:0,puzzleStash:[],bonus:{}});
+const cleanSwaps=()=>({items:[4,0,1,2,3],stamp:0,puzzleStash:[],bonus:{},groveClaims:[]});
 function readSwaps(v){
  const valid=v&&Array.isArray(v.items)&&v.items.length===5&&v.items.every(n=>Number.isInteger(n)&&n>=0&&n<slotItems.length);
  if(!valid)return cleanSwaps();
- const stash=Array.isArray(v.puzzleStash)?v.puzzleStash.filter(n=>Number.isInteger(n)&&n>=0&&n<slotItems.length).slice(0,12):[];
+ const stash=Array.isArray(v.puzzleStash)?v.puzzleStash.filter(n=>Number.isInteger(n)&&n>=0&&n<slotItems.length).slice(0,15):[];
  if(!Array.isArray(v.puzzleStash)&&new Set(v.items).size!==5)return cleanSwaps();
- return {items:v.items.slice(),stamp:packTime(v.stamp),puzzleStash:stash,bonus:window.MoonwaterSnorkel?.readBonus(v.bonus,slotItems.length)||{}};
+ const groveClaims=[...new Set((Array.isArray(v.groveClaims)?v.groveClaims:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<3))];
+ return {items:v.items.slice(),stamp:packTime(v.stamp),puzzleStash:stash,bonus:window.MoonwaterSnorkel?.readBonus(v.bonus,slotItems.length)||{},groveClaims};
 }
 const profileKey="dolphintouch-little-wonders-players-v1";
 const guestKey="dolphintouch-little-wonders-unnamed-backup";
@@ -1309,7 +1312,9 @@ el("progress-file").addEventListener("change",async e=>{
   state.reef={gear:state.reef.gear|incoming.reef.gear,guide:state.reef.guide||incoming.reef.guide,dolphin:state.reef.dolphin||incoming.reef.dolphin,logs:[...new Set([...state.reef.logs,...incoming.reef.logs])],kept:[...new Set([...state.reef.kept,...incoming.reef.kept])]};
   state.won=(state.won||incoming.won)&&state.found.length===3;state.grove=state.won&&(state.grove||incoming.grove);
   state.tags=readTags(state.tags.map((tag,i)=>incoming.tags[i].stamp>tag.stamp?incoming.tags[i]:tag),state.won);
+  const groveClaims=[...new Set([...(state.swaps.groveClaims||[]),...(incoming.swaps.groveClaims||[])])];
   if(incoming.swaps.stamp>state.swaps.stamp)state.swaps=incoming.swaps;
+  state.swaps.groveClaims=groveClaims;
   if(!state.player&&incoming.player&&!profiles().some(p=>playerKey(p.name)===playerKey(incoming.player)))state.player=incoming.player;
   if(prior===0&&incoming.found.length>0){state.role=incoming.role;if(state.stop===null){state.stop=incoming.stop;state.phase=incoming.phase;state.seal=incoming.seal;}}
   if(state.stop===3&&state.won)state.phase="won";else if(state.found.includes(state.stop))state.phase="reward";
@@ -1425,7 +1430,7 @@ const swapArt=[
  {file:"moonstone",alt:"A smooth violet-blue moonstone pebble with a pale sheen.",text:"The blue sheen shifts across the pebble when it catches the light."},
  {file:"star",alt:"A small antique-gold five-point star with a hanging loop.",text:"A little brass star etched like a keepsake from the ridge."},
  {file:"campfire",alt:"An amber flame charm with small crossed logs and a loop.",text:"A miniature campfire with a warm amber flame."},
- ...reefSwag
+ ...reefSwag,...groveSwag
 ];
 const tagImage=i=>tagArt[i].src||"moonlight-item-"+tagArt[i].file+".webp";
 const swapImage=i=>swapArt[i].src||"moonlight-item-"+swapArt[i].file+".webp";
@@ -1511,6 +1516,30 @@ function awardTrailSwag(prizeIndex){
  state.swaps.puzzleStash.push(prizeIndex);state.swaps.stamp=Math.max(Date.now(),state.swaps.stamp+1);save();renderPack();
  if(packDialog().open)renderStump(slotItems[prizeIndex]+" added to your swap pocket.");
  return true;
+}
+function groveJournalCount(){
+ const total=natureBook.length+fauna.length;
+ const done=natureBook.filter((_,i)=>state.nature.includes(i)).length+fauna.filter((_,i)=>state.wild.includes(i)).length;
+ return {done,total};
+}
+function takeGroveSwag(i,owner){
+ const fail=message=>({ok:false,message});
+ if(!state.won||playerKey(state.player)!==owner||!Number.isInteger(i)||!groveSwag[i])return fail("Your explorer changed. Reopen the treasure chest.");
+ const journal=groveJournalCount();
+ if(i===2&&journal.done<journal.total)return fail("Finish the Australian nature journal before claiming this piece.");
+ let before=state.swaps;
+ try{
+  const latest=JSON.parse(localStorage.getItem(nextKey)||"null");
+  if(latest&&playerKey(latest.player)===owner&&packTime(latest.swaps?.stamp)>before.stamp)before=readSwaps(latest.swaps);
+ }catch{}
+ if(before.groveClaims.includes(i))return fail("You’ve already taken this treasure.");
+ if(before.puzzleStash.length>=15)return fail("Your swap pocket is full. No treasure was taken.");
+ const copy=readSwaps(before);
+ copy.groveClaims.push(i);copy.puzzleStash.push(groveFirstId+i);
+ copy.stamp=Math.max(Date.now(),before.stamp+1);state.swaps=copy;
+ if(!save()){state.swaps=before;save();return fail("This browser didn’t save the reward. Nothing was taken.");}
+ renderPack();
+ return {ok:true,message:groveSwag[i].name+" · "+groveSwag[i].points+" points is in your swap pocket."};
 }
 function useTrailSwag(index){
  const g=state.swaps,prize=g.puzzleStash[index];
@@ -2313,6 +2342,14 @@ const painted=(()=>{
    if(state.won)control("Visit Moonheart Grove",false,()=>go("moonheart"));
   }
   if(at==="moonheart"){
+   if(window.MoonheartTreasure){
+    const inspect=e=>{
+     const owner=playerKey(state.player);
+     window.MoonheartTreasure.open({opener:e.currentTarget,inventory:()=>[...(state.swaps.groveClaims||[])],journalCount:groveJournalCount,claim:i=>takeGroveSwag(i,owner)});
+    };
+    makeMarker("Inspect the brass glint under the roots","search",63,79,inspect);
+    control("Inspect the brass glint under the roots",false,inspect);
+   }
    const kindle=()=>{if(state.grove)return;state.grove=true;save();go("moonheart",false);stage.querySelector(".moonheart-map")?.classList.add("just-lit");};
    if(state.grove){heartSky();note.textContent="The Moonheart constellation is lit. You left a little light for the next traveller.";}
    else{makeMarker("Light the lantern","move",36,59,kindle);control("Light the lantern",true,kindle);}
