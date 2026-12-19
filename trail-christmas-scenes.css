@@ -1,11 +1,24 @@
 .xmas-bonus-mount{margin:.25rem 0 .6rem}
 .xmas-bonus-mount:empty{display:none}
 button.xmas-entry{
- width:100%;margin:0;min-height:44px;padding:.52rem .85rem;text-align:left;
- color:#fff1d6;background:linear-gradient(105deg,#5c3b45,#372f49 63%,#274747);
- border:1px solid #e6bc83;border-radius:.65rem;font-weight:750;
+ --tail:clamp(.72rem,2.5vw,1.65rem);
+ position:relative;isolation:isolate;overflow:visible;
+ display:block;width:calc(100% - 2 * var(--tail));margin:.34rem var(--tail) .48rem;
+ min-height:52px;padding:.57rem .78rem;text-align:center;
+ color:#fff2d6;background:repeating-linear-gradient(0deg,#fff1de0d 0 1px,transparent 1px 3px),linear-gradient(180deg,#ad3855 0,#81283d 44%,#6a203b 100%);
+ border:1px solid #ffc885;border-radius:.28rem;
+ box-shadow:0 .24rem .65rem #14071ca8,inset 0 1px #ffd9a767,inset 0 -1px #391222;
+ text-shadow:0 1px 1px #43192d;font:700 clamp(.94rem,2.2vw,1.18rem)/1.2 Georgia,serif;
 }
-.xmas-entry::before{content:"✧";color:#ffe5a2;display:inline-block;margin-right:.55rem}
+button.xmas-entry:hover{filter:brightness(1.1)}
+button.xmas-entry::before,button.xmas-entry::after{
+ content:"";display:block;position:absolute;z-index:-1;top:24%;bottom:-.4rem;width:calc(var(--tail) + .42rem);
+ background:linear-gradient(150deg,#ad4560,#74243f 55%,#481b31);
+ clip-path:polygon(0 3%,90% 0,100% 16%,100% 75%,0 100%,19% 54%);
+ pointer-events:none;
+}
+button.xmas-entry::before{right:calc(100% - .25rem)}
+button.xmas-entry::after{left:calc(100% - .25rem);transform:scaleX(-1)}
 .xmas-bonus-trail{
  --xmas-deep:#2d2a3e;--xmas-warm:#5d414d;--xmas-detail:#eed0a0;--xmas-ink:#fff3e1;
  background:linear-gradient(150deg,var(--xmas-warm),var(--xmas-deep) 60%);
@@ -64,3 +77,4 @@ button.xmas-entry{
 .xmas-goodies :is(strong,small){display:block}
 .xmas-goodies small{color:#e5c9b4;font-size:.78rem}
 @media(max-width:475px){.xmas-bonus-trail{scroll-margin-top:.65rem}.xmas-cache-card{grid-template-columns:1fr}.xmas-hide-art{width:5.3rem}.xmas-bonus-trail .xmas-hint-action{text-align:left}}
+

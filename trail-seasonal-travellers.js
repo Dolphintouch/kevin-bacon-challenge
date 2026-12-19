@@ -34,6 +34,16 @@
   n.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 116"><defs><linearGradient id="'+id+'" x2="100%" y2="100%"><stop stop-color="'+(red?"#913f52":"#213d78")+'"/><stop offset=".55" stop-color="'+(red?"#59283e":"#433361")+'"/><stop offset="1" stop-color="'+(red?"#3e2b3f":"#1f425b")+'"/></linearGradient></defs><path d="M38 11a7 7 0 1 1 14 0v12H38Z" fill="none" stroke="#d8b477" stroke-width="4"/><path d="M34 14h22l20 15v69q0 10-10 10H24q-10 0-10-10V29Z" fill="url(#'+id+')" stroke="'+(red?"#ecc080":"#d6c6ee")+'" stroke-width="2.8"/><path d="M34 20h22l13 11v64q0 7-6 7H27q-6 0-6-7V31Z" fill="none" stroke="#ffe5b0" stroke-opacity=".35"/><circle cx="45" cy="27" r="3.1" fill="#162331" stroke="#ffe1a0"/>'+center+'</svg>';
   return n;
  };
+ const tagArt=t=>{
+  if(t.theme!=="christmas")return tagsvg(t);
+  const holder=el("span",null,"season-tag-art season-christmas-real-tag");
+  holder.setAttribute("aria-hidden","true");
+  const art=el("img");
+  art.src="christmas-bell-travel-bug.webp";art.alt="";art.decoding="async";
+  art.addEventListener("error",()=>holder.replaceChildren(tagsvg(t)),{once:true});
+  holder.append(art);
+  return holder;
+ };
  const theme=(node,t)=>{node.dataset.season=t.theme;return node};
  const packEls=()=>Array.from(document.querySelectorAll("#stump-dialog,#regionalBackpack"));
  const inserted=new WeakMap();
@@ -54,7 +64,7 @@
    const card=theme(el("article",null,"season-diary-card"),t);
    const words=el("div");
    words.append(el("strong",t.title),el("small",t.year+" keepsake · "+t.record));
-   card.append(tagsvg(t),words);return card;
+   card.append(tagArt(t),words);return card;
   }));
  }
  function cleanScene(){
@@ -69,12 +79,40 @@
   const stamp=t&&t.site===scene.site?t.id+":"+String(done):"";
   if(scene.rendered===stamp)return;
   cleanScene();scene.rendered=stamp;
-  if(!stamp||!t||done)return;
+  if(!stamp||!t)return;
+  const christmasEntry=()=>document.querySelector(".xmas-entry");
+  const openChristmas=()=>{
+   const entry=christmasEntry();
+   if(entry&&!entry.disabled)entry.click();
+  };
+  function ribbonArt(marker){
+   const ribbon=el("img",null,"season-ribbon-art");
+   ribbon.src="christmas-bell-ribbon.webp";ribbon.alt="";ribbon.decoding="async";
+   ribbon.addEventListener("error",()=>marker.replaceChildren(el("span",null,"season-glint")),{once:true});
+   marker.append(ribbon);
+  }
+  if(done){
+   if(t.theme==="christmas"){
+    const entry=christmasEntry(),label="Open the Christmas bonus trails";
+    const ribbon=theme(entry?btn("",openChristmas,"season-hunt-marker"):el("span",null,"season-hunt-marker"),t);
+    if(entry){ribbon.setAttribute("aria-label",label);ribbon.title=label;}
+    else{ribbon.dataset.decorative="true";ribbon.setAttribute("aria-hidden","true");}
+    ribbon.style.left=t.x+"%";ribbon.style.top=t.y+"%";
+    ribbonArt(ribbon);scene.markers.append(ribbon);scene.nodes.push(ribbon);
+    if(entry){const shortcut=theme(btn(label,openChristmas,"quiet season-inspect"),t);scene.foot.append(shortcut);scene.nodes.push(shortcut);}
+   }
+   return;
+  }
   const [x,y]=[t.x,t.y],key=owner(scene.player());
-  const marker=theme(btn("",inspect,"season-hunt-marker"),t);
+  const marker=theme(btn("",()=>{if(t.theme==="christmas"&&has(t,scene?.player()))openChristmas();else inspect();},"season-hunt-marker"),t);
   marker.style.left=x+"%";marker.style.top=y+"%";marker.setAttribute("aria-label",t.tap);
   marker.title=t.tap;
-  marker.append(el("span",null,"season-glint"));
+  if(t.theme==="christmas"){
+   const ribbon=el("img",null,"season-ribbon-art");
+   ribbon.src="christmas-bell-ribbon.webp";ribbon.alt="";ribbon.decoding="async";
+   ribbon.addEventListener("error",()=>marker.replaceChildren(el("span",null,"season-glint")),{once:true});
+   marker.append(ribbon);
+  }else marker.append(el("span",null,"season-glint"));
   const clue=theme(btn(t.tap,inspect,"quiet season-inspect"),t);
   scene.markers.append(marker);scene.foot.append(clue);scene.nodes.push(marker,clue);
   let panel;
@@ -90,7 +128,9 @@
     if(active()?.id!==t.id||!scene||owner(scene.player())!==key){tick();return;}
     const name=scene.player(),list=foundBy(name);
     if(!list.includes(t.id))try{localStorage.setItem(prefix+key,JSON.stringify([...list,t.id]));}catch{status.textContent="This browser couldn’t save this Travel Bug. Try again before the hunt ends.";return;}
-    marker.hidden=clue.hidden=claim.hidden=true;
+    clue.hidden=claim.hidden=true;
+    if(t.theme==="christmas"&&christmasEntry()){marker.setAttribute("aria-label","Open the Christmas bonus trails");marker.title="Open the Christmas bonus trails";}
+    else marker.hidden=true;
     status.textContent=t.title+" is in your backpack under Seasonal Travel Bugs. You can keep it after the hunt ends.";
     packEls().forEach(updatePack);
     refreshBanner();
@@ -99,8 +139,10 @@
    const close=btn("Back to the trail",()=>{
     panel.remove();if(has(t,scene.player())){scene.rendered="";renderScene();}else marker.focus({preventScroll:true});
    },"quiet");
-   words.append(badge,heading,status,claim,close);
-   panel.append(tagsvg(t),words);
+   words.append(badge,heading,status,claim);
+   if(t.theme==="christmas"&&christmasEntry())words.append(btn("Open the Christmas bonus trails",openChristmas,"quiet"));
+   words.append(close);
+   panel.append(tagArt(t),words);
    scene.foot.append(panel);scene.nodes.push(panel);
    claim.focus({preventScroll:true});panel.scrollIntoView({block:"nearest",behavior:"auto"});
   }
@@ -115,7 +157,7 @@
   const previous=banner;
   banner=theme(el("aside",null,"season-event-banner"),t);
   banner.dataset.event=stamp;banner.setAttribute("aria-label",t.event);
-  const mark=tagsvg(t),words=el("div");
+  const mark=tagArt(t),words=el("div");
   words.append(el("strong",t.event),el("small",t.dates));
   if(has(t))words.append(el("p","✓ Traveller found. Your tag is in the backpack."));
   else{
@@ -155,3 +197,4 @@
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});
  else init();
 })();
+
