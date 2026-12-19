@@ -572,7 +572,7 @@ body:has(dialog[open]){overflow:hidden}
 <link rel="stylesheet" href="trail-seasonal-travellers.css?v=1"><script src="trail-seasonal-travellers.js?v=1"></script>
 <link rel="stylesheet" href="trail-discovery-recap.css?v=1"><script src="trail-discovery-recap.js?v=1"></script>
 <link rel="stylesheet" href="trail-travelling-tags.css?v=1"><script src="trail-travelling-tags.js?v=1"></script>
-<link rel="stylesheet" href="trail-cache-shop.css?v=deep-art-1"><script src="trail-cache-shop.js?v=deep-art-1"></script>
+<link rel="stylesheet" href="trail-cache-shop.css?v=deep-art-1"><link rel="stylesheet" href="trail-shared-hides.css?v=1"><script src="trail-shared-hides.js?v=1"></script><script src="trail-cache-shop.js?v=shared-1"></script>
 <link rel="stylesheet" href="trail-camera.css?v=9"><link rel="stylesheet" href="trail-scrapbook-tumble.css?v=both-books-3"><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-camera.js?v=photo-memory-1" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
 <link rel="stylesheet" href="trail-backpack-style.css?v=canvas-2"><script src="trail-backpack-style.js?v=canvas-2" defer></script><link rel="stylesheet" href="trail-backpack-charms.css?v=dangle-1"><script src="trail-backpack-charms.js?v=ember-1"></script>
 </head>
@@ -2004,7 +2004,19 @@ window.addEventListener("hashchange",()=>{if(location.hash==="#album")openAlbum(
 el("role").addEventListener("change",()=>{if(roles.includes(el("role").value)){state.role=el("role").value;save();map()}});
 el("hint").addEventListener("click",()=>show(state.phase==="final"?"Read your coast card, then your woodland card, then your highlands card.":state.phase==="quiz"?listings[state.stop].tip:state.phase==="seal"?trailSeals[state.stop].tip:state.found.length&&!state.marks[state.stop].includes(trailSeals[state.stop].witness)?"First inspect "+lensData[state.stop][trailSeals[state.stop].witness].title.toLowerCase()+".":trails[state.stop].hint));
 el("continue").addEventListener("click",()=>{if(state.found.length===3){if(finalReady())goto(3);else showWildlife();return}state.stop=null;state.phase="map";save();render();openMap()});
-el("reset").addEventListener("click",()=>{if((state.found.length||state.stars.length||state.wild.length||state.nature.length||state.tags.some(t=>t.stamp)||state.swaps.stamp||state.shop?.hides?.length||state.shop?.earned?.length)&&!confirm("Clear your cards, nature journal, backpack, personal hides and Travel Bug journeys on this device?"))return;{const player=state.player;state=clean();state.player=player}save(true);render(true);painted.reset()});
+el("reset").addEventListener("click",async()=>{
+ const willReset=state.found.length||state.stars.length||state.wild.length||state.nature.length||
+  state.tags.some(t=>t.stamp)||state.swaps.stamp||state.shop?.hides?.length||state.shop?.earned?.length;
+ if(willReset&&!confirm("Clear your cards, nature journal, backpack, personal hides, and Travel Bug journeys on this device? Any public copies of your hides will also be removed."))return;
+ const oldPlayer=playerKey(state.player),control=el("reset");
+ control.disabled=true;
+ let res;
+ try{res=await painted.beforeShopReset()}catch{res={ok:false,message:"Couldn’t remove any shared hides. Nothing was reset."}}
+ finally{control.disabled=false}
+ if(res?.ok===false||playerKey(state.player)!==oldPlayer){show(res?.message||"Your explorer changed. Nothing was reset.");return;}
+ {const player=state.player;state=clean();state.player=player}
+ save(true);render(true);painted.reset();
+});
 function paintReady(path,cl){const art=new Image();art.onload=()=>document.documentElement.classList.add(cl);art.src=path;}
 paintReady("moonlight-atlas.webp","atlas-painted");paintReady("moonlight-landscapes.webp","scenes-painted");paintReady("moonlight-real-hides.webp","photo-ready");paintReady("moonlight-chest-open.webp","chest-paint-ready");
 ["coast-shelf","wood-bridge","ridge-ledge"].forEach((zone,i)=>paintReady("moonlight-painted-"+zone+".webp","painted-waypoint-"+i));
@@ -2539,7 +2551,7 @@ const painted=(()=>{
  });
  trailShop?.pack(el("stump-dialog")?.querySelector(".stump-head"));
  go("glade",false);
- return {travelMap,refresh:()=>go(at,false),reset:()=>go("glade",false),closeView:()=>close(false),gpsFix:()=>({x:gpsPos[at][0],z:gpsPos[at][1],h:oldBearing,site:at}),
+ return {travelMap,beforeShopReset:()=>trailShop?.beforeReset?.(),refresh:()=>go(at,false),reset:()=>go("glade",false),closeView:()=>close(false),gpsFix:()=>({x:gpsPos[at][0],z:gpsPos[at][1],h:oldBearing,site:at}),
  gpsMove:i=>{const end=gpsKeys[i];if(!end||at===end)return "here";
   if(nodes[at].parent){go(nodes[at].parent,false);return "step";}
   if(at!=="crossing"){go("crossing",false);return "step";}

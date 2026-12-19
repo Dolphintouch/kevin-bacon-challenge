@@ -111,11 +111,12 @@ const sceneLabel=k=>spaces[k]?spaces[k].name+" · "+spaces[k].place:"";
  * explorer changed or storage is blocked. The game owns all backpack records.
  */
 function mount(ctx) {
+ const sharedHides=window.TrailSharedHides?.mount({name:ctx.name});
  const shop=words("dialog",null,"trail-cache-shop");shop.setAttribute("aria-labelledby","trail-shop-title");shop.id="trail-cache-shop";
  const heading=words("h2","Crossroads Cache Shop");heading.id="trail-shop-title";
  const header=words("header",null,"trail-shop-head"),closeShop=btn("Back to the trail",()=>shop.close(),"quiet");
  header.append(heading,closeShop);
- const purse=words("p",null,"trail-shop-purse"),lead=words("p","Find geocoins along the trail or earn them by recording nature finds, wildlife, and main caches. Your hides are private to this browser save.","trail-shop-lead");
+ const purse=words("p",null,"trail-shop-purse"),lead=words("p","Find geocoins along the trail or earn them by recording nature finds, wildlife, and main caches. Your hides stay private unless you share a public copy. Choose “Look for shared explorer hides” at Lanternwood Creek Bank, Moonwater Shoreline or Starlight Wildflower Track.","trail-shop-lead");
  const status=words("p",null,"trail-shop-status");status.setAttribute("role","status");status.tabIndex=-1;
  const nav=words("div",null,"trail-shop-nav"),body=words("div",null,"trail-shop-body");
  const tabs=["Browse the shop","Stock and place your hides"];
@@ -277,10 +278,18 @@ function mount(ctx) {
    if(h.at){
     card.append(words("p","Placed at "+sceneLabel(h.at)+"."));
     card.append(btn("Visit this hide",()=>{shop.close();ctx.visit(h.at);},"trail-shop-buy"));
-    card.append(btn("Bring it back to the workshop",()=>run(m=>{
-     const box=m.hides.find(q=>q.kind===h.kind);if(!box||!box.at)return {ok:false,message:"This hide is already in the workshop."};
-     box.at="";return {ok:true,message:"The container and all its swag are back in the workshop."};
-    }),"quiet"));
+    card.append(btn("Bring it back to the workshop",async e=>{
+     const control=e.currentTarget;control.disabled=true;
+     let release;
+     try{release=await sharedHides?.beforeRecall(h.kind)}catch{release={ok:false,message:"Couldn’t remove any public listing. Nothing moved."}}
+     finally{control.disabled=false}
+     if(release?.ok===false){assign(release.message||"Your explorer changed. Nothing moved.");return;}
+     run(m=>{
+      const box=m.hides.find(q=>q.kind===h.kind);if(!box||!box.at)return {ok:false,message:"This hide is already in the workshop."};
+      box.at="";return {ok:true,message:"The container and all its swag are back in the workshop."};
+     });
+    },"quiet"));
+    sharedHides?.workshop(card,h,kind=>get().hides.find(item=>item.kind===kind));
    }else{
     const input=words("input"),rename=btn("Save name",()=>run(m=>{
      const k=m.hides.find(q=>q.kind===h.kind);if(!k)return {ok:false,message:"This hide isn’t available."};
@@ -369,6 +378,7 @@ function mount(ctx) {
    marker(markers,"Open your hide: "+hideName(here),shopItems[here.kind].art,where.x,where.y,see);
    sceneAction("Open your hide: "+hideName(here),see);
   }
+  sharedHides?.scene(key,foot,markers);
  }
  let purseLine,goBtn;
  function updatePurse(){
@@ -385,7 +395,7 @@ function mount(ctx) {
   if(dialog)new MutationObserver(()=>{if(dialog.open)updatePurse()}).observe(dialog,{attributes:true,attributeFilter:["open"]});
   updatePurse();
  }
- return {renderScene,pack,updatePurse};
+ return {renderScene,pack,updatePurse,beforeReset:()=>sharedHides?.beforeReset()};
 }
 window.TrailCacheShop={read,mount};
 })();

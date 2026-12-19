@@ -1,0 +1,23 @@
+.trail-share-dialog .trail-share-copy{color:#ddd6c8;line-height:1.5}
+.trail-share-preview{
+ display:grid;gap:.45rem;padding:clamp(.6rem,3vw,1rem);margin:.6rem 0;
+ border:1px solid #a992668f;border-radius:.8rem;background:#20323f;
+}
+.trail-share-preview label{font-size:.9rem;font-weight:700;color:#ffdf9d}
+.trail-share-preview :is(select,input){width:100%;max-width:35rem}
+.trail-share-preview .trail-share-preview-line{font-weight:750;color:#afe4cb}
+.trail-share-buttons{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+.trail-share-buttons button{margin:0;white-space:normal}
+.trail-share-workshop{margin:.44rem 0}
+.trail-share-workshop button,.trail-share-scene{
+ color:#e4f8ed!important;background:#2a524f!important;border-color:#96bfa6!important;
+}
+.trail-share-listing{
+ padding:.72rem;margin:.55rem 0;border:1px solid #9f89647c;border-radius:.65rem;background:#243548;
+}
+.trail-share-listing h3,.trail-share-visitor h3{margin-top:.1rem}
+.trail-share-listing p{margin-bottom:.55rem}
+@media(max-width:520px){
+ .trail-share-buttons button{flex:1 1 auto}
+ .trail-share-preview{gap:.32rem}
+}
