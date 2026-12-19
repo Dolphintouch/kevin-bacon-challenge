@@ -16,7 +16,7 @@ function photoAsset(raw){
  try{
   const base=new URL(".",location.href),u=new URL(raw,base);
   const name=u.pathname.slice(base.pathname.length);
-  if(u.origin===base.origin&&u.pathname.startsWith(base.pathname)&&/^[a-z0-9-]+\.(webp|png|jpe?g)$/i.test(name)&&/^(moonlight-painted-|mistwood-walk-|us-)/.test(name))return name;
+  if(u.origin===base.origin&&u.pathname.startsWith(base.pathname)&&/^[a-z0-9-]+\.(webp|png|jpe?g)$/i.test(name)&&(/^(moonlight-painted-|mistwood-walk-|us-)/.test(name)||/^mistwood-balloon-(mooring|day|sunset)\.webp$/.test(name)))return name;
  }catch{}
  return "";
 }
@@ -26,6 +26,7 @@ const marineSubjects={
  dolphin:{file:"moonwater-dolphin-swimmer.webp",name:"Bottlenose dolphin",scene:"moonlight-painted-reef-whale-hall.webp"}
 };
 const landSubjects={
+ pigeon:{file:"mistwood-balloon-pigeon.webp",name:"Carrier pigeon",match:/^mistwood-balloon-day\.webp$/},
  kangaroo:{file:"moonlight-nature-kangaroo.webp",name:"Eastern grey kangaroo",match:/^moonlight-painted-crossing\.webp$/},
  glider:{file:"moonlight-nature-glider.webp",name:"Sugar glider",match:/^moonlight-painted-glade(?:-owl|-empty)?\.webp$/},
  crab:{file:"moonlight-nature-crab.webp",name:"Moonpool shore crab",match:/^moonlight-painted-coast/},
@@ -55,6 +56,7 @@ function gamePlace(p){
  /moonlight-painted-(coast|secret-cove)/.test(file)?"Moonwater Coast":
  file.startsWith("moonlight-painted-wood")?"Lanternwood":
  file.startsWith("moonlight-painted-ridge")?"Starlight Ridge":
+ file.startsWith("mistwood-balloon-")?"Moonrise Ridge":
  file.startsWith("mistwood-walk-")?(file.includes("-hollow-")?"Glassroot Hollow":file.includes("-stars-")?"Star Observatory":"Whispering Falls"):
  file.startsWith("us-walk-")?(file.includes("-savannah-")?"Lanterns on the Savannah":file.includes("-sandhills-")?"Longleaf Lanterns":"Starlight on the James"):"";
  const region=p.region||(file.startsWith("moonlight-")?"Australia":file.startsWith("mistwood-")?"United Kingdom":"USA");
@@ -145,7 +147,7 @@ function normalize(v){
  const photos=(Array.isArray(v?.photos)?v.photos:[]).slice(0,max).map(p=>{
   if(!p)return null;
   const file=photoAsset(p.file),subject=validSubject(p.subject,file);
-  const land=(Array.isArray(p.land)?p.land:[]).slice(0,7).filter(v=>v&&Object.hasOwn(landSubjects,v.kind)).map(v=>validSubject(v,file)).filter(Boolean);
+  const land=(Array.isArray(p.land)?p.land:[]).slice(0,Object.keys(landSubjects).length).filter(v=>v&&Object.hasOwn(landSubjects,v.kind)).map(v=>validSubject(v,file)).filter(Boolean);
   return {file,caption:clean(p.caption,100),region:clean(p.region,28),alt:clean(p.alt,165),zoom:bounded(p.zoom,1,3,1),x:bounded(p.x,0,100,50),y:bounded(p.y,0,100,50),...(subject?{subject}:{}),...(land.length?{land}:{})};
  }).filter(p=>p?.file);
  return {camera:v?.camera===true||photos.length>0,photos};
