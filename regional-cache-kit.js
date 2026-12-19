@@ -1,6 +1,6 @@
 
 "use strict";
-window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewards,soundAllowed,bonusItems=[]}){
+window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewards,soundAllowed,fieldGear,bonusItems=[]}){
  const q=id=>document.getElementById(id),storage=slot+":cache-kit-v1";
  const kits={
   uk:[["Oak-leaf token","Dipper charm","Bluebell bookmark","Little brass star"],["Water Seal","Root Seal","Star Seal"]],
@@ -170,7 +170,7 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
   const portable=owned.map(id=>{const item=shared?.items[id]||charmSpecs[id];return {key:"charm:"+id,charmId:id,kind:"keepsake",name:item.name,where:item.where,img:item.image||"regional-bonus-charm-"+id+".webp"}});
   shared?.render(scene,player,owned);
   const pieces=[...packItems.map((name,i)=>({key:"swap:"+i,kind:"swap",name,img:tokenArt(name),index:i})),
-    ...portable,
+    ...portable,...(fieldGear?.()||[]).map(t=>({...t,kind:"gear"})),
     ...(carriedRewards?.()||[]).map(i=>({key:"reward:"+i,kind:"card",name:rewards[i],img:"regional-cache-"+chapter+"-"+i+".webp",area:i}))];
   function image(src,cl){const n=el("img",null,cl);n.alt="";n.src=src;n.decoding="async";return n}
   const loose=pieces.filter(t=>!shared?.worn(player,owned,t.charmId));
@@ -199,6 +199,9 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
      selected="swap:"+i;draw(atCache,(carriedRewards?.()||[]).includes(atCache));displayPack(notice,true);
    }}),button("Leave items as they are",()=>displayPack("You left the cache items where they were.",true)));}
 
+  }else if(pick.kind==="gear"){
+   panel.append(el("p",pick.where));
+   if(pick.use)panel.append(button("Use "+pick.name,pick.use));
   }else{
    const spot=shared?.worn(player,owned,pick.charmId);
    panel.append(el("p",spot?"In use · "+spot.name+(["amethyst","dolphin"].includes(pick.charmId)?". If it’s tradeable, remove it before offering it in Map I.":"."):pick.where?pick.where+(pick.charmId==="amethyst"?" You can pin it on here, or trade it at a cache in Map I.":pick.charmId==="dolphin"?" You can clip it on here. The trade version can still be swapped in Map I.":" This charm is yours to keep, not a swap."):"A keepsake from "+records[pick.area]+". This one stays with you."));

@@ -31,7 +31,7 @@
 <style>
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
 </style>
-<link rel="stylesheet" href="moonlight-field-kit.css"><link rel="stylesheet" href="trail-nature-journal.css?v=9"><script src="regional-cache-kit.js?v=worn-1"></script><script src="regional-handheld.js?v=1"></script><script src="regional-trail-moments.js?v=1"></script><link rel="stylesheet" href="mistwood-lantern-cache.css?v=1"><script src="mistwood-lantern-cache.js?v=2"></script><link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="trail-nature-journal.js?v=5"></script><link rel="stylesheet" href="regional-hidden-matches.css?v=stump-2"><script src="regional-hidden-matches.js?v=stump-2"></script>
+<link rel="stylesheet" href="moonlight-field-kit.css"><link rel="stylesheet" href="trail-nature-journal.css?v=9"><script src="regional-cache-kit.js?v=starglass-1"></script><script src="regional-handheld.js?v=clue-compass-1"></script><link rel="stylesheet" href="mistwood-clue-compass.css?v=1"><script src="regional-trail-moments.js?v=1"></script><link rel="stylesheet" href="mistwood-lantern-cache.css?v=1"><script src="mistwood-lantern-cache.js?v=2"></script><link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="trail-nature-journal.js?v=5"></script><link rel="stylesheet" href="regional-hidden-matches.css?v=stump-2"><script src="regional-hidden-matches.js?v=stump-2"></script>
 <link rel="stylesheet" href="mistwood-side-caches.css?v=2"><script src="mistwood-side-caches.js?v=3"></script>
 <script src="wildlife-cues.js?v=3" defer></script><script src="wildlife-departure.js?v=1"></script>
 <script src="kevin-six.js?v=5"></script>
@@ -59,12 +59,30 @@
 <section id="done" class="panel unlock" hidden><span class="cache-seal" aria-hidden="true">✦</span><h2>Mistwood cache opened</h2><p>Three seals sit safely in your fieldbook. The observatory’s lantern is shining again.</p><button id="viewSeals" type="button">View my fieldbook</button> <a class="button strong" href="starlit-american-expedition.html?v=55-trail-finds">Continue to Map III: USA →</a></section>
 <section id="level" aria-labelledby="location" hidden><div class="row"><div><span id="stageNo" class="eyebrow"></span><h2 id="location" tabindex="-1"></h2></div><span id="gps" class="badge" hidden></span></div><p id="intro"></p><div class="trail-goal-block"><p id="trailNatureGoal" class="trail-nature-goal" role="status"></p><details id="targetHints"><summary>Hints for the two required finds</summary><ul id="targetHintList"></ul></details></div><div id="scene" class="scene"><img id="picture" alt=""><span id="fallsPlace" class="falls-place" hidden></span><div id="spots"></div></div><div id="markers" class="toolbar" aria-label="Clues in this scene"></div><p id="fallsCaption" class="walk-caption" aria-live="polite" hidden></p><p id="fallsClue" class="clue walk-copy" role="status" hidden></p>
 <details class="trail-nature-hints" id="natureHints" hidden><summary>Nature clues</summary><div id="natureOptions" class="toolbar" aria-label="Optional hints for this spot"></div></details>
-<div class="regional-foot"><button id="regionalSceneGps" type="button">GPS</button><button id="regionalReturn" type="button">Back to trail start</button><button id="regionalExpand" type="button" aria-pressed="false">Fill screen</button></div><div class="panel"><h3>Field clue</h3><p id="readout" class="clue" role="status">Inspect the marked places.</p></div>
+<div class="regional-foot"><button id="regionalSceneGps" type="button">GPS</button><button id="regionalClueCompass" type="button">Clue compass</button><button id="regionalReturn" type="button">Back to trail start</button><button id="regionalExpand" type="button" aria-pressed="false">Fill screen</button></div><div class="panel"><h3>Field clue</h3><p id="readout" class="clue" role="status">Inspect the marked places.</p></div>
 <i id="lockHome" hidden></i><section id="cachePanel" class="panel" aria-labelledby="lockTitle"><h3 id="lockTitle">Cache lock</h3><p id="rule"></p><p id="cacheNatureGoal" class="cache-nature-goal" role="status"></p><div id="challenge" hidden><p id="lockHow" class="lock-how"></p><details id="lockRecap" class="lock-recap"><summary>Read the three clues again</summary><ul id="lockClues"></ul></details><p class="compact"><strong>Your sequence</strong> <span id="lockPickCount" class="muted" role="status"></span></p><ol id="sequence" class="order" aria-label="Your symbols in the order you picked them"></ol><p class="lock-label">Tap a symbol below to add it:</p><div id="keys" class="choices" aria-label="Symbols to choose from"></div><div class="toolbar"><button id="undo" type="button">Undo</button><button id="clear" type="button">Clear</button><button id="try" type="button" class="strong">Try the lock</button><button id="hint" type="button">Hint</button></div></div><p id="status" class="status" role="status"></p><div id="regionalCacheInside" class="cache-inside" hidden></div><div id="six-kevin-reward" hidden></div><button id="next" type="button" class="strong" hidden></button></section></section>
 <p id="saveNote" class="save-note" hidden></p>
 </main>
  <dialog class="tool-dialog" id="regionalMap" aria-labelledby="regionalMapTitle"><div class="row"><h2 id="regionalMapTitle">Expedition map</h2><button id="regionalMapClose" type="button" autofocus>Close map</button></div></dialog>
- <dialog id="field-gps" class="field-receiver" aria-labelledby="regionalGpsTitle"><h2 class="receiver-sr" id="regionalGpsTitle">Handheld trail GPS</h2><div class="receiver-antenna" aria-hidden="true"></div><div class="gps-casing"><div class="receiver-top"><p class="gps-brand" id="regionalGpsBrand"></p><button id="regionalGpsClose" type="button" class="receiver-power" aria-label="Close GPS" title="Close GPS" autofocus>⏻</button></div><div class="gps-screen"><label for="gps-waypoint">Go to waypoint</label><select id="gps-waypoint"></select><span class="gps-target" id="gps-target"></span><span class="gps-fix-label">Your current fix</span><span class="gps-fix" id="gps-current"></span><div class="gps-compass"><svg class="gps-rose" aria-hidden="true" viewBox="0 0 70 70"><circle cx="35" cy="35" r="30" fill="#c1d69e" stroke="#476049"/><path d="M35 6v7m0 44v7M6 35h7m44 0h7" stroke="#53694d" stroke-width="2"/><g id="gps-arrow" class="gps-arrow"><path d="m35 12 13 38-13-9-13 9z" fill="#27472e" stroke="#173125"/><path d="M35 12v29" stroke="#c6e4a8" opacity=".65"/></g></svg><div><output id="gps-distance" class="gps-distance"></output><span id="gps-bearing" class="gps-bearing"></span><span id="gps-direction" class="gps-bearing"></span></div></div></div><div class="receiver-control-face"><div class="receiver-grille" aria-hidden="true"></div><div class="gps-controls"><button id="gps-walk-next" class="fieldkit-button" type="button"><span aria-hidden="true">▲</span> Walk toward waypoint</button><button id="gps-search-here" class="fieldkit-button" type="button"><span aria-hidden="true">◎</span> Search this waypoint</button></div></div><p class="receiver-virtual">Virtual coordinates · game only</p><p id="gps-message" class="receiver-sr" role="status"></p></div></dialog>
+ <dialog id="field-gps" class="field-receiver" aria-labelledby="regionalGpsTitle"><h2 class="receiver-sr" id="regionalGpsTitle">Handheld trail GPS</h2><div class="receiver-antenna" aria-hidden="true"></div><div class="gps-casing"><div class="receiver-top"><p class="gps-brand" id="regionalGpsBrand"></p><button id="regionalGpsClose" type="button" class="receiver-power" aria-label="Close GPS" title="Close GPS" autofocus>⏻</button></div><div class="gps-screen"><label for="gps-waypoint">Go to waypoint</label><select id="gps-waypoint"></select><span class="gps-target" id="gps-target"></span><span class="gps-fix-label">Your current fix</span><span class="gps-fix" id="gps-current"></span><div class="gps-compass"><svg class="gps-rose" aria-hidden="true" viewBox="0 0 70 70"><circle cx="35" cy="35" r="30" fill="#c1d69e" stroke="#476049"/><path d="M35 6v7m0 44v7M6 35h7m44 0h7" stroke="#53694d" stroke-width="2"/><g id="gps-arrow" class="gps-arrow"><path d="m35 12 13 38-13-9-13 9z" fill="#27472e" stroke="#173125"/><path d="M35 12v29" stroke="#c6e4a8" opacity=".65"/></g></svg><div><output id="gps-distance" class="gps-distance"></output><span id="gps-bearing" class="gps-bearing"></span><span id="gps-direction" class="gps-bearing"></span></div></div></div><div class="receiver-control-face"><div class="receiver-grille" aria-hidden="true"></div><div class="gps-controls"><button id="gps-clue-lock" class="fieldkit-button gps-clue-lock" type="button">Lock onto next clue</button><button id="gps-walk-next" class="fieldkit-button" type="button"><span aria-hidden="true">▲</span> Walk toward waypoint</button><button id="gps-search-here" class="fieldkit-button" type="button"><span aria-hidden="true">◎</span> Search this waypoint</button></div></div><p class="receiver-virtual">Virtual coordinates · game only</p><p id="gps-message" class="receiver-sr" role="status"></p></div></dialog>
+ <dialog id="starglass-view" class="tool-dialog" aria-labelledby="starglass-view-title">
+  <div class="row"><h2 id="starglass-view-title">Through the starglass</h2><button id="starglass-close" type="button" autofocus>Lower the starglass</button></div>
+  <p>Raise the brass tube towards the skylight. The far carving comes into focus.</p>
+  <div class="starglass-viewfinder"><div class="starglass-lens"><svg aria-label="A small bird carving with an upright tail" viewBox="0 0 140 100" role="img"><path d="M15 85h110M38 74l-7 11m26-8-1 8m-24-29 13-10c13-9 27-3 39-5l17-28 5 1-7 37c-6 17-29 29-47 28-20 0-32-10-20-23l-13-4z" fill="none" stroke="#e2c284" stroke-width="2.7" stroke-linejoin="round"/><path d="M49 67q21 1 37-19M92 47l10-23" fill="none" stroke="#e2c284" opacity=".7"/><circle cx="48" cy="53" r="1.8" fill="#fff0bd"/></svg></div></div>
+  <button id="starglass-read" type="button">Read the carving through the lens</button>
+  <p id="starglass-find" role="status"></p>
+ </dialog>
+ <dialog id="bronze-ring" class="tool-dialog" aria-labelledby="bronze-ring-title">
+  <div class="row"><h2 id="bronze-ring-title">The bronze ring</h2><button id="bronze-ring-close" type="button" autofocus>Back to the trail</button></div>
+  <p>Turn the ring until the direction engraved on your Root Seal lines up with the notch at the top.</p>
+  <div class="bronze-dial" role="img" aria-label="A rotating bronze ring with a fixed notch above it">
+   <div class="bronze-dial-marker" aria-hidden="true">▼</div>
+   <div class="bronze-dial-wheel" id="bronze-dial-wheel" aria-hidden="true"><i>N</i><i>E</i><i>S</i><i>W</i><b>✧</b></div>
+  </div>
+  <p id="bronze-ring-alignment" aria-live="polite"></p>
+  <div class="row bronze-dial-controls"><button type="button" id="bronze-left">↶ Turn left</button><button type="button" id="bronze-right">Turn right ↷</button><button type="button" id="bronze-lock">Lock the ring</button><button type="button" id="bronze-fieldbook">Open fieldbook</button></div>
+  <p id="bronze-ring-result" role="status"></p>
+ </dialog>
  <dialog id="fallsCache" class="falls-modal" aria-labelledby="fallsCacheTitle"><div class="row"><h2 id="fallsCacheTitle">The slate cache</h2><button id="fallsCacheClose" autofocus type="button">Back to the trail</button><button id="walkFieldbook" type="button">Open fieldbook</button></div><p class="walk-tip">Behind the spray, a fitted slab conceals a cache. Its lock follows the river’s journey.</p></dialog>
 <dialog id="regionalBackpack" aria-labelledby="regionalPackTitle">
  <div class="stump-head"><h2 id="regionalPackTitle">Your trail backpack</h2><button id="regionalPackClose" type="button" autofocus>Close backpack</button></div>
@@ -240,7 +258,7 @@ const fallsWalk={
  ledge:{title:"Behind the waterfall",caption:"Mist beads on the rock. Behind the curtain of water, something has been fitted into the old slate wall.",alt:"A curtain of falling water hides a slate alcove beside a narrow footpath.",routes:[["Follow the water down to the pool","pool",40,74],["Back to the fern bank","bank"]],clue:[1,46,42,"Read the carving by the spray"],nature:{2:[61,62]},cache:[88,42]},
  pool:{title:"Quiet pool",caption:"Here the water slows to a whisper. A leaf turns in the eddy between the rocks.",alt:"A moonlit pool reflects the falls and the oaks, with golden ripples on the right.",routes:[["Climb back to the waterfall ledge","ledge",24,48],["Back to the stepping stones","arrival"]],clue:[2,42,78,"Read the carving beside the pool"],nature:{3:[81,66]}}
 };
-const walkScenes=[fallsWalk,{"arrival":{"title":"Oak doorway","caption":"The path narrows between old oaks. Damp roots lead left; a trail of bluebells disappears under a shelf of stone.","alt":"A narrow woodland path draws towards an immense twisted oak.","routes":[["Follow the silver roots","root",30,64],["Walk beneath the stone shelf","shelf",69,61]],"nature":{"0":[62,36]}},"root":{"title":"Silver roots","caption":"Silver roots cross a shallow runnel. Look down before following the curve of the oak.","alt":"Twisted oak roots catch the light beside a shallow woodland stream.","routes":[["Follow the roots to the hollow","hollow",70,45],["Back to the oak doorway","arrival"]],"clue":[0,45,62,"Read the binding at the silver root"],"nature":{"2":[74,77]}},"shelf":{"title":"Glass shelf","caption":"The stone above the bluebells glints like wet glass. There are tiny striped fans on the fallen wood below.","alt":"Nodding bluebells grow on the floor under a wet stone shelf.","routes":[["Duck beneath the shelf to the hollow","hollow",72,53],["Back to the oak doorway","arrival"]],"clue":[1,60,51,"Read the binding on the glass shelf"],"nature":{"1":[23,70],"3":[48,81]}},"hollow":{"title":"Vine-loop hollow","caption":"Inside the hollow, a vine loops over the fitted cache. The last binding is cut into the wood beside it.","alt":"A painted oak hollow framed by hanging vines, with a fitted cache tucked into the bark.","routes":[["Follow the roots back","root",22,63],["Return under the glass shelf","shelf",70,74]],"clue":[2,44,56,"Read the binding under the vine loop"],"nature":{},"cache":[64,45]}},{"arrival":{"title":"Footpath to the observatory","caption":"Beyond the heather, a stone observatory stands against the starry sky. Follow the path to the compass stone.","alt":"A narrow uphill path runs through purple heather to a little stone observatory.","routes":[["Climb to the compass stone","crag",54,48]],"nature":{"1":[28,40],"3":[77,28]}},"crag":{"title":"Compass crag","caption":"The fell opens out beneath you. An old compass stone marks the entrance to the observatory.","alt":"A rocky ledge and ancient compass stone overlooking the English fells.","routes":[["Step through the observatory arch","ring",64,41],["Back to the heather path","arrival"]],"clue":[0,44,60,"Read the compass stone"],"nature":{"0":[68,19],"2":[78,73]}},"ring":{"title":"Bronze ring chamber","caption":"The bronze armillary catches a sliver of moonlight. A narrow passage leads to the open skylight.","alt":"An ancient bronze armillary stands in a small stone observatory.","routes":[["Walk beneath the skylight","skylight",79,43],["Back to the compass crag","crag"]],"clue":[1,46,48,"Read the marks on the bronze ring"],"nature":{}},"skylight":{"title":"Under the skylight","caption":"Stars shine through the opening. Below the carved lintel, a little fitted cabinet waits in the wall.","alt":"The open skylight and a cabinet tucked into the stonework of the observatory.","routes":[["Return to the bronze ring","ring",25,58]],"clue":[2,48,30,"Look for the sign in the skylight"],"nature":{},"cache":[75,65]}}];
+const walkScenes=[fallsWalk,{"arrival":{"title":"Oak doorway","caption":"The path narrows between old oaks. Damp roots lead left; a trail of bluebells disappears under a shelf of stone.","alt":"A narrow woodland path draws towards an immense twisted oak.","routes":[["Follow the silver roots","root",30,64],["Walk beneath the stone shelf","shelf",69,61]],"nature":{"0":[62,36]}},"root":{"title":"Silver roots","caption":"Silver roots cross a shallow runnel. Look down before following the curve of the oak.","alt":"Twisted oak roots catch the light beside a shallow woodland stream.","routes":[["Follow the roots to the hollow","hollow",70,45],["Back to the oak doorway","arrival"]],"clue":[0,45,62,"Read the binding at the silver root"],"nature":{"2":[74,77]}},"shelf":{"title":"Glass shelf","caption":"The stone above the bluebells glints like wet glass. There are tiny striped fans on the fallen wood below.","alt":"Nodding bluebells grow on the floor under a wet stone shelf.","routes":[["Duck beneath the shelf to the hollow","hollow",72,53],["Back to the oak doorway","arrival"]],"clue":[1,60,51,"Read the binding on the glass shelf"],"nature":{"1":[23,70],"3":[48,81]}},"hollow":{"title":"Vine-loop hollow","caption":"Inside the hollow, a vine loops over the fitted cache. The last binding is cut into the wood beside it.","alt":"A painted oak hollow framed by hanging vines, with a fitted cache tucked into the bark.","routes":[["Follow the roots back","root",22,63],["Return under the glass shelf","shelf",70,74]],"clue":[2,44,56,"Read the binding under the vine loop"],"nature":{},"cache":[64,45]}},{"arrival":{"title":"Footpath to the observatory","caption":"Beyond the heather, a stone observatory stands against the starry sky. Follow the path to the compass stone.","alt":"A narrow uphill path runs through purple heather to a little stone observatory.","routes":[["Climb to the compass stone","crag",54,48]],"nature":{"1":[28,40],"3":[77,28]}},"crag":{"title":"Compass crag","caption":"The fell opens out beneath you. An old compass stone marks the entrance to the observatory.","alt":"A rocky ledge and ancient compass stone overlooking the English fells.","routes":[["Step through the observatory arch","ring",64,41],["Back to the heather path","arrival"]],"clue":[0,44,60,"Read the compass stone"],"nature":{"0":[68,19],"2":[78,73]}},"ring":{"title":"Bronze ring chamber","caption":"The bronze armillary catches a sliver of moonlight. A narrow passage leads to the open skylight.","alt":"An ancient bronze armillary stands in a small stone observatory.","routes":[["Walk beneath the skylight","skylight",79,43],["Back to the compass crag","crag"]],"clue":[1,46,48,"Turn the bronze ring"],"nature":{}},"skylight":{"title":"Under the skylight","caption":"Stars shine through the opening. Below the carved lintel, a little fitted cabinet waits in the wall.","alt":"The open skylight and a cabinet tucked into the stonework of the observatory.","routes":[["Return to the bronze ring","ring",25,58]],"clue":[2,48,30,"Look for the sign in the skylight"],"nature":{},"cache":[75,65]}}];
 walkScenes[0].arrival.nature[4]=[18,76];
 walkScenes[0].pool.nature[5]=[57,47];
 walkScenes[1].arrival.nature[4]=[16,77];
@@ -313,7 +331,9 @@ function walkFalls(key,focus=true){
   if(x!=null){const pin=btn(icon,fn);pin.className="hotspot";pin.setAttribute("aria-label",label);pin.title=label;pin.style.setProperty("--x",x+"%");pin.style.setProperty("--y",y+"%");if(clueNo!=null)pin.dataset.marker=clueNo;spots.append(pin)}
  }
  f.routes.forEach(([label,k,x,y])=>action(label,"↑",()=>walkFalls(k),x,y));
- if(f.clue){const [num,x,y,label]=f.clue;action(label,"◇",()=>inspect(num),x,y,num)}
+ if(current===2&&key==="ring"&&!hasStarglass())action("Take the brass starglass from the shelf","✦",takeStarglass,22,61);
+ if(current===2&&key==="skylight"&&hasStarglass())action("Use the brass starglass","◎",openStarglass,64,35);
+ if(f.clue){const [num,x,y,label]=f.clue;action(label,"◇",()=>current===2&&num===1?openBronzeRing():inspect(num),x,y,num)}
  if(saves.seals.includes(current))action(current===2?"Return to the Mistwood map":"Continue to "+levels[current+1].name,"",()=>{if(current===2)mapView(true);else enter(current+1)});
  if(f.cache)action(saves.seals.includes(current)?"Revisit this cache":cacheWalk[current][2],"⌕",()=>{rememberRegionalCache();if(!by("fallsCache").open)by("fallsCache").showModal()},...f.cache);
  const moment=optionalMoments[current];window.installTrailMoment?.(by("scene"),by("markers"),moment?.key===key?moment.spec:null);
@@ -335,9 +355,63 @@ function walkFalls(key,focus=true){
   action("Read the cache hint","",()=>reveal(sideCache.hint));
  }
  if(current===0)lanternCache?.render(key);else lanternCache?.reset();
- drawNature();draw();if(focus){by("fallsCaption").tabIndex=-1;by("fallsCaption").focus({preventScroll:true})}
+ drawNature();draw();handheld?.trailChanged();if(focus){by("fallsCaption").tabIndex=-1;by("fallsCaption").focus({preventScroll:true})}
  for(const [,k] of f.routes){const preload=new Image();preload.src=fallsFile(k)}
 }
+const starglassKey=slot+":brass-starglass",starglassDialog=by("starglass-view");
+const hasStarglass=()=>get(starglassKey)===true;
+function takeStarglass(){
+ if(current!==2||fallsStop!=="ring"||hasStarglass())return;
+ if(put(starglassKey,true)){walkFalls("ring",false);set("fallsClue","Brass starglass packed. Try it beneath the skylight.");}
+ else set("fallsClue","The browser couldn’t save your gear. The starglass is still on the shelf.");
+ by("fallsClue").hidden=false;by("fallsClue").setAttribute("aria-live","polite");
+}
+function openStarglass(){
+ if(current!==2||fallsStop!=="skylight"||!hasStarglass()||starglassDialog.open)return;
+ by("starglass-read").hidden=false;set("starglass-find","");starglassDialog.classList.remove("starglass-focused");starglassDialog.showModal();
+}
+by("starglass-close").onclick=()=>starglassDialog.close();
+by("starglass-read").onclick=()=>{
+ if(current!==2||fallsStop!=="skylight")return;
+ inspect(2);starglassDialog.classList.add("starglass-focused");by("starglass-read").hidden=true;
+ set("starglass-find","A wren, with its little tail pointing up. The skylight clue is in your fieldbook.");
+ by("starglass-close").focus({preventScroll:true});
+};
+const ringDialog=by("bronze-ring");
+const ringDirections=["North","East","South","West"];
+let ringTurns=0,ringSet=false;
+function drawBronzeRing(){
+ const bearing=ringDirections[((ringTurns%4)+4)%4];
+ by("bronze-dial-wheel").style.setProperty("--ring-turn",(-ringTurns*90)+"deg");
+ set("bronze-ring-alignment","Aligned: "+bearing+(ringSet?" · Locked":""));
+ by("bronze-left").disabled=by("bronze-right").disabled=by("bronze-lock").disabled=ringSet;
+}
+function openBronzeRing(){
+ if(current!==2||fallsStop!=="ring"||ringDialog.open)return;
+ ringSet=saves.clues[2].includes(1);
+ ringTurns=ringSet?0:1;
+ set("bronze-ring-result",ringSet?"The ring is locked on North. North matches the Fox. This clue is in your fieldbook.":"");
+ drawBronzeRing();ringDialog.showModal();
+}
+function turnBronzeRing(delta){if(ringSet)return;ringTurns+=delta;set("bronze-ring-result","");drawBronzeRing()}
+by("bronze-left").onclick=()=>turnBronzeRing(1);
+by("bronze-right").onclick=()=>turnBronzeRing(-1);
+by("bronze-lock").onclick=()=>{
+ if(current!==2||fallsStop!=="ring"||ringSet)return;
+ if(((ringTurns%4)+4)%4!==ringDirections.indexOf(levels[1].mark)){
+  set("bronze-ring-result","The ring won’t catch. Check the direction on your Root Seal in the fieldbook.");return;
+ }
+ ringSet=true;inspect(1);drawBronzeRing();
+ set("bronze-ring-result","The ring clicks into place. A fox catches the light. Clue added to your fieldbook.");
+ by("bronze-ring-close").focus({preventScroll:true});
+};
+ringDialog.addEventListener("keydown",event=>{
+ if(event.key==="ArrowLeft"||event.key==="ArrowRight"){
+  event.preventDefault();turnBronzeRing(event.key==="ArrowLeft"?1:-1);
+ }
+});
+by("bronze-ring-close").onclick=()=>ringDialog.close();
+by("bronze-fieldbook").onclick=book;
 by("walkFieldbook").onclick=book;
 by("fallsCacheClose").onclick=()=>by("fallsCache").close();
 
@@ -420,15 +494,30 @@ const gpsGrid = ["B2","D4","F2"];
 function regionalFix(area,key){
  const k=Object.keys(gpsAreas[area].spots).indexOf(String(key)), target=Object.keys(gpsAreas[area].spots).indexOf(String(gpsAreas[area].cacheKey));
  const offsets=[[0,-22],[-10,-12],[12,-7],[4,4],[-20,-3],[18,9],[11,-15]], at=key==="lantern-grotto"?[offsets[target][0]+2,offsets[target][1]+3]:offsets[k]||offsets[0], to=offsets[target]||offsets[0];
- const east=at[0]-to[0],north=at[1]-to[1],x=32*area+east,y=25*area+north;
+ const sideFix={"pool-roots":[-3,12],"coppice-rail":[18,18],"star-terrace":[1,20],"lantern-grotto":[14,-4]};
+ const fix=sideFix[key]||at;
+ const east=fix[0]-to[0],north=fix[1]-to[1],x=32*area+east,y=25*area+north;
  const m=coords[area].match(/N (\d+)° ([\d.]+)′ · W (\d+)° ([\d.]+)′/);const lat=+m[2]+north*60/111320,lon=+m[4]-east*60/(111320*Math.cos((+m[1]+(+m[2])/60)*Math.PI/180));const readout="N "+m[1]+"° "+lat.toFixed(3)+"′ · W "+m[3]+"° "+lon.toFixed(3)+"′";
  return {x,y,readout};
 }
 const handheld=window.RegionalHandheld?.({
  brand:"MISTWOOD",grid:gpsGrid,areas:gpsAreas,point:regionalFix,current:()=>({area:current,key:fallsStop}),
- canEnter:unlocked,enter,walk:walkFalls,search:()=>{rememberRegionalCache();by("fallsCache").showModal()}
+ canEnter:unlocked,enter,walk:walkFalls,search:()=>{rememberRegionalCache();by("fallsCache").showModal()},
+ clueState:{
+  isRead:(area,id)=>saves.clues[area].includes(id),
+  aim:t=>{
+   const spots=by("spots");spots.querySelectorAll(".gps-clue-ping").forEach(n=>n.classList.remove("gps-clue-ping"));
+   if(t?.area===current&&t.spot===fallsStop)spots.querySelector('[data-marker="'+t.id+'"]')?.classList.add("gps-clue-ping");
+  },
+  reveal:(area,spot,id)=>{
+   if(area!==current||spot!==fallsStop)return;
+   const mark=by("spots").querySelector('[data-marker="'+id+'"]');
+   if(mark){mark.classList.add("gps-clue-ping");mark.focus({preventScroll:true});mark.scrollIntoView({block:"nearest",inline:"nearest"});}
+  }
+ }
 });
 by("regionalGpsOpen").onclick=by("regionalSceneGps").onclick=()=>handheld?.open();
+by("regionalClueCompass").onclick=()=>handheld?.open("next-clue");
 by("regionalReturn").onclick=()=>{if(current>=0)walkFalls("arrival")};
 by("regionalLast").onclick=()=>{if(rememberedCache>=0&&unlocked(rememberedCache)){if(current!==rememberedCache)enter(rememberedCache,false);if(!by("fallsCache").open)by("fallsCache").showModal()}};
 function fillRegional(isFull){by("level").classList.toggle("regional-fill",isFull);by("regionalExpand").setAttribute("aria-pressed",String(isFull));set("regionalExpand",isFull?"Exit full view":"Fill screen");
@@ -445,6 +534,9 @@ const cacheKit=window.RegionalCacheKit({
  chapter:"uk",slot,player,records:levels.map(l=>l.name),
  bonusItems:[...(window.MistwoodSideCaches?.bonusItems(slot)||[]),...(window.RegionalHiddenMatches?.stock("uk")||[])],
  carriedRewards:()=>saves.seals,soundAllowed:()=>regionSound,
+ fieldGear:()=>hasStarglass()?[{key:"gear:starglass",name:"brass starglass",img:"mistwood-brass-starglass.svg",
+  where:"A little brass telescope from the observatory shelf. Keep it for the skylight; it isn’t a swap.",
+  use:current===2&&fallsStop==="skylight"?openStarglass:null}]:[],
  onSign:(area)=>{if(area!==current||!unlocked(area))return;
    if(saves.seals.length===area)saves.seals.push(area);
    save();drawNature();draw();
