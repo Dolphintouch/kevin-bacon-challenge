@@ -1,0 +1,78 @@
+/* Ember-lit shop and personal caches, used only on the painted Australian trail. */
+.trail-cache-shop{
+ color:#f7e8c8;background:radial-gradient(ellipse at top,#35293b,#162438 58%);
+ border:1px solid #a98a59;border-radius:1rem;width:min(50rem,calc(100% - 1rem));max-width:none;
+ max-height:calc(100dvh - 1rem);overscroll-behavior:contain;padding:clamp(.75rem,2.7vw,1.4rem);
+ box-sizing:border-box;overflow:auto;font:1rem/1.45 system-ui,sans-serif;
+}
+.trail-cache-shop::backdrop{background:#050910d9;backdrop-filter:blur(5px)}
+.trail-cache-shop h2,.trail-cache-shop h3,.trail-cache-shop h4{
+ margin:0;color:#ffdc9b;font-family:Georgia,serif;line-height:1.18;
+}
+.trail-cache-shop h2{font-size:clamp(1.55rem,5vw,2.32rem)}.trail-cache-shop h3{margin:.85rem 0 .55rem;font-size:1.24rem}
+.trail-cache-shop h4{font-size:1.04rem}.trail-cache-shop p{margin:.35rem 0}
+.trail-shop-head,.trail-shop-nav,.trail-stock-controls,.trail-place-controls,.trail-shop-pack-purse,.trail-workshop-top{
+ display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .62rem;
+}
+.trail-shop-head{justify-content:space-between;align-items:start}
+.trail-cache-shop button,.trail-cache-shop select,.trail-cache-shop input{min-height:44px;font-size:.9rem}
+.trail-cache-shop button:focus-visible,.trail-cache-shop select:focus-visible,.trail-cache-shop input:focus-visible,.trail-shop-pin:focus-visible{
+ outline:2px solid #fff5b6;outline-offset:2px;
+}
+.trail-cache-shop button:disabled{opacity:.62;cursor:not-allowed}
+.trail-cache-shop button[hidden]{display:none!important}
+.trail-cache-shop select,.trail-cache-shop input{
+ color:#fbedd1;background:#182237;border:1px solid #9d8869;border-radius:.45rem;
+ padding:.46rem .52rem;max-width:100%;min-width:0;box-sizing:border-box;
+}
+.trail-shop-lead,.trail-cache-shop small{color:#e1dbc8}
+.trail-cache-shop small,.trail-shop-status{font-size:.83rem}
+.trail-shop-purse{
+ background:#252c3f;border:1px solid #a4844f;border-radius:.6rem;padding:.26rem .6rem;
+ display:flex;align-items:center;gap:.38rem;margin:.7rem 0!important;color:#ffe29d;
+}
+.shop-art{width:3rem;display:inline-block;flex:none;vertical-align:middle}
+.shop-art svg{display:block;width:100%;height:auto}
+.trail-shop-purse .shop-art,.trail-shop-pack-purse .shop-art{width:2.35rem}
+.trail-shop-nav{margin:.7rem 0;position:sticky;top:-.12rem;z-index:1;padding:.28rem;background:#192337;border-radius:.6rem}
+.trail-shop-nav button[aria-pressed="true"]{background:#4b3c53;color:#ffedbe;border-color:#d1aa72}
+.trail-shop-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}
+.trail-shop-wares,.trail-workshop-hide{padding:.65rem;border:1px solid #746451;border-radius:.7rem;background:#182639;min-width:0}
+.trail-shop-wares{display:flex;align-items:flex-start;flex-direction:column}
+.trail-shop-wares>.shop-art{width:3.4rem;max-width:100%}
+.trail-shop-wares p{font-size:.85rem;color:#dedbcf;flex-grow:1}
+.trail-cache-shop .trail-shop-buy{
+ color:#271c1a;background:linear-gradient(155deg,#ffe2a1,#dfab6d);
+ border:1px solid #deb783;border-radius:.52rem;padding:.42rem .65rem;font-weight:700;
+}
+.trail-shop-status{min-height:1.3em;color:#b9e8ca;margin-top:.65rem!important}
+.trail-workshop-hide{margin:.65rem 0}.trail-workshop-count{color:#d7bea0;font-size:.82rem}
+.trail-hide-contents{padding:0;margin:.42rem 0 .58rem;list-style:none}
+.trail-hide-contents li{background:#222c3f;border-radius:.43rem;padding:.26rem .45rem;margin:.24rem 0}
+.trail-hide-content{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
+.trail-hide-content>.shop-art,.trail-hide-content>img{width:2.05rem;height:2.05rem;object-fit:contain}
+.trail-hide-content button{margin-left:auto}
+.trail-stock-controls,.trail-place-controls{margin:.44rem 0}
+.trail-stock-controls>small{flex-basis:100%}
+.trail-visit-art>.shop-art{width:6rem}
+.trail-shop-pack-purse{
+ margin:.48rem 0;background:#1c2d3d;border:1px solid #a48253;border-radius:.56rem;padding:.28rem .5rem;
+ color:#ffe2aa;font-size:.89rem;justify-content:start;
+}
+.trail-shop-pack-purse button{min-height:44px}
+#painted-beacons .trail-shop-pin{
+ position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;height:44px;
+ min-height:44px;border-radius:50%;padding:.18rem;border:1px solid #ffd88b;
+ background:#202735da;color:#ffe5aa;z-index:5;pointer-events:auto;
+ box-shadow:0 0 .7rem #edc87969;
+}
+#painted-beacons .trail-shop-pin:hover{background:#463e3a}
+#painted-beacons .trail-shop-pin .shop-art{width:2rem}
+#painted-foot .trail-shop-scene-action{
+ color:#fff0c9;background:linear-gradient(165deg,#624628,#3c2a23);border-color:#dbac72;
+}
+@media(max-width:560px){
+ .trail-shop-shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .trail-shop-head{align-items:center}.trail-shop-nav{position:static}
+}
+@media(max-width:345px){.trail-shop-shelf{grid-template-columns:1fr}}

@@ -568,9 +568,11 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:560px){.stump-scene:is([data-rows="4"],[data-rows="5"],[data-rows="6"]){min-height:calc(18rem + var(--swag-stump-extra,0rem))}.stump-scene[data-rows="4"]{--swag-stump-extra:13rem}.stump-scene[data-rows="5"]{--swag-stump-extra:19rem}.stump-scene[data-rows="6"]{--swag-stump-extra:25rem}}
 </style>
 <link rel="stylesheet" href="trail-toolbar-art.css?v=colour-buttons-3"><link rel="stylesheet" href="trail-binoculars.css?v=1"><script src="trail-binoculars.js?v=2" defer></script>
+<link rel="stylesheet" href="trail-christmas-scenes.css?v=1"><script src="trail-christmas-scenes.js?v=1"></script>
 <link rel="stylesheet" href="trail-seasonal-travellers.css?v=1"><script src="trail-seasonal-travellers.js?v=1"></script>
 <link rel="stylesheet" href="trail-discovery-recap.css?v=1"><script src="trail-discovery-recap.js?v=1"></script>
 <link rel="stylesheet" href="trail-travelling-tags.css?v=1"><script src="trail-travelling-tags.js?v=1"></script>
+<link rel="stylesheet" href="trail-cache-shop.css?v=1"><script src="trail-cache-shop.js?v=1"></script>
 <link rel="stylesheet" href="trail-camera.css?v=9"><link rel="stylesheet" href="trail-scrapbook-tumble.css?v=both-books-3"><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-camera.js?v=photo-memory-1" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
 <link rel="stylesheet" href="trail-backpack-style.css?v=canvas-2"><script src="trail-backpack-style.js?v=canvas-2" defer></script><link rel="stylesheet" href="trail-backpack-charms.css?v=dangle-1"><script src="trail-backpack-charms.js?v=ember-1"></script>
 </head>
@@ -645,7 +647,7 @@ function profiles(){
  catch{return []}
 }
 const reefBlank=()=>({gear:0,guide:false,dolphin:false,logs:[],kept:[]});
-const clean=()=>({reef:reefBlank(),player:"",tags:tbSpecs.map((_,i)=>cleanTag(i)),swaps:cleanSwaps(),role:roles[0],found:[],stars:[],wild:[],nature:[],paintings:[],marks:[[],[],[]],seal:[],grove:false,stop:null,phase:"map",won:false});
+const clean=()=>({shop:null,shopStamp:0,reef:reefBlank(),player:"",tags:tbSpecs.map((_,i)=>cleanTag(i)),swaps:cleanSwaps(),role:roles[0],found:[],stars:[],wild:[],nature:[],paintings:[],marks:[[],[],[]],seal:[],grove:false,stop:null,phase:"map",won:false});
 const nums=a=>[...new Set((Array.isArray(a)?a:[]).filter(n=>n===0||n===1||n===2))];
 const validNature=a=>[...new Set((Array.isArray(a)?a:[]).filter(n=>Number.isInteger(n)&&n>=0&&n<36))];
 const areaSightings=[
@@ -668,6 +670,7 @@ const decode=(newRecord,oldRecord)=>{
  const s=clean();
  if(newRecord&&typeof newRecord==="object"){
  s.reef=window.MoonwaterSnorkel?.checked(newRecord.reef)||reefBlank();
+ s.shop=window.TrailCacheShop?.read(newRecord.shop)||null;s.shopStamp=packTime(newRecord.shopStamp);
  s.player=playerName(newRecord.player);s.nature=validNature(newRecord.nature);s.marks=[0,1,2].map(i=>nums(newRecord.marks?.[i]));s.seal=nums(newRecord.seal).slice(0,2);s.wild=[...new Set((Array.isArray(newRecord.wild)?newRecord.wild:[]).filter(n=>Number.isInteger(n)&&n>=0&&n<4))];s.paintings=validPaintings(newRecord.paintings,s);s.found=nums(newRecord.found);s.stars=nums(newRecord.stars);s.role=roles.includes(newRecord.role)?newRecord.role:roles[0];s.won=newRecord.won===true&&s.found.length===3;s.grove=s.won&&newRecord.grove===true;s.tags=readTags(newRecord.tags,s.won);s.swaps=readSwaps(newRecord.swaps);
  s.stop=[0,1,2,3].includes(newRecord.stop)?newRecord.stop:null;
  s.phase=s.stop===null?"map":s.stop===3?(finalReady(s)?(s.won?"won":"final"):"map"):s.found.includes(s.stop)?"reward":["seal","discovery","quiz","sign"].includes(newRecord.phase)?newRecord.phase:"spot";
@@ -684,8 +687,15 @@ try{
  state=decode(JSON.parse(recent||"null"),JSON.parse(old||"null"));
 }catch{}
 const el=id=>document.getElementById(id);
-function save(){
+function save(replace=false){
  try{
+  if(replace!==true){
+   const newer=latestShopProgress();
+   if(newer&&packTime(newer.shopStamp)>packTime(state.shopStamp)){
+    state.shop=window.TrailCacheShop?.read(newer.shop)||newer.shop;state.shopStamp=packTime(newer.shopStamp);
+    if(packTime(newer.swaps?.stamp)>packTime(state.swaps?.stamp))state.swaps=readSwaps(newer.swaps);
+   }
+  }
   if(state.player){const people=profiles(),i=people.findIndex(p=>playerKey(p.name)===playerKey(state.player)),entry={name:state.player,progress:state};
    if(i>=0)people[i]=entry;else{if(people.length>=20)return false;people.push(entry)}
    localStorage.setItem(profileKey,JSON.stringify(people));
@@ -1553,6 +1563,55 @@ function latestGroveSwaps(owner){
  }catch{}
  return before;
 }
+function latestShopProgress(){
+ try{
+  const latest=JSON.parse(localStorage.getItem(nextKey)||"null");
+  return latest&&playerKey(latest.player)===playerKey(state.player)?latest:null;
+ }catch{return null}
+}
+function clippedShopSwap(id){
+ const kit=window.TrailBackpackCharms,charm=kit?.tradeCharm(id);
+ return Boolean(charm&&kit.worn(state.player,[charm],charm));
+}
+function transactTrailShop(owner,run){
+ const fail=message=>({ok:false,message});
+ if(owner!==playerKey(state.player))return fail("Your explorer changed. Reopen the shop.");
+ let before=null,didWrite=false;
+ try{
+  before=localStorage.getItem(nextKey);
+  const latest=JSON.parse(before||"null");
+  if(latest&&playerKey(latest.player)!==owner)return fail("Another explorer is active in this browser. Reopen your game before using the shop.");
+  const source=latest||state;
+  const copy=readSwaps(source.swaps);
+  const start=copy.puzzleStash.join(",");
+  const result=run(source.shop,copy,source);
+  if(!result?.shop)return result||fail("Nothing changed.");
+  const updated={
+   ...source,player:state.player,shop:result.shop,
+   shopStamp:Math.max(Date.now(),packTime(source.shopStamp)+1),
+   swaps:copy
+  };
+  if(copy.puzzleStash.join(",")!==start)copy.stamp=Math.max(Date.now(),copy.stamp+1);
+  let people=null;
+  if(state.player){
+   people=profiles();
+   const i=people.findIndex(p=>playerKey(p.name)===owner),entry={name:state.player,progress:updated};
+   if(i>=0)people[i]=entry;
+   else{if(people.length>=20)return fail("Your browser’s explorer slots are full. Nothing changed.");people.push(entry);}
+  }
+  localStorage.setItem(nextKey,JSON.stringify(updated));didWrite=true;
+  if(people)localStorage.setItem(profileKey,JSON.stringify(people));
+  state.shop=updated.shop;state.shopStamp=updated.shopStamp;state.swaps=copy;
+  try{renderPack();liveCacheRefresh?.();}catch{}
+  return {ok:true,message:result.message};
+ }catch{
+  if(didWrite){
+   // Only the original expedition snapshot was replaced if the second write failed.
+   try{if(before===null)localStorage.removeItem(nextKey);else localStorage.setItem(nextKey,before);}catch{}
+  }
+  return fail("The browser couldn’t save that change. Please try again.");
+ }
+}
 function unlockGrove(i,owner){
  if(!state.won||playerKey(state.player)!==owner||!(i===0||i===1))return {ok:false,message:"Your explorer changed. Reopen the stump."};
  const before=latestGroveSwaps(owner);
@@ -1945,7 +2004,7 @@ window.addEventListener("hashchange",()=>{if(location.hash==="#album")openAlbum(
 el("role").addEventListener("change",()=>{if(roles.includes(el("role").value)){state.role=el("role").value;save();map()}});
 el("hint").addEventListener("click",()=>show(state.phase==="final"?"Read your coast card, then your woodland card, then your highlands card.":state.phase==="quiz"?listings[state.stop].tip:state.phase==="seal"?trailSeals[state.stop].tip:state.found.length&&!state.marks[state.stop].includes(trailSeals[state.stop].witness)?"First inspect "+lensData[state.stop][trailSeals[state.stop].witness].title.toLowerCase()+".":trails[state.stop].hint));
 el("continue").addEventListener("click",()=>{if(state.found.length===3){if(finalReady())goto(3);else showWildlife();return}state.stop=null;state.phase="map";save();render();openMap()});
-el("reset").addEventListener("click",()=>{if((state.found.length||state.stars.length||state.wild.length||state.nature.length||state.tags.some(t=>t.stamp)||state.swaps.stamp)&&!confirm("Clear your cards, nature journal, backpack and Travel Bug journeys on this device?"))return;{const player=state.player;state=clean();state.player=player}save();render(true);painted.reset()});
+el("reset").addEventListener("click",()=>{if((state.found.length||state.stars.length||state.wild.length||state.nature.length||state.tags.some(t=>t.stamp)||state.swaps.stamp||state.shop?.hides?.length||state.shop?.earned?.length)&&!confirm("Clear your cards, nature journal, backpack, personal hides and Travel Bug journeys on this device?"))return;{const player=state.player;state=clean();state.player=player}save(true);render(true);painted.reset()});
 function paintReady(path,cl){const art=new Image();art.onload=()=>document.documentElement.classList.add(cl);art.src=path;}
 paintReady("moonlight-atlas.webp","atlas-painted");paintReady("moonlight-landscapes.webp","scenes-painted");paintReady("moonlight-real-hides.webp","photo-ready");paintReady("moonlight-chest-open.webp","chest-paint-ready");
 ["coast-shelf","wood-bridge","ridge-ledge"].forEach((zone,i)=>paintReady("moonlight-painted-"+zone+".webp","painted-waypoint-"+i));
@@ -2234,6 +2293,7 @@ const walking=(()=>{
 
 el("close-cachepie").addEventListener("click",()=>el("cachepie-dialog").close());
 const painted=(()=>{
+ let trailShop;
  const nodes={
    ...(window.MoonwaterSnorkel?.scenes||{}),
    glade:{title:"Firefly Glade",art:"glade-owl",alt:"A winding mossy path under pale ghost gums, glowing flowers and a barn owl perched with its wings folded.",text:"The trail winds under the ghost gums. The fireflies gather where the paths meet.",wild:[0,79,34],steps:[["crossing","Follow the fireflies",39,67]]},
@@ -2460,11 +2520,24 @@ const painted=(()=>{
   window.TrailSeasonalTravellers?.mount({site:at,markers,foot,player:()=>state.player});
   window.TrailTravellingTags?.scene({region:"au",area:0,stop:key,spots:markers,controls:foot});
   window.MoonlightLantern?.mount({site:at,stage,controls:foot,observe:()=>openSighting("nature",29,()=>{note.textContent="Lanternwood night moth added to your nature journal.";}),isLogged:()=>state.nature.includes(29)});
+  trailShop?.renderScene(key,foot,markers);
   if(focus){stage.tabIndex=-1;stage.focus({preventScroll:true});if(stage.getBoundingClientRect().bottom<innerHeight*.22)stage.scrollIntoView({block:"start"});}
  }
  expand.addEventListener("click",()=>{if(dialog.open){close();return}el("painted-mount").appendChild(el("painted-inner"));expand.textContent="Exit full view";dialog.showModal();expand.focus()});
  dialog.addEventListener("close",()=>{if(!dialog.open&&el("painted-mount").contains(el("painted-inner")))close()});
  el("painted-reset").addEventListener("click",()=>go("glade"));
+ trailShop=window.TrailCacheShop?.mount({
+  name:()=>state.player,shop:()=>(latestShopProgress()||state).shop,
+  progress:()=>latestShopProgress()||state,
+  transact:transactTrailShop,
+  visit:key=>{closeStump();painted.visit(key);stage.scrollIntoView({block:"start",behavior:"auto"});stage.tabIndex=-1;stage.focus({preventScroll:true});},
+  say:message=>{note.textContent=message;},
+  focusStage:()=>{stage.tabIndex=-1;stage.focus({preventScroll:true});},
+  listSwaps:()=>latestGroveSwaps(playerKey(state.player)).puzzleStash.flatMap((id,slot)=>slotItems[id]&&!clippedShopSwap(id)?[{id,slot,name:slotItems[id]}]:[]),
+  isClipped:clippedShopSwap,
+  describe:id=>slotItems[id]?{name:slotItems[id],image:swapImage(id)}:null
+ });
+ trailShop?.pack(el("stump-dialog")?.querySelector(".stump-head"));
  go("glade",false);
  return {travelMap,refresh:()=>go(at,false),reset:()=>go("glade",false),closeView:()=>close(false),gpsFix:()=>({x:gpsPos[at][0],z:gpsPos[at][1],h:oldBearing,site:at}),
  gpsMove:i=>{const end=gpsKeys[i];if(!end||at===end)return "here";
