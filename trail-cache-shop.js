@@ -89,7 +89,7 @@ badge:[metal+rad("enamel",[[0,"#729b78"],[.65,"#3f7364"],[1,"#234a46"]])+rad("po
 pebble:[rad("stone",[[0,"#b6a8c1"],[.52,"#796f93"],[.86,"#4b496d"],[1,"#30334f"]])+g("silver","#fff6dc","#c6d7e1","#839cb5"),
 '<path d="M12 43q2-12 15-22 15-12 28-9 10 3 17 15 4 9-1 19-8 15-25 19-19 2-30-9-6-6-4-13Z" fill="#303047"/><path d="M12 39q3-11 16-21 14-9 28-8 11 4 16 15 5 12-5 23-10 13-31 13-14-2-21-9-5-5-3-13Z" fill="url(#stone)" stroke="#66647e"/><path d="M23 33q7-12 19-13-10 7-8 17t15 11q-13 8-23-1-7-5-3-14Z" fill="url(#silver)"/><path d="m54 22 1.6 4.5 4.4.8-4.3 1.1L54 33l-1.4-4.5-4.6-1.2 4.6-.9Zm8 15 .9 2.7 2.6.7-2.6.8-.9 2.8-.8-2.8-2.7-.8 2.7-.7Z" fill="#ead39d"/><path d="m17 37 4-6m31-15 4 1m-8 38 6-2m-32-2 4 2m37-7 3-3m-51-3 1 3" stroke="#cbbdd0" opacity=".6" fill="none" stroke-linecap="round"/>']
 };
-function picture(which){
+function vectorPicture(which){
  const n=words("span",null,"shop-art");
  if(!own(art,which)){
   n.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="33" r="22" fill="#8e592c"/><circle cx="31" cy="31" r="21" fill="#ffc675" stroke="#64432d" stroke-width="3"/><circle cx="31" cy="31" r="16" fill="#ce8b45" stroke="#fff0aa" stroke-width="2"/><path d="m31 17 3.8 9.5L45 31l-10.2 3.8L31 45l-3.8-10.2L17 31l10.2-4.5Z" fill="#ffe699"/><path d="M31 21v20M21 31h20" stroke="#9b623f" stroke-width="1"/></svg>';
@@ -100,6 +100,15 @@ function picture(which){
  const svg='<svg viewBox="0 0 84 72" aria-hidden="true" focusable="false"><defs>'+shade+defs+'</defs><ellipse cx="43" cy="63" rx="37" ry="8" fill="url(#shadow)"/>'+object+'</svg>';
  n.innerHTML=svg.replace(/id="([\w-]+)"|url\(#([\w-]+)\)/g,(_,id,ref)=>id?'id="'+prefix+id+'"':'url(#'+prefix+ref+')');
  return n;
+}
+const renderedWares=new Set(["tin","wood","chest","marble","badge","pebble"]);
+function picture(which){
+ if(!renderedWares.has(which))return vectorPicture(which);
+ const slot=words("span",null,"shop-art"),img=words("img",null,"trail-ware-render");
+ img.alt="";img.decoding="async";img.width=400;img.height=336;img.draggable=false;
+ img.addEventListener("error",()=>{img.remove();slot.append(...vectorPicture(which).childNodes);},{once:true});
+ img.src="trail-shop-ware-"+which+".webp";
+ slot.append(img);return slot;
 }
 const money=value=>value+" geocoin"+(value===1?"":"s");
 const hideName=h=>h.label||shopItems[h.kind].name;

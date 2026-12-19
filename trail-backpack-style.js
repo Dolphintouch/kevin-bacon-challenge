@@ -60,6 +60,31 @@ for(const original of [body,flap].filter(Boolean)){
   fabric.setAttribute("data-pack-fabric",style);original.after(fabric);
  }
 }
+// Peel the free section of the actual leather shoulder loop away from the
+// painted body only while it settles. The broad textile group (and the charm
+// anchors) still deform together; clipped artwork never slips off the stump.
+if(body){
+ const outline="M70 86Q57 102 44 125Q31 148 27 166Q22 186 35 199Q43 208 58 210L67 204Q51 204 40 196Q31 186 34 172Q37 157 48 137Q60 114 74 99Z";
+ const strapClip=svg("clipPath",{id:"trail-pack-sling-cut",clipPathUnits:"userSpaceOnUse"});
+ strapClip.append(svg("path",{d:outline}));defs.append(strapClip);
+ const restClip=svg("clipPath",{id:"trail-pack-sling-rest",clipPathUnits:"userSpaceOnUse"});
+ restClip.append(svg("path",{d:"M0 0H720V480H0Z "+outline,"clip-rule":"evenodd"}));defs.append(restClip);
+ const staticBody=svg("g",{class:"trail-pack-sling-outside","clip-path":"url(#trail-pack-sling-rest)"});
+ body.before(staticBody);
+ const overlays=Array.from(staticBody.parentElement.querySelectorAll(":scope > image[data-pack-fabric]"));
+ // A loose shoulder loop is behind the main cloth and its motion never
+ // shifts the place the explorer has clipped a charm.
+ const swing=svg("g",{class:"trail-pack-loose-sling","aria-hidden":"true","clip-path":"url(#trail-pack-sling-cut)"});
+ const copy=body.cloneNode(false);swing.append(copy);
+ const carrier=svg("g",{class:"trail-pack-loose-carrier","aria-hidden":"true"});
+ carrier.append(swing);
+ staticBody.before(carrier);
+ // Keep the original layers in place at rest, on narrow screens, and
+ // when the explorer asks for reduced motion.
+ const normal=svg("g",{class:"trail-pack-sling-normal"});
+ body.before(normal);normal.append(body,...overlays);
+ staticBody.append(...Array.from(normal.children).map(layer=>layer.cloneNode(false)));
+}
 function packThumbnail(style,sizeClass=""){
  const mini=svg("svg",{class:"trail-pack-thumbnail "+sizeClass,viewBox:"13 1 232 219","aria-hidden":"true",focusable:"false"});
  for(const original of [body,flap].filter(Boolean)){
