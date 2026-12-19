@@ -135,3 +135,25 @@ button.trail-pack-style-choice[aria-pressed="true"]{border-color:#ffda91;backgro
  cursor:not-allowed;background:#182539;border-style:dashed;opacity:.72;
 }
 @media(max-width:530px){.trail-pack-thread-detail{right:0}}
+
+.trail-pack-inspect-button{min-height:44px}
+.trail-pack-inspect{
+ box-sizing:border-box;width:min(37rem,calc(100% - 1.2rem));max-width:none;max-height:94dvh;
+ overflow:auto;border:1px solid #c09a65;border-radius:.88rem;padding:clamp(.7rem,3vw,1.3rem);
+ background:#1d293b;color:#f8e4bd;box-shadow:0 1.2rem 3.5rem #080c16b8;
+}
+.trail-pack-inspect::backdrop{background:#0b0e17c9;backdrop-filter:blur(4px)}
+.trail-pack-inspect-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.45rem .8rem;margin-bottom:.7rem}
+.trail-pack-inspect-title{font:700 clamp(1.25rem,4vw,1.86rem)/1.13 Georgia,serif;color:#ffe2a7;margin:0}
+.trail-pack-inspect-close{min-height:44px}
+.trail-pack-inspect-art{
+ display:grid;place-items:center;min-height:0;min-width:0;isolation:isolate;overflow:hidden;
+ padding:clamp(.3rem,2vw,.9rem);border:1px solid #ba945157;border-radius:.62rem;
+ background:radial-gradient(ellipse at 49% 44%,#62635c,#384455 57%,#222d3c);
+}
+.trail-pack-inspect-drawing{
+ width:min(100%,max(12rem,57dvh),29rem);height:auto;aspect-ratio:232/219;
+ filter:drop-shadow(0 .28rem .44rem #100d15b3);
+}
+.trail-pack-inspect-hint{margin:.65rem 0 0;color:#e0d8cc;font:normal .87rem/1.35 system-ui,sans-serif}
+.trail-pack-inspect :focus-visible,.trail-pack-inspect-button:focus-visible{outline:2px solid #ffeaac;outline-offset:2px}

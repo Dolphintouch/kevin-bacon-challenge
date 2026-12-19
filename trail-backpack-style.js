@@ -197,8 +197,40 @@ for(const [id,{label}] of Object.entries(regions)){
 }
 const summary = node("span",null,"trail-pack-style-current");
 summary.setAttribute("aria-live","polite");
+const viewButton=node("button","View backpack","trail-pack-inspect-button");
+viewButton.type="button";
+viewButton.setAttribute("aria-haspopup","dialog");
+const inspect=node("dialog",null,"trail-pack-inspect");
+inspect.id="trail-pack-inspect";
+inspect.setAttribute("aria-labelledby","trail-pack-inspect-title");
+viewButton.setAttribute("aria-controls",inspect.id);
+const inspectHead=node("header",null,"trail-pack-inspect-head");
+const inspectTitle=node("h2","Backpack","trail-pack-inspect-title");
+inspectTitle.id="trail-pack-inspect-title";
+const inspectClose=node("button","Back to gear","trail-pack-inspect-close");
+inspectClose.type="button";
+inspectHead.append(inspectTitle,inspectClose);
+const inspectArt=node("div",null,"trail-pack-inspect-art");
+inspectArt.setAttribute("role","img");
+const inspectHint=node("p","Gear and clipped charms are hidden in this view only.","trail-pack-inspect-hint");
+inspect.append(inspectHead,inspectArt,inspectHint);
+document.body.append(inspect);
+let inspectStyle="";
+function drawInspect(style) {
+ if(inspectStyle===style.key)return;
+ inspectStyle=style.key;
+ inspectTitle.textContent=style.name;
+ inspectArt.setAttribute("aria-label",style.name+" backpack. "+style.note+".");
+ inspectArt.replaceChildren(packThumbnail(style.key,"trail-pack-inspect-drawing"));
+}
+viewButton.addEventListener("click",()=>{
+ if(!pack.open||inspect.open)return;
+ drawInspect(styleFor());inspect.showModal();inspectClose.focus({preventScroll:true});
+});
+inspectClose.addEventListener("click",()=>inspect.close());
+inspect.addEventListener("close",()=>{if(pack.open)viewButton.focus({preventScroll:true});});
 const bar = node("div",null,"trail-pack-style-bar");
-bar.append(toggle,summary);
+bar.append(toggle,viewButton,summary);
 head.after(bar);
 bar.after(menu);
 let expanded = false;
@@ -238,6 +270,7 @@ function sync(){
  const picked=styleFor();
  pack.dataset.packStyle=picked.key;
  summary.textContent=picked.name;
+ if(inspect.open)drawInspect(picked);
  for (const control of [toggle]) {
   if (!control || control.dataset.thumbnail===picked.key) continue;
   control.querySelector(".trail-pack-button-art")?.remove();
@@ -256,7 +289,7 @@ function sync(){
 toggle.addEventListener("click",()=>{sync();setOpen(!expanded);});
 new MutationObserver(()=>{
  if(pack.open) sync();
- else setOpen(false);
+ else {setOpen(false);if(inspect.open)inspect.close();}
 }).observe(pack,{attributes:true,attributeFilter:["open"]});
 window.addEventListener("storage",event=>{
  if(!event.key||event.key.startsWith("dolphintouch-"))sync();
