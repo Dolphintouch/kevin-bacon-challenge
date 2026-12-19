@@ -90,3 +90,55 @@ button.trail-camera-back-art{display:block;width:min(100%,26rem);padding:0;borde
 .trail-camera-pack img{width:2.5rem;height:2rem;object-fit:contain}
 .trail-camera-pack button{min-height:44px;touch-action:manipulation}
 .trail-camera-pack [hidden]{display:none!important}
+
+/* Leather binding, worn paper and amber sticky tape, not a scrolling gallery. */
+.trail-camera-book{
+ width:min(55rem,calc(100% - 1rem));
+ background:#332124 url("moonlight-backpack-stump.webp") center 83%/cover;
+ isolation:isolate;
+}
+.trail-camera-book::before{content:"";position:absolute;inset:0;z-index:-1;background:#15101bdb;border-radius:inherit;pointer-events:none}
+.trail-camera-book-note{color:#e7d2aa;font-size:.83rem;margin:.45rem 0}
+.trail-camera-gallery{
+ grid-template-columns:repeat(2,minmax(0,1fr));gap:0;position:relative;
+ border:.5rem solid #502e2a;border-radius:1.1rem .9rem .9rem 1.1rem;
+ padding-bottom:.33rem;
+ background:repeating-linear-gradient(0deg,#987751 0 1px,#d5ba87 1px 2px);
+ box-shadow:0 2px 0 #86513a,0 12px 20px #130a0ad0,inset 0 1px 0 #a4735e;
+}
+.trail-camera-leaf{
+ position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;
+ min-width:0;min-height:clamp(13rem,35vw,21rem);padding:clamp(.7rem,2.1vw,1.55rem) clamp(.85rem,3.2vw,2.1rem) 1.7rem;
+ color:#4b3427;border-radius:.5rem .2rem .18rem .65rem;
+ background:radial-gradient(ellipse at 11% 92%,#ad753949,transparent 29%),
+  radial-gradient(ellipse at 18% 15%,#b47c3c30 0 10%,transparent 30%),
+  repeating-linear-gradient(0deg,#74522f0a 0 1px,transparent 1px 4px),
+  linear-gradient(90deg,#ca9e65,#e5c88d 4%,#f3e5be 15%,#f2e1b4 85%,#b38e60 100%);
+ box-shadow:inset 0 0 1.4rem #8054296e;
+}
+.trail-camera-leaf:nth-child(2){border-radius:.18rem .65rem .65rem .2rem;background:
+ radial-gradient(ellipse at 92% 9%,#a86d3550,transparent 29%),
+ radial-gradient(ellipse at 75% 94%,#b47c3c30 0 10%,transparent 30%),
+ repeating-linear-gradient(0deg,#74522f0a 0 1px,transparent 1px 4px),
+ linear-gradient(90deg,#b18a5d,#e7cd97 13%,#f4e7bf 42%,#ead39d 91%,#cda066)}
+.trail-camera-gallery .trail-camera-frame{width:100%;margin:0;background:none;box-shadow:none;padding:0}
+.trail-camera-mount{position:relative}
+.trail-camera-gallery .trail-camera-mount{padding:.33rem .33rem .48rem;background:#f4eddb;box-shadow:1px 4px 7px #3f241878;transform:rotate(-1.8deg)}
+.trail-camera-leaf:nth-child(2) .trail-camera-mount{transform:rotate(1.5deg)}
+.trail-camera-tape{
+ position:absolute;z-index:2;width:26%;max-width:3rem;height:clamp(.43rem,1.6vw,.85rem);pointer-events:none;
+ background:linear-gradient(0deg,#b6804266,#edcd86b5 13%,#ffe3aaae 70%,#b68a426e);
+ filter:drop-shadow(0 1px 0 #a27d4836);
+ clip-path:polygon(0 5%,99% 0,96% 28%,100% 47%,96% 77%,100% 100%,0 94%,4% 72%,0 48%,5% 26%);
+}
+.tape-tl{top:3%;left:-6%;transform:rotate(-35deg)}.tape-tr{top:4%;right:-6%;transform:rotate(37deg)}
+.tape-bl{bottom:4%;left:-6%;transform:rotate(34deg)}.tape-br{bottom:3%;right:-6%;transform:rotate(-34deg)}
+.trail-camera-gallery .trail-camera-caption{display:grid;justify-items:center;text-align:center;padding:.65rem 0 .12rem;color:#493020;font-family:Georgia,serif;font-style:italic}
+.trail-camera-leaf>button{align-self:center;border:0;background:none;color:#64442c;text-decoration:underline;font-size:.78rem;margin:0;padding:.3rem .5rem}
+.trail-camera-folio{position:absolute;bottom:.45rem;left:0;right:0;text-align:center;font:.83rem Georgia,serif;color:#64442c}
+.trail-camera-leaf-note{font:italic 1rem Georgia,serif;color:#65492f;text-align:center}
+.trail-camera-book-nav{display:flex;align-items:center;justify-content:center;gap:clamp(.28rem,2vw,.85rem);margin:.72rem 0 0}
+.trail-camera-book-nav button{font-size:clamp(.69rem,3vw,.9rem);padding:.35rem .45rem}
+.trail-camera-spread-count{color:#ffdfa3;text-align:center;font-size:.84rem}
+.trail-camera-book-nav button:disabled{opacity:.62}
+@media(max-width:570px){.trail-camera-gallery{grid-template-columns:1fr}.trail-camera-leaf{padding-inline:clamp(.85rem,5vw,1.5rem)}}

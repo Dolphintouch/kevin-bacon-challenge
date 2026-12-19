@@ -164,10 +164,18 @@ function mount(){
  const top=el("header",null,"trail-camera-book-head"),title=el("h2","Trail scrapbook");title.id="trail-photo-book-title";
  const close=button("Back to the trail",()=>dialog.close());close.autofocus=true;top.append(title,close);
  const note=el("p",null,"trail-camera-book-note"),gallery=el("div",null,"trail-camera-gallery");
+ const smallBook=matchMedia("(max-width: 570px)");
+ const spreadStatus=el("output",null,"trail-camera-spread-count");
+ spreadStatus.setAttribute("aria-live","polite");
+ const previous=button("‹ Previous page",()=>turn(-1));
+ const next=button("Next page ›",()=>turn(1));
+ const bookNav=el("nav",null,"trail-camera-book-nav");bookNav.setAttribute("aria-label","Turn scrapbook pages");
+ bookNav.append(previous,spreadStatus,next);
+ let pageIndex=0,leafMotion;
  const credit=el("a","Shutter sound credit","trail-camera-credit");
  credit.href="https://freesound.org/people/phatcorns/sounds/250105/";credit.target="_blank";credit.rel="noopener noreferrer";
  credit.title="Camera Shutter by phatcorns (Freesound, CC0 1.0; excerpt)";
- dialog.append(top,note,gallery,credit);document.body.append(dialog);
+ dialog.append(top,note,gallery,bookNav,credit);document.body.append(dialog);
  const shutter=new Audio("trail-camera-shutter.mp3?v=1");
  shutter.preload="auto";shutter.loop=false;shutter.volume=.6;
  let cameraMuted=read(soundKey,false)===true;
@@ -250,7 +258,7 @@ function mount(){
   discard.textContent="Back to the trail";
   stateText.textContent=durable?"Photo added to your scrapbook.":"Photo added for this visit.";
   const print=loose.querySelector(".trail-camera-print"),from=print.getBoundingClientRect(),into=pocket.getBoundingClientRect();
-  const placed=printPicture(photo);pocket.replaceChildren(placed);loose.classList.add("trail-camera-empty-slip");
+  const placed=printPicture(photo);tapeCorners(placed.firstElementChild);pocket.replaceChildren(placed);loose.classList.add("trail-camera-empty-slip");
   let move;
   if(!reduced()&&placed.animate&&from.width&&into.width){
    const to=placed.getBoundingClientRect();
@@ -281,7 +289,10 @@ function mount(){
  const packCamera=button("Use trail camera",()=>snap(packCamera));
  const packBook=button("Open scrapbook",()=>showBook(packBook));
  if(packHead){packGear.append(packArt,packHint,packCamera,packBook);packHead.after(packGear);}
- function showBook(opener){focusReturn=opener===viewBook?book:opener;render();if(!dialog.open)dialog.showModal();}
+ function showBook(opener){
+  focusReturn=opener===viewBook?book:opener;pageIndex=0;render();
+  if(!dialog.open)dialog.showModal();
+ }
  const pin=button("",pickup,"trail-camera-pin");pin.setAttribute("aria-label","Pick up the brass trail camera");
  const cameraArt=el("img",null,"trail-camera-art");
  cameraArt.alt="";cameraArt.src="trail-camera-brass.webp";cameraArt.draggable=false;
@@ -410,23 +421,71 @@ function mount(){
    setTimeout(()=>flash.remove(),400);
   }
  }
+ function tapeCorners(frame){
+  const mount=el("div",null,"trail-camera-mount");frame.replaceWith(mount);mount.append(frame);
+  for(const corner of ["tl","tr","bl","br"]){
+   const tape=el("span",null,"trail-camera-tape tape-"+corner);tape.setAttribute("aria-hidden","true");mount.append(tape);
+  }
+  return mount;
+ }
+ function widthInPages(){return smallBook.matches?1:2;}
+ function turn(direction){
+  const step=widthInPages(),target=pageIndex+direction*step;
+  if(target<0||target>=get().photos.length)return;
+  const sound=q("regionalSound");
+  if(!sound||sound.getAttribute("aria-pressed")==="true"){
+   window.WildlifeCue?.playGear?.("book-paper",sound?true:undefined,true);
+  }
+  pageIndex=target;render();
+  if(!reduced()){
+   const leaf=gallery.children[direction>0?0:gallery.children.length-1]; 
+   if(leaf?.animate){
+    leaf.style.transformOrigin=direction>0?"right center":"left center";
+    leafMotion=leaf.animate([
+      {transform:"perspective(950px) rotateY("+(direction>0?54:-54)+"deg)",filter:"brightness(.72)"},
+      {transform:"perspective(950px) rotateY(0deg)",filter:"brightness(1)"}
+    ],{duration:440,easing:"cubic-bezier(.2,.58,.28,1)"});
+   }
+  }
+  if(document.activeElement===next&&next.disabled)previous.focus({preventScroll:true});
+  if(document.activeElement===previous&&previous.disabled)next.focus({preventScroll:true});
+ }
  function render(returnIndex=-1){
-  const name=explorer(),v=get();title.textContent=name?name+"’s trail scrapbook":"Trail scrapbook";
-  note.textContent=v.photos.length?v.photos.length+" of "+max+" photos · Saved on this device for this explorer.":"No photos yet. Use Take a photo on any painted trail scene. Photos don’t log sightings or caches.";
+  leafMotion?.cancel();
+  const name=explorer(),v=get(),step=widthInPages(),total=v.photos.length;
+  pageIndex=Math.max(0,Math.min(Math.floor(pageIndex/step)*step,Math.floor((total-1)/step)*step));
+  title.textContent=name?name+"’s trail scrapbook":"Trail scrapbook";
+  note.textContent=total?total+" of "+max+" photos · Saved on this device for this explorer.":"No photos yet. Use Take a photo on any painted trail scene.";
+  const end=Math.min(total,pageIndex+step);
+  const range=end>pageIndex+1?(pageIndex+1)+"–"+end:String(end);
+  const label=total?(end>pageIndex+1?"Pages ":"Page ")+range+" / "+total:"No pages yet";
+  if(spreadStatus.textContent!==label)spreadStatus.textContent=label;
+  previous.disabled=pageIndex===0;next.disabled=end>=total;
   gallery.replaceChildren();
-  v.photos.forEach((p,i)=>{
-   const frame=el("figure",null,"trail-camera-frame"),photo=el("img"),words=photoCaption(p),remove=button("Remove",()=>{
+  for(let i=pageIndex;i<pageIndex+step;i++){
+   const leaf=el("div",null,"trail-camera-leaf"),p=v.photos[i];
+   gallery.append(leaf);
+   if(!p){leaf.append(el("p",total?"Room for another adventure.":"Memories from the trail","trail-camera-leaf-note"));continue;}
+   const frame=el("figure",null,"trail-camera-frame"),photo=el("img"),words=photoCaption(p),remove=button("Remove photo",()=>{
     if(remove.dataset.confirm!=="yes"){remove.dataset.confirm="yes";remove.textContent="Confirm remove";remove.setAttribute("aria-label","Confirm removal: "+p.caption);return;}
     const now=get();const at=now.photos.findIndex(q=>q.file===p.file);if(at>=0){now.photos.splice(at,1);put(now);render(i);update();}
    });
-   photo.src=p.file;photo.alt=p.alt;photo.loading="lazy";photo.decoding="async";
-   words.append(remove);
+   photo.src=p.file;photo.alt=p.alt;photo.decoding="async";
    remove.setAttribute("aria-label","Remove photo: "+p.caption);
-   frame.append(framedImage(photo,p),words);gallery.append(frame);
-  });
-  if(returnIndex>=0)(gallery.querySelectorAll("button")[returnIndex]||close).focus();
+   frame.append(framedImage(photo,p),words);tapeCorners(frame.firstElementChild);
+   leaf.append(frame,remove,el("span",String(i+1),"trail-camera-folio"));
+  }
+  if(returnIndex>=0){
+   const removals=gallery.querySelectorAll("button");
+   (removals[Math.min(Math.max(0,returnIndex-pageIndex),removals.length-1)]||close).focus({preventScroll:true});
+  }
  }
- dialog.addEventListener("close",()=>{if(!focusReturn?.hidden)focusReturn?.focus({preventScroll:true});focusReturn=null;});
+ smallBook.addEventListener("change",()=>{if(dialog.open)render();});
+ dialog.addEventListener("keydown",e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();turn(e.key==="ArrowLeft"?-1:1);}
+ });
+ dialog.addEventListener("close",()=>{leafMotion?.cancel();if(!focusReturn?.hidden)focusReturn?.focus({preventScroll:true});focusReturn=null;});
  const watch=new MutationObserver(update);
  watch.observe(img,{attributes:true,attributeFilter:["src"]});
  watch.observe(caption,{subtree:true,childList:true,characterData:true});
