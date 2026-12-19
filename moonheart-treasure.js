@@ -8,7 +8,7 @@ const cards=[
 const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;};
 const button=(label,fn,cls="quiet")=>{const b=node("button",label,cls);b.type="button";b.addEventListener("click",fn);return b;};
 let active;
-function open({opener,inventory,journalCount,claim}){
+function open({opener,mode,inventory,locks,unlock,journalCount,claim}){
  if(active?.open)return;
  if(!document.querySelector("#moonheart-treasure-style")){
   const style=node("style");style.id="moonheart-treasure-style";style.textContent=`
@@ -22,6 +22,32 @@ function open({opener,inventory,journalCount,claim}){
 .moonheart-treasure button:disabled{opacity:.65;cursor:default}
 .moonheart-treasure .treasure-choice{background:#edd2a1;color:#25203b;border:1px solid #fbdcaf;border-radius:.55rem;padding:.36rem .65rem;font-weight:750}
 .moonheart-treasure [hidden]{display:none!important}
+
+.treasure-stump{padding:.65rem;border:1px solid #d9ad7e90;border-radius:.74rem;background:#31292d url("moonlight-backpack-stump.webp") center 66%/cover}
+.treasure-stump-inner{padding:.55rem;background:#111522dd;border-radius:.6rem}
+.stump-jig-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.65rem}
+.stump-jig-part h4{margin:.35rem 0;color:#ffe5b7}
+.stump-jig-board,.stump-jig-tray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.2rem}
+.stump-jig-board{padding:.36rem;background:#94674899;border:1px solid #cd9f6a;border-radius:.45rem}
+.stump-jig-board button,.stump-jig-tray button{display:grid;align-items:end;justify-items:end;font:inherit;min-height:44px;aspect-ratio:3/2;min-width:0;border:1px solid #d9c0939c;border-radius:.28rem;padding:.12rem;background-size:300% 300%;background-repeat:no-repeat;background-color:#292038;color:#fae4bc}
+.stump-jig-board button:disabled,.stump-jig-tray button:disabled{opacity:1}
+.stump-jig-tray button[data-used="true"]{opacity:.48}
+.stump-jig-tray button[aria-pressed="true"]{outline:3px solid #f7e6ac;outline-offset:0}
+.stump-jig-number{padding:.04rem .24rem;border-radius:.25rem;background:#10182ce8;color:#fff4d0;font:700 .75rem system-ui}
+.stump-jig-reference img{display:block;margin:.35rem 0;width:min(100%,18rem);border-radius:.3rem}
+.stump-jig-actions{display:flex;flex-wrap:wrap;gap:.35rem;margin:.44rem 0}
+@media(max-width:480px){.stump-jig-layout{grid-template-columns:1fr}}
+
+.stump-compass{display:grid;grid-template-columns:minmax(5.4rem,7rem) minmax(0,1fr);gap:.65rem;align-items:center}
+.stump-compass-face{position:relative;width:100%;aspect-ratio:1;border:2px solid #d3ad64;border-radius:50%;background:radial-gradient(circle at 35% 28%,#f6dba8,#946741);color:#281d1b;font:750 .78rem Georgia,serif;box-shadow:inset 0 0 0 5px #57371666,0 3px 9px #050c16a0}
+.stump-compass-face span{position:absolute}
+.stump-compass-face .north{left:50%;top:5%;transform:translateX(-50%)}
+.stump-compass-face .east{right:6%;top:50%;transform:translateY(-50%)}
+.stump-compass-face .south{left:50%;bottom:5%;transform:translateX(-50%)}
+.stump-compass-face .west{left:6%;top:50%;transform:translateY(-50%)}
+.stump-compass-face .needle{inset:17% 43%;background:linear-gradient(#a43335 0 50%,#244959 50% 100%);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);transform:rotate(var(--bearing,0deg));transition:transform .2s ease}
+.stump-compass-actions{display:flex;flex-wrap:wrap;gap:.35rem}
+@media(prefers-reduced-motion:reduce){.stump-compass-face .needle{transition:none}}
 .treasure-art{display:block;width:100%;height:auto;max-height:30dvh;object-fit:cover;object-position:50% 58%;border-radius:.7rem;border:1px solid #b4956fb0;margin:.6rem 0;box-sizing:border-box}
 .treasure-locks{display:grid;gap:.5rem;grid-template-columns:1fr 1fr}
 .treasure-lock,.treasure-journal{min-width:0;padding:.62rem;border:1px solid #af9cc67d;border-radius:.65rem;background:#1b263be0}
@@ -39,17 +65,15 @@ function open({opener,inventory,journalCount,claim}){
 `;document.head.append(style);
  }
  const d=node("dialog",null,"moonheart-treasure");d.id="moonheart-treasure";active=d;
- const title=node("h2","The Moonheart Treasure Chest");title.id="moonheart-treasure-title";d.setAttribute("aria-labelledby",title.id);
+ const stumpMode=mode==="stump";
+ const title=node("h2",stumpMode?"The Hollow Puzzle Stump":"The Moonheart Treasure Chest");title.id="moonheart-treasure-title";d.setAttribute("aria-labelledby",title.id);
  const close=button("Back to the grove",()=>d.close());close.autofocus=true;
  const head=node("div",null,"treasure-head");head.append(title,close);
- const intro=node("p","A small cedar chest lies beneath the roots. Each lock opens its own drawer. The treasures go into your swap pocket.");
+ const intro=node("p",stumpMode?"A strip of old bark covers a hollow in the stump. The flat top is clear enough to work on.":"A small cedar chest lies beneath the roots. The clues to its two locks are hidden in the hollow stump across the grove.");
  const art=node("img",null,"treasure-art");art.width=800;art.height=490;
- const locks=node("div",null,"treasure-locks");
- const last=node("section",null,"treasure-journal");
- const globalNote=node("p",null,"treasure-note");globalNote.setAttribute("role","status");
- let claimed=inventory(),solved=[claimed.includes(0),claimed.includes(1)],timer=0;
- function showArt(){
-  const opened=solved.some(Boolean);
+ const body=node("div"),last=node("section",null,"treasure-journal");
+ const note=node("p",null,"treasure-note");note.setAttribute("role","status");
+ function artFor(opened){
   art.dataset.open=String(opened);
   art.src=opened?"moonheart-treasure-open.webp":"moonheart-treasure-closed.webp";
   art.alt=opened?"An open cedar chest with velvet-lined drawers under the roots.":"A small closed cedar chest with brass clasps under the roots.";
@@ -57,79 +81,118 @@ function open({opener,inventory,journalCount,claim}){
  function reward(container,i){
   const swag=cards[i],row=node("div",null,"treasure-reward");
   const im=node("img");im.src=swag.src;im.alt="";
-  const words=node("div");words.append(node("strong",swag.name+" · "+swag.points+" points"),node("p",swag.text));
-  row.append(im,words);container.append(row);
-  if(claimed.includes(i)){container.append(node("p","✓ Already taken for swaps."));return;}
+  const words=node("div");words.append(node("strong",swag.name+" · "+swag.points+" points"),node("p",swag.text));row.append(im,words);container.append(row);
+  if(inventory().includes(i)){container.append(node("p","✓ Already taken for swaps."));return;}
   const take=button("Take "+swag.name,()=>{
-   const result=claim(i);
-   globalNote.textContent=result.message;
-   if(result.ok){
-    claimed=inventory();take.disabled=true;take.textContent="✓ In your swap pocket";take.focus({preventScroll:true});
-   }
+   const result=claim(i);note.textContent=result.message;
+   if(result.ok){take.disabled=true;take.textContent="✓ In your swap pocket";}
   },"treasure-choice");container.append(take);
  }
- const first=node("section",null,"treasure-lock");
- first.append(node("h3","1. The dusk lock"));
- if(solved[0])reward(first,0);
- else{
-  const step=node("p","Begin low: the creek runs under the bridge. Then look to the ferns along the path. Finish high with the moon.");
-  const grid=node("div",null,"treasure-steps"),panel=node("div"),hint=node("p","Tap the three signs in order.","treasure-note");
-  hint.setAttribute("role","status");
-  const sequence=[],answer=["Creek","Ferns","Moon"];
-  const opts=["Moon","Creek","Ferns"].map(label=>button(label,()=>{
-   if(solved[0])return;
-   if(label!==answer[sequence.length]){sequence.length=0;opts.forEach(b=>{b.disabled=false});hint.textContent="The clasp didn’t move. Start with what runs beneath the bridge.";return;}
-   sequence.push(label);opts.find(b=>b.textContent===label).disabled=true;
-   if(sequence.length!==3){hint.textContent=sequence.join(" → ")+" → …";return;}
-   solved[0]=true;showArt();panel.replaceChildren();reward(panel,0);panel.querySelector("button")?.focus({preventScroll:true});globalNote.textContent="The dusk lock clicked open.";
-  }));
-  grid.append(...opts);panel.append(step,grid,hint);first.append(panel);
+ function seal(i,panel,message){
+  const r=unlock(i);note.textContent=r.message;
+  if(!r.ok)return false;
+  panel.replaceChildren(node("p",message));panel.tabIndex=-1;panel.focus({preventScroll:true});return true;
  }
- const second=node("section",null,"treasure-lock");
- second.append(node("h3","2. The firefly lock"));
- if(solved[1])reward(second,1);
- else{
-  const panel=node("div"),grid=node("div",null,"treasure-memory");
-  const hint=node("p","Match all three pairs to release the second clasp.","treasure-note");hint.setAttribute("role","status");
-  const symbols=["Leaf","Star","Lantern","Star","Leaf","Lantern"];
-  const icons={Leaf:"❧",Star:"✦",Lantern:"♢"},matched=new Set();
-  let firstPick=-1,busy=false;
-  function draw(){
-   tiles.forEach((b,i)=>{
-    const isMatched=matched.has(i),visible=isMatched||b.dataset.open==="true";
-    b.textContent=visible?icons[symbols[i]]+" "+symbols[i]:"• "+(i+1);
-    b.dataset.matched=String(isMatched);
-    b.disabled=isMatched||busy||firstPick===i;
-    b.setAttribute("aria-label","Tile "+(i+1)+(visible?": "+symbols[i]+(isMatched?" matched":""):""));
+ function compass(parent){
+  const panel=node("section",null,"treasure-lock"),inner=node("div");
+  panel.append(node("h3","The brass compass"),inner);parent.append(panel);
+  if(locks().includes(0)){inner.append(node("p","✓ Compass lock open. Visit the treasure chest to collect its drawer."));return;}
+  const clue=node("p","Scratched into the bark: ‘From the moonlit pool, point halfway between North and East.’");
+  const block=node("div",null,"stump-compass"),face=node("div",null,"stump-compass-face");
+  face.setAttribute("aria-hidden","true");
+  face.append(node("span","N","north"),node("span","E","east"),node("span","S","south"),node("span","W","west"),node("span",null,"needle"));
+  const side=node("div"),actions=node("div",null,"stump-compass-actions"),bearingText=node("p",null,"treasure-note");
+  bearingText.setAttribute("aria-live","polite");
+  let angle=0;
+  const names=["North","North-east","East","South-east","South","South-west","West","North-west"];
+  function move(delta){
+   angle+=delta;face.style.setProperty("--bearing",angle+"deg");
+   const i=((angle/45)%8+8)%8;bearingText.textContent=names[i]+" · "+String(i*45).padStart(3,"0")+"°";
+  }
+  const left=button("Turn left",()=>move(-45)),right=button("Turn right",()=>move(45));
+  const attempt=button("Try the bearing",()=>{
+   if((angle%360+360)%360!==45){note.textContent="The clasp stayed shut. Find the bearing halfway between the two marks.";return;}
+   seal(0,inner,"✓ Compass lock open. One drawer in the treasure chest is ready.");
+  },"treasure-choice");
+  move(0);actions.append(left,right,attempt);side.append(bearingText,actions);block.append(face,side);inner.append(clue,block);
+ }
+ function jigsaw(parent){
+  const panel=node("section",null,"treasure-lock");
+  panel.append(node("h3","Moonheart in pieces"));parent.append(panel);
+  if(locks().includes(1)){panel.append(node("p","✓ Picture completed. The firefly drawer in the treasure chest is ready."));return;}
+  const intro=node("p","Tap a piece in the tray, then tap a spot on the stump to lay it down. Tap a placed piece to lift it back up.");
+  const stump=node("div",null,"treasure-stump"),inner=node("div",null,"treasure-stump-inner");
+  const layout=node("div",null,"stump-jig-layout"),left=node("div",null,"stump-jig-part"),right=node("div",null,"stump-jig-part");
+  const board=node("div",null,"stump-jig-board"),tray=node("div",null,"stump-jig-tray");
+  board.setAttribute("role","group");board.setAttribute("aria-label","Jigsaw on the stump");tray.setAttribute("role","group");tray.setAttribute("aria-label","Loose jigsaw pieces");
+  const status=node("p","Choose a loose piece to begin.","treasure-note");status.setAttribute("role","status");
+  const actions=node("div",null,"stump-jig-actions");
+  const reference=node("details",null,"stump-jig-reference");reference.append(node("summary","Show the finished picture"));
+  const sample=node("img");sample.src="moonlight-painted-moonheart.webp";sample.alt="Moonheart Grove with a moonlit pool, pale gums and a waterfall";reference.append(sample);
+  const order=[4,0,6,2,8,1,5,3,7],slots=Array(9).fill(null);let selection=null,numbers=false;
+  function tile(el,n,number){
+   el.style.backgroundImage=n===null?"none":'url("moonlight-painted-moonheart.webp")';
+   el.style.backgroundPosition=n===null?"center":(n%3*50)+"% "+(Math.floor(n/3)*50)+"%";
+   el.replaceChildren(...(number?[node("span",number,"stump-jig-number")]:[]));
+  }
+  function update(message){
+   low.forEach((b,i)=>{
+    const n=slots[i];tile(b,n,n===null?String(i+1):numbers?String(n+1):"");
+    b.setAttribute("aria-label","Stump spot "+(i+1)+(n===null?" empty":numbers?", piece fits spot "+(n+1):" filled"));
    });
+   high.forEach((b,j)=>{
+    const n=order[j],used=slots.includes(n);
+    tile(b,used?null:n,used?"✓":numbers?String(n+1):"");
+    b.disabled=used;b.dataset.used=String(used);b.setAttribute("aria-pressed",String(!used&&selection===n));
+    b.setAttribute("aria-label","Loose piece "+(j+1)+(numbers?", fits spot "+(n+1):""));
+   });
+   if(message)status.textContent=message;
   }
-  function flip(i){
-   if(solved[1]||busy||matched.has(i)||firstPick===i)return;
-   tiles[i].dataset.open="true";
-   if(firstPick===-1){firstPick=i;hint.textContent=symbols[i]+". Turn over another tile.";draw();tiles.find((b,j)=>j>i&&!b.disabled)?.focus({preventScroll:true});return;}
-   const other=firstPick;firstPick=-1;
-   if(symbols[i]===symbols[other]){
-    matched.add(i);matched.add(other);
-    if(matched.size===symbols.length){
-     solved[1]=true;showArt();panel.replaceChildren();reward(panel,1);panel.querySelector("button")?.focus({preventScroll:true});globalNote.textContent="All three pairs match. The firefly lock is open.";return;
-    }
-    hint.textContent=(matched.size/2)+" of 3 pairs matched.";draw();tiles.find(b=>!b.disabled)?.focus({preventScroll:true});return;
+  function check(){
+   if(slots.every((n,i)=>n===i)){
+    if(seal(1,panel,"✓ Picture complete. The firefly lock has opened. Look under the roots for the treasure chest."))return;
+    status.textContent="The picture is complete, but it couldn’t be saved. Lift and replace any piece to try again.";
+   }else if(slots.every(n=>n!==null))status.textContent="All pieces are down. If the picture doesn’t line up, lift a piece or turn on the numbered hint.";
+  }
+  const low=slots.map((_,i)=>button("",()=>{
+   if(selection===null){
+    if(slots[i]===null){update("Pick a loose piece from the tray first.");return;}
+    selection=slots[i];slots[i]=null;update("Piece lifted. Pick a spot on the stump to place it.");
+    return;
    }
-   busy=true;hint.textContent=symbols[other]+" and "+symbols[i]+" don’t match.";draw();
-   timer=setTimeout(()=>{
-    tiles[other].dataset.open=tiles[i].dataset.open="false";busy=false;draw();tiles[i].focus({preventScroll:true});
-   },760);
-  }
-  const tiles=symbols.map((_,i)=>button("",()=>flip(i)));
-  grid.append(...tiles);draw();panel.append(grid,hint);second.append(panel);
+   slots[i]=selection;selection=null;update("Piece placed. Choose another piece or lift one from the stump.");check();
+  }));
+  const high=order.map((n,j)=>button("",()=>{selection=selection===n?null:n;update(selection===null?"Piece put back in the tray.":"Piece "+(j+1)+" selected. Choose a spot on the stump.");if(selection!==null)low.find((_,i)=>slots[i]===null)?.focus({preventScroll:true});}));
+  const hint=button("Show numbered hint",()=>{numbers=!numbers;hint.setAttribute("aria-pressed",String(numbers));hint.textContent=numbers?"Hide numbered hint":"Show numbered hint";update(numbers?"Match each piece’s number to the numbered spot.":"Numbers hidden.");});
+  hint.setAttribute("aria-pressed","false");
+  const reset=button("Gather the pieces",()=>{slots.fill(null);selection=null;update("The pieces are back in the tray.");});
+  actions.append(hint,reset);board.append(...low);tray.append(...high);left.append(node("h4","On the stump"),board);right.append(node("h4","Piece tray"),tray);layout.append(left,right);inner.append(layout,actions,reference,status);stump.append(inner);panel.append(intro,stump);update();
  }
- const {done,total}=journalCount();
- last.append(node("h3","Field journal bonus"));
- if(claimed.includes(2)||done===total)reward(last,2);
- else last.append(node("p",done+" of "+total+" Australian nature finds logged. Finish the journal to earn a "+cards[2].points+"-point "+cards[2].name+"."));
- locks.append(first,second);showArt();
- d.append(head,intro,art,locks,last,globalNote);document.body.append(d);
- d.addEventListener("close",()=>{clearTimeout(timer);d.remove();if(active===d)active=null;if(opener?.isConnected)opener.focus({preventScroll:true});},{once:true});
+ if(stumpMode){
+  art.src="moonlight-backpack-stump.webp";art.alt="A broad sawn stump in the moonlit Australian woods.";
+  const found=button("Search the hollow stump",()=>{
+   found.remove();
+   intro.textContent="Inside are a brass compass and a cloth pouch of picture pieces. You lay them out on the stump.";
+   body.style.display="grid";body.style.gap=".5rem";
+   compass(body);jigsaw(body);body.querySelector("h3")?.scrollIntoView({block:"nearest"});
+   const first=body.querySelector("button");first?.focus({preventScroll:true});
+  },"treasure-choice");body.append(found);
+ }else{
+  const solved=locks();artFor(solved.length>0);
+  body.className="treasure-locks";
+  for(const [i,label] of ["Compass drawer","Firefly drawer"].entries()){
+   const drawer=node("section",null,"treasure-lock");
+   drawer.append(node("h3",label));
+   if(solved.includes(i))reward(drawer,i);
+   else drawer.append(node("p",i===0?"Still locked. Look for the brass compass and the bearing inside the hollow stump.":"Still locked. Put the picture together on the stump."));
+   body.append(drawer);
+  }
+  const {done,total}=journalCount();last.append(node("h3","Field journal bonus"));
+  if(inventory().includes(2)||done===total)reward(last,2);
+  else last.append(node("p",done+" of "+total+" Australian nature finds logged. Finish the journal to earn a "+cards[2].points+"-point "+cards[2].name+"."));
+ }
+ d.append(head,intro,art,body);if(!stumpMode)d.append(last);d.append(note);document.body.append(d);
+ d.addEventListener("close",()=>{d.remove();if(active===d)active=null;if(opener?.isConnected)opener.focus({preventScroll:true});},{once:true});
  d.showModal();
 }
 window.MoonheartTreasure=Object.freeze({items:()=>cards.map(x=>({...x,alt:x.name})),open});

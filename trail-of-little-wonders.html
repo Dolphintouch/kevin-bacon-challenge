@@ -538,7 +538,7 @@ body:has(dialog[open]){overflow:hidden}
 <style>
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
 </style>
-<link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="wildlife-cues.js?v=8" defer></script><script src="wildlife-departure.js?v=1"></script><link rel="stylesheet" href="moonwater-snorkel.css?v=3"><script src="moonwater-snorkel.js?v=4"></script><script src="moonwater-tide.js?v=2"></script><link rel="stylesheet" href="moonwater-jigsaw.css?v=1"><script src="moonwater-jigsaw.js?v=1"></script><script src="moonheart-treasure.js?v=1"></script><link rel="preload" as="image" href="moonlight-leather-journal.webp"><link rel="stylesheet" href="moonlight-field-kit.css"><script src="moonlight-field-kit.js?v=6" defer></script><script src="kevin-six.js?v=5"></script><script src="moonlight-scope.js?v=1" defer></script><script src="moonlight-lantern.js?v=2" defer></script>
+<link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="wildlife-cues.js?v=8" defer></script><script src="wildlife-departure.js?v=1"></script><link rel="stylesheet" href="moonwater-snorkel.css?v=3"><script src="moonwater-snorkel.js?v=4"></script><script src="moonwater-tide.js?v=2"></script><link rel="stylesheet" href="moonwater-jigsaw.css?v=1"><script src="moonwater-jigsaw.js?v=1"></script><script src="moonheart-treasure.js?v=2"></script><link rel="preload" as="image" href="moonlight-leather-journal.webp"><link rel="stylesheet" href="moonlight-field-kit.css"><script src="moonlight-field-kit.js?v=6" defer></script><script src="kevin-six.js?v=5"></script><script src="moonlight-scope.js?v=1" defer></script><script src="moonlight-lantern.js?v=2" defer></script>
 <style>
 /* A fixed-format field journal; only the parchment leaves scroll. */
 #journal-dialog[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr);box-sizing:border-box;block-size:min(48rem,calc(100vh - 1rem));block-size:min(48rem,calc(100dvh - 1rem));overflow:hidden;overscroll-behavior:contain}
@@ -623,14 +623,15 @@ function readTags(a,won){
   return d;
  });
 }
-const cleanSwaps=()=>({items:[4,0,1,2,3],stamp:0,puzzleStash:[],bonus:{},groveClaims:[]});
+const cleanSwaps=()=>({items:[4,0,1,2,3],stamp:0,puzzleStash:[],bonus:{},groveClaims:[],groveSolved:[]});
 function readSwaps(v){
  const valid=v&&Array.isArray(v.items)&&v.items.length===5&&v.items.every(n=>Number.isInteger(n)&&n>=0&&n<slotItems.length);
  if(!valid)return cleanSwaps();
  const stash=Array.isArray(v.puzzleStash)?v.puzzleStash.filter(n=>Number.isInteger(n)&&n>=0&&n<slotItems.length).slice(0,15):[];
  if(!Array.isArray(v.puzzleStash)&&new Set(v.items).size!==5)return cleanSwaps();
  const groveClaims=[...new Set((Array.isArray(v.groveClaims)?v.groveClaims:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<3))];
- return {items:v.items.slice(),stamp:packTime(v.stamp),puzzleStash:stash,bonus:window.MoonwaterSnorkel?.readBonus(v.bonus,slotItems.length)||{},groveClaims};
+ const groveSolved=[...new Set([...(Array.isArray(v.groveSolved)?v.groveSolved:[]),...groveClaims].filter(i=>i===0||i===1))];
+ return {items:v.items.slice(),stamp:packTime(v.stamp),puzzleStash:stash,bonus:window.MoonwaterSnorkel?.readBonus(v.bonus,slotItems.length)||{},groveClaims,groveSolved};
 }
 const profileKey="dolphintouch-little-wonders-players-v1";
 const guestKey="dolphintouch-little-wonders-unnamed-backup";
@@ -1313,8 +1314,9 @@ el("progress-file").addEventListener("change",async e=>{
   state.won=(state.won||incoming.won)&&state.found.length===3;state.grove=state.won&&(state.grove||incoming.grove);
   state.tags=readTags(state.tags.map((tag,i)=>incoming.tags[i].stamp>tag.stamp?incoming.tags[i]:tag),state.won);
   const groveClaims=[...new Set([...(state.swaps.groveClaims||[]),...(incoming.swaps.groveClaims||[])])];
+  const groveSolved=[...new Set([...(state.swaps.groveSolved||[]),...(incoming.swaps.groveSolved||[])])];
   if(incoming.swaps.stamp>state.swaps.stamp)state.swaps=incoming.swaps;
-  state.swaps.groveClaims=groveClaims;
+  state.swaps.groveClaims=groveClaims;state.swaps.groveSolved=groveSolved;
   if(!state.player&&incoming.player&&!profiles().some(p=>playerKey(p.name)===playerKey(incoming.player)))state.player=incoming.player;
   if(prior===0&&incoming.found.length>0){state.role=incoming.role;if(state.stop===null){state.stop=incoming.stop;state.phase=incoming.phase;state.seal=incoming.seal;}}
   if(state.stop===3&&state.won)state.phase="won";else if(state.found.includes(state.stop))state.phase="reward";
@@ -1522,16 +1524,30 @@ function groveJournalCount(){
  const done=natureBook.filter((_,i)=>state.nature.includes(i)).length+fauna.filter((_,i)=>state.wild.includes(i)).length;
  return {done,total};
 }
-function takeGroveSwag(i,owner){
- const fail=message=>({ok:false,message});
- if(!state.won||playerKey(state.player)!==owner||!Number.isInteger(i)||!groveSwag[i])return fail("Your explorer changed. Reopen the treasure chest.");
- const journal=groveJournalCount();
- if(i===2&&journal.done<journal.total)return fail("Finish the Australian nature journal before claiming this piece.");
+function latestGroveSwaps(owner){
  let before=state.swaps;
  try{
   const latest=JSON.parse(localStorage.getItem(nextKey)||"null");
   if(latest&&playerKey(latest.player)===owner&&packTime(latest.swaps?.stamp)>before.stamp)before=readSwaps(latest.swaps);
  }catch{}
+ return before;
+}
+function unlockGrove(i,owner){
+ if(!state.won||playerKey(state.player)!==owner||!(i===0||i===1))return {ok:false,message:"Your explorer changed. Reopen the stump."};
+ const before=latestGroveSwaps(owner);
+ if(before.groveSolved.includes(i)){state.swaps=before;return {ok:true,message:"This lock is already open."};}
+ const copy=readSwaps(before);
+ copy.groveSolved.push(i);copy.stamp=Math.max(Date.now(),before.stamp+1);state.swaps=copy;
+ if(!save()){state.swaps=before;save();return {ok:false,message:"The browser didn’t save the lock. Try again."};}
+ return {ok:true,message:"The "+(i===0?"compass":"firefly")+" lock opened. Visit the treasure chest to collect the swap."};
+}
+function takeGroveSwag(i,owner){
+ const fail=message=>({ok:false,message});
+ if(!state.won||playerKey(state.player)!==owner||!Number.isInteger(i)||!groveSwag[i])return fail("Your explorer changed. Reopen the treasure chest.");
+ const journal=groveJournalCount();
+ if(i===2&&journal.done<journal.total)return fail("Finish the Australian nature journal before claiming this piece.");
+ const before=latestGroveSwaps(owner);
+ if(i<2&&!before.groveSolved.includes(i))return fail("Solve this lock at the hollow stump first.");
  if(before.groveClaims.includes(i))return fail("You’ve already taken this treasure.");
  if(before.puzzleStash.length>=15)return fail("Your swap pocket is full. No treasure was taken.");
  const copy=readSwaps(before);
@@ -2343,11 +2359,15 @@ const painted=(()=>{
   }
   if(at==="moonheart"){
    if(window.MoonheartTreasure){
-    const inspect=e=>{
+    const visitTreasure=(mode,e)=>{
      const owner=playerKey(state.player);
-     window.MoonheartTreasure.open({opener:e.currentTarget,inventory:()=>[...(state.swaps.groveClaims||[])],journalCount:groveJournalCount,claim:i=>takeGroveSwag(i,owner)});
+     window.MoonheartTreasure.open({opener:e.currentTarget,mode,inventory:()=>latestGroveSwaps(owner).groveClaims,
+      locks:()=>latestGroveSwaps(owner).groveSolved,journalCount:groveJournalCount,claim:i=>takeGroveSwag(i,owner),unlock:i=>unlockGrove(i,owner)});
     };
+    const inspect=e=>visitTreasure("chest",e),stump=e=>visitTreasure("stump",e);
     makeMarker("Inspect the brass glint under the roots","search",63,79,inspect);
+    makeMarker("Check the old stump","search",36,85,stump);
+    control("Check the old stump",false,stump);
     control("Inspect the brass glint under the roots",false,inspect);
    }
    const kindle=()=>{if(state.grove)return;state.grove=true;save();go("moonheart",false);stage.querySelector(".moonheart-map")?.classList.add("just-lit");};
