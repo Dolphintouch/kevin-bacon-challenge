@@ -7,7 +7,7 @@
 /* Anchor Hazel’s cottage by its foundation, not the centre of the artwork. */
 .regional-shop-facade.regional-shop-on-bank {
  left:var(--shop-x);top:var(--shop-y);transform:translate(-50%,-100%);
- width:clamp(2.8rem,12.7%,8rem);isolation:isolate;
+ width:clamp(3.7rem,17.7%,12rem);isolation:isolate;
 }
 .regional-shop-on-bank::before {
  content:"";position:absolute;bottom:-5%;left:6%;width:91%;height:15%;z-index:-1;
@@ -16,9 +16,12 @@
 }
 .regional-shop-on-bank img {filter:drop-shadow(1px 2px 1px #21241e55)}
 .regional-shop-on-bank span {position:absolute;top:100%;left:50%;transform:translateX(-50%);pointer-events:none}
-@media(max-width:520px) {
+@media(max-width:800px) {
  .regional-shop-on-bank span {width:max-content;max-width:min(6.6rem,28vw);top:auto;bottom:100%;margin:0 0 3px}
 }
-@media(max-width:380px) {
+@media(max-width:800px) {
  .regional-shop-facade.regional-shop-on-bank {left:20%;top:61%}
+}
+@media(max-width:365px) {
+ .regional-shop-facade.regional-shop-on-bank {left:18%;top:60%;width:clamp(3.3rem,17.7%,12rem)}
 }
