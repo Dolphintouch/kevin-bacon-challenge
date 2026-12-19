@@ -15,20 +15,31 @@ const uk=read("dolphintouch-mistwood-v1:"+encodeURIComponent(owner));
 const unlocked=window.TrailReset?.access(active?.player,active,uk)??{uk:active?.won===true,us:active?.won===true&&[0,1,2].every(i=>uk?.seals?.includes(i))};
 const access=r=>r==="au"||unlocked[r]===true;
 const lore=window.MythicalLore||{};
-const scenePlan=[[0,1,2],[3,4]],totalPerCountry=scenePlan.flat().length;
-const sceneFor=i=>i>=scenePlan[1][0]?1:0;
+const plans={
+ au:[[0,1,2],[3,4],[5],[6]],
+ uk:[[0,1,2],[3,4],[5,6]],
+ us:[[0,1,2],[3,4],[5,6]]
+};
+const scenePlan=plans[current],totalPerCountry=scenePlan.flat().length;
+const sceneFor=(r,i)=>plans[r].findIndex(path=>path.includes(i));
 const entry=(r,i)=>Array.isArray(lore[r]?.[i])&&typeof lore[r][i][0]==="string"?lore[r][i]:null;
-const secondFallback={au:"Eucalypt Echo Pool",uk:"Roseglass Sea Arch",us:"Gloaming Lake"};
-const place=(r,path)=>path===0?regions[r].title:lore.second?.[r]?.place||lore.second?.[r]?.title||secondFallback[r];
-const introduction=(r,path)=>path===0?lore.intros?.[r]||regions[r].intro:lore.second?.[r]?.intro||"Follow the second path to see what else lives in the stories of this place.";
-const fallbackXY=[[23,55],[51,55],[78,55],[31,55],[70,55]];
+const legs=[null,"second","third","fourth"];
+const pathFallback={
+ au:[null,"Eucalypt Echo Pool","Roseglass Rainforest","Min Min Lookout"],
+ uk:[null,"Roseglass Sea Arch","Roseglass Moor"],
+ us:[null,"Gloaming Lake","Moonlit Marsh"]
+};
+const place=(r,path)=>path===0?regions[r].title:lore[legs[path]]?.[r]?.place||lore[legs[path]]?.[r]?.title||pathFallback[r][path];
+const introduction=(r,path)=>path===0?lore.intros?.[r]||regions[r].intro:lore[legs[path]]?.[r]?.intro||"Follow the next path to see what else lives in the stories of this place.";
+const fallbackXY=[[23,55],[51,55],[78,55],[31,55],[70,55],[35,56],[68,51]];
 const coordinate=(row,i)=>Array.isArray(row?.[5])&&row[5].length>=2&&row[5].slice(0,2).every(Number.isFinite)?row[5]:fallbackXY[i];
 function fromStore(){
  const s=read(key), finds={};
  for(const r of Object.keys(regions))finds[r]=[...new Set(Array.isArray(s?.finds?.[r])?s.finds[r].filter(j=>Number.isInteger(j)&&j>=0&&j<totalPerCountry):[])];
  return {glasses:s?.glasses===true,finds};
 }
-let state=fromStore(),lens=false,page=current,focusBack=null,encounter=-1,currentGlimpses=null,path=params.get("scene")==="2"?1:0;
+const requested=Number(params.get("scene"))-1;
+let state=fromStore(),lens=false,page=current,focusBack=null,encounter=-1,currentGlimpses=null,path=Number.isInteger(requested)&&scenePlan[requested]?requested:0;
 const str=(id,value)=>q(id).textContent=value;
 function persist(mutate){
  if(person(read(auKey)?.player)!==owner)return "The active explorer changed. Return to the trail and reopen this area.";
@@ -44,13 +55,13 @@ function link(el,url,label){
 }
 const make=(t,text,cls)=>{const e=document.createElement(t);if(text)e.textContent=text;if(cls)e.className=cls;return e;};
 const button=(text,f)=>{const e=make("button",text);e.type="button";e.onclick=f;return e;};
-const idFor=(r,kind,at=0)=>"mythical-"+r+"-"+(at===1?"2-":"")+kind+".webp";
+const idFor=(r,kind,at=0)=>"mythical-"+r+"-"+(at>0?(at+1)+"-":"")+kind+".webp";
 const pathButtons=scenePlan.map((_,i)=>{
  const b=button(place(current,i),()=>follow(i));b.dataset.path=String(i);
  b.setAttribute("aria-label","Path "+(i+1)+": "+place(current,i));q("rose-paths").append(b);return b;
 });
-const onward=q("rose-onward");
-onward.onclick=()=>follow(1-path,true);
+const onward=q("rose-onward"),backPath=q("rose-back-path");
+onward.onclick=()=>follow(path+1,true);backPath.onclick=()=>follow(path-1,true);
 function counts(){
  const ids=state.finds[current],here=scenePlan[path].filter(i=>ids.includes(i)).length;
  str("find-count",ids.length+" of "+totalPerCountry+" logged in "+config.country+" · "+here+" of "+scenePlan[path].length+" on this path");
@@ -60,23 +71,25 @@ function showPath(){
  str("region-label",config.country+" · Path "+(path+1)+" of "+scenePlan.length);
  str("scene-title",label);str("scene-intro",introduction(current,path));document.title=label+" · Roseglass Trails";
  pathButtons.forEach((b,i)=>b.setAttribute("aria-current",i===path?"location":"false"));
- onward.textContent=(path===0?"Follow the trail to ":"Return to ")+place(current,1-path);
+ onward.hidden=path===scenePlan.length-1;backPath.hidden=path===0;
+ onward.textContent=onward.hidden?"":"Follow the trail to "+place(current,path+1);
+ backPath.textContent=backPath.hidden?"":"Return to "+place(current,path-1);
 }
 function follow(next,fromBottom=false){
  if(next===path||!access(current)||!scenePlan[next])return;
  path=next;showPath();paint();
  const url=new URL(location.href);
- if(path===0)url.searchParams.delete("scene");else url.searchParams.set("scene","2");
+ if(path===0)url.searchParams.delete("scene");else url.searchParams.set("scene",String(path+1));
  history.replaceState(null,"",url);
- str("rose-status",lens?"Keep still. Something may move in the shadows.":!state.glasses&&path===1?"The rose glasses are waiting on the first path.":"You’ve reached "+place(current,path)+".");
+ str("rose-status",lens?"Keep still. Something may move in the shadows.":!state.glasses&&path>0?"The rose glasses are waiting on the first path.":"You’ve reached "+place(current,path)+".");
  if(fromBottom){const target=pathButtons[path];target.focus({preventScroll:true});target.scrollIntoView({block:"nearest"});}
  const preload=new Image();preload.src=idFor(current,"revealed",path);
 }
 const motion=matchMedia("(prefers-reduced-motion: reduce)");
 const maskXY={
- au:[[9,13],[16,8],[11,15],[9,16],[12,11]],
- uk:[[9,14],[12,17],[10,12],[12,9],[14,13]],
- us:[[8,12],[11,16],[11,17],[13,9],[12,14]]
+ au:[[9,13],[16,8],[11,15],[9,16],[12,11],[13,16],[15,8]],
+ uk:[[9,14],[12,17],[10,12],[12,9],[14,13],[13,16],[13,13]],
+ us:[[8,12],[11,16],[11,17],[13,9],[12,14],[13,16],[13,13]]
 };
 function spotLabel(i){
  return state.finds[current].includes(i)?"Look closer: "+entry(current,i)[0]:"Look closer at the shadow";
@@ -90,7 +103,7 @@ function syncSpot(el,i){
 }
 function glimpses(){
  const plate=q("rose-glimpse"),anchors=q("rose-markers"),controls=q("sighting-controls");
- const order=(path===0?[1,0,2]:[4,3]).filter(i=>entry(current,i));
+ const order=(path===0?[1,0,2]:[...scenePlan[path]].reverse()).filter(i=>entry(current,i));
  if(!order.length)return null;
  const wait=button("Wait for another glimpse",()=>show(true));
  wait.className="rose-wait quiet";controls.append(wait);
@@ -111,7 +124,8 @@ function glimpses(){
   if(manual)clearTimeout(timer);
   hide();held=manual||reduced;
   const i=order[cursor++%order.length],row=entry(current,i),[x,y]=coordinate(row,i);
-  const [rx,ry]=maskXY[current][i];
+  const custom=lore.masks?.[current]?.[i];
+  const [rx,ry]=Array.isArray(custom)&&custom.length>=2&&custom.slice(0,2).every(n=>Number.isFinite(n)&&n>=3&&n<=48)?custom:maskXY[current][i];
   plate.style.setProperty("--shadow-x",x+"%");plate.style.setProperty("--shadow-y",y+"%");
   plate.style.setProperty("--shadow-w",rx+"%");plate.style.setProperty("--shadow-h",ry+"%");
   pin=button("",e=>openSighting(i,e.currentTarget));pin.className="rose-pin rose-shadow-tip";
@@ -201,7 +215,7 @@ function portrait(r,row,i){
  pic.addEventListener("error",()=>{
   frame.classList.remove("watercolor");
   pic.alt="Illustrated detail: "+row[0];
-  pic.src=idFor(r,"revealed",sceneFor(i));
+  pic.src=idFor(r,"revealed",sceneFor(r,i));
  },{once:true});
  pic.src="mythical-"+r+"-watercolor-"+i+".webp";
  frame.style.setProperty("--crop-x",Math.max(10,Math.min(90,x))+"%");
@@ -211,7 +225,7 @@ function portrait(r,row,i){
 
 function openSighting(i,opener){
  const row=entry(current,i);
- if(!lens||sceneFor(i)!==path||!row)return;
+ if(!lens||sceneFor(current,i)!==path||!row)return;
  encounter=i;focusBack=opener;q("sighting-portrait").replaceChildren(portrait(current,row,i));str("sighting-title",row[0]);str("sighting-description",row[1]);str("sighting-lore",row[2]);link(q("sighting-source"),row[3],row[4]);
  const saved=state.finds[current].includes(i);
  q("sighting-save").disabled=saved;str("sighting-save",saved?"✓ Logged in the Mythical Journal":"Log in the Mythical Journal");str("sighting-feedback","");
@@ -220,7 +234,7 @@ function openSighting(i,opener){
 detail.addEventListener("close",()=>{if(focusBack?.isConnected)focusBack.focus({preventScroll:true});encounter=-1;});
 q("sighting-save").onclick=()=>{
  const i=encounter, wasPin=focusBack?.classList.contains("rose-pin");
- if(!lens||!detail.open||sceneFor(i)!==path||!entry(current,i))return;
+ if(!lens||!detail.open||sceneFor(current,i)!==path||!entry(current,i))return;
  const error=persist(s=>{if(!s.finds[current].includes(i))s.finds[current].push(i)});
  if(error){str("sighting-feedback",error);return}
  counts();
@@ -230,12 +244,28 @@ q("sighting-save").onclick=()=>{
  str("sighting-feedback","Added to your separate Mythical Journal.");q("sighting-save").disabled=true;str("sighting-save","✓ Logged in the Mythical Journal");
  detail.querySelector('form button').focus({preventScroll:true});
 };
+function storytellers(r){
+ const box=q("journal-storytellers"),list=q("journal-storyteller-links"),records=lore.storytellers?.[r];
+ const items=(Array.isArray(records)?records:[]).flatMap(row=>{
+  if(!Array.isArray(row)||typeof row[0]!=="string"||!row[0].trim()||typeof row[1]!=="string"||!row[1].trim())return [];
+  let url;
+  try{url=new URL(row[2]);}catch{return [];}
+  if(url.protocol!=="https:"||url.username||url.password)return [];
+  const item=make("li"),a=make("a");
+  link(a,url.href,row[0]);item.append(a,make("small",row[1]));
+  return [item];
+ });
+ list.replaceChildren(...items);
+ box.hidden=!items.length;
+ if(box.dataset.region!==r||box.hidden)box.open=false;
+ box.dataset.region=r;
+}
 function journalPage(r){
  page=r;
  for(const b of q("journal-pages").querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.region===r));
  const country=regions[r].country, n=state.finds[r].length;
  str("journal-count",country+" · "+n+" of "+totalPerCountry+" logged · "+Object.values(state.finds).reduce((s,a)=>s+a.length,0)+" of "+(totalPerCountry*Object.keys(regions).length)+" worldwide");
- const list=scenePlan.map((ids,at)=>{
+ const list=plans[r].map((ids,at)=>{
   const list=make("section",null,"journal-leg");
   list.append(make("h3",place(r,at),"journal-leg-title"));
   for(const i of ids){
@@ -250,6 +280,7 @@ function journalPage(r){
   return list;
  });
  q("journal-entries").replaceChildren(...list);
+ storytellers(r);
 }
 for(const [r,area] of Object.entries(regions)){
  const b=button(area.country,()=>journalPage(r));b.dataset.region=r;q("journal-pages").append(b);
@@ -260,7 +291,7 @@ showPath();
 q("locked").hidden=access(current);q("explore").hidden=!access(current);
 if(access(current)){
  if(!scenePlan[path].some(i=>entry(current,i)))str("rose-status","The local lore pages couldn’t load. You can still open your journal or return to the trail.");
- else if(!state.glasses&&path===1)str("rose-status","The rose glasses are waiting on the first path.");
+ else if(!state.glasses&&path>0)str("rose-status","The rose glasses are waiting on the first path.");
  paint();
  const preload=new Image();preload.src=idFor(current,"revealed",path);
 }

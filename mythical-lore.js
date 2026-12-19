@@ -54,6 +54,28 @@ window.MythicalLore={
         76,
         54
       ]
+    ],
+    [
+      "Queensland Marsupial Tiger",
+      "For a moment a striped shape moves behind the fern. Its outline is low, with small ears and a long tail.",
+      "A historical Australian Museum account records reports of a striped, catlike animal in Cape York. They do not establish a species. This imagined creature is not the real, extinct Tasmanian tiger.",
+      "https://museum-publications.australian.museum/media/dd/Uploads/Documents/29315/AMS368_V7-4_lowres.efa34ee.pdf#page=32",
+      "Australian Museum archive",
+      [
+        26.4,
+        57
+      ]
+    ],
+    [
+      "Min Min lights",
+      "A pale light hangs just above the far plain. It seems to drift, then it’s gone.",
+      "Travellers have reported mysterious lights in western Queensland, and Boulia preserves their stories. Atmospheric refraction is one proposed explanation. This journal page records a reported light phenomenon, not a creature.",
+      "https://www.boulia.qld.gov.au/Tourism/Min-Min-Encounter-Visitor-Information-Centre",
+      "Boulia Shire Council",
+      [
+        64,
+        53
+      ]
     ]
   ],
   "uk": [
@@ -110,6 +132,28 @@ window.MythicalLore={
       [
         77,
         30
+      ]
+    ],
+    [
+      "Mermaid of Zennor",
+      "On the slate by the surf, you catch the sweep of a tail and the outline of someone listening.",
+      "In a Cornish tale from Zennor, a mermaid hears a young singer. According to one telling, the two disappear into the sea at Pendour Cove. A carved mermaid in Zennor’s church keeps the story visible on land.",
+      "https://www.cornwallheritagetrust.org/commemorative_plaque/mermaid-of-zennor/",
+      "Cornwall Heritage Trust",
+      [
+        30,
+        51
+      ]
+    ],
+    [
+      "Blue Man of the Minch",
+      "A bluish face and a shoulder show for a moment between the waves.",
+      "Stories from the Scottish waters of the Minch tell of blue figures said to swim in the channel. This single sea spirit is an imagined glimpse from that tradition, not part of the Cornish mermaid tale.",
+      "https://blog.historicenvironment.scot/2020/06/myth-busting/",
+      "Historic Environment Scotland",
+      [
+        77,
+        44
       ]
     ]
   ],
@@ -168,6 +212,28 @@ window.MythicalLore={
         78,
         61
       ]
+    ],
+    [
+      "White River Monster",
+      "A broad grey back leaves a short wake in the deeper bend. No long neck breaks the water.",
+      "People have reported a mysterious animal in Arkansas’s White River near Newport. Accounts describe different shapes and have inspired several explanations. The game paints one version of the local legend.",
+      "https://encyclopediaofarkansas.net/entries/white-river-monster-2790/",
+      "Central Arkansas Library System: Encyclopedia of Arkansas",
+      [
+        28,
+        53
+      ]
+    ],
+    [
+      "Loveland Frogman",
+      "Something frog-like stands quietly on two legs beside a wet rock, then the reeds move.",
+      "The Loveland Frogman belongs to Ohio folklore. Stories place it by the Little Miami River, and the City of Loveland has adopted the figure as a mascot. This is a game interpretation, not an animal identification.",
+      "https://www.lovelandoh.gov/491/City-Mascot",
+      "City of Loveland, Ohio",
+      [
+        76,
+        55
+      ]
     ]
   ],
   "intros": {
@@ -201,6 +267,96 @@ window.MythicalLore={
     "us": {
       "place": "Gloaming Lake",
       "intro": "Twilight rests on an imagined Northwoods lake, where two American stories meet at the water’s edge."
+    }
+  },
+  "third": {
+    "au": {
+      "place": "Figroot Rainforest",
+      "intro": "Take the shaded path between giant fig roots. Watch the ferns where rainforest meets the creek."
+    },
+    "uk": {
+      "place": "Lantern Tide Cove",
+      "intro": "Follow the narrow path down to the slate shore. Two stories from different British coastlines meet in this imagined cove."
+    },
+    "us": {
+      "place": "Whisperbend River",
+      "intro": "Trade the lakeshore path for a slow freshwater bend. Keep one eye on the water and the other on the rocks."
+    }
+  },
+  "fourth": {
+    "au": {
+      "place": "Outback Lightwatch",
+      "intro": "Leave the rainforest for a separate, far-inland walk. Find a quiet spot high on the dry ridge and look towards the empty horizon."
+    }
+  },
+  "storytellers": {
+    "au": [
+      [
+        "Nyingarn Koorda Djinanginy",
+        "Told by Aunty Marie Taylor of Whadjuk Noongar Country · Common Ground’s Forever Stories",
+        "https://www.commonground.org.au/forever-stories/story/nyingarn-koorda-djinanginy"
+      ],
+      [
+        "Balyit",
+        "A Ballardong Noongar story told by Len Collard · Common Ground’s Forever Stories",
+        "https://www.commonground.org.au/forever-stories/story/balyit"
+      ]
+    ],
+    "uk": [
+      [
+        "Tizzie-Whizie of Windermere",
+        "A Windermere boatmen’s tale · Northern Folklore Archive",
+        "https://www.northernfolklorearchive.com/the-archive/tizziewhizie"
+      ],
+      [
+        "Robin Goodfellow at Holcombe Moor",
+        "A Lancashire well and its local traditions · National Trust",
+        "https://www.nationaltrust.org.uk/visit/liverpool-lancashire/holcombe-moor-and-stubbins-estate/historic-sites-on-holcombe-moor-and-stubbins-estate"
+      ]
+    ],
+    "us": [
+      [
+        "How the Rabbit Lost Its Tail",
+        "Told in Chickasaw by Marie Beck · Chickasaw Nation’s Chickasaw.tv",
+        "https://www.chickasaw.tv/videos/how-the-rabbit-lost-its-tail"
+      ],
+      [
+        "Cherokee legends",
+        "Public stories shared with guidance from Eastern Band of Cherokee Indians storytellers · Visit Cherokee NC",
+        "https://visitcherokeenc.com/cherokee-legends/"
+      ]
+    ]
+  },
+  "masks": {
+    "au": {
+      "5": [
+        11,
+        10
+      ],
+      "6": [
+        15,
+        8
+      ]
+    },
+    "uk": {
+      "5": [
+        12,
+        12
+      ],
+      "6": [
+        10,
+        8
+      ]
+    },
+    "us": {
+      "5": [
+        13,
+        8
+      ],
+      "6": [
+        9,
+        10
+      ]
     }
   }
 };
