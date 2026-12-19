@@ -3,8 +3,11 @@
 "use strict";
 const keepers={
  "crossroads-possum-shop.webp":{head:[735,306,166,120],eyes:[[692,328,17,18,"#6f5848","#33291f"],[795,311,16,17,"#6c5548","#33271f"]]},
+ "crossroads-pam-shop.webp":{head:[735,306,166,120],eyes:[[692,328,17,18,"#6f5848","#33291f"],[795,311,16,17,"#6c5548","#33271f"]]},
  "mistwood-squirrel-shop.webp":{head:[800,357,122,119],eyes:[[764,364,15,16,"#9b6137","#453021"],[843,351,14,16,"#a46b3c","#422a1d"]]},
+ "mistwood-hazel-shop.webp":{head:[800,357,122,119],eyes:[[764,364,15,16,"#9b6137","#453021"],[843,351,14,16,"#a46b3c","#422a1d"]]},
  "american-raccoon-shop.webp":{head:[722,315,171,119],eyes:[[680,309,18,18,"#58463e","#28201b"],[775,336,18,18,"#594438","#271d19"]]},
+ "american-clover-shop.webp":{head:[722,315,171,119],eyes:[[680,309,18,18,"#58463e","#28201b"],[775,336,18,18,"#594438","#271d19"]]},
 };
 function mount(dialog,img){
  const key=img?.getAttribute("src")?.split("/").pop()?.split("?")[0], cfg=keepers[key];if(!cfg)return;

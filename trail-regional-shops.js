@@ -2,11 +2,11 @@
 "use strict";
 const AU="dolphintouch-little-wonders-expedition",PROFILES="dolphintouch-little-wonders-players-v1";
 const configs={
- uk:{stop:"arrival", title:"Hazel’s Stone Cottage", host:"Hazel the red squirrel", exterior:"mistwood-stone-cottage.webp",interior:"mistwood-squirrel-shop.webp", x:77,y:36,
- alt:"A smiling red squirrel in a tweed waistcoat serves at the stone cottage counter.",
+ uk:{stop:"arrival", title:"Hazel’s Stone Cottage", host:"Hazel the red squirrel", exterior:"mistwood-stone-cottage.webp",interior:"mistwood-hazel-shop.webp", x:77,y:36,
+ alt:"Hazel the red squirrel wears a tweed waistcoat and little brass acorn earrings behind her stone cottage counter.",
  greeting:"Welcome to Hazel’s stone cottage. Your geocoins and purchases are the same ones you carry on the Australian trail."},
- us:{stop:0,title:"Clover’s Cedar Cabin",host:"Clover the raccoon",exterior:"american-cedar-cabin.webp",interior:"american-raccoon-shop.webp",x:79,y:37,
- alt:"A smiling raccoon in denim overalls serves at the lantern-lit cedar cabin counter.",
+ us:{stop:0,title:"Clover’s Cedar Cabin",host:"Clover the raccoon",exterior:"american-cedar-cabin.webp",interior:"american-clover-shop.webp",x:79,y:37,
+ alt:"Clover the raccoon wears a moss-green cap and denim overalls behind his lantern-lit cedar cabin counter.",
  greeting:"Welcome to Clover’s cedar cabin. Bring the same explorer’s geocoins and see what’s on the shelves."}
 };
 const make=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};

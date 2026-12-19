@@ -129,10 +129,10 @@ function mount(ctx) {
  const status=words("p",null,"trail-shop-status");status.setAttribute("role","status");status.tabIndex=-1;
  const nav=words("div",null,"trail-shop-nav"),body=words("div",null,"trail-shop-body");
  const counter=words("section",null,"trail-shop-counter");
- const interior=words("img");if(ctx.art?.src||!ctx.retailOnly)interior.src=ctx.art?.src||"crossroads-possum-shop.webp";
- interior.alt=ctx.art?.alt||"A smiling brushtail possum in a green apron waits behind a timber counter in a glowing thatched hut.";
+ const interior=words("img");if(ctx.art?.src||!ctx.retailOnly)interior.src=ctx.art?.src||"crossroads-pam-shop.webp";
+ interior.alt=ctx.art?.alt||"Pam, a smiling brushtail possum in a green apron with golden wattle by her ear, waits behind the timber counter.";
  const greeting=words("div",null,"trail-shop-greeting");
- greeting.append(words("h3",ctx.art?.title||"Meet the possum shopkeeper"),words("p",ctx.art?.greeting||"“Welcome in! There are things to tuck in a cache, and empty hides ready for a trail of their own.”"));
+ greeting.append(words("h3",ctx.art?.title||"Meet Pam the Possum"),words("p",ctx.art?.greeting||"“Welcome in! I’m Pam. There are things to tuck in a cache, and empty hides ready for a trail of their own.”"));
  if(interior.hasAttribute("src"))counter.append(interior,greeting);
  window.TrailShopkeeperMotion?.mount(shop,interior);
  const tabs=["Browse the shelves","Stock and place your hides"];
