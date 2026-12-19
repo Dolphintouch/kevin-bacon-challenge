@@ -1,1 +1,24 @@
 .mw-jig{width:min(680px,calc(100vw - 1.5rem));max-height:calc(100dvh - 1.5rem);box-sizing:border-box;margin:auto;overflow:auto;padding:clamp(12px,3.5vw,24px);border:1px solid #e3bd7ea0;border-radius:18px;background:linear-gradient(145deg,#242237,#111a2c);color:#f4ebdd;box-shadow:0 20px 80px #080a12b0}.mw-jig::backdrop{background:#090d1cdb}.mw-jig [hidden]{display:none!important}.mw-jig *{box-sizing:border-box}.mw-jig p{line-height:1.45;margin:.5rem 0 1rem}.mw-jig-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.mw-jig-head p{margin:0;color:#d9c0a6;font-size:.72rem;font-weight:700;letter-spacing:.085em;text-transform:uppercase}.mw-jig h2{margin:.25rem 0 0;color:#ffe0a3;font-size:clamp(1.6rem,6vw,2.4rem);line-height:1.1}.mw-jig-layout{display:grid;grid-template-columns:minmax(0,2.05fr) minmax(90px,1fr);gap:12px;align-items:start}.mw-jig figure{margin:0}.mw-jig figure img{display:block;width:100%;aspect-ratio:3/2;object-fit:fill;border:1px solid #e3bd7e80;border-radius:8px}.mw-jig figcaption{font-size:.8rem;color:#f5d6a8;margin-top:5px}.mw-jig-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:#332c42;border:1px solid #e3bd7e80;border-radius:8px;overflow:hidden}.mw-jig button{font:inherit;line-height:1.15;color:#f4ebdd;background:#292c46;border:1px solid #8c7f9f;border-radius:8px;padding:.55rem .7rem;min-height:44px;cursor:pointer;touch-action:manipulation}.mw-jig button:focus-visible{outline:3px solid #fff0b1;outline-offset:2px}.mw-jig .mw-jig-tile{display:grid;place-items:start;position:relative;aspect-ratio:3/2;min-height:44px;min-width:0;border:0;padding:3px;border-radius:0;background-size:300% 300%;background-repeat:no-repeat;outline-offset:-4px}.mw-jig-tile[aria-pressed=true]{box-shadow:inset 0 0 0 4px #ffdd90;z-index:1}.mw-jig-tile[aria-disabled=true]{cursor:default}.mw-jig-num{display:none;background:#101628;border-radius:4px;padding:2px 5px;color:#ffe0a3;font-weight:700}.mw-jig-board.with-numbers .mw-jig-num{display:block}.mw-jig-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.mw-jig .mw-jig-award{color:#201529;background:#ffe0a3;font-weight:700}.mw-jig .mw-jig-status{color:#bae8d5;min-height:1.45em;margin:8px 0 0}@media(max-width:420px){.mw-jig-layout{grid-template-columns:minmax(0,2.3fr) minmax(65px,1fr);gap:8px}.mw-jig figcaption{font-size:.72rem}}
+/* A cutaway of the dry sandstone ledge under the puzzle and its reference. */
+.mw-jig-rock{
+ position:relative;isolation:isolate;padding:clamp(15px,4.9vw,35px) clamp(12px,4.8vw,32px) clamp(30px,6vw,52px);
+ background:radial-gradient(ellipse at 10% 0%,#327080 0,transparent 65%),radial-gradient(ellipse at 85% 82%,#234b58,#101d2a 70%);
+ border:1px solid #5a7074;border-radius:13px;box-shadow:inset 0 0 21px #080d17;
+}
+.mw-jig-rock::before,.mw-jig-rock::after{content:"";position:absolute;pointer-events:none;z-index:-1}
+.mw-jig-rock::before{
+ inset:7% 1.5% 3%;clip-path:polygon(1% 13%,9% 6%,33% 2%,73% 0,94% 7%,100% 22%,99% 73%,97% 94%,76% 100%,31% 98%,8% 94%,1% 83%,0 40%);
+ background:repeating-linear-gradient(177deg,#8a6249 0 4px,#573b32 6px,#77513d 8px 12px,#a37454 14px,#604333 16px);
+}
+.mw-jig-rock::after{
+ inset:5% 1.5% 11%;clip-path:polygon(2% 15%,10% 7%,33% 3%,72% 0,94% 8%,100% 24%,98% 80%,93% 94%,72% 100%,30% 97%,9% 92%,1% 81%,0 45%);
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.22' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.32'/%3E%3C/svg%3E"),
+  repeating-linear-gradient(170deg,#8f5b3b19 0 2px,#edb7790a 4px 13px,transparent 15px 29px),
+  radial-gradient(ellipse at 34% 20%,#dab789,#bc9168 55%,#856248 100%);
+}
+.mw-jig-rock .mw-jig-board{background:#5f4536;border-color:#624735;box-shadow:0 4px 9px #3021199c}
+.mw-jig-rock figure{padding:5px;background:#f4dfb7;border-radius:4px;box-shadow:0 3px 6px #39271bab;transform:rotate(2deg)}
+.mw-jig-rock figure img{border-radius:2px;border:0}
+.mw-jig-rock figcaption{color:#46301e;padding-inline:2px}
+@media(max-width:420px){.mw-jig-rock .mw-jig-layout{grid-template-columns:minmax(0,2.4fr) minmax(58px,1fr);gap:7px}.mw-jig-rock figure{padding:3px}}
