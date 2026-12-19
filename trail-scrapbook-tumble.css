@@ -1,7 +1,24 @@
-/* The smaller album follows the journal out of the canvas bag. */
-@media (prefers-reduced-motion:no-preference){
+/* A real album on the wood, not a control floating over the forest. */
+.stump-scene button.trail-camera-stump-book{
+ top:43%;left:7%;width:clamp(3.6rem,11vw,6.6rem);min-height:44px;
+ display:grid;justify-items:center;gap:.25rem;padding:.2rem .1rem;
+ border:0;background:none;box-shadow:none;color:#ffe9c4;
+}
+.trail-camera-stump-book .trail-camera-stump-cover{
+ width:clamp(2.3rem,6.5vw,4.2rem);aspect-ratio:5/4;
+ transform:perspective(10rem) rotateX(23deg) rotate(-11deg);
+ box-shadow:1px 2px 0 #cba976,2px 4px 0 #7b5550,4px 8px 6px #2b190fb8;
+}
+.trail-camera-stump-book > span:last-child{
+ padding:.02rem .27rem .09rem;border-radius:.22rem;
+ background:#2a1b17ee;white-space:nowrap;font-size:clamp(.62rem,1.7vw,.81rem);
+}
+@media(max-width:560px){
+ .stump-scene button.trail-camera-stump-book{left:4%;top:41%}
+}
+@media(prefers-reduced-motion:no-preference){
  dialog.opening button.trail-camera-stump-book{
-  visibility:visible;
+  visibility:visible;pointer-events:none;
   animation:scrapbook-tumbles-out .83s 1.22s cubic-bezier(.26,.59,.38,1) both;
  }
  dialog.closing button.trail-camera-stump-book{
@@ -10,12 +27,16 @@
  }
 }
 @keyframes scrapbook-tumbles-out{
- 0%{opacity:0;transform:translate(clamp(3rem,16vw,10rem),-1.85rem) rotate(32deg) scale(.55);filter:brightness(.8)}
+ 0%{opacity:0;transform:translate(clamp(4rem,17vw,17rem),-1.85rem) rotate(32deg) scale(.55);filter:brightness(.8)}
  24%{opacity:1}
  62%{transform:translate(-.09rem,.25rem) rotate(-8deg) scale(1.05)}
  78%{transform:translate(.06rem,-.13rem) rotate(3deg) scale(1.02)}
  100%{opacity:1;transform:none;filter:none}
 }
 @keyframes scrapbook-tumbles-in{
- to{opacity:0;transform:translate(clamp(3rem,16vw,10rem),-1.4rem) rotate(27deg) scale(.58)}
+ to{opacity:0;transform:translate(clamp(4rem,17vw,17rem),-1.4rem) rotate(27deg) scale(.58)}
 }
+
+/* Map I lays more gear across the stump; keep the album clear of that grid. */
+#stump-dialog .stump-items{margin-left:20%}
+@media(max-width:560px){#stump-dialog .stump-items{margin-left:25%}}
