@@ -7,7 +7,16 @@ if (!illustration || !head) return;
 const styles = [
  {key:"canvas", name:"Worn Canvas", note:"Weathered canvas and brass buckles"},
  {key:"teal", name:"Coastal Teal", note:"Muted sea-green canvas and natural leather"},
- {key:"plum", name:"Heather Plum", note:"Heather-purple canvas with old brass hardware"}
+ {key:"plum", name:"Heather Plum", note:"Heather-purple canvas with old brass hardware"},
+ {key:"fox", name:"Woodland Fox", note:"Fox embroidery on fern-green canvas", region:"uk",motif:"fox"},
+ {key:"whale", name:"Humpback Whale", note:"Humpback embroidery on deep-ocean canvas", region:"au",motif:"whale"},
+ {key:"dolphin", name:"Silver Dolphin", note:"Dolphin embroidery on sea-glass canvas", region:"au",motif:"dolphin"},
+ {key:"dingo", name:"Sleeping Dingo", note:"Sleeping dingo embroidery on ochre canvas", region:"au",motif:"dingo"},
+ {key:"squirrel", name:"Hazel’s Red Squirrel", note:"Red squirrel embroidery on moss-green canvas", region:"uk",motif:"squirrel"},
+ {key:"eagle", name:"Bald Eagle", note:"Bald eagle embroidery on midnight-blue canvas", region:"us",motif:"eagle"},
+ {key:"raccoon", name:"Twilight Raccoon", note:"Raccoon embroidery on slate-blue canvas", region:"us",motif:"raccoon"},
+ {key:"badger", name:"Woodland Badger", note:"Badger embroidery on dusk-grey canvas",region:"uk",motif:"badger"},
+ {key:"deer", name:"White-tailed Deer", note:"Deer embroidery on forest-umber canvas",region:"us",motif:"deer"}
 ];
 const ns = "http://www.w3.org/2000/svg";
 const svg = (name, attrs) => {
@@ -37,7 +46,16 @@ cloth.append(
 clothMask.append(cloth);defs.append(clothMask);
 const filters={
  teal:{curve:[.69,.94,.93],lift:[.001,.034,.036],res:.10},
- plum:{curve:[.91,.68,.84],lift:[.034,.016,.037],res:.10}
+ plum:{curve:[.91,.68,.84],lift:[.034,.016,.037],res:.10},
+ fox:{curve:[.74,.87,.65],lift:[.015,.031,.012],res:.12},
+ whale:{curve:[.49,.65,.76],lift:[.013,.028,.05],res:.08},
+ dolphin:{curve:[.72,.96,.91],lift:[.020,.035,.040],res:.08},
+ raccoon:{curve:[.67,.72,.86],lift:[.022,.026,.044],res:.09},
+ dingo:{curve:[.96,.73,.53],lift:[.039,.029,.012],res:.10},
+ squirrel:{curve:[.70,.75,.52],lift:[.030,.035,.013],res:.10},
+ eagle:{curve:[.50,.57,.72],lift:[.014,.023,.046],res:.07},
+ badger:{curve:[.66,.67,.72],lift:[.024,.024,.034],res:.08},
+ deer:{curve:[.82,.69,.57],lift:[.021,.018,.012],res:.16}
 };
 for(const [key,{curve,lift,res}] of Object.entries(filters)){
  const matrix=curve.flatMap((n,i)=>[...([.299,.587,.114].map((l,c)=>n*l+(i===c?res:0))),0,lift[i]]);
@@ -59,6 +77,23 @@ for(const original of [body,flap].filter(Boolean)){
   const fabric=pigment(original,style,"trail-pack-fabric");
   fabric.setAttribute("data-pack-fabric",style);original.after(fabric);
  }
+}
+// The embroidery is sewn into the broad canvas panel between the upper
+// leather tabs. It lives in the flap group so it lifts and slumps with the
+// cloth, under the existing separately rendered charm anchors.
+const embroideryClip=svg("clipPath",{id:"trail-pack-embroidery-panel",clipPathUnits:"userSpaceOnUse"});
+embroideryClip.append(svg("path",{d:"M106 16Q129 10 155 12L164 22L176 51L171 53Q142 50 121 60L119 54L116 43Z"}));defs.append(embroideryClip);
+function embroidery(motif){
+ const frame=svg("g",{"clip-path":"url(#trail-pack-embroidery-panel)","aria-hidden":"true"});
+ const art=svg("image",{href:"trail-pack-"+motif+"-patch.webp",x:"114",y:"12",width:"51",height:"44",transform:"rotate(-9 139 34)",preserveAspectRatio:"xMidYMid meet",class:"trail-pack-stitches"});
+ frame.append(art);return frame;
+}
+if(flap)for(const {key,motif} of styles){
+ if(!motif)continue;
+ const stitches=embroidery(motif);
+ stitches.setAttribute("data-pack-fabric",key);
+ stitches.classList.add("trail-pack-fabric");
+ flap.parentElement.append(stitches);
 }
 // Peel the free section of the actual leather shoulder loop away from the
 // painted body only while it settles. The broad textile group (and the charm
@@ -91,6 +126,8 @@ function packThumbnail(style,sizeClass=""){
   mini.append(original.cloneNode(false));
   if(style!=="canvas")mini.append(pigment(original,style));
  }
+ const motif=styles.find(option=>option.key===style)?.motif;
+ if(motif && flap)mini.append(embroidery(motif));
  return mini;
 }
 const profileKey = () => {
@@ -106,8 +143,33 @@ const styleFor = () => {
  const key = profileKey();
  let value = fallback.get(key);
  if (!value) try {value = localStorage.getItem(key)} catch{}
- return styles.find(s=>s.key===value) ?? styles[0];
+ return styles.find(s=>s.key===value && hasVisited(s.region)) ?? styles[0];
 };
+// Visiting a locked URL (or just opening the pack there) is not a trail
+// visit. The region pages only expose the playable level after their gates.
+const regions={
+ au:{label:"Australia · Map I"},
+ uk:{label:"United Kingdom · Map II",slot:"dolphintouch-mistwood-v1:",page:"mistwood-expedition.html"},
+ us:{label:"United States · Map III",slot:"dolphintouch-american-v1:",page:"starlit-american-expedition.html"}
+};
+const memoryVisits=new Set();
+const activeRegion=Object.keys(regions).find(region=>regions[region].page===location.pathname.split("/").at(-1));
+function visitKey(region){return profileKey()+":visit:"+region}
+function hasVisited(region){
+ if(!region||region==="au")return true;
+ if(memoryVisits.has(visitKey(region)))return true;
+ try{
+  if(localStorage.getItem(visitKey(region))==="1")return true;
+  const state=JSON.parse(localStorage.getItem("dolphintouch-little-wonders-expedition")||"{}");
+  if(state?.won!==true)return false;
+  // Match the game’s existing regional slot normalization for older saves.
+  const who=encodeURIComponent(typeof state?.player==="string"?state.player.trim().slice(0,40).toLowerCase():"");
+  const uk=JSON.parse(localStorage.getItem(regions.uk.slot+who)||"null");
+  if(region==="us"&&!([0,1,2].every(index=>Array.isArray(uk?.seals)&&uk.seals.includes(index))))return false;
+  const data=region==="uk"?uk:JSON.parse(localStorage.getItem(regions.us.slot+who)||"null");
+  return !!(data?.seals?.includes?.(0)||["nature","clues"].some(key=>Array.isArray(data?.[key])&&data[key].some(row=>Array.isArray(row)&&row.some(n=>Number.isInteger(n)&&n>=0))));
+ }catch{return false}
+}
 const menu = node("div",null,"trail-pack-style-menu");
 const group = node("div",null,"trail-pack-style-options");
 group.setAttribute("role","group");
@@ -118,7 +180,22 @@ toggle.setAttribute("aria-controls","trail-pack-style-menu");
 const heading = node("p",null,"trail-pack-style-heading");
 heading.append(node("strong","Choose your trail backpack"),node("span","Your gear and clipped charms stay put."));
 menu.id = "trail-pack-style-menu";
-menu.append(heading,group);
+const animalHeading=node("p","Embroidered animal collection","trail-pack-collection-heading");
+animalHeading.id="trail-pack-collection-heading";
+menu.append(heading,group,animalHeading);
+const animalRegions=new Map();
+for(const [id,{label}] of Object.entries(regions)){
+ const block=node("div",null,"trail-pack-country");
+ const sectionHeading=node("p",null,"trail-pack-country-heading");
+ sectionHeading.id="trail-pack-country-"+id;
+ const status=node("small",null,"trail-pack-country-status");
+ sectionHeading.append(node("strong",label),status);
+ const area=node("div",null,"trail-pack-style-options trail-pack-style-animals");
+ area.setAttribute("role","group");
+ area.setAttribute("aria-labelledby",sectionHeading.id);
+ block.append(sectionHeading,area);menu.append(block);
+ animalRegions.set(id,{area,status});
+}
 const summary = node("span",null,"trail-pack-style-current");
 summary.setAttribute("aria-live","polite");
 const bar = node("div",null,"trail-pack-style-bar");
@@ -139,15 +216,24 @@ for (const style of styles) {
  const note = node("small",style.note);
  const copy = node("span");
  copy.append(title,note);
- choice.append(thumb,copy);
+ if(style.motif){
+  const detail=node("img",null,"trail-pack-thread-detail");
+  detail.src="trail-pack-"+style.motif+"-patch.webp";
+  detail.alt="";
+  detail.decoding="async";
+  const preview=node("span",null,"trail-pack-preview-frame");
+  preview.append(thumb,detail);
+  choice.append(preview,copy);
+ }else choice.append(thumb,copy);
  choice.addEventListener("click",()=>{
+  if(!hasVisited(style.region))return;
   const key=profileKey();
   fallback.set(key,style.key);
   try{localStorage.setItem(key,style.key)}catch{}
   sync();
  });
  choices.set(style.key,choice);
- group.append(choice);
+ (style.region?animalRegions.get(style.region).area:group).append(choice);
 }
 function sync(){
  const picked=styleFor();
@@ -159,15 +245,37 @@ function sync(){
   control.prepend(packThumbnail(picked.key,"trail-pack-button-art"));
   control.dataset.thumbnail=picked.key;
  }
- for (const [key,choice] of choices) choice.setAttribute("aria-pressed",String(picked.key===key));
+ for (const [id,{status}] of animalRegions) {
+  status.textContent=hasVisited(id)?"":id==="uk"?"Locked · Start a trail on Map II":"Locked · Start a trail on Map III";
+ }
+ for (const {key,region} of styles) {
+  const choice=choices.get(key);
+  choice.disabled=!hasVisited(region);
+  choice.setAttribute("aria-pressed",String(picked.key===key));
+ }
 }
 toggle.addEventListener("click",()=>{sync();setOpen(!expanded);});
 new MutationObserver(()=>{
  if(pack.open) sync();
  else setOpen(false);
 }).observe(pack,{attributes:true,attributeFilter:["open"]});
-window.addEventListener("storage",event=>{ if(event.key===profileKey() || event.key==="dolphintouch-little-wonders-expedition") sync(); });
-window.addEventListener("pageshow",sync);
+window.addEventListener("storage",event=>{
+ if(!event.key||event.key.startsWith("dolphintouch-"))sync();
+});
+const level=activeRegion&&document.getElementById("level");
+const initialVisitProfile=profileKey();
+function checkVisit(){
+ if(profileKey()!==initialVisitProfile||!level||level.hidden||document.getElementById("locked")?.hidden===false)return;
+ const key=visitKey(activeRegion);
+ if(memoryVisits.has(key))return;
+ memoryVisits.add(key);try{localStorage.setItem(key,"1")}catch{}
+ sync();
+}
+if(level){
+ new MutationObserver(checkVisit).observe(level,{attributes:true,attributeFilter:["hidden"]});
+ checkVisit();
+}
+window.addEventListener("pageshow",()=>{checkVisit();sync();});
 setOpen(false);
 sync();
 })();

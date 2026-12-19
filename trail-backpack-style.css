@@ -1,7 +1,17 @@
 /* Pigment is a masked overlay on the original shaded canvas. */
 .trail-pack-fabric{display:none;pointer-events:none}
 [data-pack-style="teal"] [data-pack-fabric="teal"],
-[data-pack-style="plum"] [data-pack-fabric="plum"]{display:inline}
+[data-pack-style="plum"] [data-pack-fabric="plum"],
+[data-pack-style="fox"] [data-pack-fabric="fox"],
+[data-pack-style="whale"] [data-pack-fabric="whale"],
+[data-pack-style="dolphin"] [data-pack-fabric="dolphin"],
+[data-pack-style="raccoon"] [data-pack-fabric="raccoon"],
+[data-pack-style="dingo"] [data-pack-fabric="dingo"],
+[data-pack-style="squirrel"] [data-pack-fabric="squirrel"],
+[data-pack-style="eagle"] [data-pack-fabric="eagle"],
+[data-pack-style="badger"] [data-pack-fabric="badger"],
+[data-pack-style="deer"] [data-pack-fabric="deer"]{display:inline}
+.trail-pack-stitches{opacity:.94;filter:drop-shadow(0 1px .45px #36241794)}
 
 /* Contact compresses the canvas before it gathers into a soft fold. The
    familiar cue names keep the buckle, books and gear on their original beats. */
@@ -99,3 +109,29 @@ button.trail-pack-style-choice[aria-pressed="true"]{border-color:#ffda91;backgro
  .trail-pack-style-menu .trail-pack-style-preview{width:min(100%,5.3rem)}
  .trail-pack-style-menu .trail-pack-style-choice small{display:none}
 }
+
+/* Thread close-ups make the craft legible without spilling any gear into the
+   comparison, while the real stitched placement stays visible on each bag. */
+.trail-pack-collection-heading{
+ margin:.8rem 0 .42rem;padding-top:.55rem;border-top:1px solid #b49b684a;
+ color:#f9e1ba;font-weight:700;font-size:.86rem;
+}
+.trail-pack-style-menu .trail-pack-style-animals{
+ grid-template-columns:repeat(3,minmax(0,1fr));
+}
+.trail-pack-style-choice .trail-pack-preview-frame{
+ position:relative;display:grid;justify-items:center
+}
+.trail-pack-thread-detail{
+ position:absolute;right:4%;bottom:-3%;width:41%;height:44%;
+ object-fit:contain;filter:drop-shadow(0 1px 2px #0b1119);
+ pointer-events:none;
+}
+ .trail-pack-country+.trail-pack-country{margin-top:.65rem}
+.trail-pack-country-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:.2rem .65rem;margin:.15rem 0 .36rem}
+.trail-pack-country-heading strong{font-size:.84rem;color:#f3d9ab}
+.trail-pack-country-status{color:#ded5cf;font-size:.77rem}
+.trail-pack-style-choice:disabled{
+ cursor:not-allowed;background:#182539;border-style:dashed;opacity:.72;
+}
+@media(max-width:530px){.trail-pack-thread-detail{right:0}}

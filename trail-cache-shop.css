@@ -130,8 +130,8 @@
 
 /* The hut is a full scene object, not an inventory icon. */
 #painted-beacons .trail-shop-hut{
- position:absolute;left:65%;top:76%;transform:translate(-50%,-50%);
- display:grid;place-items:center;width:clamp(64px,17%,170px);aspect-ratio:1;
+ position:absolute;left:64.75%;top:79.5%;transform:translate(-50%,-50%);
+ display:grid;place-items:center;width:clamp(78px,24.5%,265px);aspect-ratio:1;
  min-height:44px;padding:0;border:0;border-radius:.65rem;background:transparent;
  box-shadow:none;cursor:pointer;pointer-events:auto;z-index:2;color:#fff1cc;
 }
@@ -194,3 +194,5 @@
  position:absolute;z-index:1;left:2%;bottom:.24rem;width:96%;height:calc(100% - .42rem);object-fit:contain;object-position:center bottom;
  filter:drop-shadow(.03rem .26rem .26rem #120b10ba);
 }
+
+@media(max-width:560px){#painted-beacons .trail-shop-hut{left:68%}}
