@@ -21,3 +21,13 @@ button.trail-charm-use{min-height:44px;border:1px solid #f5d5a8;background:#493b
 .trail-charm-picker .trail-charm-options{grid-template-columns:repeat(2,minmax(0,1fr))}
 .trail-charm-options .trail-charm-remove{grid-column:1/-1}
 @media(max-width:340px){.trail-charm-picker .trail-charm-options{grid-template-columns:1fr}}
+
+/* Swing around the clip, not the middle of the charm. A brooch stays pinned. */
+.trail-charm-dangle{transform-box:view-box}
+@media(prefers-reduced-motion:no-preference){
+ .trail-charm-dangle{animation:trail-charm-settle 1.7s var(--charm-delay,0s) ease-in-out both}
+ .opening .trail-charm-dangle{animation-delay:calc(.65s + var(--charm-delay,0s))}
+ .closing .trail-charm-dangle{animation:trail-charm-close .95s 1.45s ease-in-out both}
+}
+@keyframes trail-charm-settle{0%{transform:rotate(-18deg)}20%{transform:rotate(14deg)}39%{transform:rotate(-9deg)}57%{transform:rotate(6deg)}75%{transform:rotate(-3deg)}90%{transform:rotate(1deg)}100%{transform:rotate(0deg)}}
+@keyframes trail-charm-close{0%,100%{transform:rotate(0deg)}38%{transform:rotate(-19deg)}68%{transform:rotate(10deg)}}

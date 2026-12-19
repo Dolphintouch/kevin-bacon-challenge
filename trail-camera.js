@@ -148,7 +148,7 @@ function normalize(v){
   const land=(Array.isArray(p.land)?p.land:[]).slice(0,7).filter(v=>v&&Object.hasOwn(landSubjects,v.kind)).map(v=>validSubject(v,file)).filter(Boolean);
   return {file,caption:clean(p.caption,100),region:clean(p.region,28),alt:clean(p.alt,165),zoom:bounded(p.zoom,1,3,1),x:bounded(p.x,0,100,50),y:bounded(p.y,0,100,50),...(subject?{subject}:{}),...(land.length?{land}:{})};
  }).filter(p=>p?.file);
- return {camera:v?.camera===true,photos};
+ return {camera:v?.camera===true||photos.length>0,photos};
 }
 function get(){const id=slot();return memory.get(id)||normalize(read(id,{}));}
 function put(v){
@@ -271,9 +271,16 @@ function mount(){
  const toolbar=el("section",null,"trail-camera-controls");toolbar.setAttribute("aria-label","Trail camera and scrapbook");
  const stateText=el("p","","trail-camera-status");stateText.setAttribute("role","status");stateText.setAttribute("aria-live","polite");
  const take=button("Pick up the trail camera",pickup,"trail-camera-pick quiet");
- const capture=button("Take a photo",snap,"trail-camera-snap quiet");
+ const capture=button("Take a photo",()=>snap(capture),"trail-camera-snap quiet");
  const book=button("Scrapbook",()=>showBook(book));
  toolbar.append(take,capture,book,stateText);host.after(toolbar);
+ const pack=q(au?"stump-dialog":"regionalBackpack"),packHead=pack?.querySelector(".stump-head"),packGear=el("div",null,"trail-camera-pack");
+ packGear.setAttribute("role","group");packGear.setAttribute("aria-label","Camera gear");
+ const packArt=el("img");packArt.alt="";packArt.src="trail-camera-brass.webp";packArt.loading="lazy";
+ const packHint=el("span");
+ const packCamera=button("Use trail camera",()=>snap(packCamera));
+ const packBook=button("Open scrapbook",()=>showBook(packBook));
+ if(packHead){packGear.append(packArt,packHint,packCamera,packBook);packHead.after(packGear);}
  function showBook(opener){focusReturn=opener===viewBook?book:opener;render();if(!dialog.open)dialog.showModal();}
  const pin=button("",pickup,"trail-camera-pin");pin.setAttribute("aria-label","Pick up the brass trail camera");
  const cameraArt=el("img",null,"trail-camera-art");
@@ -289,6 +296,10 @@ function mount(){
   capture.hidden=!(visible&&v.camera);book.hidden=!(visible&&v.camera);
   toolbar.hidden=take.hidden&&capture.hidden&&book.hidden;
   book.textContent="Scrapbook · "+v.photos.length;
+  packCamera.hidden=!v.camera||!visible;
+  packBook.hidden=!v.camera;
+  packHint.textContent=v.camera?(visible?"Brass trail camera":"Brass trail camera · Open a painted trail scene to take a photo."):"Trail camera · Look at Where the Paths Meet on Map I.";
+  packArt.hidden=!v.camera;
   const key=file()+":"+slot();
   if(key!==lastLocation){lastLocation=key;stateText.textContent=cameraSpot()&&!v.camera?"A little brass camera is waiting beside the path.":"";}
  }
@@ -364,10 +375,11 @@ function mount(){
  finder.addEventListener("close",()=>{
   if(finder.open)return;
   aiming=null;
-  if(!shiftToPrint&&!capture.hidden)capture.focus({preventScroll:true});
+  if(!shiftToPrint&&!finderOpener?.hidden)finderOpener?.focus({preventScroll:true});
   shiftToPrint=false;
  });
- function snap(){
+ let finderOpener;
+ function snap(opener){
   const v=get(),path=file();
   if(!v.camera||!path||capture.hidden||finder.open||darkroom.open)return;
   const rendered=photoAsset(img.currentSrc||img.src);
@@ -381,7 +393,7 @@ function mount(){
   wildlifeHint.textContent=!subject&&path===marineSubjects.whale.scene?"The humpback has passed. For a whale photo, lower the camera and return to Humpback Passage from Dolphin Run.":"";
   wildlifeHint.hidden=!wildlifeHint.textContent;
   finderPhoto.alt=aiming.photo.alt;finderPhoto.src=path;zoom.value="1";refreshFinder();
-  backView.hidden=false;eyeView.hidden=true;
+  backView.hidden=false;eyeView.hidden=true;finderOpener=opener;
   finder.showModal();look.focus({preventScroll:true});
  }
  function takeShot(){

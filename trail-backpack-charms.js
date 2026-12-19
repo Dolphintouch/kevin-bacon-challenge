@@ -70,10 +70,13 @@
  }
  function draw(group,pins){
   group.replaceChildren();
-  for(const s of slots){
+  for(const [i,s] of slots.entries()){
    const id=pins[s.id];if(!id)continue;
    const g=svg("g",{"data-charm-slot":s.id,"data-charm":id});
    if(items[id].brooch){g.append(svg("image",{href:items[id].image,x:s.x-19,y:s.y-15,width:38,height:30}));group.append(g);continue;}
+   g.classList.add("trail-charm-dangle");
+   g.style.transformOrigin=s.x+"px "+s.y+"px";
+   g.style.setProperty("--charm-delay",(i*.07)+"s");
    g.append(svg("path",{d:`M${s.x-2} ${s.y+3}q-3-10 4-7 4 3 0 7`,stroke:"#ebc786","stroke-width":"2",fill:"none"}),svg("image",{href:items[id].image,x:s.x-15,y:s.y+1,width:33,height:34}));
    group.append(g);
   }

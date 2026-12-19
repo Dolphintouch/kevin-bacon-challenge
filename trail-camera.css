@@ -85,3 +85,8 @@ button.trail-camera-back-art{display:block;width:min(100%,26rem);padding:0;borde
 .trail-camera-caption strong,.trail-camera-caption-animal{font-family:Georgia,serif}
 .trail-camera-caption-animal{font-style:italic;color:#344e46}
 .trail-camera-frame .trail-camera-caption button{justify-self:start;margin-top:.17rem}
+
+.trail-camera-pack{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin:0 0 .65rem;padding:.28rem .55rem;background:#142636;border:1px solid #bda77a80;border-radius:.65rem;color:#ffe9ba;font-size:.86rem}
+.trail-camera-pack img{width:2.5rem;height:2rem;object-fit:contain}
+.trail-camera-pack button{min-height:44px;touch-action:manipulation}
+.trail-camera-pack [hidden]{display:none!important}
