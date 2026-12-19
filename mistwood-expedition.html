@@ -31,7 +31,7 @@
 <style>
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
 </style>
-<link rel="stylesheet" href="moonlight-field-kit.css"><link rel="stylesheet" href="trail-nature-journal.css?v=9"><script src="regional-cache-kit.js?v=starglass-1"></script><script src="regional-handheld.js?v=clue-compass-1"></script><link rel="stylesheet" href="mistwood-clue-compass.css?v=1"><script src="regional-trail-moments.js?v=1"></script><link rel="stylesheet" href="mistwood-moonrise.css?v=1"><script src="mistwood-moonrise.js?v=1"></script><link rel="stylesheet" href="mistwood-balloon.css?v=moonrise-post-1"><script src="mistwood-balloon.js?v=moonrise-post-1"></script><link rel="stylesheet" href="mistwood-golden-flight.css?v=1"><script src="mistwood-golden-flight.js?v=1"></script><link rel="stylesheet" href="mistwood-lantern-cache.css?v=1"><script src="mistwood-lantern-cache.js?v=2"></script><link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="trail-nature-journal.js?v=5"></script><link rel="stylesheet" href="regional-hidden-matches.css?v=stump-2"><script src="regional-hidden-matches.js?v=stump-2"></script>
+<link rel="stylesheet" href="moonlight-field-kit.css"><link rel="stylesheet" href="trail-nature-journal.css?v=9"><script src="regional-cache-kit.js?v=starglass-1"></script><script src="regional-handheld.js?v=clue-compass-1"></script><link rel="stylesheet" href="mistwood-clue-compass.css?v=1"><script src="regional-trail-moments.js?v=1"></script><link rel="stylesheet" href="mistwood-moonrise.css?v=1"><script src="mistwood-moonrise.js?v=1"></script><link rel="stylesheet" href="mistwood-captain-bramble.css?v=1"><script src="mistwood-captain-bramble.js?v=1"></script><link rel="stylesheet" href="mistwood-balloon.css?v=moonrise-post-1"><script src="mistwood-balloon.js?v=moonrise-post-1"></script><link rel="stylesheet" href="mistwood-golden-flight.css?v=1"><script src="mistwood-golden-flight.js?v=1"></script><link rel="stylesheet" href="mistwood-lantern-cache.css?v=1"><script src="mistwood-lantern-cache.js?v=2"></script><link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="trail-nature-journal.js?v=5"></script><link rel="stylesheet" href="regional-hidden-matches.css?v=stump-2"><script src="regional-hidden-matches.js?v=stump-2"></script>
 <link rel="stylesheet" href="mistwood-side-caches.css?v=2"><script src="mistwood-side-caches.js?v=3"></script>
 <script src="wildlife-cues.js?v=3" defer></script><script src="wildlife-departure.js?v=1"></script>
 <script src="kevin-six.js?v=6"></script>
@@ -306,6 +306,7 @@ const cacheWalk=[
 let fallsStop="arrival";
 const fallsFile=key=>key.startsWith("balloon-")?"mistwood-"+key+".webp":"mistwood-walk-"+["","hollow-","stars-"][current]+key+".webp";
 function resetFalls(){
+ window.MistwoodCaptainBramble?.reset(by("scene"));
  mistwoodBalloon?.reset();window.MistwoodGoldenFlight?.reset();
  window.MistwoodMoonrise?.install(by("scene"),by("markers"),false);
  wayfarerEmber?.reset();
@@ -344,7 +345,10 @@ function walkFalls(key,focus=true){
   const b=btn(label,fn);if(icon==="↑")b.dataset.trailTone="map";else if(icon==="⌕")b.dataset.trailTone="find";else if(icon)b.dataset.trailTone="read";markers.append(b);
   if(x!=null){const pin=btn(icon,fn);pin.className="hotspot";pin.setAttribute("aria-label",label);pin.title=label;pin.style.setProperty("--x",x+"%");pin.style.setProperty("--y",y+"%");if(clueNo!=null)pin.dataset.marker=clueNo;spots.append(pin)}
  }
- f.routes.forEach(([label,k,x,y])=>action(label,"↑",()=>walkFalls(k),x,y));
+ f.routes.forEach(([label,k,x,y])=>action(label,"↑",()=>{
+  const walk=()=>walkFalls(k);
+  if(key!=="balloon-mooring"||!window.MistwoodCaptainBramble?.board(stage,k,walk))walk();
+ },x,y));
  if(current===2&&key==="ring"&&!hasStarglass())action("Take the brass starglass from the shelf","✦",takeStarglass,22,61);
  if(current===2&&key==="skylight"&&hasStarglass())action("Use the brass starglass","◎",openStarglass,64,35);
  if(f.clue){const [num,x,y,label]=f.clue;action(label,"◇",()=>current===2&&num===1?openBronzeRing():inspect(num),x,y,num)}
@@ -353,6 +357,7 @@ function walkFalls(key,focus=true){
  const moment=optionalMoments[current];window.installTrailMoment?.(by("scene"),by("markers"),moment?.key===key?moment.spec:null);
  window.MistwoodMoonrise?.install(stage,markers,key==="moonrise-ridge");
  mistwoodBalloon?.install(key);window.MistwoodGoldenFlight?.install(stage,markers,key);
+ window.MistwoodCaptainBramble?.install(stage,markers,key);
  if(moment?.key===key&&window.openTrailSwagPuzzle){
   const loc=[76,82],run=()=>window.openTrailSwagPuzzle("uk",current,(prize,level)=>cacheKit.awardSwag(prize,level),slot);
   const pin=btn("◇",run);pin.className="hotspot regional-swag-pin";pin.setAttribute("aria-label","Search the bonus trail marker");pin.style.setProperty("--x",loc[0]+"%");pin.style.setProperty("--y",loc[1]+"%");
