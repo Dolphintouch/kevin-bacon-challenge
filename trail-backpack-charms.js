@@ -3,17 +3,23 @@
  const items={
   kangaroo:{name:"Kangaroo charm",image:"moonlight-kangaroo-charm.webp",where:"A keepsake from logging the eastern grey kangaroo at the crossroads."},
   dolphin:{name:"Silver Dolphin Charm",image:"moonwater-item-dolphin-painted.webp",where:"A silver dolphin from the Moonpool Cave bonus cache."},
+  amethyst:{name:"Amethyst Firefly Brooch",image:"moonheart-swag-firefly.webp",where:"A prize from the hollow stump puzzle in Moonheart Grove.",brooch:true},
   fox:{name:"Fox Den charm",image:"regional-bonus-charm-fox.webp",where:"A keepsake from watching the red fox kits in Glassroot Hollow."},
   firefly:{name:"Firefly Lantern charm",image:"regional-bonus-charm-firefly.webp",where:"A keepsake from the lights at Firefly Overlook."}
  };
  const slots=[
   {id:"strap",name:"Shoulder strap",x:54,y:146},
   {id:"front",name:"Front buckle",x:140,y:170},
-  {id:"side",name:"Side pocket",x:218,y:148}
+  {id:"side",name:"Side pocket",x:218,y:148},
+  {id:"flap",name:"Top flap",x:129,y:34},
+  {id:"upper-buckle",name:"Upper buckle",x:185,y:52}
  ];
  // Existing Australian save ID for the Silver Dolphin Charm (the second reef swap).
- const dolphinSwapId=6;
- const ownsDolphin=s=>Boolean(s?.reef?.kept?.includes?.("dolphin-charm")||s?.swaps?.items?.[0]===dolphinSwapId||s?.swaps?.puzzleStash?.includes?.(dolphinSwapId));
+ // These IDs match the Australian inventory slots for the reef and Moonheart rewards.
+ const dolphinSwapId=6,broochSwapId=13;
+ const carriesSwap=(s,id)=>s?.swaps?.items?.[0]===id||s?.swaps?.puzzleStash?.includes?.(id)===true;
+ const ownsDolphin=s=>Boolean(s?.reef?.kept?.includes?.("dolphin-charm")||carriesSwap(s,dolphinSwapId));
+ const ownsBrooch=s=>carriesSwap(s,broochSwapId);
  const progressKey="dolphintouch-little-wonders-expedition";
  const svgNS="http://www.w3.org/2000/svg";
  const el=(t,txt)=>{const n=document.createElement(t);if(txt)n.textContent=txt;return n};
@@ -23,13 +29,14 @@
  const suffix=name=>encodeURIComponent(profile(name));
  const read=key=>{try{return JSON.parse(localStorage.getItem(key)||"null")}catch{return null}};
  const pinKey=name=>"dolphintouch-trail-backpack-charms-v1:"+suffix(name);
- function available(name,kangaroo,dolphin){
+ function available(name,kangaroo,dolphin,brooch){
   const first=read(progressKey),people=read("dolphintouch-little-wonders-players-v1");
   const au=profile(first?.player)===profile(name)?first:Array.isArray(people)?people.find(p=>profile(p?.name)===profile(name))?.progress:null;
   const b=(region,id)=>{const saved=read("dolphintouch-"+region+"-v1:"+suffix(name)+":cache-kit-v1");return Array.isArray(saved?.charms)&&saved.charms.includes(id)};
   return [
    ...((kangaroo??(Array.isArray(au?.nature)&&au.nature.includes(31)))?["kangaroo"]:[]),
    ...((dolphin??ownsDolphin(au))?["dolphin"]:[]),
+   ...((brooch??ownsBrooch(au))?["amethyst"]:[]),
    ...(b("mistwood","fox")?["fox"]:[]),...(b("american","firefly")?["firefly"]:[])
   ];
  }
@@ -45,13 +52,14 @@
   if(spot)p[spot]=id;
   try{localStorage.setItem(pinKey(name),JSON.stringify(p))}catch{return {ok:false,message:"This browser couldn’t save that change. Your charms haven’t moved."}}
   const picked=slots.find(s=>s.id===spot);
-  return {ok:true,message:spot?items[id].name+" clipped to the "+picked.name.toLowerCase()+"."+(previous&&previous!==id?" "+items[previous].name+" is back in your backpack.":""):items[id].name+" unclipped and back in your backpack."};
+  return {ok:true,message:spot?items[id].name+(items[id].brooch?" pinned to the ":" clipped to the ")+picked.name.toLowerCase()+"."+(previous&&previous!==id?" "+items[previous].name+" is back in your backpack.":""):items[id].name+(items[id].brooch?" unpinned":" unclipped")+" and back in your backpack."};
  }
  function draw(group,pins){
   group.replaceChildren();
   for(const s of slots){
    const id=pins[s.id];if(!id)continue;
    const g=svg("g",{"data-charm-slot":s.id,"data-charm":id});
+   if(items[id].brooch){g.append(svg("image",{href:items[id].image,x:s.x-19,y:s.y-15,width:38,height:30}));group.append(g);continue;}
    g.append(svg("path",{d:`M${s.x-2} ${s.y+3}q-3-10 4-7 4 3 0 7`,stroke:"#ebc786","stroke-width":"2",fill:"none"}),svg("image",{href:items[id].image,x:s.x-15,y:s.y+1,width:33,height:34}));
    group.append(g);
   }
@@ -65,7 +73,7 @@
  function addControl(container,{name,owned,id,update,refresh}){
   if(!owned.includes(id))return;
   const key=Object.keys(placement(name,owned)).find(k=>placement(name,owned)[k]===id);
-  const trigger=button(key?"Move on your backpack":"Use on your backpack",()=>choose({name,owned,id,update,refresh,trigger}));trigger.className="trail-charm-use";
+  const trigger=button(key?"Move on your backpack":items[id].brooch?"Pin to your backpack":"Use on your backpack",()=>choose({name,owned,id,update,refresh,trigger}));trigger.className="trail-charm-use";
   container.append(trigger);
  }
  function choose({name,owned,id,update,refresh,trigger}){
@@ -74,7 +82,7 @@
   const title=el("h2",data.name);title.id="trail-charm-picker-title";
   const done=button("Cancel",()=>dialog.close());done.autofocus=true;
   const header=el("header");header.append(title,done);
-  const note=el("p","Choose where to clip it. You can move or unclip it any time.");
+  const note=el("p",data.brooch?"Choose where to pin the brooch. You can move or unpin it any time.":"Choose where to clip it. You can move or unclip it any time.");
   const status=el("p");status.className="trail-charm-status";status.setAttribute("role","status");
   const view=el("div");view.className="trail-charm-view";
   const canvas=svg("svg",{viewBox:"18 0 234 225","aria-hidden":"true"});
@@ -90,12 +98,12 @@
   slots.forEach((s,i)=>{
    const old=items[pins[s.id]]?.name,label=s.name+(s===current?" · here now":old?" · move "+old+" back into bag":"");
    const b=button(label,()=>commit(s.id));b.disabled=s===current;opts.append(b);
-   const spot=button(String(i+1),()=>commit(s.id));spot.className="trail-charm-hotspot";spot.setAttribute("aria-label","Clip to "+label);spot.disabled=s===current;spot.style.left=((s.x-18)/234*100)+"%";spot.style.top=(s.y/225*100)+"%";view.append(spot);
+   const spot=button(String(i+1),()=>commit(s.id));spot.className="trail-charm-hotspot";spot.setAttribute("aria-label",(data.brooch?"Pin to ":"Clip to ")+label);spot.disabled=s===current;spot.style.left=((s.x-18)/234*100)+"%";spot.style.top=(s.y/225*100)+"%";view.append(spot);
   });
-  if(current)opts.append(button("Unclip and put in backpack",()=>commit(null)));
+  if(current){const remove=button(data.brooch?"Unpin and put in backpack":"Unclip and put in backpack",()=>commit(null));remove.className="trail-charm-remove";opts.append(remove);}
   dialog.append(header,note,view,opts,status);
   dialog.addEventListener("close",()=>{dialog.remove();if(trigger.isConnected)trigger.focus({preventScroll:true})},{once:true});
   document.body.append(dialog);dialog.showModal();
  }
- window.TrailBackpackCharms={items,available,placement,render,addControl,ownsDolphin,dolphinSwapId};
+ window.TrailBackpackCharms={items,available,placement,render,addControl,ownsDolphin,dolphinSwapId,ownsBrooch,broochSwapId};
 })();

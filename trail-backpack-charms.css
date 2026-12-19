@@ -16,3 +16,8 @@ button.trail-charm-use{min-height:44px;border:1px solid #f5d5a8;background:#493b
 .trail-charm-options button{text-align:left}
 .trail-charm-picker .trail-charm-status{color:#ffb8a6;margin-bottom:0}
 .trail-charm-status:empty{display:none}
+
+.trail-charm-view{width:min(100%,15.8rem)}
+.trail-charm-picker .trail-charm-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+.trail-charm-options .trail-charm-remove{grid-column:1/-1}
+@media(max-width:340px){.trail-charm-picker .trail-charm-options{grid-template-columns:1fr}}
