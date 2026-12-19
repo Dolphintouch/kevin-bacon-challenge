@@ -35,7 +35,7 @@
   const au=profile(first?.player)===profile(name)?first:Array.isArray(people)?people.find(p=>profile(p?.name)===profile(name))?.progress:null;
   const b=(region,id)=>{const saved=read("dolphintouch-"+region+"-v1:"+suffix(name)+":cache-kit-v1");return Array.isArray(saved?.charms)&&saved.charms.includes(id)};
   return [
-   ...((kangaroo??(Array.isArray(au?.nature)&&au.nature.includes(31)))?["kangaroo"]:[]),
+   ...((kangaroo??(au?.keptKangaroo===true||Array.isArray(au?.nature)&&au.nature.includes(31)))?["kangaroo"]:[]),
    ...((dolphin??ownsDolphin(au))?["dolphin"]:[]),
    ...((brooch??ownsBrooch(au))?["amethyst"]:[]),
    ...((()=>{try{return localStorage.getItem("dolphintouch-mistwood-v1:"+suffix(name)+":wayfarer-ember")==="signed"}catch{return false}})()?["ember"]:[]),

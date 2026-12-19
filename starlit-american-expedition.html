@@ -34,15 +34,16 @@
 </style>
 <link rel="stylesheet" href="moonlight-field-kit.css"><link rel="stylesheet" href="trail-nature-journal.css?v=9"><script src="regional-cache-kit.js?v=worn-1"></script><script src="regional-handheld.js?v=2"></script><script src="us-lost-postcard.js?v=2"></script><script src="us-side-caches.js?v=3"></script><link rel="stylesheet" href="us-lost-postcard.css?v=3"><script src="regional-trail-moments.js?v=1"></script><link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="trail-nature-journal.js?v=5"></script><link rel="stylesheet" href="regional-hidden-matches.css?v=stump-2"><script src="regional-hidden-matches.js?v=stump-2"></script>
 <script src="wildlife-cues.js?v=3" defer></script><script src="wildlife-departure.js?v=1"></script>
-<script src="kevin-six.js?v=5"></script>
+<script src="kevin-six.js?v=6"></script>
 <link rel="stylesheet" href="trail-toolbar-art.css?v=colour-buttons-3"><link rel="stylesheet" href="trail-binoculars.css?v=1"><script src="trail-binoculars.js?v=2" defer></script>
 <link rel="stylesheet" href="trail-christmas-scenes.css?v=1"><link rel="stylesheet" href="trail-santa-sleigh.css?v=1"><script src="trail-santa-sleigh.js?v=1"></script><script src="trail-christmas-scenes.js?v=sleigh-2"></script>
 <link rel="stylesheet" href="trail-seasonal-travellers.css?v=1"><script src="trail-seasonal-travellers.js?v=1"></script>
 <link rel="stylesheet" href="trail-discovery-recap.css?v=1"><script src="trail-discovery-recap.js?v=1"></script>
 <link rel="stylesheet" href="trail-travelling-tags.css?v=1"><script src="trail-travelling-tags.js?v=1"></script>
 <link rel="stylesheet" href="trail-camera.css?v=9"><link rel="stylesheet" href="trail-scrapbook-tumble.css?v=book-lanes-4"><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-camera.js?v=photo-memory-1" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
-<link rel="stylesheet" href="trail-backpack-style.css?v=backpack-view-1"><script src="trail-backpack-style.js?v=backpack-view-1" defer></script><link rel="stylesheet" href="trail-backpack-charms.css?v=dangle-1"><script src="trail-backpack-charms.js?v=ember-1"></script>
-<link rel="stylesheet" href="trail-cache-shop.css?v=hut-scale-2"><link rel="stylesheet" href="trail-regional-shops.css?v=painted-1"><script src="trail-cache-shop.js?v=hide-scroll-1"></script><script src="trail-regional-shops.js?v=painted-1"></script>
+<link rel="stylesheet" href="trail-backpack-style.css?v=backpack-view-1"><script src="trail-backpack-style.js?v=backpack-view-1" defer></script><link rel="stylesheet" href="trail-backpack-charms.css?v=dangle-1"><script src="trail-backpack-charms.js?v=trail-reset-1"></script>
+<link rel="stylesheet" href="trail-cache-shop.css?v=hut-scale-2"><link rel="stylesheet" href="trail-regional-shops.css?v=painted-1"><script src="trail-shopkeeper-motion.js?v=1"></script><script src="trail-cache-shop.js?v=shopkeeper-motion-1"></script><script src="trail-regional-shops.js?v=painted-1"></script>
+<link rel="stylesheet" href="trail-reset.css?v=1"><script src="trail-reset.js?v=1"></script>
 <body class="regional"><header><div class="shell"><a href="mistwood-expedition.html?v=55-trail-finds">← The Mistwood Expedition</a><span class="badge">✧ Map III · An American adventure</span></div></header>
 <main class="shell">
 <div class="row"><div><span class="eyebrow">Beyond the Mistwood cache</span><h1>Kevin’s Starlit American Trail</h1></div><span id="count" class="badge" hidden></span></div>
@@ -87,7 +88,7 @@
  <nav id="tj-controls" class="tj-controls" aria-label="Journal pages"><button id="tj-prev" type="button">‹ Back</button><button id="tj-index-button" type="button">Contents</button><output id="tj-count" aria-live="polite"></output><button id="tj-next" type="button">Next ›</button></nav>
  <div id="tj-stage" class="tj-stage"></div>
 </dialog>
-<dialog id="diary" aria-labelledby="diaryTitle"><div class="row"><h2 id="diaryTitle">American fieldbook</h2><button id="bookClose" type="button" autofocus>Close</button></div><p id="fieldCount" class="muted"></p><div id="notes"></div></dialog>
+<dialog id="diary" aria-labelledby="diaryTitle"><div class="row"><h2 id="diaryTitle">American fieldbook</h2><button id="bookClose" type="button" autofocus>Close</button></div><p id="fieldCount" class="muted"></p><div id="notes"></div><button class="trail-reset-trigger" type="button" id="trail-reset-map">Reset United States (Map III)…</button></dialog>
 <dialog id="lostPostcard" class="lp-dialog" aria-labelledby="lostPostcardTitle">
  <div class="lp-head"><h2 id="lostPostcardTitle">Kevin’s Lost Postcard</h2><button id="lostPostcardClose" autofocus>Close postcard</button></div>
  <p id="lostPostcardIntro"></p>
@@ -125,7 +126,7 @@ const first=get("dolphintouch-little-wonders-expedition");
 const player=typeof first?.player==="string"?first.player.trim().slice(0,40):"";
 const who=encodeURIComponent(player.toLowerCase());
 const uk=get("dolphintouch-mistwood-v1:"+who);
-const allowed=first?.won===true && Array.isArray(uk?.seals) && [0,1,2].every(i=>uk.seals.includes(i));
+const allowed=window.TrailReset?.access(player,first,uk).us??(first?.won===true && Array.isArray(uk?.seals) && [0,1,2].every(i=>uk.seals.includes(i)));
 const slot="dolphintouch-american-v1:"+who;
 const data=get(slot);const seals=Array.isArray(data?.seals)?levels.map((_,i)=>i).filter(i=>levels.slice(0,i+1).every((_,j)=>data.seals.includes(j))):[];
 const bag=levels.map((_,i)=>Array.isArray(data?.clues?.[i])?[...new Set(data.clues[i].filter(j=>Number.isInteger(j)&&j>=0&&j<3))]:[]);
@@ -249,6 +250,7 @@ function sightingCopy(host,scene,j){
 }
 
 function book(){const notes=by("notes");notes.replaceChildren();set("fieldCount","Your cache clues and postcards. Nature finds live in the Nature journal.");levels.forEach((l,i)=>{const h=document.createElement("h3");h.textContent=l.name;notes.append(h);const ul=document.createElement("ul");const item=t=>{const e=document.createElement("li");e.textContent=t;ul.append(e)};for(const j of saves.clues[i])item(l.clues[j][0]+": "+l.clues[j][3]);if(saves.seals.includes(i))item(l.seal+" · "+l.mark);if(!ul.childElementCount)item("No clues collected here yet.");notes.append(ul);});lostPostcard?.paintBook(notes);sideCaches?.paintBook(notes);if(!by("diary").open)by("diary").showModal()}
+window.TrailReset?.mount("us",by("trail-reset-map"),()=>player);
 by("map").onclick=regionalMapOpen;by("book").onclick=by("viewSeals").onclick=book;by("bookClose").onclick=()=>by("diary").close();by("undo").onclick=()=>{sequence.pop();set("status","");draw();if(by("undo").disabled)by("keys").querySelector("button:not(:disabled)")?.focus()};by("clear").onclick=()=>{sequence=[];set("status","");draw();by("keys").querySelector("button:not(:disabled)")?.focus()};by("try").onclick=attempt;by("hint").onclick=()=>{if(current>=0)set("status",levels[current].hint)};by("next").onclick=()=>{if(current===2)mapView(true);else enter(current+1)};
 
 const fieldRoutes=[

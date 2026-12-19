@@ -21,8 +21,8 @@ const find=(s,i)=>Array.isArray(s?.found)&&s.found.includes(i);
 const seal=(s,i)=>Array.isArray(s?.seals)&&Array.from({length:i+1},(_,j)=>j).every(j=>s.seals.includes(j));
 function read(){
  const au=get(AU), who=encodeURIComponent((typeof au?.player==="string"?au.player:"").trim().slice(0,40).toLowerCase());
- const uk=get(UK+who),usa=get(US+who),won=au?.won===true&&[0,1,2].every(i=>find(au,i)),ukDone=won&&seal(uk,2);
- return {name:au?.player, collected:[find(au,1),won,won&&seal(uk,0),ukDone,ukDone&&seal(usa,0),ukDone&&seal(usa,2)]};
+ const uk=get(UK+who),usa=get(US+who),won=au?.won===true&&[0,1,2].every(i=>find(au,i)),access=window.TrailReset?.access(au?.player,au,uk)??{uk:won,us:won&&seal(uk,2)},ukDone=access.uk&&seal(uk,2);
+ return {name:au?.player, collected:[find(au,1),won,access.uk&&seal(uk,0),ukDone,access.us&&seal(usa,0),access.us&&seal(usa,2)]};
 }
 const make=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
 function tagPortrait(i,earned){

@@ -134,6 +134,7 @@ function mount(ctx) {
  const greeting=words("div",null,"trail-shop-greeting");
  greeting.append(words("h3",ctx.art?.title||"Meet the possum shopkeeper"),words("p",ctx.art?.greeting||"“Welcome in! There are things to tuck in a cache, and empty hides ready for a trail of their own.”"));
  if(interior.hasAttribute("src"))counter.append(interior,greeting);
+ window.TrailShopkeeperMotion?.mount(shop,interior);
  const tabs=["Browse the shelves","Stock and place your hides"];
  const tabButtons=tabs.map((t,i)=>btn(t,()=>{tab=i;status.textContent="";renderShop();body.focus({preventScroll:true});nav.scrollIntoView({block:"start",behavior:"instant"});},"quiet"));
  nav.append(...tabButtons);
@@ -452,6 +453,7 @@ function regionalPouch(anchor,player){
   return {};
  },"trail-of-little-wonders.html#cache-workshop");
 }
-window.TrailCacheShop={read,mount,regionalPouch};
+function preserveCoinsForReset(progress){const data=read(progress?.shop);stockBalance(data,progress,keyFor(progress?.player));return data;}
+window.TrailCacheShop={read,mount,regionalPouch,preserveCoinsForReset};
 })();
 
