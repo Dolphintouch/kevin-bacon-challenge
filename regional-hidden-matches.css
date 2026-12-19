@@ -9,3 +9,39 @@
 .regional-folio-column button{min-height:44px;text-align:left;overflow-wrap:anywhere;padding:.35rem .5rem}
 .regional-folio-column button[aria-pressed="true"]{border-color:#ffe198;box-shadow:0 0 0 1px #ffe198}
 .regional-folio-column button.is-matched{opacity:1;color:#bde5ba}
+
+/* The cards sit on the cut face of the same illustrated stump used for the trail gear. */
+.regional-folio-stump{
+  padding:clamp(.65rem,3.5vw,1.7rem) clamp(.55rem,4vw,2.35rem) clamp(1.25rem,4vw,2.35rem);
+  border:1px solid #c5956c;
+  border-radius:1.1rem 1.1rem 1.7rem 1.7rem;
+  background:#8b542f url("moonlight-backpack-stump.webp") center 79%/cover no-repeat;
+  box-shadow:inset 0 0 24px #27110775,0 6px 14px #080e1999;
+}
+.regional-folio .regional-folio-board{gap:clamp(.45rem,2.5vw,1.1rem);max-width:38rem;margin-inline:auto}
+.regional-folio .regional-folio-column{min-width:0;gap:.46rem}
+.regional-folio .regional-folio-column h3{
+  justify-self:start;align-self:flex-start;margin:0 0 .05rem;padding:.23rem .64rem;
+  border-radius:.35rem;background:#342015;color:#fff0d0;
+  font:600 1rem Georgia,serif;box-shadow:0 1px 4px #2a170b70;
+}
+.regional-folio .regional-folio-column button{
+  width:100%;margin:0;line-height:1.24;color:#402817;font-family:Georgia,serif;font-size:.98rem;
+  background:linear-gradient(143deg,#fff2cd,#f3d9a7 58%,#eac591);
+  border:1px solid #99623d;border-radius:.36rem;
+  box-shadow:inset 0 0 0 2px #fff2cf7a,0 3px 5px #351b1299;
+}
+.regional-folio .regional-folio-column button[aria-pressed="true"]{
+  background:#fff2b8;border-color:#5e3c21;outline:2px solid #422618;outline-offset:1px;
+  box-shadow:0 0 0 4px #ffe298,0 3px 5px #351b1299;
+}
+.regional-folio .regional-folio-column button:focus-visible{outline:2px solid #1c3255;outline-offset:2px}
+.regional-folio .regional-folio-column button.is-matched{
+  color:#21402b;background:linear-gradient(145deg,#eaf1d6,#d1dfb5);
+  border-color:#607344;cursor:default;
+}
+@media(prefers-reduced-motion:no-preference){
+  .regional-folio[open] .regional-folio-column button{animation:regional-folio-lay .31s ease-out both}
+  .regional-folio[open] .regional-folio-column:nth-child(2) button{animation-delay:.08s}
+  @keyframes regional-folio-lay{from{opacity:0;transform:translateY(-.4rem) rotate(-1.5deg)}to{opacity:1;transform:none}}
+}

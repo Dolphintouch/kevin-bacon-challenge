@@ -45,11 +45,12 @@
    status.textContent="Already collected: "+prize+".";
    folio.append(status);
   }else{
-   folio.append(el("p","Tap a find on the left, then match it to its clue on the right."));
+   folio.append(el("p","You spread the folio’s cards on a nearby stump. Tap a find, then tap its matching clue."));
+   const stump=el("div",null,"regional-folio-stump");
    const table=el("div",null,"regional-folio-board");
    const left=el("div",null,"regional-folio-column"),right=el("div",null,"regional-folio-column");
    left.append(el("h3","Finds"));right.append(el("h3","Clues"));
-   table.append(left,right);folio.append(table,status);
+   table.append(left,right);stump.append(table);folio.append(stump,status);
    const found=new Set(),choices=new Map(),clues=new Map();
    let picked=null;
    const claim=button("Pack the "+prize,()=>{
