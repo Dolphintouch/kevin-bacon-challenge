@@ -19,6 +19,13 @@ const colours=[
  ["#c8753d","#fff3c5","#ffb77e"]
 ];
 const sleighArt='<svg viewBox="0 0 145 87" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="santa-red" x2="15%" y2="100%"><stop stop-color="#f47470"/><stop offset=".48" stop-color="#c83b52"/><stop offset="1" stop-color="#771e43"/></linearGradient><linearGradient id="santa-gold" x2="0%" y2="100%"><stop stop-color="#ffe9a4"/><stop offset="1" stop-color="#b97f43"/></linearGradient></defs><path d="M13 79h105q18-1 23-14" fill="none" stroke="#361e30" stroke-width="7" stroke-linecap="round"/><path d="M13 76h104q18-1 23-14M35 62l-7 14m73-14 7 14" fill="none" stroke="url(#santa-gold)" stroke-width="4.7" stroke-linecap="round"/><path d="M31 54q8-16 23-17l20 5 11 17z" fill="#9d654d" stroke="#673949" stroke-width="2"/><path d="M55 54q0-21 15-26 11-4 23 8l5 20Z" fill="url(#santa-red)" stroke="#792b48" stroke-width="2"/><circle cx="81" cy="25" r="11.5" fill="#f9bb91"/><path d="M70 27q2 8 13 7l8-7q2 13-10 15-9 0-13-8Z" fill="#fff3dc"/><path d="M69 19q4-16 18-13 5 1 10 11l-8-1-2 7Z" fill="url(#santa-red)" stroke="#842d47" stroke-width="2"/><path d="M68 21q13-4 23 2" fill="none" stroke="#fff3de" stroke-linecap="round" stroke-width="4.2"/><circle cx="97" cy="17" r="4.2" fill="#fff3de"/><circle cx="84" cy="26" r="1.15" fill="#413046"/><path d="M87 34q4 2 1 4" fill="none" stroke="#8b5860" stroke-width="1.2"/><path d="M82 44q13-3 23-2" stroke="#9f3350" stroke-width="7.5" stroke-linecap="round"/><path d="M103 42l7 0" stroke="#fff3df" stroke-linecap="round" stroke-width="5.3"/><path d="M13 36q8 0 10 9 4 11 18 11h68q12 0 21-15l8 1q-4 29-27 30H38q-19 0-27-15Z" fill="url(#santa-red)" stroke="#622143" stroke-width="2.5"/><path d="M14 38q7 0 9 8 5 13 18 13h68q14 0 24-16" fill="none" stroke="url(#santa-gold)" stroke-linecap="round" stroke-width="3"/><path d="M46 64q8-4 17 0m12 0q9-4 17 0" stroke="#efbc7e" fill="none" stroke-linecap="round" stroke-width="1.4"/><path d="m68 61 1 3 4 1-4 1-1 3-1-3-4-1 4-1Z" fill="#ffe1a2"/></svg>';
+const artFiles={au:"christmas-sleigh-au.webp",winter:"christmas-sleigh-winter.webp",santa:"christmas-sleigh-santa.webp",gifts:[1,2,3].map(i=>"christmas-sleigh-gift-"+i+".webp")};
+const sprite=(file,host,kind,ready)=>{
+ const img=el("img",null,kind);img.alt="";img.setAttribute("aria-hidden","true");img.decoding="async";
+ img.addEventListener("load",()=>{if(img.naturalWidth){host.dataset[ready]="true";img.hidden=false;}});
+ img.addEventListener("error",()=>{delete host.dataset[ready];img.hidden=true;});
+ img.hidden=true;if(file)img.src=file;return img;
+};
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function mount({parent,isAvailable,onBack}){
  if(!parent)return null;
@@ -43,7 +50,13 @@ function mount({parent,isAvailable,onBack}){
  horizon.innerHTML='<svg viewBox="0 0 700 158" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 128Q64 83 110 107t88-19q40-22 82 14t91-11q67-14 112 15t109-7q53-30 108 9v50H0z" fill="#b2b7d2" opacity=".33"/><path d="M0 128 26 108l24 11 23-30 21 22 31-47 30 47 14-16 12 22 43-20 25 19 12-11 28 18q58-20 110-3l16-10 35 16 37-31 11 11 18-29 17 23 22-46 23 38 18-16 22 30 45-13v57H0z" fill="#273249"/><path d="M0 148q113-17 248-4 122 13 219-2t233 1v15H0Z" fill="#0f1d3e"/></svg>';
  const flakes=el("div",null,"sleigh-gifts");flakes.setAttribute("aria-hidden","true");
  const sled=el("div",null,"sleigh-figure");sled.innerHTML=sleighArt;sled.setAttribute("aria-hidden","true");
- field.append(moon,sky,horizon,flakes,sled);
+ const backdrop=sprite(null,field,"sleigh-painted-sky","paintedSky");
+ const santa=sprite(artFiles.santa,sled,"sleigh-painted-santa","paintedSanta");sled.append(santa);
+ field.append(moon,sky,horizon,backdrop,flakes,sled);
+ const warmed=new Set();
+ function warm(file){if(warmed.has(file))return;warmed.add(file);const img=new Image();img.src=file;}
+ artFiles.gifts.forEach(warm);
+
  const controls=el("div",null,"sleigh-controls"),move=el("div",null,"sleigh-steering");
  const left=button("◀ Left",()=>{}),right=button("Right ▶",()=>{});
  move.append(left,right);move.setAttribute("aria-label","Steer the sleigh");
@@ -69,6 +82,9 @@ function mount({parent,isAvailable,onBack}){
  function show(region){
   if(!isAvailable())return;
   panel.dataset.region=region;panel.hidden=false;
+  const scene=region==="au"?artFiles.au:artFiles.winter;
+  if(backdrop.getAttribute("src")!==scene){delete field.dataset.paintedSky;backdrop.hidden=true;backdrop.src=scene;}
+
   stats(true);title.focus({preventScroll:true});panel.scrollIntoView({block:"nearest",behavior:"auto"});
  }
  function hide(){
@@ -105,10 +121,10 @@ function mount({parent,isAvailable,onBack}){
   if(panel.contains(document.activeElement))start.focus({preventScroll:true});
  }
  function spawn(){
-  const x=.09+Math.random()*.82,p=colours[Math.floor(Math.random()*colours.length)];
+  const x=.09+Math.random()*.82,i=Math.floor(Math.random()*colours.length),p=colours[i];
   const gift=el("span",null,"sleigh-present");gift.style.left=x*100+"%";
   gift.style.setProperty("--wrap",p[0]);gift.style.setProperty("--ribbon",p[1]);gift.style.setProperty("--gleam",p[2]);
-  gift.append(el("i"),el("b"),el("em"));flakes.append(gift);
+  gift.append(el("i"),el("b"),el("em"),sprite(artFiles.gifts[i%artFiles.gifts.length],gift,"sleigh-painted-gift","paintedGift"));flakes.append(gift);
   gifts.push({x,y:-.07,node:gift,checked:false,speed:(gentle?.228:.285)+Math.random()*(gentle?.025:.078)});
  }
  function frame(now){
@@ -165,3 +181,4 @@ function mount({parent,isAvailable,onBack}){
 }
 window.TrailSantaSleigh={mount};
 })();
+

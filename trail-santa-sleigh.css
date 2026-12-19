@@ -66,3 +66,17 @@
 .sleigh-catch button:disabled{opacity:.58}
 .sleigh-message{min-height:1.45rem;margin:0;color:#f3d7ad}
 @media(max-width:430px){.sleigh-controls{gap:.32rem}.sleigh-steering{width:100%;margin:0}.sleigh-steering>button{flex:1}.sleigh-how{font-size:.86rem}}
+
+
+/* Painted sprites overlay the original fallback only after their files load. */
+.sleigh-painted-sky{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 56%;pointer-events:none}
+.sleigh-field[data-painted-sky=true] :is(.sleigh-moon,.sleigh-stars,.sleigh-horizon){display:none}
+.sleigh-field[data-painted-sky=true] .sleigh-gifts{z-index:1}
+.sleigh-field[data-painted-sky=true] .sleigh-figure{z-index:2}
+.sleigh-figure[data-painted-santa=true]{width:25%;max-width:12.6rem}
+.sleigh-figure[data-painted-santa=true] svg{display:none}
+.sleigh-painted-santa{width:100%;height:auto;display:block;pointer-events:none}
+.sleigh-present[data-painted-gift=true]{width:clamp(1.45rem,7%,3.05rem);border:0;background:none;box-shadow:none}
+.sleigh-present[data-painted-gift=true] :is(i,b,em){display:none}
+.sleigh-painted-gift{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(1px 3px 3px #0c16399e);pointer-events:none}
+.sleigh-catch[data-region="au"] .sleigh-painted-sky{object-position:center 60%}
