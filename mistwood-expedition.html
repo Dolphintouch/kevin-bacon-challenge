@@ -100,6 +100,8 @@
 <style id="regional-directions">
 #spots .hotspot[data-direction="back"]{color:#f1e0ff;background:#292646ed;border-color:#c4b2ef;box-shadow:0 0 .7rem #b396e595}
 #spots .hotspot[data-direction="back"]:hover{background:#504375}
+#spots .hotspot.observatory-exit[data-direction="back"]{width:auto;height:auto;min-height:44px;padding:.35rem .65rem;border-radius:999px;background:#392f49f5;color:#ffe6ae;border-color:#f0ce92;box-shadow:0 0 .65rem #1a112ccc;font-size:.94rem;font-weight:750;white-space:nowrap}
+#spots .hotspot.observatory-exit[data-direction="back"]:hover{background:#574460}
 #markers>button[data-direction="back"],#regionalReturn[data-direction="back"]{color:#f3e9ff;border-color:#b399e1;background:linear-gradient(150deg,#393251,#242346)}
 .regional-direction-icon{display:inline-block;margin-inline-end:.35em;font-size:1.12em;color:#c5f4dd;line-height:.9}
 [data-direction="back"]>.regional-direction-icon{color:#e9d3ff}
@@ -544,7 +546,16 @@ function walkFalls(key,focus=true){
  if(current===2&&key==="ring"&&!hasStarglass())action("Take the brass starglass from the shelf","✦",takeStarglass,22,61);
  if(current===2&&key==="skylight"&&hasStarglass())action("Use the brass starglass","◎",openStarglass,64,35);
  if(f.clue){const [num,x,y,label]=f.clue;action(label,"◇",()=>current===2&&num===1?openBronzeRing():readTrailClue(num,label),x,y,num)}
- if(saves.seals.includes(current))action(current===2?"Return to the Mistwood map":"Continue to "+levels[current+1].name,"",()=>{if(current===2)mapView(true);else enter(current+1)});
+ const observatoryExit=current===2&&(key==="ring"||key==="skylight");
+ if(observatoryExit){
+  action("Exit Observatory to the Mistwood map","↶",()=>mapView(true),21,83,undefined,"back");
+  const pin=spots.lastElementChild;
+  pin.classList.add("observatory-exit");
+  pin.textContent="↶ Exit";
+  const exitButton=markers.lastElementChild;
+  for(const button of [pin,exitButton])button.setAttribute("aria-description","Leaves the Observatory and opens the Mistwood map");
+ }
+ if(saves.seals.includes(current)&&!observatoryExit)action(current===2?"Return to the Mistwood map":"Continue to "+levels[current+1].name,"",()=>{if(current===2)mapView(true);else enter(current+1)});
  if(f.cache)action(saves.seals.includes(current)?"Revisit this cache":cacheWalk[current][2],"⌕",()=>{rememberRegionalCache();if(!by("fallsCache").open)by("fallsCache").showModal()},...f.cache);
  if(current===0&&key==="arrival")action("Explore the Roseglass Trail","↑",()=>location.assign("mythical-places.html?region=uk"));
  const moment=optionalMoments[current];window.installTrailMoment?.(by("scene"),by("markers"),moment?.key===key?moment.spec:null);
