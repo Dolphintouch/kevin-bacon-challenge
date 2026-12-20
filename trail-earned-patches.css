@@ -1,0 +1,17 @@
+
+.trail-patch-layer{pointer-events:none;filter:drop-shadow(.8px 1px 1px #1f131a99)}
+.trail-patch-roll{margin:.58rem 0;border-color:#ae9168;background:linear-gradient(145deg,#263536,#24283b)}
+.trail-patch-roll summary{color:#ffdfac}
+.trail-patch-roll p{margin:.35rem 0 .65rem}
+.trail-patch-catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14.5rem),1fr));gap:.45rem;list-style:none;margin:.35rem 0;padding:0}
+.trail-patch-card{display:flex;gap:.55rem;padding:.58rem;border-radius:.52rem;background:#152531;border:1px solid #79754e;min-width:0}
+.trail-patch-card[data-earned=false]{background:#202531;border-color:#646578}
+.trail-patch-card[data-earned=false] .trail-patch-icon{filter:grayscale(.8);opacity:.69}
+.trail-patch-card div{min-width:0;overflow-wrap:anywhere}
+.trail-patch-card small{margin:.18rem 0}
+.trail-patch-icon{width:3.25rem;height:3.25rem;flex:none}
+.trail-patch-editor:not([hidden]){display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0;padding:.6rem;background:#111f2c;border:1px solid #b1936d;border-radius:.48rem}
+.trail-patch-editor strong{flex-basis:100%;color:#ffdfac}
+.trail-patch-roll button{min-height:44px;max-width:100%;white-space:normal}
+.trail-patch-roll button[aria-pressed=true]{border-color:#ffdfac;background:#4b5a46}
+.trail-patch-feedback:empty{display:none}
