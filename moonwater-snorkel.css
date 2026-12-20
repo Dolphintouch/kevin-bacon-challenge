@@ -38,16 +38,24 @@
 @keyframes reef-reveal{from{opacity:.3;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.reef-cache-dialog[data-stage=inside] .reef-cache-art{animation:none}}
 .painted-stage .reef-hide-pin{-webkit-tap-highlight-color:transparent}
-.painted-stage[data-underwater] img.reef-swimmer:not(.is-swimming){animation:none}
+.painted-stage[data-underwater] img.reef-swimmer:not(.is-swimming):not(.is-drifting){animation:none}
 .reef-swimmer{position:absolute;pointer-events:none;z-index:3;will-change:transform,opacity;object-fit:contain!important;height:auto!important;max-width:none;filter:drop-shadow(0 3px 5px #12375260)}
-.reef-swimmer-whale{width:clamp(110px,47%,480px)!important;left:25%;top:35%;transform:translate(-50%,-50%) rotate(-3deg)}
+.reef-swimmer-whale{width:clamp(110px,45%,485px)!important;left:29%;top:43%;transform:translate(-50%,-50%) rotate(-3deg)}
+.painted-stage[data-underwater] img.reef-swimmer-whale.is-drifting{animation:reef-whale-drift 10.2s ease-in-out infinite}
+@keyframes reef-whale-drift{
+ 0%,100%{transform:translate(-50%,-50%) rotate(-3deg) skewY(0deg)}
+ 28%{transform:translate(-46%,-56%) rotate(-1deg) skewY(1.1deg) scaleY(1.016)}
+ 55%{transform:translate(-49%,-43%) rotate(-4.3deg) skewY(-1deg) scaleY(.98)}
+ 76%{transform:translate(-52%,-51%) rotate(-2.3deg) skewY(.7deg)}
+}
+.reef-sound-credit{font-size:.74rem;color:#cde5e8;margin:auto .4rem;padding:.45rem .2rem;align-self:center}
 .reef-swimmer-dolphin{width:clamp(74px,28%,260px)!important;left:33%;top:66%;transform:translate(-50%,-50%) rotate(-4deg)}
-.painted-stage .reef-swimmer-whale.is-swimming{animation:reef-whale-arch 2.65s cubic-bezier(.38,.09,.46,.96) both}
+.painted-stage[data-underwater] img.reef-swimmer-whale.is-swimming{animation:reef-whale-arch 3.9s linear both}
 .painted-stage .reef-swimmer-dolphin.is-swimming{animation:reef-dolphin-rise 1.85s cubic-bezier(.3,.17,.42,.95) both}
 .painted-stage .reef-swimmer.has-left{visibility:hidden}
 @keyframes reef-whale-arch{
- 0%{left:25%;top:35%;transform:translate(-50%,-50%) rotate(-3deg) scale(1);opacity:1}
- 23%{left:39%;top:43%;transform:translate(-50%,-50%) rotate(12deg) scale(.91,.97);opacity:1}
+ 0%{left:29%;top:43%;transform:var(--reef-launch,translate(-50%,-50%) rotate(-3deg));opacity:1;animation-timing-function:ease-in-out}
+ 23%{left:38%;top:46%;transform:translate(-50%,-50%) rotate(9deg) scale(.95,.98);opacity:1}
  50%{left:59%;top:58%;transform:translate(-50%,-50%) rotate(11deg) scale(.74,.68);opacity:1}
  75%{left:74%;top:65%;transform:translate(-50%,-50%) rotate(-6deg) scale(.47,.53);opacity:.96}
  100%{left:85%;top:67%;transform:translate(-50%,-50%) rotate(-5deg) scale(.24,.25);opacity:0}
@@ -70,7 +78,7 @@
 .reef-swap-preview img{width:2.75rem;height:2.75rem}
 .reef-swap-hint{color:#c7eada;font-size:.88rem}
 @media(max-width:450px){.reef-fair-swap{grid-template-columns:1fr!important}}
-@media(prefers-reduced-motion:reduce){.painted-stage .reef-swimmer.is-swimming,.reef-wake.dolphin-rings i{animation:none}}
+@media(prefers-reduced-motion:reduce){.painted-stage[data-underwater] img.reef-swimmer:is(.is-swimming,.is-drifting),.reef-wake.dolphin-rings i{animation:none}}
 /* The in-scene silhouette is cut from Dolphintouch's original photo, not a redraw. */
 .dingo-trail-hide{position:absolute!important;left:20%;top:65%;width:24%!important;height:auto!important;object-fit:contain;z-index:1;pointer-events:none;clip-path:polygon(33.6% 69%,34.5% 61%,34.7% 52%,35.8% 43%,38.3% 39%,39.3% 34%,38.4% 28.5%,41.6% 31.8%,47% 25%,54% 21.2%,61% 20.8%,64% 24%,65.2% 28%,66.4% 27%,67.7% 4%,69.5% 2%,70% 7.4%,71.7% 5.2%,72.2% 8.2%,73.7% 5.9%,73.5% 15.7%,72.8% 37%,74.4% 37.3%,74.8% 49.5%,73.2% 57.5%,73.3% 66%,72.2% 82%,70.5% 91%,66.2% 97%,60% 99%,49% 98%,42% 94%,37% 87%,34.8% 78%);filter:brightness(.8) saturate(.86)}
 .reef-cache-dialog .dingo-cache-photo{display:block;width:min(100%,72vh);height:auto;max-height:none;aspect-ratio:1100/841;object-fit:cover;object-position:58% center;margin-inline:auto;background:#141925}
