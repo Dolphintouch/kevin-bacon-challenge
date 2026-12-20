@@ -15,3 +15,7 @@
 .trail-patch-roll button{min-height:44px;max-width:100%;white-space:normal}
 .trail-patch-roll button[aria-pressed=true]{border-color:#ffdfac;background:#4b5a46}
 .trail-patch-feedback:empty{display:none}
+
+.trail-patch-handmade{display:none;filter:drop-shadow(.7px 1.1px 1px #23170c65)}
+.trail-patch-sheet-ready .trail-patch-handmade{display:block}
+.trail-patch-sheet-ready .trail-patch-vector{display:none}

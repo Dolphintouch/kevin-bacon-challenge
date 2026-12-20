@@ -12,7 +12,10 @@ const badges={
 const places=[
  {id:"flap-cloth",label:"Left flap fabric",x:85,y:42},
  {id:"front-cloth",label:"Front canvas",x:111,y:131},
- {id:"side-cloth",label:"Lower right panel",x:188,y:178}
+ {id:"side-cloth",label:"Lower right panel",x:188,y:178},
+ {id:"upper-flap",label:"Top flap centre",x:162,y:24,size:28},
+ {id:"right-edge",label:"Right-side canvas",x:216,y:112,size:28},
+ {id:"left-pocket",label:"Left pocket panel",x:109,y:175,size:27}
 ];
 const read=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch{return null}};
 const slug=s=>encodeURIComponent((typeof s==="string"?s:"").trim().slice(0,40).toLowerCase());
@@ -56,16 +59,22 @@ function svg(tag,props={}){
 }
 function node(tag,text,cls){const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n}
 function btn(text,click){const b=node("button",text);b.type="button";b.addEventListener("click",click);return b}
+const artFor=id=>"trail-handmade-patch-"+id+".webp";
+Promise.all(Object.keys(badges).map(id=>new Promise(resolve=>{
+ const photo=new Image();photo.onload=()=>resolve(true);photo.onerror=()=>resolve(false);photo.src=artFor(id);
+}))).then(loaded=>{if(loaded.every(Boolean))document.documentElement.classList.add("trail-patch-sheet-ready")});
 const cut="M32 3 57 13v23c0 13-12 21-25 26C19 57 7 49 7 36V13Z";
 const inner="M32 8 52 17v19c0 9-8 16-20 21-12-5-20-12-20-21V17Z";
 function emblem(id){
- const p=badges[id],g=svg("g",{"data-patch":id});
- g.append(svg("path",{d:cut,fill:"#382721",stroke:"#362721","stroke-width":2.8}),
+ const p=badges[id],g=svg("g",{"data-patch":id}),fallback=svg("g",{class:"trail-patch-vector"});
+ fallback.append(svg("path",{d:cut,fill:"#382721",stroke:"#362721","stroke-width":2.8}),
   svg("path",{d:cut,fill:p.fill,stroke:"#c59665","stroke-width":2.2}),
   svg("path",{d:inner,fill:"none",stroke:"#f3d39a","stroke-opacity":.83,"stroke-width":1.42,"stroke-dasharray":"1 2.3","stroke-linecap":"round"}),
   svg("path",{d:inner,fill:"none",stroke:"#23160e","stroke-opacity":.35,"stroke-width":.6}),
   svg("path",{d:"M17 22h30m-32 5h34m-34 6h34m-34 5h34m-32 6h30m-25 5h20",stroke:"#e9bc89","stroke-opacity":.19,"stroke-width":.48,"stroke-dasharray":"1.5 2.4"}),
   svg("path",{d:p.path,fill:id==="stars"?p.ink:"none",stroke:p.ink,"stroke-width":2.6,"stroke-linecap":"round","stroke-linejoin":"round"}));
+ g.append(fallback);
+ g.append(svg("image",{href:artFor(id),width:64,height:64,class:"trail-patch-handmade","aria-hidden":"true"}));
  return g;
 }
 function thumbnail(id){
@@ -80,7 +89,7 @@ function draw(state){
  if(!state)return;
  for(const place of places){
   const id=state.stitch[place.id];if(!id)continue;
-  const g=emblem(id);g.setAttribute("transform","translate("+(place.x-16)+" "+(place.y-16)+") scale(.5)");layer.append(g);
+  const g=emblem(id);const size=place.size||32;g.setAttribute("transform","translate("+(place.x-size/2)+" "+(place.y-size/2)+") scale("+size/64+")");layer.append(g);
  }
 }
 function commit(id,place){
@@ -138,7 +147,7 @@ function attach(){
  if(!head||!graphic)return;
  roll=node("details",null,"trail-patch-roll trail-pack-shop-pouch");
  const summary=node("summary");banner=node("small");
- const lead=node("p","Earn embroidered patches as you explore. Choose a fabric spot to sew one on, or keep it in your roll.");
+ const lead=node("p","Earn embroidered patches as you explore. There are six fabric spots. Sew one on or keep it in your roll.");
  summary.append(node("strong","Patch roll"),banner);
  catalog=node("ul",null,"trail-patch-catalog");editor=node("div",null,"trail-patch-editor");editor.hidden=true;
  status=node("p",null,"trail-patch-feedback");status.setAttribute("role","status");
