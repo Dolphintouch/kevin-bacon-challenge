@@ -370,6 +370,23 @@ body:has(dialog[open]){overflow:hidden}
 @keyframes leaf-left{0%{transform:perspective(900px) rotateY(24deg);filter:brightness(.87)}100%{transform:none;filter:brightness(1)}}
 @media(max-width:720px){#journal-dialog[data-page="0"][data-entry="false"] .book-page:nth-child(2){display:none}#journal-dialog:not([data-page="0"]) .book-page:first-child{display:none}#journal-dialog[data-opening="true"] .book-pages{min-height:49dvh}}
 @media(prefers-reduced-motion:reduce){.book-pages.leaf-right>.book-page:nth-child(2),.book-pages.leaf-left>.book-page:nth-child(2){animation:none}}
+
+.headland-whales{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+:is(.painted-stage,.trail-optics-glass) .headland-whales .headland-ripple{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:1.45%;opacity:0;border-radius:50%;border:1px solid #e2f6facc;box-shadow:0 0 .25rem #b8edff85;animation:headland-ripple 2.1s var(--delay) ease-out both}
+:is(.painted-stage,.trail-optics-glass) .headland-whales .headland-breach{position:absolute;left:22%;bottom:56%;width:7.8%;max-width:82px;height:auto;opacity:0;transform-origin:48% 91%;filter:drop-shadow(0 1px 2px #031122b3);animation:headland-breach 2.15s 2.8s ease-in-out both}
+:is(.painted-stage,.trail-optics-glass) .headland-whales .headland-blow{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:3.6%;opacity:0;transform-origin:50% 100%;background:radial-gradient(ellipse at 51% 80%,#cde9efb0,transparent 43%),radial-gradient(ellipse at 48% 36%,#e1f6fa9c,transparent 56%);animation:headland-blow 1.65s var(--delay) ease-out both}
+:is(.painted-stage,.trail-optics-glass) .headland-whales .headland-splash{position:absolute;left:var(--x);top:var(--y);width:9%;height:2.8%;opacity:0;background:radial-gradient(ellipse closest-side,#f0fdffd1 4%,#cdeeff75 42%,transparent 100%);animation:headland-splash 1.5s var(--delay) ease-out both}
+.trail-optics-glass .headland-whales .headland-breach{max-width:none}
+@keyframes headland-ripple{0%{opacity:0;transform:translate(-50%,-50%) scale(.38)}27%{opacity:.85}100%{opacity:0;transform:translate(-50%,-50%) scale(1.35,1.15)}}
+@keyframes headland-breach{0%{opacity:0;transform:translate(-50%,47%) rotate(-22deg) scale(.7);clip-path:inset(0 0 85%)}20%{opacity:1}54%{opacity:1;transform:translate(-49%,-15%) rotate(-9deg) scale(1);clip-path:inset(0)}85%{opacity:1}100%{opacity:0;transform:translate(-7%,39%) rotate(50deg) scale(.85);clip-path:inset(0 0 88%)}}
+@keyframes headland-blow{0%{opacity:0;transform:translate(-50%,-82%) scale(.24,.2)}24%{opacity:.74;transform:translate(-50%,-93%) scale(.76,.85)}100%{opacity:0;transform:translate(-37%,-119%) scale(1.38,1.12)}}
+@keyframes headland-splash{0%{opacity:0;transform:translate(-50%,-50%) scale(.35,.4)}24%{opacity:.85;transform:translate(-50%,-75%) scale(.92,1.8)}100%{opacity:0;transform:translate(-50%,-42%) scale(1.75,.45)}}
+@media(prefers-reduced-motion:reduce){
+ :is(.painted-stage,.trail-optics-glass) .headland-whales :is(.headland-ripple,.headland-breach,.headland-splash,.headland-blow){animation:none}
+ :is(.painted-stage,.trail-optics-glass) .headland-whales .headland-breach{opacity:1;transform:translate(-50%,0)}
+ :is(.painted-stage,.trail-optics-glass) .headland-whales .headland-ripple{opacity:.65;transform:translate(-50%,-50%)}
+ :is(.painted-stage,.trail-optics-glass) .headland-whales .headland-splash{display:none}
+}
 .painted-stage.moment-view #painted-img{animation:none;transform:scale(1.25);transform-origin:var(--moment-at,50% 55%);transition:transform .65s ease}
 .painted-stage.moment-view .painted-beacons{visibility:hidden}
 .painted-stage.moment-view:after{box-shadow:inset 0 0 3.4rem #08152a8d}
@@ -567,7 +584,7 @@ body:has(dialog[open]){overflow:hidden}
 .pack-charm-thumb{width:3.4rem;height:3.4rem;object-fit:contain;flex:none}
 @media(max-width:560px){.stump-scene:is([data-rows="4"],[data-rows="5"],[data-rows="6"]){min-height:calc(18rem + var(--swag-stump-extra,0rem))}.stump-scene[data-rows="4"]{--swag-stump-extra:13rem}.stump-scene[data-rows="5"]{--swag-stump-extra:19rem}.stump-scene[data-rows="6"]{--swag-stump-extra:25rem}}
 </style>
-<link rel="stylesheet" href="trail-toolbar-art.css?v=colour-buttons-3"><link rel="stylesheet" href="trail-binoculars.css?v=1"><script src="trail-binoculars.js?v=2" defer></script>
+<link rel="stylesheet" href="trail-toolbar-art.css?v=colour-buttons-3"><link rel="stylesheet" href="trail-binoculars.css?v=1"><script src="trail-binoculars.js?v=headland-whales-1" defer></script>
 <link rel="stylesheet" href="trail-christmas-scenes.css?v=painted-caches-1"><link rel="stylesheet" href="trail-santa-sleigh.css?v=painted-sleigh-1"><link rel="stylesheet" href="trail-sleigh-loot.css?v=1"><script src="trail-sleigh-loot.js?v=1"></script><script src="trail-santa-sleigh.js?v=sleigh-presents-1"></script><script src="trail-christmas-scenes.js?v=sleigh-presents-caches-1"></script>
 <link rel="stylesheet" href="trail-seasonal-travellers.css?v=bridge-ribbon-1"><script src="trail-seasonal-travellers.js?v=bridge-ribbon-1"></script>
 <link rel="stylesheet" href="trail-discovery-recap.css?v=1"><script src="trail-discovery-recap.js?v=1"></script>
@@ -2350,7 +2367,8 @@ const painted=(()=>{
    "coast-shore":{title:"Moonwater Shoreline",art:"coast-shore",alt:"Luminous waves curve along a beach scattered with shells and dune grasses.",parent:"coast",text:"Follow the silver edge of the water. The grass at the dune is full of tiny seed heads.",steps:[["coast-pools","Follow the rock pools",23,54],["coast-shelf","Take the path up to the ledge",73,50]]},
    "coast-cove":{title:"The Cove the Tide Forgot",art:"secret-cove",alt:"A moonlit sandstone arch shelters a still tidal pool. Blue light follows the wet sand to a tiny spiral shell.",parent:"coast-shore",text:"The sea sounds farther away here. Look at the little things the tide has left behind.",steps:[]},
    "coast-photo-cove":{title:"The Borrowed Tide",art:"photo-cove",alt:"A narrow moonlit beach with blue waves on the left and a flat sandstone ledge above a dark gap on the right.",parent:"coast-shore",text:"The paper gives way to a sliver of beach. The tide has left the sandstone dry. Something catches the moonlight under a flat rock.",steps:[]},
-   "coast-shelf":{title:"Sandstone Shelf",art:"coast-shelf",alt:"Dry amber sandstone ridges overlook the luminous pools.",parent:"coast",text:"Above the tide, the rock is dry. This is a good place to look for the cache without standing in the water.",zone:0,steps:[["coast-pools","Step down toward the pools",29,66]]},
+   "coast-shelf":{title:"Sandstone Shelf",art:"coast-shelf",alt:"Dry amber sandstone ridges overlook the luminous pools.",parent:"coast",text:"Above the tide, the rock is dry. Search the shelf for the cache, or follow the high track to the headland.",zone:0,steps:[["coast-pools","Step down toward the pools",29,66],["coast-headland","Follow the headland track",80,33]]},
+   "coast-headland":{title:"Moonwater Headland Lookout",art:"coast-headland",alt:"A moonlit sandstone headland overlooks the ocean, with a sandy track winding inland between coastal grasses.",parent:"coast-shelf",returnMarker:[18,89],text:"Silver water opens up below the headland. The path through the coastal grasses leads inland to the crossroads. Behind you, the sandstone steps lead back down to the shelf.",steps:[["crossing","Take the inland path to the crossroads",85,43]]},
    wood:{title:"Lanternwood",art:"wood",alt:"A crooked wooden footbridge under gums, ferns and fireflies.",text:"Go down beside the creek for wildlife, or cross the old bridge to read the trail signs.",wild:[1,9,39],steps:[["wood-bank","Follow the creek bank",32,67],["wood-bridge","Cross the old footbridge",70,61]]},
    "wood-bank":{title:"Lanternwood Creek Bank",art:"wood-bank",alt:"Fireflies and ferns beside an amber-lit creek and mossy stones.",parent:"wood",text:"The moss is wet and the night is busy. Get close to the bank without stepping into the creek.",moment:["Pause beside the creek","Step back from the creek","Fireflies blink above the water, while the creek slips over the mossy stones.",40,65,"creek"],steps:[["wood-bridge","Walk up to the bridge",70,56],["wood-hollow","Follow the creek deeper into Lanternwood",53,47]]},
    "wood-hollow":{title:"Fernlight Hollow",art:"wood-hollow",alt:"A pale gum arches over a moonlit creek and tall tree ferns. Fireflies lead between mossy stones up into the hollow.",parent:"wood-bank",text:"Under the old gum, even the creek goes quiet. A little fall threads through the ferns, and the path curls back towards the bridge.",moment:["Pause by the little falls","Step back from the falls","The creek slips over a ledge and breaks into copper ripples where the lantern touches it.",22,65,"creek"],steps:[["wood-bridge","Take the high path to the footbridge",64,53]]},
@@ -2361,8 +2379,9 @@ const painted=(()=>{
    moonheart:{title:"Moonheart Grove",art:"moonheart",alt:"Ancient ghost gums ring a still pool with a lantern beside the water.",text:"You found the hidden grove. There’s one last little light to kindle."}
  };
  let at="glade",oldBearing=0,encounterTurn=0,encounterPending=false,owlLeft=false,tideKnown=false,tideCancel=null;
+ let stopHeadlandWatch;
  const emptyGlade=new Image();emptyGlade.src="moonlight-painted-glade-empty.webp";
- const gpsPos={glade:[0,-9],crossing:[0,6],coast:[-21,11],"coast-pools":[-23,9],"coast-shore":[-26,13],"coast-cove":[-31,15],"coast-photo-cove":[-32,17],"coast-shelf":[-19,12],"coast-reef-kelp":[-28,8],"coast-reef-dolphin":[-30,5],"coast-reef-whale":[-33,3],"coast-reef-hall":[-35,1],"coast-reef-cave":[-34,0],wood:[0,24],"wood-bank":[-3,22],"wood-hollow":[-6,31],"wood-bridge":[1,25],ridge:[22,18],"ridge-track":[20,15],"ridge-ledge":[24,19],moonheart:[0,43]};
+ const gpsPos={glade:[0,-9],crossing:[0,6],coast:[-21,11],"coast-pools":[-23,9],"coast-shore":[-26,13],"coast-cove":[-31,15],"coast-photo-cove":[-32,17],"coast-shelf":[-19,12],"coast-headland":[-17,16],"coast-reef-kelp":[-28,8],"coast-reef-dolphin":[-30,5],"coast-reef-whale":[-33,3],"coast-reef-hall":[-35,1],"coast-reef-cave":[-34,0],wood:[0,24],"wood-bank":[-3,22],"wood-hollow":[-6,31],"wood-bridge":[1,25],ridge:[22,18],"ridge-track":[20,15],"ridge-ledge":[24,19],moonheart:[0,43]};
  const gpsKeys=["coast","wood","ridge","moonheart"];
  const img=el("painted-img"),stage=el("painted-stage"),foot=el("painted-foot"),markers=el("painted-beacons"),note=el("painted-note"),dialog=el("painted-dialog"),expand=el("painted-expand");
  const reef=window.MoonwaterSnorkel?.mount({get:()=>state.reef,save,visit:key=>go(key),packChanged:renderPack,player:()=>state.player,refresh:()=>go(at,false),trade:{contents:bonusOffer,commit:bonusExchange,removeWear:removeSwapWear}});
@@ -2424,7 +2443,7 @@ const painted=(()=>{
  function travelMap(dialog){
   const labels=[
    ["Trailhead",["glade","crossing"]],
-   ["Moonwater Coast",["coast","coast-pools","coast-shore","coast-shelf","coast-cove"]],
+   ["Moonwater Coast",["coast","coast-pools","coast-shore","coast-shelf","coast-headland","coast-cove"]],
    ["Moonwater Reef",["coast-reef-kelp","coast-reef-dolphin","coast-reef-whale","coast-reef-hall","coast-reef-cave"]],
    ["Lanternwood",["wood","wood-bank","wood-bridge","wood-hollow"]],
    ["Starlight Ridge",["ridge","ridge-track","ridge-ledge"]],
@@ -2436,8 +2455,32 @@ const painted=(()=>{
    onTravel:key=>{if(canFastTravel(key))painted.visit(key);}
   });
  }
+ function playHeadlandWatch(mount,status,done){
+  const timers=[];
+  const cleanup=()=>{timers.forEach(clearTimeout);layer.remove();};
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const layer=element("div","");layer.className="headland-whales";layer.setAttribute("aria-hidden","true");
+  const effect=(name,x,y,w,delay)=>{
+   const e=element("span","");e.className="headland-"+name;
+   e.style.setProperty("--x",x+"%");e.style.setProperty("--y",y+"%");e.style.setProperty("--w",w+"%");e.style.setProperty("--delay",delay+"s");
+   layer.appendChild(e);
+  };
+  effect("ripple",12,39,5,.65);effect("blow",12,39,2.1,.82);effect("ripple",22,44,8,1.75);effect("blow",22,44,3.2,1.94);
+  const whale=element("img","");whale.className="headland-breach";whale.alt="";whale.src="moonlight-headland-whale.webp";
+  whale.addEventListener("error",()=>whale.remove(),{once:true});layer.appendChild(whale);
+  effect("splash",25,44,9,4.25);effect("ripple",25,44,9,4.7);mount.appendChild(layer);
+  if(reduced){status.textContent="Two humpbacks surface offshore. One rises clear of the water, turns and splashes back down.";done();return cleanup;}
+  const later=(ms,fn)=>timers.push(setTimeout(()=>{if(layer.isConnected)fn();},ms));
+  status.textContent="Watch the open water for a ripple.";
+  later(1850,()=>{status.textContent="Two humpbacks surface offshore, one just beyond the other.";});
+  later(3850,()=>{status.textContent="One humpback rises clear of the water and tips sideways.";});
+  later(4750,()=>{status.textContent="It lands in a burst of moonlit spray.";});
+  later(6900,()=>{cleanup();done();});
+  return cleanup;
+ }
  function go(key,focus=true){
   if(!canVisit(key))return;
+  stopHeadlandWatch?.();stopHeadlandWatch=null;
   window.closeMoonwaterJigsaw?.();
   reef?.cancel(stage);
   encounterTurn++;encounterPending=false;window.TrailWildlifeDeparture?.cancel(stage);
@@ -2449,6 +2492,14 @@ const painted=(()=>{
   img.src="moonlight-painted-"+n.art+".webp";img.alt=n.alt;el("painted-badge").textContent=n.title;el("painted-help").textContent=n.text;note.textContent="";
   stage.classList.remove("arriving","moment-view");stage.removeAttribute("data-moment");void stage.offsetWidth;stage.classList.add("arriving");markers.replaceChildren();foot.replaceChildren();
   for(const [id,name,x,y] of n.steps||[]){makeMarker(name,"move",x,y,()=>go(id));control(name,true,()=>go(id),"map");}
+  if(key==="coast-headland"){
+   const watch=control("Watch for whales",false,()=>{
+    stopHeadlandWatch?.();stopHeadlandWatch=playHeadlandWatch(stage,note,()=>{watch.textContent="Watch the whales again";});
+   });
+   const optics=control("Watch the whales through binoculars",false,()=>{
+    stage.dispatchEvent(new CustomEvent("trail-optics-raise",{detail:{opener:optics}}));
+   });
+  }
   if(n.moment){
    const [label,undo,desc,x,y,kind]=n.moment,current=n;
    let on=false;const glance=control(label,false,()=>{
@@ -2553,7 +2604,7 @@ const painted=(()=>{
    }
    else{makeMarker("Light the lantern","move",36,59,kindle);control("Light the lantern",true,kindle);}
   }
-  if(at!=="glade"){const previous=n.parent||(at==="crossing"?"glade":"crossing");control(n.parent?"Back to "+nodes[previous].title:"Take the path back",false,()=>go(previous));}
+  if(at!=="glade"){const previous=n.parent||(at==="crossing"?"glade":"crossing"),label=n.parent?"Back to "+nodes[previous].title:"Take the path back";if(n.returnMarker)makeMarker(label,"move",...n.returnMarker,()=>go(previous));control(label,false,()=>go(previous));}
   paintNature(at);wildlifeMeter(at);
   reef?.controls(at,{stage,foot,marker:makeMarker,control,note});
   if(at==="coast-reef-cave"&&window.openMoonwaterJigsaw){
@@ -2572,6 +2623,11 @@ const painted=(()=>{
   trailShop?.renderScene(key,foot,markers);
   if(focus){stage.tabIndex=-1;stage.focus({preventScroll:true});if(stage.getBoundingClientRect().bottom<innerHeight*.22)stage.scrollIntoView({block:"start"});}
  }
+ stage.addEventListener("trail-optics-configure",event=>{
+  if(at!=="coast-headland")return;
+  stopHeadlandWatch?.();stopHeadlandWatch=null;note.textContent="";
+  event.detail.encounter={x:.21,y:.37,step:2,play:playHeadlandWatch};
+ });
  expand.addEventListener("click",()=>{if(dialog.open){close();return}el("painted-mount").appendChild(el("painted-inner"));expand.textContent="Exit full view";dialog.showModal();expand.focus()});
  dialog.addEventListener("close",()=>{if(!dialog.open&&el("painted-mount").contains(el("painted-inner")))close()});
  el("painted-reset").addEventListener("click",()=>go("glade"));

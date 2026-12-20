@@ -60,7 +60,9 @@
   overlays.setAttribute("aria-hidden", "true");
   const marks = el("div", "trail-optics-marks");
   marks.setAttribute("aria-hidden", "true");
-  glass.append(art, overlays, marks);
+  const encounterLayer = el("div");
+  encounterLayer.setAttribute("aria-hidden", "true");
+  glass.append(art, overlays, encounterLayer, marks);
   optic.append(glass);
   const controls = el("div", "trail-optics-controls");
   const pan = el("div", "trail-optics-buttons");
@@ -71,6 +73,12 @@
   const steps = [1.4, 2, 2.8];
   let source, targets, fx, fy, step, opener, activePointer, lastReport = "";
   let opticsFrame = 0, lastFrame = 0;
+  let encounter, stopEncounter;
+  const replay = button("Watch the whales again", () => {
+    if (!encounter) return;
+    fx = encounter.x; fy = encounter.y; step = encounter.step; render(); startEncounter();
+  }, null, "quiet");
+  replay.hidden = true;
   const renderedSprites = new Map();
   const report = el("p", "trail-optics-report");
   report.setAttribute("role", "status");
@@ -84,7 +92,7 @@
   const higher = button("+", () => magnify(1), "Zoom in");
   zoom.append(lower, strength, higher, button("Centre", () => {fx = fy = .5; render();}, "Centre the binocular view"));
   controls.append(pan, zoom);
-  dialog.append(bar, place, optic, controls, report, help);
+  dialog.append(bar, place, optic, controls, replay, report, help);
   document.body.append(dialog);
 
   // Only copy markers the original scene actually displays. Never invoke their game handlers.
@@ -161,6 +169,7 @@
     fx = within(fx, xRange, 1 - xRange); fy = within(fy, yRange, 1 - yRange);
     const left = w / 2 - fx * width * scale, top = h / 2 - fy * height * scale;
     art.style.cssText = `left:${left + box.x * scale}px;top:${top + box.y * scale}px;width:${box.w * scale}px;height:${box.h * scale}px`;
+    encounterLayer.style.cssText = `position:absolute;pointer-events:none;left:${left}px;top:${top}px;width:${width * scale}px;height:${height * scale}px`;
     syncWildlife();
     let nearest = null, distance = .16;
     marks.replaceChildren(...targets.map(target => {
@@ -172,7 +181,7 @@
       return mark;
     }));
     const note = nearest ? "In view: " + nearest.label : "Scan for a little glint, or look more closely at the landscape.";
-    if (note !== lastReport) {lastReport = note; report.textContent = note;}
+    if (!encounter && note !== lastReport) {lastReport = note; report.textContent = note;}
     strength.textContent = steps[step] + "×";
     lower.disabled = step === 0; higher.disabled = step === steps.length - 1;
   }
@@ -185,20 +194,33 @@
   function magnify(delta) {
     step = within(step + delta, 0, steps.length - 1); render();
   }
-  function raise(event) {
+  function startEncounter() {
+    stopEncounter?.();
+    stopEncounter = encounter?.play(encounterLayer, report, () => {replay.hidden = false;});
+  }
+  function raise(openerButton) {
     source = snapshot();
     if (!source) return;
-    opener = event.currentTarget;
-    fx = fy = .5; step = 0; lastReport = "";
+    opener = openerButton;
+    const settings = {};
+    scene.dispatchEvent(new CustomEvent("trail-optics-configure", {detail:settings}));
+    encounter = settings.encounter;
+    fx = encounter?.x ?? .5; fy = encounter?.y ?? .5; step = encounter?.step ?? 0; lastReport = "";
+    replay.hidden = true;
+    if (encounter) targets = [];
     place.textContent = caption?.textContent || "The trail ahead";
     art.src = source.url;
     dialog.showModal(); render(); optic.focus({preventScroll: true});
+    if (encounter) startEncounter();
     lastFrame = 0;
     opticsFrame = requestAnimationFrame(trackWildlife);
   }
+  scene.addEventListener("trail-optics-raise", event => {
+    if (!dialog.open) raise(event.detail?.opener);
+  });
   toolbar.querySelector(au ? "#map-jump" : "#regionalGpsOpen")
-    ?.after(button("Binoculars", raise, null, au ? "quiet trail-optics-open" : "trail-optics-open"));
-  inScene?.prepend(button("Binoculars", raise, null, au ? "quiet trail-optics-local" : "trail-optics-local"));
+    ?.after(button("Binoculars", event => raise(event.currentTarget), null, au ? "quiet trail-optics-open" : "trail-optics-open"));
+  inScene?.prepend(button("Binoculars", event => raise(event.currentTarget), null, au ? "quiet trail-optics-local" : "trail-optics-local"));
 
   function updateTool() {
     const tools = document.querySelectorAll(".trail-optics-open,.trail-optics-local");
@@ -232,6 +254,7 @@
   for (const name of ["pointerup", "pointercancel", "lostpointercapture"]) optic.addEventListener(name, () => {activePointer = null;});
   dialog.addEventListener("close", () => {
     activePointer = null;
+    stopEncounter?.();stopEncounter = encounter = null;encounterLayer.replaceChildren();replay.hidden = true;
     cancelAnimationFrame(opticsFrame); opticsFrame = 0;
     art.removeAttribute("src");
     renderedSprites.clear();
