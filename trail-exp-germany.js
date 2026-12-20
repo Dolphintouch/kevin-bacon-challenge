@@ -11,7 +11,7 @@ window.TrailExpansionData ||= {}; window.TrailExpansionData.de={
       "name": "The Mossback Bridge",
       "caption": "The river bends beneath a low stone arch. Watch the stones in the shallows before crossing.",
       "alt": "A mossy stone bridge spans a wooded river under a blue evening sky.",
-      "art": "trail-exp-de-0.webp",
+      "art": "assets/trail-exp-de-0.webp",
       "onward": "Cross the mossy bridge to the mill",
       "onwardXY": [
         57,
@@ -55,7 +55,7 @@ window.TrailExpansionData ||= {}; window.TrailExpansionData.de={
       "name": "The Old Sluice Mill",
       "caption": "The path follows the millrace. Look close to the roots for small leaves, and trace the water to the wheel.",
       "alt": "A half-timbered mill and its old wooden wheel sit on the bank of a forest river.",
-      "art": "trail-exp-de-1.webp",
+      "art": "assets/trail-exp-de-1.webp",
       "returnXY": [
         30,
         83

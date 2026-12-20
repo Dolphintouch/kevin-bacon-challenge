@@ -11,7 +11,7 @@ window.TrailExpansionData ||= {}; window.TrailExpansionData.nl={
       "name": "Marram Pass",
       "caption": "Wind combs the seaward slope. A crooked piece of driftwood beside the path bears an old tidekeeper’s mark.",
       "alt": "A sandy path through windswept dune grass toward tidal flats at dusk.",
-      "art": "trail-exp-nl-0.webp",
+      "art": "assets/trail-exp-nl-0.webp",
       "onward": "Crest the dune to the tide lookout",
       "onwardXY": [
         82,
@@ -54,7 +54,7 @@ window.TrailExpansionData ||= {}; window.TrailExpansionData.nl={
       "name": "The Silver Tide Lookout",
       "caption": "From the dry bank, watch narrow threads of water trace the exposed flats. An orange-billed bird works the muddy edge below.",
       "alt": "A dune-bank lookout above silver Dutch tidal channels with a black-and-white shorebird at the water’s edge.",
-      "art": "trail-exp-nl-1.webp",
+      "art": "assets/trail-exp-nl-1.webp",
       "returnXY": [
         41,
         63

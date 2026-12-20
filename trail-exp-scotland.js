@@ -11,7 +11,7 @@ window.TrailExpansionData ||= {}; window.TrailExpansionData.sc={
       "name": "Heather Brae",
       "caption": "The loch lies still below the heather. Follow the worn path between two cairns.",
       "alt": "Purple heather beside a footpath overlooking a misty Scottish loch, with cairns on the right.",
-      "art": "trail-exp-sc-0.webp",
+      "art": "assets/trail-exp-sc-0.webp",
       "onward": "Follow the cairns to the old crossing",
       "onwardXY": [
         68,
@@ -54,7 +54,7 @@ window.TrailExpansionData ||= {}; window.TrailExpansionData.sc={
       "name": "Stonewake Crossing",
       "caption": "The broken bridge ends in quiet water. There is another waymark among the mossy stones.",
       "alt": "An old low stone bridge beside a Scottish loch with mist over the water.",
-      "art": "trail-exp-sc-1.webp",
+      "art": "assets/trail-exp-sc-1.webp",
       "returnXY": [
         91,
         87
