@@ -2530,7 +2530,8 @@ const painted=(()=>{
    glade:{title:"Firefly Glade",art:"glade-owl",alt:"A winding mossy path under pale ghost gums, glowing flowers and a barn owl perched with its wings folded.",text:"The trail winds under the ghost gums. The fireflies gather where the paths meet.",wild:[0,79,34],steps:[["crossing","Follow the fireflies",39,67]]},
    crossing:{title:"Where the Paths Meet",art:"crossing",alt:"Three moonlit trails lead towards the coast, a woodland stream and an aurora-lit ridge.",text:"Which way will you go? Listen to the sea, follow the creek or climb towards the stars.",steps:[["coast","Follow the coast path",15,59],["wood","Follow the creek",49,60],["ridge","Climb to the ridge",89,57]]},
    coast:{title:"Moonwater Coast",art:"coast",alt:"An arrival view over luminous tides, wet sandstone and beach grass.",text:"Three ways to explore. Step down to the pools, follow the wash along the sand or climb the dry ledge.",steps:[["coast-pools","Step down to the rock pools",52,66],["coast-shore","Follow the shoreline",21,52],["coast-shelf","Climb the sandstone shelf",82,56]]},
-   "coast-pools":{title:"Tidal Rock Pools",art:"coast-pools",alt:"Moonlit pools with a sea star among the rocks and a turtle in the deeper water.",parent:"coast",text:"Look through the shallows. See what stayed behind when the tide slipped out.",moment:["Peer into the pool","Step back from the water","Beneath the ripples, a sea star holds fast to the rock.",50,69,"pool"],wild:[2,79,51],steps:[["coast-shore","Follow the water to the beach",18,55],["coast-shelf","Climb the dry stones",85,62]]},
+   "coast-pools":{title:"Tidal Rock Pools",art:"coast-pools",alt:"Moonlit pools with a sea star among the rocks and a turtle in the deeper water.",parent:"coast",text:"Look through the shallows, or follow the sandy path up between the banksias on the left.",moment:["Peer into the pool","Step back from the water","Beneath the ripples, a sea star holds fast to the rock.",50,69,"pool"],wild:[2,79,51],steps:[["coast-banksia-rise","Follow the left path up to Banksia Rise",25,36],["coast-shore","Follow the water to the beach",18,55],["coast-shelf","Climb the dry stones",85,62]]},
+   "coast-banksia-rise":{title:"Banksia Rise",art:"coast-banksia-rise",alt:"A sandy track rises under banksias and pale eucalypts with a moonlit view down over the bay.",parent:"coast-pools",returnMarker:[17,84],returnText:"Back down to the tidal rock pools",text:"The sandy track climbs above the pools. The bay opens between the gum trees, with the rock pools small and silver below. Stop for a photo, or keep climbing to Moonwater Headland.",steps:[["coast-headland","Keep climbing to Moonwater Headland",78,35]]},
    "coast-shore":{title:"Moonwater Shoreline",art:"coast-shore",alt:"Luminous waves curve along a beach scattered with shells and dune grasses.",parent:"coast",text:"Follow the silver edge of the water. The grass at the dune is full of tiny seed heads.",steps:[["coast-pools","Follow the rock pools",23,54],["coast-shelf","Take the path up to the ledge",73,50]]},
    "coast-cove":{title:"The Cove the Tide Forgot",art:"secret-cove",alt:"A moonlit sandstone arch shelters a still tidal pool. Blue light follows the wet sand to a tiny spiral shell.",parent:"coast-shore",text:"The sea sounds farther away here. Look at the little things the tide has left behind.",steps:[]},
    "coast-photo-cove":{title:"The Borrowed Tide",art:"photo-cove",alt:"A narrow moonlit beach with blue waves on the left and a flat sandstone ledge above a dark gap on the right.",parent:"coast-shore",text:"The paper gives way to a sliver of beach. The tide has left the sandstone dry. Something catches the moonlight under a flat rock.",steps:[]},
@@ -2563,7 +2564,7 @@ const painted=(()=>{
  }
  let stopHeadlandWatch,stopHeadlandSea,stopRiverWatch;
  const emptyGlade=new Image();emptyGlade.src="moonlight-painted-glade-empty.webp";
- const gpsPos={glade:[0,-9],crossing:[0,6],coast:[-21,11],"coast-pools":[-23,9],"coast-shore":[-26,13],"coast-cove":[-31,15],"coast-photo-cove":[-32,17],"coast-shelf":[-19,12],"coast-headland":[-17,16],"coast-reef-kelp":[-28,8],"coast-reef-dolphin":[-30,5],"coast-reef-whale":[-33,3],"coast-reef-hall":[-35,1],"coast-reef-cave":[-34,0],wood:[0,24],"wood-bank":[-3,22],"wood-hollow":[-6,31],"wood-gum-root":[-7,32],"wood-gum-spiral":[-7,33],"wood-gum-canopy":[-8,34],"wood-bridge":[1,25],"wood-far-bank":[3,27],"wood-dragonfly-bend":[5,29],ridge:[22,18],"ridge-track":[20,15],"ridge-ledge":[24,19],moonheart:[0,43]};
+ const gpsPos={glade:[0,-9],crossing:[0,6],coast:[-21,11],"coast-pools":[-23,9],"coast-banksia-rise":[-22,13],"coast-shore":[-26,13],"coast-cove":[-31,15],"coast-photo-cove":[-32,17],"coast-shelf":[-19,12],"coast-headland":[-17,16],"coast-reef-kelp":[-28,8],"coast-reef-dolphin":[-30,5],"coast-reef-whale":[-33,3],"coast-reef-hall":[-35,1],"coast-reef-cave":[-34,0],wood:[0,24],"wood-bank":[-3,22],"wood-hollow":[-6,31],"wood-gum-root":[-7,32],"wood-gum-spiral":[-7,33],"wood-gum-canopy":[-8,34],"wood-bridge":[1,25],"wood-far-bank":[3,27],"wood-dragonfly-bend":[5,29],ridge:[22,18],"ridge-track":[20,15],"ridge-ledge":[24,19],moonheart:[0,43]};
  const gpsKeys=["coast","wood","ridge","moonheart"];
  const img=el("painted-img"),stage=el("painted-stage"),foot=el("painted-foot"),markers=el("painted-beacons"),note=el("painted-note"),dialog=el("painted-dialog"),expand=el("painted-expand");
  const reef=window.MoonwaterSnorkel?.mount({get:()=>state.reef,save,visit:key=>go(key),packChanged:renderPack,player:()=>state.player,refresh:()=>go(at,false),trade:{contents:bonusOffer,commit:bonusExchange,removeWear:removeSwapWear}});
@@ -2791,6 +2792,7 @@ const painted=(()=>{
   for(const [id,name,x,y] of n.steps||[])trailDirection(id,name,[x,y],routeDirection(id,name,n));
   stopHeadlandSea?.();stopHeadlandSea=null;
   if(key==="coast-headland"){
+   if(routeTrail.at(-2)==="coast-banksia-rise")trailDirection("coast-banksia-rise","Back to Banksia Rise",null,"back");
    stopHeadlandSea=window.startMoonwaterSwell?.(stage,img);
    const watch=control("Watch for whales",false,()=>{
     if(photoButton.disabled)return;
@@ -2856,17 +2858,22 @@ const painted=(()=>{
   if(at==="coast-shore"){
    const label="Follow the exposed sand to the cove";
    const addRoute=()=>trailDirection("coast-cove",label,[63,42],routeDirection("coast-cove",label,n));
-   if(tideKnown||state.nature.includes(27)){
+   let exposed=tideKnown||state.nature.includes(27);
+   if(exposed){
     tideCancel=window.MoonwaterTide?.settle({stage,img})||null;
     addRoute();
-   }else{
-    const watch=control("Watch the tide",false,()=>{
-     watch.disabled=true;
-     const expose=()=>{if(at!=="coast-shore"||tideKnown)return;tideKnown=true;note.textContent="Foam pulls back, leaving a ribbon of wet sand around the rocks.";addRoute();};
-     tideCancel=window.MoonwaterTide?.play({stage,img,onReveal:expose})||null;
-     if(!window.MoonwaterTide)expose();
-    });
    }
+   const watch=control(exposed?"Replay the tide":"Watch the tide",false,()=>{
+    watch.disabled=true;tideCancel?.();tideCancel=null;
+    const expose=()=>{
+     if(at!=="coast-shore"||!watch.isConnected)return;
+     tideKnown=true;
+     if(!exposed){exposed=true;addRoute();}
+     watch.textContent="Replay the tide";watch.disabled=false;
+     note.textContent="Foam pulls back, leaving a ribbon of wet sand around the rocks.";
+    };
+    if(window.MoonwaterTide)tideCancel=window.MoonwaterTide.play({stage,img,onReveal:expose});else expose();
+   });
   }
   if(at==="crossing"){
    const meet=()=>{const guest=el("cachepie-dialog");if(!guest.open)guest.showModal();};
