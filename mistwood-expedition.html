@@ -548,7 +548,12 @@ function walkFalls(key,focus=true){
  if(f.clue){const [num,x,y,label]=f.clue;action(label,"◇",()=>current===2&&num===1?openBronzeRing():readTrailClue(num,label),x,y,num)}
  const observatoryExit=current===2&&(key==="crag"||key==="ring"||key==="skylight");
  if(observatoryExit){
-  action("Exit Observatory to the Mistwood map","↶",()=>mapView(true),21,83,undefined,"back");
+  action("Exit Observatory to the Mistwood map","↶",()=>{
+   by("locked").before(by("atlasView"));
+   mapView();
+   by("atlasView").querySelector("button:not(:disabled)")?.focus({preventScroll:true});
+   by("atlasView").scrollIntoView({block:"start"});
+  },21,83,undefined,"back");
   const pin=spots.lastElementChild;
   pin.classList.add("observatory-exit");
   pin.textContent="↶ Exit";
