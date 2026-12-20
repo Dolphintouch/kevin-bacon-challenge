@@ -74,11 +74,27 @@
   let source, targets, fx, fy, step, opener, activePointer, lastReport = "";
   let opticsFrame = 0, lastFrame = 0;
   let encounter, stopEncounter, stopSea;
+  let takingWhalePhoto=false;
   const replay = button("Watch the whales again", () => {
-    if (!encounter) return;
+    if (!encounter || takingWhalePhoto) return;
     fx = encounter.x; fy = encounter.y; step = encounter.step; render(); startEncounter();
   }, null, "quiet");
-  replay.hidden = true;
+  const whalePhoto=button("Take a whale photo",()=>{
+    if(!encounter||takingWhalePhoto)return;
+    const query={mode:"binoculars"};scene.dispatchEvent(new CustomEvent("headland-camera-check",{detail:query}));
+    if(query.error||!query.ready){report.textContent=query.error||"The trail camera is not ready yet.";return;}
+    takingWhalePhoto=true;whalePhoto.disabled=true;replay.disabled=true;
+    fx=encounter.x;fy=encounter.y;step=encounter.step;render();
+    startEncounter(whale=>{
+      takingWhalePhoto=false;whalePhoto.disabled=false;replay.disabled=false;
+      if(!dialog.open)return;
+      const shot={mode:"binoculars",whale,bg:art,opener:whalePhoto};
+      scene.dispatchEvent(new CustomEvent("headland-camera-shutter",{detail:shot}));
+      if(shot.error)report.textContent=shot.error;
+    });
+    if(!matchMedia("(prefers-reduced-motion: reduce)").matches)report.textContent="Camera ready. It will take the photo as the whale breaches.";
+  });
+  replay.hidden = true;whalePhoto.hidden=true;
   const renderedSprites = new Map();
   const report = el("p", "trail-optics-report");
   report.setAttribute("role", "status");
@@ -92,7 +108,7 @@
   const higher = button("+", () => magnify(1), "Zoom in");
   zoom.append(lower, strength, higher, button("Centre", () => {fx = fy = .5; render();}, "Centre the binocular view"));
   controls.append(pan, zoom);
-  dialog.append(bar, place, optic, controls, replay, report, help);
+  dialog.append(bar, place, optic, controls, replay, whalePhoto, report, help);
   document.body.append(dialog);
 
   // Only copy markers the original scene actually displays. Never invoke their game handlers.
@@ -196,9 +212,9 @@
   function magnify(delta) {
     step = within(step + delta, 0, zoomSteps().length - 1); render();
   }
-  function startEncounter() {
+  function startEncounter(onPeak) {
     stopEncounter?.();
-    stopEncounter = encounter?.play(encounterLayer, report, () => {replay.hidden = false;});
+    stopEncounter = encounter?.play(encounterLayer, report, () => {replay.hidden = false;},onPeak);
   }
   function raise(openerButton) {
     source = snapshot();
@@ -208,7 +224,7 @@
     scene.dispatchEvent(new CustomEvent("trail-optics-configure", {detail:settings}));
     encounter = settings.encounter;
     fx = encounter?.x ?? .5; fy = encounter?.y ?? .5; step = encounter?.step ?? 0; lastReport = "";
-    replay.hidden = true;
+    replay.hidden = true;whalePhoto.hidden=!encounter?.sea;
     if (encounter) targets = [];
     place.textContent = caption?.textContent || "The trail ahead";
     art.src = source.url;
@@ -259,6 +275,7 @@
     activePointer = null;
     stopEncounter?.();stopEncounter = encounter = null;encounterLayer.replaceChildren();replay.hidden = true;
     cancelAnimationFrame(opticsFrame); opticsFrame = 0;
+    takingWhalePhoto=false;whalePhoto.disabled=false;replay.disabled=false;whalePhoto.hidden=true;
     stopSea?.();stopSea=null;
     art.removeAttribute("src");
     renderedSprites.clear();

@@ -7,6 +7,7 @@ window.startMoonwaterSwell = (host, art, binoculars = false) => {
   const ctx = canvas.getContext("2d", {alpha:true});
   if (!ctx || !("IntersectionObserver" in window)) return () => {};
   canvas.className = "headland-sea";
+  if(binoculars)canvas.style.filter="brightness(1.06)";
   canvas.setAttribute("aria-hidden", "true");
   art.after(canvas);
   let frame = 0, last = 0, inView = false, stopped = false;
@@ -24,6 +25,7 @@ window.startMoonwaterSwell = (host, art, binoculars = false) => {
     frame = requestAnimationFrame(draw);
     if (time-last<39 || !art.naturalWidth || !host.clientWidth || !host.clientHeight) return;
     last = time;
+    if(!binoculars&&document.querySelector(".trail-optics[open]"))return;
     const cssW=host.clientWidth, cssH=host.clientHeight;
     const pixel=Math.min(1,840/cssW);
     const cw=Math.round(cssW*pixel),ch=Math.round(cssH*pixel);
@@ -45,8 +47,7 @@ window.startMoonwaterSwell = (host, art, binoculars = false) => {
     const start=Math.max(0,Math.floor(y+h*.32));
     const end=Math.min(ch,Math.ceil(y+h*.68));
     if (end<=start) {canvas.hidden=true;return;}
-    ctx.filter=binoculars?"brightness(1.06)":"none";
-    const step=2;
+    const step=3;
     for(let row=start;row<end;row+=step) {
       const v=(row+1-y)/h, depth=ease((v-.32)/.36);
       // Fade to the untouched horizon and stay well above the rocky foreground.
@@ -59,7 +60,6 @@ window.startMoonwaterSwell = (host, art, binoculars = false) => {
       ctx.globalAlpha=mask;
       ctx.drawImage(art, u*iw, (v-1/h+dy)*ih, width*iw/w*scale, step*ih/h, Math.max(0,x),row,width,step);
     }
-    ctx.filter="none";
     ctx.globalAlpha=1;
     canvas.hidden=false;
   }

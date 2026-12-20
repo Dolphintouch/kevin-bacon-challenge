@@ -21,11 +21,16 @@ function photoAsset(raw){
  return "";
 }
 const bounded=(v,min,max,fallback)=>Number.isFinite(v)?Math.min(max,Math.max(min,v)):fallback;
+const headlandFile="moonlight-painted-coast-headland-open-sea.webp";
+const shotMode=p=>p?.file===headlandFile&&["lookout","binoculars"].includes(p.shot)?p.shot:"";
+const samePhoto=(a,b)=>a.file===b.file&&shotMode(a)===shotMode(b);
+const cameraTitle=p=>p.caption+(shotMode(p)==="binoculars"?" · Binoculars":shotMode(p)==="lookout"?" · Whale sighting":"");
 const marineSubjects={
  whale:{file:"moonwater-humpback-swimmer.webp",name:"Humpback whale",scene:"moonlight-painted-reef-whale-arch.webp"},
  dolphin:{file:"moonwater-dolphin-swimmer.webp",name:"Bottlenose dolphin",scene:"moonlight-painted-reef-whale-hall.webp"}
 };
 const landSubjects={
+ humpback:{file:"moonlight-headland-humpback.webp",name:"Humpback whale",match:/^moonlight-painted-coast-headland-open-sea\.webp$/},
  pigeon:{file:"mistwood-balloon-pigeon.webp",name:"Carrier pigeon",match:/^mistwood-balloon-day\.webp$/},
  kangaroo:{file:"moonlight-nature-kangaroo.webp",name:"Eastern grey kangaroo",match:/^moonlight-painted-crossing\.webp$/},
  glider:{file:"moonlight-nature-glider.webp",name:"Sugar glider",match:/^moonlight-painted-glade(?:-owl|-empty)?\.webp$/},
@@ -76,7 +81,7 @@ function animalNames(p){
 }
 function photoCaption(p){
  const box=el("figcaption",null,"trail-camera-caption");
- box.append(el("strong",p.caption||"Along the trail"),el("span",gamePlace(p),"trail-camera-caption-place"));
+ box.append(el("strong",cameraTitle(p)||"Along the trail"),el("span",gamePlace(p),"trail-camera-caption-place"));
  const animals=animalNames(p);
  if(animals.length)box.append(el("span","In the photo: "+animals.join(", "),"trail-camera-caption-animal"));
  return box;
@@ -101,7 +106,7 @@ function framedImage(picture,photo){
 }
 function showSubject(frame,photo){
  const composition=frame.firstElementChild;
- composition.querySelector(".trail-camera-subject")?.remove();
+ composition.querySelectorAll(".trail-camera-subject").forEach(s=>s.remove());
  for(const value of [photo.subject,...(photo.land||[])]){
  const p=validSubject(value,photo.file);
  if(!p)continue;
@@ -148,7 +153,7 @@ function normalize(v){
   if(!p)return null;
   const file=photoAsset(p.file),subject=validSubject(p.subject,file);
   const land=(Array.isArray(p.land)?p.land:[]).slice(0,Object.keys(landSubjects).length).filter(v=>v&&Object.hasOwn(landSubjects,v.kind)).map(v=>validSubject(v,file)).filter(Boolean);
-  return {file,caption:clean(p.caption,100),region:clean(p.region,28),alt:clean(p.alt,165),zoom:bounded(p.zoom,1,3,1),x:bounded(p.x,0,100,50),y:bounded(p.y,0,100,50),...(subject?{subject}:{}),...(land.length?{land}:{})};
+  return {file,caption:clean(p.caption,100),region:clean(p.region,28),alt:clean(p.alt,165),zoom:bounded(p.zoom,1,3,1),x:bounded(p.x,0,100,50),y:bounded(p.y,0,100,50),...(subject?{subject}:{}),...(land.length?{land}:{}),...(shotMode(p)&&land.some(a=>a.kind==="humpback")?{shot:shotMode(p)}:{})};
  }).filter(p=>p?.file);
  return {camera:v?.camera===true||photos.length>0,photos};
 }
@@ -234,7 +239,7 @@ function mount(){
  const shotControls=el("div",null,"trail-camera-shot-controls");
  const place=button("Place photo in scrapbook",filePrint,"trail-camera-place");
  const viewBook=button("View scrapbook",()=>{darkroom.close();showBook(viewBook);});
- let draft=null,openingTimer=0,photoEpoch=0;
+ let draft=null,openingTimer=0,photoEpoch=0,shutterReturn;
  const toggle=button("",()=>{
   cameraMuted=!cameraMuted;try{localStorage.setItem(soundKey,JSON.stringify(cameraMuted));}catch{}
   updateShutter();
@@ -250,7 +255,8 @@ function mount(){
  darkroom.addEventListener("close",()=>{
   clearTimeout(openingTimer);const discarded=Boolean(draft);draft=null;photoEpoch++;
   if(discarded)stateText.textContent="Photo discarded. Nothing was added.";
-  if(!dialog.open&&!capture.hidden)capture.focus({preventScroll:true});
+  const returnTo=shutterReturn;shutterReturn=null;
+  if(!dialog.open){if(returnTo?.isConnected&&!returnTo.hidden)returnTo.focus({preventScroll:true});else if(!capture.hidden)capture.focus({preventScroll:true});}
  });
  function printPicture(photo){
   const print=el("figure",null,"trail-camera-print");
@@ -272,7 +278,7 @@ function mount(){
  function filePrint(){
   if(!draft||!darkroom.open||place.disabled)return;
   if(draft.owner!==slot()){shotText.textContent="Your explorer changed. Close this photo and take a new one.";return;}
-  const {photo}=draft,v=get(),existing=v.photos.findIndex(p=>p.file===photo.file);
+  const {photo}=draft,v=get(),existing=v.photos.findIndex(p=>samePhoto(p,photo));
   if(existing===-1&&v.photos.length>=max){shotText.textContent="Your scrapbook is full. Remove a photo before adding this one.";return;}
   place.disabled=true;
   if(existing>=0)v.photos.splice(existing,1);
@@ -325,6 +331,32 @@ function mount(){
  let lastLocation="",focusReturn;
  const file=()=>photoAsset(img.getAttribute("src"));
  const cameraSpot=()=>au&&file()==="moonlight-painted-crossing.webp";
+ function headlandCheck(mode) {
+  if(!au||file()!==headlandFile||!["lookout","binoculars"].includes(mode))return "Return to Moonwater Headland to take a whale photo.";
+  if(!get().camera)return "Pick up the brass trail camera at Where the Paths Meet.";
+  if(darkroom.open||finder.open)return "Close the camera before taking another photo.";
+  if(!get().photos.some(p=>samePhoto(p,{file:headlandFile,shot:mode}))&&get().photos.length>=max)return "Your scrapbook is full. Remove a photo to make room.";
+  return "";
+ }
+ stage.addEventListener("headland-camera-check",e=>{
+  if(!e.detail)return;
+  e.detail.error=headlandCheck(e.detail.mode);e.detail.ready=!e.detail.error;
+ });
+ stage.addEventListener("headland-camera-shutter",e=>{
+  const d=e.detail;if(!d)return;
+  d.error=headlandCheck(d.mode);if(d.error)return;
+  const crop=d.mode==="binoculars",bg=d.bg,whale=d.whale;
+  if(!bg?.isConnected||!whale?.isConnected||photoAsset(bg.currentSrc||bg.src)!==headlandFile||
+   !whale.matches("img.headland-breach[src='moonlight-headland-humpback.webp']")){
+   d.error="The whale slipped under. Try taking another photo.";return;
+  }
+  const subject=sampleLayer(whale,bg.getBoundingClientRect(),"humpback",headlandFile);
+  if(!subject){d.error="The whale slipped under. Try taking another photo.";return;}
+  const photo={file:headlandFile,shot:d.mode,caption:clean(caption.textContent,100),region:where,
+   alt:"A humpback breaches offshore in moonlit water.",land:[subject],zoom:crop?3:1,
+   x:crop?bounded((subject.x-100/6)*1.5,0,100,50):50,y:crop?bounded((subject.y-100/6)*1.5,0,100,50):50};
+  shutterReturn=d.opener;clickShutter();showPrint(photo,get().photos.some(p=>samePhoto(p,photo)));
+ });
  function update(){
   const v=get(),post=airMail(),visible=!!file()&&!stage.closest("[hidden]")&&!!caption.textContent.trim();
   pin.hidden=take.hidden=!(visible&&cameraSpot()&&!v.camera);
@@ -418,7 +450,7 @@ function mount(){
   if(!v.camera||!path||capture.hidden||finder.open||darkroom.open)return;
   const rendered=photoAsset(img.currentSrc||img.src);
   if(!img.complete||!img.naturalWidth||rendered!==path){stateText.textContent="Wait for the painting to finish loading, then try again.";return;}
-  if(!v.photos.some(p=>p.file===path)&&v.photos.length>=max){stateText.textContent="Your scrapbook is full. Remove a photo to make room.";return;}
+  if(!v.photos.some(p=>samePhoto(p,{file:path}))&&v.photos.length>=max){stateText.textContent="Your scrapbook is full. Remove a photo to make room.";return;}
   aiming={owner:slot(),photo:{file:path,caption:clean(caption.textContent,100)||"Along the trail",alt:clean(img.alt,165),region:where,zoom:1,x:50,y:50}};
   const subject=au?sampleSubject(stage,img,path):null;
   if(subject)aiming.photo.subject=subject;
@@ -434,7 +466,7 @@ function mount(){
   if(!finder.open||eyeView.hidden||!aiming||darkroom.open)return;
   const {photo,owner}=aiming;
   if(owner!==slot()){finder.close();stateText.textContent="Your explorer changed. Open the camera again.";return;}
-  const v=get(),existing=v.photos.some(p=>p.file===photo.file);
+  const v=get(),existing=v.photos.some(p=>samePhoto(p,photo));
   if(!existing&&v.photos.length>=max){finder.close();stateText.textContent="Your scrapbook is full. Remove a photo to make room.";return;}
   clickShutter();shiftToPrint=true;finder.close();showPrint(photo,existing);
   if(!reduced()){
@@ -491,11 +523,11 @@ function mount(){
    if(post&&i===0){leaf.classList.add("trail-airmail-leaf");leaf.append(airMailCard(post),el("span",String(i+1),"trail-camera-folio"));continue;}
    if(!p){leaf.append(el("p",total?"Room for another adventure.":"Memories from the trail","trail-camera-leaf-note"));continue;}
    const frame=el("figure",null,"trail-camera-frame"),photo=el("img"),words=photoCaption(p),remove=button("Remove photo",()=>{
-    if(remove.dataset.confirm!=="yes"){remove.dataset.confirm="yes";remove.textContent="Confirm remove";remove.setAttribute("aria-label","Confirm removal: "+p.caption);return;}
-    const now=get();const at=now.photos.findIndex(q=>q.file===p.file);if(at>=0){now.photos.splice(at,1);put(now);render(i);update();}
+    if(remove.dataset.confirm!=="yes"){remove.dataset.confirm="yes";remove.textContent="Confirm remove";remove.setAttribute("aria-label","Confirm removal: "+cameraTitle(p));return;}
+    const now=get();const at=now.photos.findIndex(q=>samePhoto(q,p));if(at>=0){now.photos.splice(at,1);put(now);render(i);update();}
    });
    photo.src=p.file;photo.alt=p.alt;photo.decoding="async";
-   remove.setAttribute("aria-label","Remove photo: "+p.caption);
+   remove.setAttribute("aria-label","Remove photo: "+cameraTitle(p));
    frame.append(framedImage(photo,p),words);tapeCorners(frame.firstElementChild);
    leaf.append(frame,remove,el("span",String(i+1),"trail-camera-folio"));
    window.MoonwaterPhotoMemory?.decorate({photo:p,frame,album:dialog,au});

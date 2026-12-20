@@ -646,13 +646,13 @@ body:has(dialog[open]){overflow:hidden}
 .pack-charm-thumb{width:3.4rem;height:3.4rem;object-fit:contain;flex:none}
 @media(max-width:560px){.stump-scene:is([data-rows="4"],[data-rows="5"],[data-rows="6"]){min-height:calc(18rem + var(--swag-stump-extra,0rem))}.stump-scene[data-rows="4"]{--swag-stump-extra:13rem}.stump-scene[data-rows="5"]{--swag-stump-extra:19rem}.stump-scene[data-rows="6"]{--swag-stump-extra:25rem}}
 </style>
-<link rel="stylesheet" href="trail-toolbar-art.css?v=colour-buttons-3"><link rel="stylesheet" href="trail-binoculars.css?v=1"><script src="moonlight-headland-sea.js?v=1"></script><script src="trail-binoculars.js?v=headland-swell-1" defer></script>
+<link rel="stylesheet" href="trail-toolbar-art.css?v=colour-buttons-3"><link rel="stylesheet" href="trail-binoculars.css?v=1"><script src="moonlight-headland-sea.js?v=2"></script><script src="trail-binoculars.js?v=headland-photos-1" defer></script>
 <link rel="stylesheet" href="trail-christmas-scenes.css?v=painted-caches-1"><link rel="stylesheet" href="trail-santa-sleigh.css?v=painted-sleigh-1"><link rel="stylesheet" href="trail-sleigh-loot.css?v=1"><script src="trail-sleigh-loot.js?v=1"></script><script src="trail-santa-sleigh.js?v=sleigh-presents-1"></script><script src="trail-christmas-scenes.js?v=sleigh-presents-caches-1"></script>
 <link rel="stylesheet" href="trail-seasonal-travellers.css?v=bridge-ribbon-1"><script src="trail-seasonal-travellers.js?v=bridge-ribbon-1"></script>
 <link rel="stylesheet" href="trail-discovery-recap.css?v=1"><script src="trail-discovery-recap.js?v=1"></script>
 <link rel="stylesheet" href="trail-travelling-tags.css?v=painted-tidekeeper-1"><script src="trail-travelling-tags.js?v=painted-tidekeeper-1"></script>
 <link rel="stylesheet" href="trail-cache-shop.css?v=hidden-stars-1"><link rel="stylesheet" href="trail-shared-hides.css?v=1"><script src="trail-shared-hides.js?v=regional-keepsakes-1"></script><link rel="stylesheet" href="trail-hide-scroll.css?v=1"><script src="trail-hide-scroll.js?v=1"></script><script src="trail-shopkeeper-motion.js?v=storybook-wardrobe-1"></script><script src="trail-cache-shop.js?v=hidden-stars-1"></script>
-<link rel="stylesheet" href="trail-camera.css?v=moonrise-post-1"><link rel="stylesheet" href="trail-book-pocket.css?v=1"><script src="trail-book-pocket.js?v=1" defer></script><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-camera.js?v=book-pocket-1" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
+<link rel="stylesheet" href="trail-camera.css?v=moonrise-post-1"><link rel="stylesheet" href="trail-book-pocket.css?v=1"><script src="trail-book-pocket.js?v=1" defer></script><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-camera.js?v=headland-photos-1" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
 <link rel="stylesheet" href="trail-backpack-style.css?v=backpack-view-1"><script src="trail-backpack-style.js?v=backpack-view-1" defer></script><link rel="stylesheet" href="trail-backpack-charms.css?v=dangle-1"><script src="trail-backpack-charms.js?v=sleigh-presents-1"></script>
 <link rel="stylesheet" href="trail-reset.css?v=1"><script src="trail-reset.js?v=1"></script>
 <style id="glade-stars-ui">
@@ -2560,7 +2560,7 @@ const painted=(()=>{
    onTravel:key=>{if(canFastTravel(key))painted.visit(key);}
   });
  }
- function playHeadlandWatch(mount,status,done){
+ function playHeadlandWatch(mount,status,done,onPeak){
   const timers=[];
   const cleanup=()=>{timers.forEach(clearTimeout);layer.remove();};
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -2573,6 +2573,7 @@ const painted=(()=>{
   effect("ripple",50.5,49,2.8,.65);effect("blow",50.5,49,1.4,.82);effect("ripple",56,47,4.3,1.75);effect("blow",56,47,1.9,1.94);
   const whale=element("img","");whale.className="headland-breach";whale.alt="";whale.src="moonlight-headland-humpback.webp";
   whale.addEventListener("error",()=>whale.remove(),{once:true});layer.appendChild(whale);
+  const photograph=()=>{if(whale.complete&&whale.naturalWidth)onPeak?.(whale);else if(onPeak)whale.decode().then(()=>{if(layer.isConnected)onPeak(whale);},()=>{if(layer.isConnected)onPeak(null);});};
   effect("splash",55.6,47,2.9,2.92);effect("splash",58,47,5.3,4.48);effect("ripple",58,47,5.9,4.62);
   if(!reduced)for(const [x,start,count,power] of [[55.8,2.9,14,.56],[58,4.48,28,1]]) {
    const cloud=element("span","");cloud.className="headland-spray";cloud.style.setProperty("--x",x+"%");cloud.style.setProperty("--y","47%");cloud.style.setProperty("--w","5.3%");
@@ -2585,10 +2586,11 @@ const painted=(()=>{
    layer.append(cloud);
   }
   mount.appendChild(layer);
-  if(reduced){status.textContent="Two humpbacks surface offshore. One rises clear of the water, turns and splashes back down.";done();return cleanup;}
+  if(reduced){status.textContent="Two humpbacks surface offshore. One rises clear of the water, turns and splashes back down.";done();if(onPeak)requestAnimationFrame(()=>{if(layer.isConnected)photograph();});return cleanup;}
   const later=(ms,fn)=>timers.push(setTimeout(()=>{if(layer.isConnected)fn();},ms));
   status.textContent="Watch the open water for a ripple.";
   later(1850,()=>{status.textContent="Two humpbacks surface offshore, one just beyond the other.";});
+  if(onPeak)later(3770,photograph);
   later(3850,()=>{status.textContent="One humpback rises clear of the water and tips sideways.";});
   later(4690,()=>{status.textContent="It lands in a burst of moonlit spray.";});
   later(6900,()=>{cleanup();done();});
@@ -2612,8 +2614,22 @@ const painted=(()=>{
   if(key==="coast-headland"){
    stopHeadlandSea=window.startMoonwaterSwell?.(stage,img);
    const watch=control("Watch for whales",false,()=>{
+    if(photoButton.disabled)return;
     stopHeadlandWatch?.();stopHeadlandWatch=playHeadlandWatch(stage,note,()=>{watch.textContent="Watch the whales again";});
    });
+   const photoButton=control("Take a whale photo",false,()=>{
+    const query={mode:"lookout"};stage.dispatchEvent(new CustomEvent("headland-camera-check",{detail:query}));
+    if(query.error||!query.ready){note.textContent=query.error||"The trail camera is not ready yet.";return;}
+    photoButton.disabled=true;
+    stopHeadlandWatch?.();stopHeadlandWatch=playHeadlandWatch(stage,note,()=>{watch.textContent="Watch the whales again";},whale=>{
+     photoButton.disabled=false;
+     const shot={mode:"lookout",whale,bg:img,opener:photoButton};
+     stage.dispatchEvent(new CustomEvent("headland-camera-shutter",{detail:shot}));
+     if(shot.error)note.textContent=shot.error;
+    });
+    if(!matchMedia("(prefers-reduced-motion: reduce)").matches)note.textContent="Camera ready. It will take the photo as the whale breaches.";
+   });
+   photoButton.dataset.headlandShutter="";
    const optics=control("Watch the whales through binoculars",false,()=>{
     stage.dispatchEvent(new CustomEvent("trail-optics-raise",{detail:{opener:optics}}));
    });
@@ -2744,6 +2760,7 @@ const painted=(()=>{
  stage.addEventListener("trail-optics-configure",event=>{
   if(at!=="coast-headland")return;
   stopHeadlandWatch?.();stopHeadlandWatch=null;note.textContent="";
+  const shutter=foot.querySelector("[data-headland-shutter]");if(shutter)shutter.disabled=false;
   event.detail.encounter={x:.55,y:.453,step:3,steps:[1.4,2,2.8,4.6],play:playHeadlandWatch,sea:window.startMoonwaterSwell};
  });
  expand.addEventListener("click",()=>{if(dialog.open){close();return}el("painted-mount").appendChild(el("painted-inner"));expand.textContent="Exit full view";dialog.showModal();expand.focus()});
