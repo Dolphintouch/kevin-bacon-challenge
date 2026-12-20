@@ -73,7 +73,7 @@
   const steps = [1.4, 2, 2.8];
   let source, targets, fx, fy, step, opener, activePointer, lastReport = "";
   let opticsFrame = 0, lastFrame = 0;
-  let encounter, stopEncounter;
+  let encounter, stopEncounter, stopSea;
   const replay = button("Watch the whales again", () => {
     if (!encounter) return;
     fx = encounter.x; fy = encounter.y; step = encounter.step; render(); startEncounter();
@@ -214,6 +214,7 @@
     art.src = source.url;
     dialog.showModal(); render(); optic.focus({preventScroll: true});
     if (encounter) startEncounter();
+    stopSea = encounter?.sea?.(glass,art,true);
     lastFrame = 0;
     opticsFrame = requestAnimationFrame(trackWildlife);
   }
@@ -258,6 +259,7 @@
     activePointer = null;
     stopEncounter?.();stopEncounter = encounter = null;encounterLayer.replaceChildren();replay.hidden = true;
     cancelAnimationFrame(opticsFrame); opticsFrame = 0;
+    stopSea?.();stopSea=null;
     art.removeAttribute("src");
     renderedSprites.clear();
     overlays.replaceChildren();

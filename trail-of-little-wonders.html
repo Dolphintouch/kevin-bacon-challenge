@@ -411,14 +411,36 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:720px){#journal-dialog[data-page="0"][data-entry="false"] .book-page:nth-child(2){display:none}#journal-dialog:not([data-page="0"]) .book-page:first-child{display:none}#journal-dialog[data-opening="true"] .book-pages{min-height:49dvh}}
 @media(prefers-reduced-motion:reduce){.book-pages.leaf-right>.book-page:nth-child(2),.book-pages.leaf-left>.book-page:nth-child(2){animation:none}}
 
+.headland-sea{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.painted-stage.arriving .headland-sea{animation:headland-sea-arrive .78s linear both}
+@keyframes headland-sea-arrive{0%,80%{opacity:0}100%{opacity:1}}
+.trail-optics-glass:has(.headland-sea)>div{z-index:2}
 .headland-whales{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
-:is(.painted-stage,.trail-optics-glass) .headland-whales .headland-ripple{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:1.45%;opacity:0;border-radius:50%;border:1px solid #e2f6facc;box-shadow:0 0 .25rem #b8edff85;animation:headland-ripple 2.1s var(--delay) ease-out both}
-:is(.painted-stage,.trail-optics-glass) .headland-whales .headland-breach{position:absolute;left:56%;bottom:53%;width:4.4%;max-width:56px;height:auto;opacity:0;transform-origin:48% 91%;filter:drop-shadow(0 1px 2px #031122b3);animation:headland-breach 2.15s 2.8s ease-in-out both}
+:is(.painted-stage,.trail-optics-glass) .headland-whales .headland-ripple{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:1.15%;opacity:0;border-radius:50%;border:1px solid transparent;border-top-color:#b6d3e1a0;border-bottom-color:#789db188;filter:blur(.3px);animation:headland-ripple 2.1s var(--delay) ease-out both}
+:is(.painted-stage,.trail-optics-glass) .headland-whales .headland-breach{position:absolute;left:56%;bottom:53%;width:4.4%;max-width:56px;height:auto;opacity:0;transform-origin:48% 91%;animation:headland-breach 1.91s 2.8s linear both}
 :is(.painted-stage,.trail-optics-glass) .headland-whales .headland-blow{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:3.6%;opacity:0;transform-origin:50% 100%;background:radial-gradient(ellipse at 51% 80%,#cde9efb0,transparent 43%),radial-gradient(ellipse at 48% 36%,#e1f6fa9c,transparent 56%);animation:headland-blow 1.65s var(--delay) ease-out both}
-:is(.painted-stage,.trail-optics-glass) .headland-whales .headland-splash{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:2.1%;opacity:0;background:radial-gradient(ellipse closest-side,#f0fdffd1 4%,#cdeeff75 42%,transparent 100%);animation:headland-splash 1.5s var(--delay) ease-out both}
+:is(.painted-stage,.trail-optics-glass) .headland-whales .headland-splash{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:2.9%;opacity:0;background:radial-gradient(ellipse at 35% 61%,#e6eff3b3,transparent 44%),radial-gradient(ellipse at 60% 56%,#daeaf1cb,transparent 55%),radial-gradient(ellipse at 48% 72%,#bdd8ebc4,transparent 68%);animation:headland-splash 1.5s var(--delay) ease-out both}
 .trail-optics-glass .headland-whales .headland-breach{max-width:none}
 @keyframes headland-ripple{0%{opacity:0;transform:translate(-50%,-50%) scale(.38)}27%{opacity:.85}100%{opacity:0;transform:translate(-50%,-50%) scale(1.35,1.15)}}
-@keyframes headland-breach{0%{opacity:0;transform:translate(-50%,47%) rotate(-22deg) scale(.7);clip-path:inset(0 0 85%)}20%{opacity:1}54%{opacity:1;transform:translate(-49%,-15%) rotate(-9deg) scale(1);clip-path:inset(0)}85%{opacity:1}100%{opacity:0;transform:translate(-7%,39%) rotate(50deg) scale(.85);clip-path:inset(0 0 88%)}}
+@keyframes headland-breach{
+ 0%{opacity:0;transform:translate(-55%,47%) rotate(-19deg);clip-path:inset(0 0 81%)}
+ 8%{opacity:1}
+ 25%{opacity:1;transform:translate(-52%,5%) rotate(-14deg);clip-path:inset(0 0 34%);animation-timing-function:cubic-bezier(.22,.62,.52,1)}
+ 51%{opacity:1;transform:translate(-45%,-15%) rotate(-5deg);clip-path:inset(0);animation-timing-function:cubic-bezier(.46,0,.82,.62)}
+ 77%{opacity:1;transform:translate(-22%,10%) rotate(34deg);clip-path:inset(0)}
+ 96%{opacity:.82;transform:translate(-10%,42%) rotate(59deg);clip-path:inset(0 0 34%)}
+ 100%{opacity:0;transform:translate(-6%,54%) rotate(67deg);clip-path:inset(0 0 80%)}
+}
+.headland-whales .headland-spray{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:1.25%;pointer-events:none}
+.headland-spray i{position:absolute;left:50%;top:50%;width:var(--drop);height:var(--drop);border-radius:50%;background:#d3e6ed;opacity:0;animation:headland-droplet var(--life) var(--delay) ease-out both}
+@keyframes headland-droplet{
+ 0%{opacity:0;transform:translate(0,0)}
+ 15%{opacity:var(--shine)}
+ 42%{opacity:calc(var(--shine)*.85);transform:translate(var(--x1),var(--up))}
+ 95%{opacity:.08}
+ 100%{opacity:0;transform:translate(var(--x2),var(--down))}
+}
+@media(prefers-reduced-motion:reduce){.headland-spray{display:none}}
 @keyframes headland-blow{0%{opacity:0;transform:translate(-50%,-82%) scale(.24,.2)}24%{opacity:.74;transform:translate(-50%,-93%) scale(.76,.85)}100%{opacity:0;transform:translate(-37%,-119%) scale(1.38,1.12)}}
 @keyframes headland-splash{0%{opacity:0;transform:translate(-50%,-50%) scale(.35,.4)}24%{opacity:.85;transform:translate(-50%,-75%) scale(.92,1.8)}100%{opacity:0;transform:translate(-50%,-42%) scale(1.75,.45)}}
 @media(prefers-reduced-motion:reduce){
@@ -624,7 +646,7 @@ body:has(dialog[open]){overflow:hidden}
 .pack-charm-thumb{width:3.4rem;height:3.4rem;object-fit:contain;flex:none}
 @media(max-width:560px){.stump-scene:is([data-rows="4"],[data-rows="5"],[data-rows="6"]){min-height:calc(18rem + var(--swag-stump-extra,0rem))}.stump-scene[data-rows="4"]{--swag-stump-extra:13rem}.stump-scene[data-rows="5"]{--swag-stump-extra:19rem}.stump-scene[data-rows="6"]{--swag-stump-extra:25rem}}
 </style>
-<link rel="stylesheet" href="trail-toolbar-art.css?v=colour-buttons-3"><link rel="stylesheet" href="trail-binoculars.css?v=1"><script src="trail-binoculars.js?v=headland-offshore-1" defer></script>
+<link rel="stylesheet" href="trail-toolbar-art.css?v=colour-buttons-3"><link rel="stylesheet" href="trail-binoculars.css?v=1"><script src="moonlight-headland-sea.js?v=1"></script><script src="trail-binoculars.js?v=headland-swell-1" defer></script>
 <link rel="stylesheet" href="trail-christmas-scenes.css?v=painted-caches-1"><link rel="stylesheet" href="trail-santa-sleigh.css?v=painted-sleigh-1"><link rel="stylesheet" href="trail-sleigh-loot.css?v=1"><script src="trail-sleigh-loot.js?v=1"></script><script src="trail-santa-sleigh.js?v=sleigh-presents-1"></script><script src="trail-christmas-scenes.js?v=sleigh-presents-caches-1"></script>
 <link rel="stylesheet" href="trail-seasonal-travellers.css?v=bridge-ribbon-1"><script src="trail-seasonal-travellers.js?v=bridge-ribbon-1"></script>
 <link rel="stylesheet" href="trail-discovery-recap.css?v=1"><script src="trail-discovery-recap.js?v=1"></script>
@@ -2450,7 +2472,7 @@ const painted=(()=>{
  function routeDirection(destination,label,n){
   return destination===n.parent||routeTrail.includes(destination)||/^(?:back|return|take the path back)\b/i.test(label)?"back":"onward";
  }
- let stopHeadlandWatch;
+ let stopHeadlandWatch,stopHeadlandSea;
  const emptyGlade=new Image();emptyGlade.src="moonlight-painted-glade-empty.webp";
  const gpsPos={glade:[0,-9],crossing:[0,6],coast:[-21,11],"coast-pools":[-23,9],"coast-shore":[-26,13],"coast-cove":[-31,15],"coast-photo-cove":[-32,17],"coast-shelf":[-19,12],"coast-headland":[-17,16],"coast-reef-kelp":[-28,8],"coast-reef-dolphin":[-30,5],"coast-reef-whale":[-33,3],"coast-reef-hall":[-35,1],"coast-reef-cave":[-34,0],wood:[0,24],"wood-bank":[-3,22],"wood-hollow":[-6,31],"wood-bridge":[1,25],ridge:[22,18],"ridge-track":[20,15],"ridge-ledge":[24,19],moonheart:[0,43]};
  const gpsKeys=["coast","wood","ridge","moonheart"];
@@ -2549,15 +2571,26 @@ const painted=(()=>{
    layer.appendChild(e);
   };
   effect("ripple",50.5,49,2.8,.65);effect("blow",50.5,49,1.4,.82);effect("ripple",56,47,4.3,1.75);effect("blow",56,47,1.9,1.94);
-  const whale=element("img","");whale.className="headland-breach";whale.alt="";whale.src="moonlight-headland-whale.webp";
+  const whale=element("img","");whale.className="headland-breach";whale.alt="";whale.src="moonlight-headland-humpback.webp";
   whale.addEventListener("error",()=>whale.remove(),{once:true});layer.appendChild(whale);
-  effect("splash",58,47,5.2,4.25);effect("ripple",58,47,5.2,4.7);mount.appendChild(layer);
+  effect("splash",55.6,47,2.9,2.92);effect("splash",58,47,5.3,4.48);effect("ripple",58,47,5.9,4.62);
+  if(!reduced)for(const [x,start,count,power] of [[55.8,2.9,14,.56],[58,4.48,28,1]]) {
+   const cloud=element("span","");cloud.className="headland-spray";cloud.style.setProperty("--x",x+"%");cloud.style.setProperty("--y","47%");cloud.style.setProperty("--w","5.3%");
+   const spread=Math.min(mount.clientWidth*.05,158)*power;
+   for(let i=0;i<count;i++){
+    const d=element("i",""),f=Math.sin(49.7*i+4),g=.5+.5*Math.sin(33.3*i+2),size=Math.max(.6,spread*(.014+g*.022));
+    for(const [key,value] of Object.entries({drop:size+"px",life:(.67+g*.63)+"s",delay:(start+(i%6)*.025)+"s",shine:.24+g*.49,x1:(f*spread*.45)+"px",x2:(f*spread*.95)+"px",up:(-spread*(.1+g*.48))+"px",down:(spread*(.015+g*.09))+"px"}))d.style.setProperty("--"+key,value);
+    cloud.append(d);
+   }
+   layer.append(cloud);
+  }
+  mount.appendChild(layer);
   if(reduced){status.textContent="Two humpbacks surface offshore. One rises clear of the water, turns and splashes back down.";done();return cleanup;}
   const later=(ms,fn)=>timers.push(setTimeout(()=>{if(layer.isConnected)fn();},ms));
   status.textContent="Watch the open water for a ripple.";
   later(1850,()=>{status.textContent="Two humpbacks surface offshore, one just beyond the other.";});
   later(3850,()=>{status.textContent="One humpback rises clear of the water and tips sideways.";});
-  later(4750,()=>{status.textContent="It lands in a burst of moonlit spray.";});
+  later(4690,()=>{status.textContent="It lands in a burst of moonlit spray.";});
   later(6900,()=>{cleanup();done();});
   return cleanup;
  }
@@ -2575,7 +2608,9 @@ const painted=(()=>{
   img.src="moonlight-painted-"+n.art+".webp";img.alt=n.alt;el("painted-badge").textContent=n.title;el("painted-help").textContent=n.text;note.textContent="";
   stage.classList.remove("arriving","moment-view");stage.removeAttribute("data-moment");void stage.offsetWidth;stage.classList.add("arriving");markers.replaceChildren();foot.replaceChildren();
   for(const [id,name,x,y] of n.steps||[])trailDirection(id,name,[x,y],routeDirection(id,name,n));
+  stopHeadlandSea?.();stopHeadlandSea=null;
   if(key==="coast-headland"){
+   stopHeadlandSea=window.startMoonwaterSwell?.(stage,img);
    const watch=control("Watch for whales",false,()=>{
     stopHeadlandWatch?.();stopHeadlandWatch=playHeadlandWatch(stage,note,()=>{watch.textContent="Watch the whales again";});
    });
@@ -2709,7 +2744,7 @@ const painted=(()=>{
  stage.addEventListener("trail-optics-configure",event=>{
   if(at!=="coast-headland")return;
   stopHeadlandWatch?.();stopHeadlandWatch=null;note.textContent="";
-  event.detail.encounter={x:.55,y:.453,step:3,steps:[1.4,2,2.8,4.6],play:playHeadlandWatch};
+  event.detail.encounter={x:.55,y:.453,step:3,steps:[1.4,2,2.8,4.6],play:playHeadlandWatch,sea:window.startMoonwaterSwell};
  });
  expand.addEventListener("click",()=>{if(dialog.open){close();return}el("painted-mount").appendChild(el("painted-inner"));expand.textContent="Exit full view";dialog.showModal();expand.focus()});
  dialog.addEventListener("close",()=>{if(!dialog.open&&el("painted-mount").contains(el("painted-inner")))close()});
