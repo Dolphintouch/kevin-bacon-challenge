@@ -605,12 +605,23 @@ body:has(dialog[open]){overflow:hidden}
 #painted-foot .glade-star-action{border-color:#b89659;color:#ffedbd}
 @media(prefers-reduced-motion:reduce){.glade-star-light.picked{animation:none}}
 </style>
+<style id="painted-wayfinding">
+#painted-beacons .painted-marker[data-direction="back"]{color:#f1e0ff;background:#292646ed;border-color:#c4b2ef;box-shadow:0 0 .7rem #b396e595}
+#painted-beacons .painted-marker[data-direction="back"]:hover{background:#504375}
+#painted-foot>button[data-direction]::before{content:none;display:none}
+#painted-foot>button[data-direction="back"]{color:#f3e9ff;border-color:#b399e1;background:linear-gradient(150deg,#393251,#242346)}
+.painted-direction-icon{display:inline-block;margin-inline-end:.35em;font-size:1.12em;color:#c5f4dd;line-height:.9}
+[data-direction="back"]>.painted-direction-icon{color:#e9d3ff}
+.painted-direction-key{display:flex;flex-wrap:wrap;gap:.25rem 1rem;margin:.3rem 0 .25rem;font-size:.78rem;color:#ded4ec}
+.painted-direction-key strong{color:#c7f3df;margin-inline-end:.2rem}
+.painted-direction-key span:last-child strong{color:#e8d4ff}
+</style>
 </head>
 <body><header><a href="./">Dolphintouch · Kevin Bacon Challenge</a><span class="badge">Moonlight expedition</span></header>
 <main><div class="hero"><span class="eyebrow">An enchanted geocaching role-play game</span><h1>The Trail of Little Wonders</h1><p>Choose a role, pick a waypoint and search for a hide. Answer the question inside, sign the logbook, and keep the card you uncover.</p><nav class="hero-tools" aria-label="Ways to play"><a class="cache-action" href="#painted-trail" style="display:inline-flex;align-items:center;text-decoration:none">Play solo</a><a class="quiet" href="https://lanternwood-trail-lobby.gleamingknoll128.chatgpt.site/" style="display:inline-flex;align-items:center;text-decoration:none">Play together · Trail Lobby</a></nav></div><nav class="trail-toolbar" aria-label="Expedition tools"><button type="button" class="quiet" id="map-jump"><span class="tool-sigil" aria-hidden="true">◇</span> Map</button><button type="button" class="quiet" id="pack-jump"><span class="tool-sigil" aria-hidden="true">▣</span> Backpack</button><button type="button" class="quiet" id="journal-jump"><span class="tool-sigil" aria-hidden="true">✧</span> Nature journal</button><button type="button" class="quiet" id="album-jump"><span class="tool-sigil" aria-hidden="true">♧</span> Album &amp; saves</button><a class="quiet chapter-gate" href="mistwood-expedition.html?v=55-trail-finds"><span class="tool-sigil" aria-hidden="true">✺</span> Map II</a><a class="quiet chapter-gate" href="starlit-american-expedition.html?v=55-trail-finds"><span class="tool-sigil" aria-hidden="true">✦</span> Map III</a><button type="button" class="quiet" data-kevin-passport><span aria-hidden="true">✦</span> Six Kevins passport</button><button type="button" class="quiet" id="last-cache" hidden><span class="tool-sigil" aria-hidden="true">⌕</span> Last cache</button></nav>
 <section class="panel pad painted-trail" id="painted-trail" aria-labelledby="painted-title"><span class="eyebrow">An illustrated first-person adventure</span><h2 id="painted-title" tabindex="-1">Step into the moonlit woods</h2><p class="painted-intro">Follow the paths through the paintings. Tap a trail marker to walk closer, look for wildlife, then search for the hide when you arrive.</p><div id="painted-home"><div id="painted-inner">
 <div id="painted-stage" class="painted-stage"><img id="painted-img" alt="Moonlit ghost gums and a path of mossy stepping stones" src="moonlight-painted-glade-owl.webp" fetchpriority="high"><span class="painted-badge" id="painted-badge">Firefly Glade</span><div class="painted-beacons" id="painted-beacons"></div></div>
-<div id="painted-foot" class="painted-foot" aria-label="Trail directions"></div><p class="painted-help" id="painted-help"></p><p class="painted-note" id="painted-note" role="status"></p><div class="wild-route-check" id="wild-route-check" hidden><span id="wild-route-count"></span><button class="quiet" type="button" id="wild-from-scene">Wildlife checklist</button></div><details class="nature-hints" id="nature-hints"><summary id="nature-summary">Nature clues</summary><div class="nature-hint-row" id="nature-clues"></div></details>
+<div id="painted-foot" class="painted-foot" aria-label="Trail directions"></div><p class="painted-direction-key"><span><strong aria-hidden="true">↑</strong> Onward</span><span><strong aria-hidden="true">↶</strong> Back to an earlier spot</span></p><p class="painted-help" id="painted-help"></p><p class="painted-note" id="painted-note" role="status"></p><div class="wild-route-check" id="wild-route-check" hidden><span id="wild-route-count"></span><button class="quiet" type="button" id="wild-from-scene">Wildlife checklist</button></div><details class="nature-hints" id="nature-hints"><summary id="nature-summary">Nature clues</summary><div class="nature-hint-row" id="nature-clues"></div></details>
 <div class="painted-last"><button type="button" class="quiet" id="painted-reset">Return to the glade</button><button type="button" class="quiet" id="painted-expand" aria-haspopup="dialog">Fill screen</button></div>
 </div></div></section><dialog id="painted-dialog" aria-label="Full-screen painted trail"><div id="painted-mount"></div></dialog>
 <details class="free-walk-shell" id="free-walk-shell"><summary>Free walk (3D joystick and keyboard mode)</summary>
@@ -2379,6 +2390,15 @@ const painted=(()=>{
    moonheart:{title:"Moonheart Grove",art:"moonheart",alt:"Ancient ghost gums ring a still pool with a lantern beside the water.",text:"You found the hidden grove. There’s one last little light to kindle."}
  };
  let at="glade",oldBearing=0,encounterTurn=0,encounterPending=false,owlLeft=false,tideKnown=false,tideCancel=null;
+ const routeTrail=["glade"];
+ function markTrailStep(destination){
+  const prior=routeTrail.lastIndexOf(destination);
+  if(prior<0)routeTrail.push(destination);
+  else routeTrail.length=prior+1; // Erase retraced branches; onward remains onward on the way back through them.
+ }
+ function routeDirection(destination,label,n){
+  return destination===n.parent||routeTrail.includes(destination)||/^(?:back|return|take the path back)\b/i.test(label)?"back":"onward";
+ }
  let stopHeadlandWatch;
  const emptyGlade=new Image();emptyGlade.src="moonlight-painted-glade-empty.webp";
  const gpsPos={glade:[0,-9],crossing:[0,6],coast:[-21,11],"coast-pools":[-23,9],"coast-shore":[-26,13],"coast-cove":[-31,15],"coast-photo-cove":[-32,17],"coast-shelf":[-19,12],"coast-headland":[-17,16],"coast-reef-kelp":[-28,8],"coast-reef-dolphin":[-30,5],"coast-reef-whale":[-33,3],"coast-reef-hall":[-35,1],"coast-reef-cave":[-34,0],wood:[0,24],"wood-bank":[-3,22],"wood-hollow":[-6,31],"wood-bridge":[1,25],ridge:[22,18],"ridge-track":[20,15],"ridge-ledge":[24,19],moonheart:[0,43]};
@@ -2390,6 +2410,18 @@ const painted=(()=>{
   const b=button(kind==="observe"?"✧":kind==="search"?"⌕":"↑",callback);b.className="painted-marker";b.type="button";b.dataset.kind=kind;b.title=text;b.setAttribute("aria-label",text);b.style.left=x+"%";b.style.top=y+"%";markers.appendChild(b);return b;
  }
  function control(text,primary,fn,tone){const b=button(text,fn);b.className=primary?"cache-action":"quiet";if(tone)b.dataset.trailTone=tone;foot.appendChild(b);return b;}
+ function trailDirection(destination,label,xy,direction){
+  const walk=()=>go(destination),back=direction==="back",glyph=back?"↶":"↑";
+  if(xy&&Number.isFinite(xy[0])&&Number.isFinite(xy[1])){
+   const pin=makeMarker(label,"move",xy[0],xy[1],walk);
+   pin.dataset.direction=direction;pin.textContent=glyph;
+   pin.setAttribute("aria-label",label);
+   pin.setAttribute("aria-description",back?"Returns to an earlier spot":"Continues along the trail");
+  }
+  const btn=control(label,!back,walk,back?null:"map");btn.dataset.direction=direction;
+  const sign=element("span",glyph);sign.className="painted-direction-icon";sign.setAttribute("aria-hidden","true");btn.prepend(sign);
+  btn.setAttribute("aria-description",back?"Returns to an earlier spot":"Continues along the trail");
+ }
  function encounter(spec,marker,x,y,sprite,name,finish){
   if(!spec){encounterTurn++;encounterPending=false;finish();return;}
   if(encounterPending||el("journal-dialog").open)return;
@@ -2486,12 +2518,12 @@ const painted=(()=>{
   encounterTurn++;encounterPending=false;window.TrailWildlifeDeparture?.cancel(stage);
   tideCancel?.();tideCancel=null;
   stage.querySelector(".moonheart-map")?.remove();
-  if(key!==at){const from=gpsPos[at],to=gpsPos[key];oldBearing=Math.atan2(to[0]-from[0],to[1]-from[1]);}at=key;
+  if(key!==at){const from=gpsPos[at],to=gpsPos[key];oldBearing=Math.atan2(to[0]-from[0],to[1]-from[1]);markTrailStep(key);}at=key;
   window.setTrailSoundScene?.(key.startsWith("coast")?"coast":key==="moonheart"?"moonheart":"wood");const n=nodes[key];lastTrailMode="painted";if(walking.active())walking.pause();
   if(key==="glade")owlLeft=false;
   img.src="moonlight-painted-"+n.art+".webp";img.alt=n.alt;el("painted-badge").textContent=n.title;el("painted-help").textContent=n.text;note.textContent="";
   stage.classList.remove("arriving","moment-view");stage.removeAttribute("data-moment");void stage.offsetWidth;stage.classList.add("arriving");markers.replaceChildren();foot.replaceChildren();
-  for(const [id,name,x,y] of n.steps||[]){makeMarker(name,"move",x,y,()=>go(id));control(name,true,()=>go(id),"map");}
+  for(const [id,name,x,y] of n.steps||[])trailDirection(id,name,[x,y],routeDirection(id,name,n));
   if(key==="coast-headland"){
    const watch=control("Watch for whales",false,()=>{
     stopHeadlandWatch?.();stopHeadlandWatch=playHeadlandWatch(stage,note,()=>{watch.textContent="Watch the whales again";});
@@ -2541,8 +2573,8 @@ const painted=(()=>{
    const pin=makeMarker(label,"observe",x,y,watch);pin.classList.add("animal-hit");control(label,false,watch);
   }
   if(at==="coast-shore"){
-   const enter=()=>go("coast-cove"), label="Follow the exposed sand to the cove";
-   const addRoute=()=>{makeMarker(label,"move",63,42,enter);control(label,true,enter,"map");};
+   const label="Follow the exposed sand to the cove";
+   const addRoute=()=>trailDirection("coast-cove",label,[63,42],routeDirection("coast-cove",label,n));
    if(tideKnown||state.nature.includes(27)){
     tideCancel=window.MoonwaterTide?.settle({stage,img})||null;
     addRoute();
@@ -2604,7 +2636,7 @@ const painted=(()=>{
    }
    else{makeMarker("Light the lantern","move",36,59,kindle);control("Light the lantern",true,kindle);}
   }
-  if(at!=="glade"){const previous=n.parent||(at==="crossing"?"glade":"crossing"),label=n.parent?"Back to "+nodes[previous].title:"Take the path back";if(n.returnMarker)makeMarker(label,"move",...n.returnMarker,()=>go(previous));control(label,false,()=>go(previous));}
+  if(at!=="glade"){const previous=n.parent||(at==="crossing"?"glade":"crossing"),label=n.parent?"Back to "+nodes[previous].title:"Take the path back";trailDirection(previous,label,n.returnMarker,"back");}
   paintNature(at);wildlifeMeter(at);
   reef?.controls(at,{stage,foot,marker:makeMarker,control,note});
   if(at==="coast-reef-cave"&&window.openMoonwaterJigsaw){
