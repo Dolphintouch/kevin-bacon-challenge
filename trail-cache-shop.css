@@ -208,3 +208,24 @@
 .trail-star-notice{position:absolute;z-index:4;pointer-events:none;bottom:8px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);padding:.4rem .65rem;color:#fff3d5;background:#191b30f5;border:1px solid #d3ab67;border-radius:.6rem;font-size:.8rem;line-height:1.35;text-align:center}
 .trail-star-notice:empty{padding:0;border:0}
 .trail-star-pouch{margin:.45rem .15rem;font-size:.85em;color:#ffdda3}
+
+/* The painted lights are small, but the tap areas are not. */
+#spots .creek-light-touch{
+ position:absolute;z-index:3;display:grid;place-items:center;transform:translate(-50%,-50%);
+ padding:0;margin:0;width:44px;height:44px;min-width:44px;min-height:44px;
+ border:0;border-radius:50%;background:none;box-shadow:none;pointer-events:auto;touch-action:manipulation
+}
+.creek-light-touch::after{content:"";width:12px;height:12px;border-radius:50%;background:radial-gradient(circle,#fff0aa98,transparent 70%);pointer-events:none}
+#spots .creek-light-touch:hover::after,#spots .creek-light-touch:focus-visible::after{background:radial-gradient(circle,#fff0b5,transparent 72%)}
+#spots .creek-revealed-star{z-index:6}
+#spots .creek-revealed-star::before{width:34px;height:34px;opacity:1}
+#spots .creek-revealed-star::after{width:20px;height:20px;opacity:1}
+#spots .creek-light-notice{top:3.05rem;bottom:auto;z-index:7}
+.creek-light-ripple{
+ position:absolute;z-index:4;pointer-events:none;width:3.5rem;height:1.7rem;
+ border:1.5px solid #ffdf92;border-radius:50%;box-shadow:0 0 12px #ffda8c9e,inset 0 0 7px #ffda8c7e;
+ transform:translate(-50%,-50%);animation:creek-light-rings 1.1s ease-out both
+}
+.creek-light-ripple::after{content:"";position:absolute;inset:23%;border:1px solid #fff0b3;border-radius:50%;}
+@keyframes creek-light-rings{from{transform:translate(-50%,-50%) scale(.25);opacity:1}to{transform:translate(-50%,-50%) scale(1.5);opacity:0}}
+@media(prefers-reduced-motion:reduce){.creek-light-ripple{animation:none}}

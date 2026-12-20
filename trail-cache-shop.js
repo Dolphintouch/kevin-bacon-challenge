@@ -72,7 +72,7 @@ const trailStarLocations={
   "ridge-track":[3,"a",79,74],"ridge-ledge":[3,"b",81,88]
  },
  uk:{
-  "0:bank":[1,"a",31,80],"0:ledge":[1,"b",76,81],
+  "0:bank":[1,"a",31,80],"0:ledge":[1,"b",76,81],"0:pool-roots":[1,"creek",31,87],
   "1:root":[2,"a",56,81],"1:shelf":[2,"b",84,60],
   "2:crag":[3,"a",19,42],"2:ring":[3,"b",69,85]
  },
@@ -82,7 +82,7 @@ const trailStarLocations={
   "2:1":[3,"a",73,81],"2:2":[3,"b",89,56]
  }
 };
-const isTrailStar=id=>gladeStars.includes(id)||/^trail-star-(?:au|uk|us)-[1-3]-[ab]$/.test(id);
+const isTrailStar=id=>gladeStars.includes(id)||id==="trail-star-uk-1-creek"||/^trail-star-(?:au|uk|us)-[1-3]-[ab]$/.test(id);
 const starTotal=data=>data.earned.filter(isTrailStar).length;
 const starCatalogCount=gladeStars.length+Object.values(trailStarLocations).reduce((n,locs)=>n+Object.keys(locs).length,0);
 const validCredit=/^(?:[aus]-cache-[0-2]|[aus]-nature-(?:[abc]-)?\d{1,2}|a-wild-[0-3]|a-spark-[0-2]|a-last-0)$/;
@@ -107,6 +107,7 @@ function renderTrailStar({region,area,stop,spots,readShop,change,onCollect}){
  const loc=trailStarLocations[region]?.[sceneKey];
  if(!loc||!spots)return;
  const [level,key,x,y]=loc,id="trail-star-"+region+"-"+level+"-"+key;
+ if(key==="creek"){renderCreekLights({spots,id,x,y,readShop,change,onCollect});return;}
  if(read(readShop()).earned.includes(id))return;
  spots.querySelectorAll("[data-trail-star]").forEach(n=>n.remove());
  const notice=words("span",null,"trail-star-notice");
@@ -125,6 +126,41 @@ function renderTrailStar({region,area,stop,spots,readShop,change,onCollect}){
  pin.setAttribute("aria-label","Collect the hidden trail star");
  pin.title="Collect trail star";
  spots.append(notice,pin);
+}
+
+function renderCreekLights({spots,id,x,y,readShop,change,onCollect}){
+ spots.querySelectorAll("[data-trail-star]").forEach(n=>n.remove());
+ const notice=words("span",null,"trail-star-notice creek-light-notice");
+ notice.dataset.trailStar="creek-note";notice.setAttribute("role","status");notice.tabIndex=-1;
+ let claimed=read(readShop()).earned.includes(id);
+ const star=btn(null,e=>{
+  const result=change(id);
+  notice.textContent=result?.message||"That star couldn’t be saved. Try again.";
+  if(!result?.ok)return;
+  claimed=true;
+  if(e.detail===0)notice.focus({preventScroll:true});
+  star.remove();onCollect?.();
+ },"trail-hidden-star creek-revealed-star");
+ star.dataset.trailStar=id;star.style.left=x+"%";star.style.top=y+"%";
+ star.setAttribute("aria-label","Collect the creek trail star");
+ star.title="Collect the creek trail star";
+ spots.append(notice);
+ for(const [i,[lx,ly]] of [[23.4,39.5],[50.9,40.9],[66.2,25],[x,y]].entries()){
+  const light=btn("",e=>{
+   for(const old of spots.querySelectorAll(".creek-light-ripple"))old.remove();
+   const ripple=words("span",null,"creek-light-ripple");ripple.dataset.trailStar="creek-ripple";ripple.setAttribute("aria-hidden","true");
+   ripple.style.left=lx+"%";ripple.style.top=ly+"%";spots.append(ripple);
+   window.setTimeout(()=>ripple.remove(),1150);
+   if(claimed){notice.textContent="The gold lights ripple across the water. You’ve already found the creek star.";return;}
+   notice.textContent="A little star shimmers on the water below. Tap it to collect.";
+   if(!star.isConnected)spots.append(star);
+   if(e.detail===0)star.focus({preventScroll:true});
+  },"creek-light-touch");
+  light.dataset.trailStar="creek-light";
+  light.style.left=lx+"%";light.style.top=ly+"%";
+  light.setAttribute("aria-label",i===3?"Touch the gold reflection in the creek":"Watch a gold light above the creek");
+  spots.append(light);
+ }
 }
 
 let artSerial=0;
