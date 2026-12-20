@@ -9,6 +9,8 @@ const regions={
 const params=new URLSearchParams(location.search),region=params.get("region");
 const current=Object.hasOwn(regions,region)?region:"au", config=regions[current];
 const crownEntry=current==="au"&&params.get("from")==="moonlit-crown";
+const fromPocket=params.get("from")==="book-pocket"&&window.parent!==window;
+if(fromPocket)document.documentElement.classList.add("mythical-pocket-mode");
 const auKey="dolphintouch-little-wonders-expedition",active=read(auKey);
 const person=s=>String(s||"").trim().slice(0,40).toLowerCase();
 const owner=person(active?.player), key="dolphintouch-mythical-journal-v1:"+encodeURIComponent(owner);
@@ -311,10 +313,21 @@ function journalPage(r){
 for(const [r,area] of Object.entries(regions)){
  const b=button(area.country,()=>journalPage(r));b.dataset.region=r;q("journal-pages").append(b);
 }
-q("journal-open").onclick=()=>{state=fromStore();journalPage(page);if(!journal.open)journal.showModal();};
+q("journal-open").onclick=()=>{state=fromStore();journalPage(page);if(!journal.open){if(fromPocket)journal.show();else journal.showModal();}};
 const back=crownEntry?"trail-of-little-wonders.html?v=roseglass-nook-1#moonlit-crown":config.back;
 q("trail-back").href=back;q("locked-back").href=back;
 if(crownEntry)q("trail-back").textContent="← Back to Moonlit Crown";
+if(fromPocket){
+ journal.querySelector(".journal-head form").hidden=true;
+ q("journal-open").click();
+ document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&!q("mythical-studio")?.open&&!detail.open){
+   e.preventDefault();window.parent.postMessage("roseglass-pocket-close",location.origin);
+  }
+ });
+ window.parent.postMessage("roseglass-pocket-ready",location.origin);
+ return;
+}
 showPath();
 q("locked").hidden=access(current);q("explore").hidden=!access(current);
 if(access(current)){
@@ -323,5 +336,5 @@ if(access(current)){
  paint();
  const preload=new Image();preload.src=idFor(current,"revealed",path);
 }
-if(crownEntry&&params.get("journal")==="open")q("journal-open").click();
+if(params.get("journal")==="open")q("journal-open").click();
 })();

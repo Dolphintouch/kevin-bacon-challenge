@@ -18,8 +18,10 @@
  border:0;border-radius:.5rem;background:none;box-shadow:none;color:#fff0d3;
  touch-action:manipulation;
 }
-.book-pocket-journal{left:20%;--turn:-7deg}
-.book-pocket-scrapbook{left:52%;--turn:8deg}
+.book-pocket-journal{left:7%;--turn:-7deg}
+.book-pocket-scrapbook{left:36%;--turn:3deg}
+.book-pocket-mythical{left:65%;--turn:8deg}
+.book-pocket-mythical .book-pocket-cover{width:49%;top:20%}
 .book-pocket-choice:focus-visible{outline:0}
 .book-pocket-choice:focus-visible .book-pocket-label{outline:2px solid #ffdf9c;outline-offset:2px}
 .book-pocket-cover{
@@ -47,3 +49,15 @@
  dialog.from-book-pocket[open] :is(.book-wrap,.tj-stage,.trail-camera-spread){animation:pocket-settle-book .36s ease-out both}
 }
 @media(prefers-reduced-motion:reduce){.book-pocket-cover{transition:none}}
+
+dialog.pocket-mythical-dialog{box-sizing:border-box;width:min(47rem,calc(100% - .9rem));height:min(48rem,calc(100dvh - .9rem));max-width:none;max-height:none;padding:0;overflow:hidden;color:#fff0df;background:#2a213c;border:1px solid #bb8bac;border-radius:.85rem;box-shadow:0 1rem 3rem #110911ac}
+dialog.pocket-mythical-dialog[open]{display:flex;flex-direction:column}
+dialog.pocket-mythical-dialog::backdrop{background:#100a1ad9}
+.pocket-mythical-dialog header{display:flex;align-items:center;justify-content:space-between;gap:.3rem .8rem;flex-wrap:wrap;padding:.65rem .8rem;border-bottom:1px solid #aa77996b;background:#2d213a}
+.pocket-mythical-dialog header h2{margin:0;color:#ffdda9;font:700 clamp(1.1rem,4.4vw,1.55rem) Georgia,serif}
+.pocket-mythical-dialog header button{min-height:44px}
+.pocket-mythical-dialog header a{font-size:.78rem;color:#f6c9e4}
+.pocket-mythical-page{position:relative;flex:1;min-height:0;overflow:hidden}
+.pocket-mythical-page iframe{display:block;width:100%;height:100%;border:0}
+.pocket-mythical-page iframe[hidden],.pocket-mythical-loading[hidden]{display:none!important}
+.pocket-mythical-loading{display:grid;height:100%;place-items:center;color:#eed6e9}

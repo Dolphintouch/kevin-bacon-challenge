@@ -68,3 +68,9 @@ dialog{width:min(43rem,calc(100% - 1.35rem));max-height:calc(100dvh - 1.3rem);ov
 #myth-paint-paper[data-finished]{cursor:default;touch-action:auto}
 #myth-paint-status{margin:.55rem 0}
 .myth-paint-card{margin:.65rem 0 .1rem;gap:.6rem 1rem}
+
+.mythical-pocket-mode{background:#2a213c}
+.mythical-pocket-mode body{background:#2a213c}
+.mythical-pocket-mode body>header,.mythical-pocket-mode main{display:none}
+.mythical-pocket-mode #mythical-journal[open]{position:static;width:100%;max-width:none;max-height:none;margin:0;padding:clamp(.6rem,3vw,1.1rem);border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
+.mythical-pocket-mode #mythical-journal .journal-head{display:none}

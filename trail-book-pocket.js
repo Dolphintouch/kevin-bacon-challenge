@@ -5,6 +5,40 @@
  const buttons=[...pocket.querySelectorAll("button[data-pocket-dialog]")],help=pocket.querySelector("#book-pocket-help");
  const intro=help.textContent;
  let raised=null;
+ const mythical=pocket.querySelector("#pack-mythical-journal");
+ if(mythical){
+  const journal=document.createElement("dialog");
+  journal.id="pocket-mythical-dialog";journal.className="pocket-mythical-dialog";
+  journal.setAttribute("aria-labelledby","pocket-mythical-title");
+  const head=document.createElement("header"),title=document.createElement("h2"),close=document.createElement("button");
+  title.id="pocket-mythical-title";title.textContent="Mythical Journal";close.type="button";close.className="quiet";close.textContent="Back to backpack";
+  close.onclick=()=>journal.close();
+  head.append(title,close);
+  const frame=document.createElement("iframe"),status=document.createElement("div");
+  frame.title="Mythical Journal and watercolor studio";
+  frame.referrerPolicy="same-origin";
+  status.setAttribute("role","status");status.className="pocket-mythical-loading";status.textContent="Opening the journal…";
+  const file=location.pathname.split("/").pop();
+  const region=file==="mistwood-expedition.html"?"uk":file==="starlit-american-expedition.html"?"us":"au";
+  const journalURL="mythical-places.html?region="+region+"&from=book-pocket&journal=open&v=pocket-mythical-1";
+  const body=document.createElement("div");body.className="pocket-mythical-page";body.append(frame,status);
+  const full=document.createElement("a");full.href="mythical-places.html?region="+region+"&journal=open";full.textContent="Open the full journal in a new tab";full.target="_blank";full.rel="noopener";
+  head.append(full);
+  journal.append(head,body);document.body.append(journal);
+  let loadingTimer=0;
+  mythical.addEventListener("click",()=>{
+   if(journal.open)return;
+   status.hidden=false;status.textContent="Opening the journal…";frame.hidden=true;frame.src=journalURL;
+   clearTimeout(loadingTimer);loadingTimer=setTimeout(()=>{if(journal.open&&!status.hidden)status.textContent="The journal is taking a while. You can open the full journal using the link above.";},8500);
+   journal.showModal();close.focus({preventScroll:true});
+  });
+  journal.addEventListener("close",()=>{clearTimeout(loadingTimer);frame.removeAttribute("src");frame.hidden=true;status.hidden=false;});
+  window.addEventListener("message",e=>{
+   if(!journal.open||e.origin!==location.origin||e.source!==frame.contentWindow)return;
+   if(e.data==="roseglass-pocket-ready"){clearTimeout(loadingTimer);frame.hidden=false;status.hidden=true;}
+   if(e.data==="roseglass-pocket-close")journal.close();
+  });
+ }
  function select(next){
   raised=next;
   for(const b of buttons)b.setAttribute("aria-pressed",String(b===next));
