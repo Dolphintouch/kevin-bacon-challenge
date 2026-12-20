@@ -21,7 +21,7 @@ function photoAsset(raw){
  return "";
 }
 const bounded=(v,min,max,fallback)=>Number.isFinite(v)?Math.min(max,Math.max(min,v)):fallback;
-const headlandFile="moonlight-painted-coast-headland-open-sea.webp";
+const headlandFile="moonlight-painted-coast-headland-open-sea.webp",riverFile="moonlight-painted-wood-dragonfly-bend.webp";
 const shotMode=p=>p?.file===headlandFile&&["lookout","binoculars"].includes(p.shot)?p.shot:"";
 const validPhotoId=id=>typeof id==="string"&&/^(print-[a-z0-9-]{1,68}|legacy-[0-9]{1,3})$/.test(id)?id:"";
 function printId(photos){
@@ -36,6 +36,8 @@ const marineSubjects={
  dolphin:{file:"moonwater-dolphin-swimmer.webp",name:"Bottlenose dolphin",scene:"moonlight-painted-reef-whale-hall.webp"}
 };
 const landSubjects={
+ riverfish:{file:"moonlight-river-jumping-fish.webp",name:"Freshwater fish",match:/^moonlight-painted-wood-dragonfly-bend\.webp$/},
+ riverdragonfly:{file:"moonlight-river-dragonfly.webp",name:"Dragonfly",match:/^moonlight-painted-wood-dragonfly-bend\.webp$/},
  humpback:{file:"moonlight-headland-humpback.webp",name:"Humpback whale",match:/^moonlight-painted-coast-headland-open-sea\.webp$/},
  pigeon:{file:"mistwood-balloon-pigeon.webp",name:"Carrier pigeon",match:/^mistwood-balloon-day\.webp$/},
  kangaroo:{file:"moonlight-nature-kangaroo.webp",name:"Eastern grey kangaroo",match:/^moonlight-painted-crossing\.webp$/},
@@ -341,6 +343,28 @@ function mount(){
  let lastLocation="",focusReturn;
  const file=()=>photoAsset(img.getAttribute("src"));
  const cameraSpot=()=>au&&file()==="moonlight-painted-crossing.webp";
+ function riverCheck(){
+  if(!au||file()!==riverFile)return "Return to Dragonfly Bend to take a wildlife photo.";
+  if(!get().camera)return "Pick up the brass trail camera at Where the Paths Meet.";
+  if(darkroom.open||finder.open)return "Close the camera before taking another photo.";
+  if(get().photos.length>=max)return "Your scrapbook is full. Remove a photo to make room.";
+  return "";
+ }
+ stage.addEventListener("river-camera-check",e=>{
+  if(!e.detail)return;
+  e.detail.error=riverCheck();e.detail.ready=!e.detail.error;
+ });
+ stage.addEventListener("river-camera-shutter",e=>{
+  const d=e.detail;if(!d)return;
+  d.error=riverCheck();if(d.error)return;
+  const land=sampleLand(stage,img,riverFile);
+  if(!land.some(a=>a.kind==="riverfish")){
+   d.error="That fish slipped back underwater. Try taking another photo.";return;
+  }
+  const photo={file:riverFile,caption:clean(caption.textContent,100),region:where,
+   alt:"A freshwater fish jumps in the twilight pool at Dragonfly Bend.",land,zoom:1,x:50,y:50};
+  shutterReturn=d.opener;clickShutter();showPrint(photo);
+ });
  function headlandCheck(mode) {
   if(!au||file()!==headlandFile||!["lookout","binoculars"].includes(mode))return "Return to Moonwater Headland to take a whale photo.";
   if(!get().camera)return "Pick up the brass trail camera at Where the Paths Meet.";
