@@ -413,7 +413,7 @@ body:has(dialog[open]){overflow:hidden}
 
 .headland-whales{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
 :is(.painted-stage,.trail-optics-glass) .headland-whales .headland-ripple{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:1.45%;opacity:0;border-radius:50%;border:1px solid #e2f6facc;box-shadow:0 0 .25rem #b8edff85;animation:headland-ripple 2.1s var(--delay) ease-out both}
-:is(.painted-stage,.trail-optics-glass) .headland-whales .headland-breach{position:absolute;left:12.5%;bottom:56%;width:5.2%;max-width:56px;height:auto;opacity:0;transform-origin:48% 91%;filter:drop-shadow(0 1px 2px #031122b3);animation:headland-breach 2.15s 2.8s ease-in-out both}
+:is(.painted-stage,.trail-optics-glass) .headland-whales .headland-breach{position:absolute;left:56%;bottom:53%;width:4.4%;max-width:56px;height:auto;opacity:0;transform-origin:48% 91%;filter:drop-shadow(0 1px 2px #031122b3);animation:headland-breach 2.15s 2.8s ease-in-out both}
 :is(.painted-stage,.trail-optics-glass) .headland-whales .headland-blow{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:3.6%;opacity:0;transform-origin:50% 100%;background:radial-gradient(ellipse at 51% 80%,#cde9efb0,transparent 43%),radial-gradient(ellipse at 48% 36%,#e1f6fa9c,transparent 56%);animation:headland-blow 1.65s var(--delay) ease-out both}
 :is(.painted-stage,.trail-optics-glass) .headland-whales .headland-splash{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:2.1%;opacity:0;background:radial-gradient(ellipse closest-side,#f0fdffd1 4%,#cdeeff75 42%,transparent 100%);animation:headland-splash 1.5s var(--delay) ease-out both}
 .trail-optics-glass .headland-whales .headland-breach{max-width:none}
@@ -2430,7 +2430,7 @@ const painted=(()=>{
    "coast-cove":{title:"The Cove the Tide Forgot",art:"secret-cove",alt:"A moonlit sandstone arch shelters a still tidal pool. Blue light follows the wet sand to a tiny spiral shell.",parent:"coast-shore",text:"The sea sounds farther away here. Look at the little things the tide has left behind.",steps:[]},
    "coast-photo-cove":{title:"The Borrowed Tide",art:"photo-cove",alt:"A narrow moonlit beach with blue waves on the left and a flat sandstone ledge above a dark gap on the right.",parent:"coast-shore",text:"The paper gives way to a sliver of beach. The tide has left the sandstone dry. Something catches the moonlight under a flat rock.",steps:[]},
    "coast-shelf":{title:"Sandstone Shelf",art:"coast-shelf",alt:"Dry amber sandstone ridges overlook the luminous pools.",parent:"coast",text:"Above the tide, the rock is dry. Search the shelf for the cache, or follow the high track to the headland.",zone:0,steps:[["coast-pools","Step down toward the pools",29,66],["coast-headland","Follow the headland track",80,33]]},
-   "coast-headland":{title:"Moonwater Headland Lookout",art:"coast-headland",alt:"A moonlit sandstone headland overlooks the ocean, with a sandy track winding inland between coastal grasses.",parent:"coast-shelf",returnMarker:[18,89],text:"Silver water opens up below the headland. The path through the coastal grasses leads inland to the crossroads. Behind you, the sandstone steps lead back down to the shelf.",steps:[["crossing","Take the inland path to the crossroads",85,43]]},
+   "coast-headland":{title:"Moonwater Headland Lookout",art:"coast-headland-open-sea",alt:"From the edge of a high sandstone lookout, dark blue open ocean stretches to an unbroken moonlit horizon.",parent:"coast-shelf",returnMarker:[18,92],text:"From the high lookout, you face straight out to sea. Watch the deep water for a blow or use the binoculars for a closer look. The steps to the shelf and the inland path are behind you.",steps:[["crossing","Take the inland path to the crossroads",87,90]]},
    wood:{title:"Lanternwood",art:"wood",alt:"A crooked wooden footbridge under gums, ferns and fireflies.",text:"Go down beside the creek for wildlife, or cross the old bridge to read the trail signs.",wild:[1,9,39],steps:[["wood-bank","Follow the creek bank",32,67],["wood-bridge","Cross the old footbridge",70,61]]},
    "wood-bank":{title:"Lanternwood Creek Bank",art:"wood-bank",alt:"Fireflies and ferns beside an amber-lit creek and mossy stones.",parent:"wood",text:"The moss is wet and the night is busy. Get close to the bank without stepping into the creek.",moment:["Pause beside the creek","Step back from the creek","Fireflies blink above the water, while the creek slips over the mossy stones.",40,65,"creek"],steps:[["wood-bridge","Walk up to the bridge",70,56],["wood-hollow","Follow the creek deeper into Lanternwood",53,47]]},
    "wood-hollow":{title:"Fernlight Hollow",art:"wood-hollow",alt:"A pale gum arches over a moonlit creek and tall tree ferns. Fireflies lead between mossy stones up into the hollow.",parent:"wood-bank",text:"Under the old gum, even the creek goes quiet. A little fall threads through the ferns, and the path curls back towards the bridge.",moment:["Pause by the little falls","Step back from the falls","The creek slips over a ledge and breaks into copper ripples where the lantern touches it.",22,65,"creek"],steps:[["wood-bridge","Take the high path to the footbridge",64,53]]},
@@ -2548,10 +2548,10 @@ const painted=(()=>{
    e.style.setProperty("--x",x+"%");e.style.setProperty("--y",y+"%");e.style.setProperty("--w",w+"%");e.style.setProperty("--delay",delay+"s");
    layer.appendChild(e);
   };
-  effect("ripple",6.7,46.5,3.4,.65);effect("blow",6.7,46.5,1.6,.82);effect("ripple",12.5,44,5,1.75);effect("blow",12.5,44,2.2,1.94);
+  effect("ripple",50.5,49,2.8,.65);effect("blow",50.5,49,1.4,.82);effect("ripple",56,47,4.3,1.75);effect("blow",56,47,1.9,1.94);
   const whale=element("img","");whale.className="headland-breach";whale.alt="";whale.src="moonlight-headland-whale.webp";
   whale.addEventListener("error",()=>whale.remove(),{once:true});layer.appendChild(whale);
-  effect("splash",14.6,44,5.7,4.25);effect("ripple",14.6,44,5.7,4.7);mount.appendChild(layer);
+  effect("splash",58,47,5.2,4.25);effect("ripple",58,47,5.2,4.7);mount.appendChild(layer);
   if(reduced){status.textContent="Two humpbacks surface offshore. One rises clear of the water, turns and splashes back down.";done();return cleanup;}
   const later=(ms,fn)=>timers.push(setTimeout(()=>{if(layer.isConnected)fn();},ms));
   status.textContent="Watch the open water for a ripple.";
@@ -2709,7 +2709,7 @@ const painted=(()=>{
  stage.addEventListener("trail-optics-configure",event=>{
   if(at!=="coast-headland")return;
   stopHeadlandWatch?.();stopHeadlandWatch=null;note.textContent="";
-  event.detail.encounter={x:.119,y:.427,step:3,steps:[1.4,2,2.8,4.6],play:playHeadlandWatch};
+  event.detail.encounter={x:.55,y:.453,step:3,steps:[1.4,2,2.8,4.6],play:playHeadlandWatch};
  });
  expand.addEventListener("click",()=>{if(dialog.open){close();return}el("painted-mount").appendChild(el("painted-inner"));expand.textContent="Exit full view";dialog.showModal();expand.focus()});
  dialog.addEventListener("close",()=>{if(!dialog.open&&el("painted-mount").contains(el("painted-inner")))close()});
