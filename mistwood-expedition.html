@@ -546,7 +546,7 @@ function walkFalls(key,focus=true){
  if(current===2&&key==="ring"&&!hasStarglass())action("Take the brass starglass from the shelf","✦",takeStarglass,22,61);
  if(current===2&&key==="skylight"&&hasStarglass())action("Use the brass starglass","◎",openStarglass,64,35);
  if(f.clue){const [num,x,y,label]=f.clue;action(label,"◇",()=>current===2&&num===1?openBronzeRing():readTrailClue(num,label),x,y,num)}
- const observatoryExit=current===2&&(key==="ring"||key==="skylight");
+ const observatoryExit=current===2&&(key==="crag"||key==="ring"||key==="skylight");
  if(observatoryExit){
   action("Exit Observatory to the Mistwood map","↶",()=>mapView(true),21,83,undefined,"back");
   const pin=spots.lastElementChild;
