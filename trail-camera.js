@@ -36,6 +36,7 @@ const marineSubjects={
  dolphin:{file:"moonwater-dolphin-swimmer.webp",name:"Bottlenose dolphin",scene:"moonlight-painted-reef-whale-hall.webp"}
 };
 const landSubjects={
+ shelfstump:{file:"mistwood-turkey-tail-stump.webp",name:"Mossy oak stump with turkey tail fungus",match:/^mistwood-walk-hollow-shelf\.webp$/},
  coppicewren:{file:"mistwood-wild-coppice-wren.webp",name:"Eurasian wren",match:/^mistwood-walk-hollow-coppice-rail\.webp$/},
  mistwoodsquirrel:{file:"mistwood-wild-red-squirrel.webp",name:"Red squirrel",match:/^mistwood-walk-hollow-arrival\.webp$/},
  moonbow:{file:"mistwood-moonbow-light.svg",name:"Moonbow",match:/^mistwood-walk-moonbow-lookout\.webp$/},
