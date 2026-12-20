@@ -23,7 +23,13 @@ function photoAsset(raw){
 const bounded=(v,min,max,fallback)=>Number.isFinite(v)?Math.min(max,Math.max(min,v)):fallback;
 const headlandFile="moonlight-painted-coast-headland-open-sea.webp";
 const shotMode=p=>p?.file===headlandFile&&["lookout","binoculars"].includes(p.shot)?p.shot:"";
-const samePhoto=(a,b)=>a.file===b.file&&shotMode(a)===shotMode(b);
+const validPhotoId=id=>typeof id==="string"&&/^(print-[a-z0-9-]{1,68}|legacy-[0-9]{1,3})$/.test(id)?id:"";
+function printId(photos){
+ const seen=new Set(photos.map(p=>p.id));
+ let id;
+ do {id="print-"+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+"-"+Math.random().toString(36).slice(2));}while(seen.has(id));
+ return id;
+}
 const cameraTitle=p=>p.caption+(shotMode(p)==="binoculars"?" · Binoculars":shotMode(p)==="lookout"?" · Whale sighting":"");
 const marineSubjects={
  whale:{file:"moonwater-humpback-swimmer.webp",name:"Humpback whale",scene:"moonlight-painted-reef-whale-arch.webp"},
@@ -149,11 +155,16 @@ function sampleSubject(stage,background,scene){
  return null;
 }
 function normalize(v){
- const photos=(Array.isArray(v?.photos)?v.photos:[]).slice(0,max).map(p=>{
+ const ids=new Set();
+ const photos=(Array.isArray(v?.photos)?v.photos:[]).slice(0,max).map((p,index)=>{
   if(!p)return null;
   const file=photoAsset(p.file),subject=validSubject(p.subject,file);
   const land=(Array.isArray(p.land)?p.land:[]).slice(0,Object.keys(landSubjects).length).filter(v=>v&&Object.hasOwn(landSubjects,v.kind)).map(v=>validSubject(v,file)).filter(Boolean);
-  return {file,caption:clean(p.caption,100),region:clean(p.region,28),alt:clean(p.alt,165),zoom:bounded(p.zoom,1,3,1),x:bounded(p.x,0,100,50),y:bounded(p.y,0,100,50),...(subject?{subject}:{}),...(land.length?{land}:{}),...(shotMode(p)&&land.some(a=>a.kind==="humpback")?{shot:shotMode(p)}:{})};
+  let id=validPhotoId(p.id);
+  if(!id||ids.has(id))id="legacy-"+index;
+  while(ids.has(id))id=printId([...ids].map(id=>({id})));
+  ids.add(id);
+  return {id,file,caption:clean(p.caption,100),region:clean(p.region,28),alt:clean(p.alt,165),zoom:bounded(p.zoom,1,3,1),x:bounded(p.x,0,100,50),y:bounded(p.y,0,100,50),...(subject?{subject}:{}),...(land.length?{land}:{}),...(shotMode(p)&&land.some(a=>a.kind==="humpback")?{shot:shotMode(p)}:{})};
  }).filter(p=>p?.file);
  return {camera:v?.camera===true||photos.length>0,photos};
 }
@@ -263,12 +274,12 @@ function mount(){
   const picture=el("img");picture.src=photo.file;picture.alt=photo.alt;picture.decoding="async";
   print.append(framedImage(picture,photo),photoCaption(photo));return print;
  }
- function showPrint(photo,existing){
+ function showPrint(photo){
   draft={photo,owner:slot()};photoEpoch++;
   shotTitle.textContent="Your trail photo";
   discard.textContent="Discard photo";
-  shotText.textContent=existing?"This view is already in your scrapbook. Keep this new print instead, or discard it.":"Like this photo? Slip it into the scrapbook.";
-  shotControls.classList.remove("placed");place.textContent=existing?"Replace scrapbook photo":"Place photo in scrapbook";
+  shotText.textContent="Like this photo? Slip a new print into your scrapbook.";
+  shotControls.classList.remove("placed");place.textContent="Place photo in scrapbook";
   place.hidden=false;place.disabled=false;viewBook.hidden=true;updateShutter();
   loose.replaceChildren(printPicture(photo));pocket.replaceChildren();
   bench.classList.remove("opening","placed");leather.hidden=reduced();
@@ -278,11 +289,10 @@ function mount(){
  function filePrint(){
   if(!draft||!darkroom.open||place.disabled)return;
   if(draft.owner!==slot()){shotText.textContent="Your explorer changed. Close this photo and take a new one.";return;}
-  const {photo}=draft,v=get(),existing=v.photos.findIndex(p=>samePhoto(p,photo));
-  if(existing===-1&&v.photos.length>=max){shotText.textContent="Your scrapbook is full. Remove a photo before adding this one.";return;}
+  const {photo}=draft,v=get();
+  if(v.photos.length>=max){shotText.textContent="Your scrapbook is full. Remove a photo before adding this one.";return;}
   place.disabled=true;
-  if(existing>=0)v.photos.splice(existing,1);
-  v.photos.unshift(photo);
+  v.photos.unshift({...photo,id:printId(v.photos)});
   const durable=put(v),epoch=photoEpoch;draft=null;update();
   discard.textContent="Back to the trail";
   stateText.textContent=durable?"Photo added to your scrapbook.":"Photo added for this visit.";
@@ -335,7 +345,7 @@ function mount(){
   if(!au||file()!==headlandFile||!["lookout","binoculars"].includes(mode))return "Return to Moonwater Headland to take a whale photo.";
   if(!get().camera)return "Pick up the brass trail camera at Where the Paths Meet.";
   if(darkroom.open||finder.open)return "Close the camera before taking another photo.";
-  if(!get().photos.some(p=>samePhoto(p,{file:headlandFile,shot:mode}))&&get().photos.length>=max)return "Your scrapbook is full. Remove a photo to make room.";
+  if(get().photos.length>=max)return "Your scrapbook is full. Remove a photo to make room.";
   return "";
  }
  stage.addEventListener("headland-camera-check",e=>{
@@ -355,7 +365,7 @@ function mount(){
   const photo={file:headlandFile,shot:d.mode,caption:clean(caption.textContent,100),region:where,
    alt:"A humpback breaches offshore in moonlit water.",land:[subject],zoom:crop?3:1,
    x:crop?bounded((subject.x-100/6)*1.5,0,100,50):50,y:crop?bounded((subject.y-100/6)*1.5,0,100,50):50};
-  shutterReturn=d.opener;clickShutter();showPrint(photo,get().photos.some(p=>samePhoto(p,photo)));
+  shutterReturn=d.opener;clickShutter();showPrint(photo);
  });
  function update(){
   const v=get(),post=airMail(),visible=!!file()&&!stage.closest("[hidden]")&&!!caption.textContent.trim();
@@ -450,7 +460,7 @@ function mount(){
   if(!v.camera||!path||capture.hidden||finder.open||darkroom.open)return;
   const rendered=photoAsset(img.currentSrc||img.src);
   if(!img.complete||!img.naturalWidth||rendered!==path){stateText.textContent="Wait for the painting to finish loading, then try again.";return;}
-  if(!v.photos.some(p=>samePhoto(p,{file:path}))&&v.photos.length>=max){stateText.textContent="Your scrapbook is full. Remove a photo to make room.";return;}
+  if(v.photos.length>=max){stateText.textContent="Your scrapbook is full. Remove a photo to make room.";return;}
   aiming={owner:slot(),photo:{file:path,caption:clean(caption.textContent,100)||"Along the trail",alt:clean(img.alt,165),region:where,zoom:1,x:50,y:50}};
   const subject=au?sampleSubject(stage,img,path):null;
   if(subject)aiming.photo.subject=subject;
@@ -466,9 +476,8 @@ function mount(){
   if(!finder.open||eyeView.hidden||!aiming||darkroom.open)return;
   const {photo,owner}=aiming;
   if(owner!==slot()){finder.close();stateText.textContent="Your explorer changed. Open the camera again.";return;}
-  const v=get(),existing=v.photos.some(p=>samePhoto(p,photo));
-  if(!existing&&v.photos.length>=max){finder.close();stateText.textContent="Your scrapbook is full. Remove a photo to make room.";return;}
-  clickShutter();shiftToPrint=true;finder.close();showPrint(photo,existing);
+  if(get().photos.length>=max){finder.close();stateText.textContent="Your scrapbook is full. Remove a photo to make room.";return;}
+  clickShutter();shiftToPrint=true;finder.close();showPrint(photo);
   if(!reduced()){
    const flash=el("div",null,"trail-camera-flash");flash.setAttribute("aria-hidden","true");darkroom.append(flash);
    const animation=flash.animate?.([{opacity:.64},{opacity:0}],{duration:340,easing:"ease-out"});
@@ -523,11 +532,11 @@ function mount(){
    if(post&&i===0){leaf.classList.add("trail-airmail-leaf");leaf.append(airMailCard(post),el("span",String(i+1),"trail-camera-folio"));continue;}
    if(!p){leaf.append(el("p",total?"Room for another adventure.":"Memories from the trail","trail-camera-leaf-note"));continue;}
    const frame=el("figure",null,"trail-camera-frame"),photo=el("img"),words=photoCaption(p),remove=button("Remove photo",()=>{
-    if(remove.dataset.confirm!=="yes"){remove.dataset.confirm="yes";remove.textContent="Confirm remove";remove.setAttribute("aria-label","Confirm removal: "+cameraTitle(p));return;}
-    const now=get();const at=now.photos.findIndex(q=>samePhoto(q,p));if(at>=0){now.photos.splice(at,1);put(now);render(i);update();}
+    if(remove.dataset.confirm!=="yes"){remove.dataset.confirm="yes";remove.textContent="Confirm remove";remove.setAttribute("aria-label","Confirm removal: "+cameraTitle(p)+", page "+(i+1));return;}
+    const now=get();const at=now.photos.findIndex(q=>q.id===p.id);if(at>=0){now.photos.splice(at,1);put(now);render(i);update();}
    });
    photo.src=p.file;photo.alt=p.alt;photo.decoding="async";
-   remove.setAttribute("aria-label","Remove photo: "+cameraTitle(p));
+   remove.setAttribute("aria-label","Remove photo: "+cameraTitle(p)+", page "+(i+1));
    frame.append(framedImage(photo,p),words);tapeCorners(frame.firstElementChild);
    leaf.append(frame,remove,el("span",String(i+1),"trail-camera-folio"));
    window.MoonwaterPhotoMemory?.decorate({photo:p,frame,album:dialog,au});
