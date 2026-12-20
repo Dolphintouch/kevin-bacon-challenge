@@ -2659,8 +2659,8 @@ const painted=(()=>{
   layer.append(ripple,landing,fish,fly);stage.appendChild(layer);
   let dead=false,busy=false;const timers=new Set();
   const later=(fn,ms)=>{const t=setTimeout(()=>{timers.delete(t);if(!dead&&layer.isConnected)fn()},ms);timers.add(t);return t;};
-  const jump=async (opener=null)=>{
-   if(dead||busy||document.hidden||(!opener&&document.querySelector("dialog[open]")))return;
+  const jump=async (opener=null,automatic=false)=>{
+   if(dead||busy||document.hidden||(automatic&&document.querySelector("dialog[open]:not(#painted-dialog)")))return;
    busy=true;watch.disabled=shutter.disabled=true;
    const result=await Promise.allSettled([fish.decode(),fly.decode(),img.decode()]);
    if(dead||!layer.isConnected)return;
@@ -2684,7 +2684,7 @@ const painted=(()=>{
    if(!ready.ready){note.textContent=ready.error||"The trail camera is not ready yet.";return;}
    jump(shutter);
   });
-  if(!reduced.matches)later(()=>jump(),2200);
+  if(!reduced.matches)later(()=>jump(null,true),2200);
   return ()=>{dead=true;for(const t of timers)clearTimeout(t);timers.clear();layer.remove();};
  }
  function addCrownJournal(){
