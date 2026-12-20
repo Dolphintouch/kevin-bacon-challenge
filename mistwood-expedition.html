@@ -526,17 +526,15 @@ function walkFalls(key,focus=true){
  window.RegionalHiddenMatches?.render({region:"uk",level:matchLevel,stop:key,arrival:"arrival",spots,markers,kit:cacheKit,active:()=>current===matchLevel&&fallsStop===key&&unlocked(matchLevel)});
  const sideCache=sideCaches?.at(current,key);
  if(sideCache){
-  const reveal=text=>{set("fallsClue",text);by("fallsClue").hidden=false;by("fallsClue").setAttribute("aria-live","polite")};
+  const result=document.createElement("p");result.className="flat-stones-result";result.setAttribute("role","status");stage.append(result);
+  const reveal=text=>{
+   result.textContent=text;
+   const box=result.getBoundingClientRect(),top=by("regionalPackOpen").closest("nav")?.getBoundingClientRect().bottom||0;
+   if(box.top<top||box.bottom>window.innerHeight)result.scrollIntoView({block:"center",behavior:"instant"});
+  };
   set("fallsCaption",f.caption+" · "+sideCache.list);
   const [look,x,y,empty]=sideCache.wrong;
-  if(sideCache.key==="pool-roots"){
-   const result=document.createElement("p");result.className="flat-stones-result";result.setAttribute("role","status");stage.append(result);
-   action(look,"⌕",()=>{
-    result.textContent=empty;
-    const box=result.getBoundingClientRect(),top=by("regionalPackOpen").closest("nav")?.getBoundingClientRect().bottom||0;
-    if(box.top<top||box.bottom>window.innerHeight)result.scrollIntoView({block:"center",behavior:"instant"});
-   },x,y);
-  }else action(look,"⌕",()=>reveal(empty),x,y);
+  action(look,"⌕",()=>reveal(empty),x,y);
   action(sideCache.search,"⌕",()=>sideCaches.open(sideCache),...sideCache.pin);
   action("Read the cache hint","",()=>reveal(sideCache.hint));
  }
