@@ -59,7 +59,7 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
   }
  }
  loadBonus(data?.stock?.bonus);
- const charmSpecs={fox:{name:"Fox Den charm",where:"A keepsake from watching red fox kits in Glassroot Hollow."},
+ const charmSpecs={fox:{name:"Fox Den charm",where:"A bronze keepsake found beside the path at the little fox den in Glassroot Hollow."},
    firefly:{name:"Firefly Lantern charm",where:"A keepsake from the lights at Firefly Overlook."}};
  const nativeCharm=chapter==="uk"?"fox":"firefly";
  const validSwagKey=i=>Number.isInteger(i)&&i>=0&&i<3||typeof i==="string"&&/^match-[012]$/.test(i);
@@ -321,6 +321,7 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
    if(persist())return true;
    packItems.pop();swagLevels.delete(key);return false;
   },
+  hasCharm(k){return k===nativeCharm&&refresh()&&charms.has(k)},
   keepCharm(k){if(k!==nativeCharm||!refresh()||charms.has(k))return false;charms.add(k);if(persist())return true;charms.delete(k);return false},
   draw,
  };

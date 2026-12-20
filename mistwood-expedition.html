@@ -54,6 +54,9 @@
 }
 .falls-place{position:absolute;z-index:1;inset:.7rem auto auto .7rem;margin:0;padding:.35rem .65rem;border-radius:2rem;background:#111b2be8;color:#fff4db;border:1px solid #f4dd9566;pointer-events:none;font-size:.86rem}
 .walking-falls .scene .hotspot{font-size:1.12rem;background:#102335dc}
+.walking-falls .scene .hotspot.fox-den-charm{width:clamp(44px,7.4%,76px);height:clamp(44px,5.5vw,64px);padding:0;background:transparent;border:1px solid #ffdb8870;box-shadow:0 0 10px #ffc16870;z-index:3;color:#e6ffde;text-shadow:0 1px 4px #171324;}
+.walking-falls .scene .hotspot.fox-den-charm[data-collected="true"]{box-shadow:none;border-color:transparent;}
+.walking-falls .scene .hotspot.fox-den-charm:focus-visible{outline:2px solid #ffe1a0;outline-offset:3px;}
 .walking-falls .toolbar button{flex:0 1 auto}
 .walking-falls #markers{margin-bottom:.35rem}
 .walking-falls .walk-caption{min-height:2.1rem;margin:.45rem 0;color:#e4dded}
@@ -77,7 +80,7 @@
 <style>
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
 </style>
-<link rel="stylesheet" href="moonlight-field-kit.css"><link rel="stylesheet" href="trail-nature-journal.css?v=9"><script src="regional-cache-kit.js?v=brass-camera-dipper-1"></script><script src="regional-handheld.js?v=clue-compass-1"></script><link rel="stylesheet" href="mistwood-clue-compass.css?v=1"><script src="regional-trail-moments.js?v=1"></script><link rel="stylesheet" href="mistwood-moonveil.css?v=1"><script src="mistwood-moonveil.js?v=1"></script><link rel="stylesheet" href="mistwood-moonrise.css?v=1"><script src="mistwood-moonrise.js?v=1"></script><link rel="stylesheet" href="mistwood-captain-bramble.css?v=1"><script src="mistwood-captain-bramble.js?v=1"></script><link rel="stylesheet" href="mistwood-balloon.css?v=moonrise-post-1"><script src="mistwood-balloon.js?v=moonrise-post-1"></script><link rel="stylesheet" href="mistwood-golden-flight.css?v=1"><script src="mistwood-golden-flight.js?v=brass-camera-1"></script><link rel="stylesheet" href="mistwood-lantern-cache.css?v=1"><script src="mistwood-lantern-cache.js?v=2"></script><link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="trail-nature-journal.js?v=5"></script><link rel="stylesheet" href="regional-hidden-matches.css?v=stump-2"><script src="regional-hidden-matches.js?v=stump-2"></script>
+<link rel="stylesheet" href="moonlight-field-kit.css"><link rel="stylesheet" href="trail-nature-journal.css?v=9"><script src="regional-cache-kit.js?v=fox-den-charm-1"></script><script src="regional-handheld.js?v=clue-compass-1"></script><link rel="stylesheet" href="mistwood-clue-compass.css?v=1"><script src="regional-trail-moments.js?v=1"></script><link rel="stylesheet" href="mistwood-moonveil.css?v=1"><script src="mistwood-moonveil.js?v=1"></script><link rel="stylesheet" href="mistwood-moonrise.css?v=1"><script src="mistwood-moonrise.js?v=1"></script><link rel="stylesheet" href="mistwood-captain-bramble.css?v=1"><script src="mistwood-captain-bramble.js?v=1"></script><link rel="stylesheet" href="mistwood-balloon.css?v=moonrise-post-1"><script src="mistwood-balloon.js?v=moonrise-post-1"></script><link rel="stylesheet" href="mistwood-golden-flight.css?v=1"><script src="mistwood-golden-flight.js?v=brass-camera-1"></script><link rel="stylesheet" href="mistwood-lantern-cache.css?v=1"><script src="mistwood-lantern-cache.js?v=2"></script><link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="trail-nature-journal.js?v=5"></script><link rel="stylesheet" href="regional-hidden-matches.css?v=stump-2"><script src="regional-hidden-matches.js?v=stump-2"></script>
 <link rel="stylesheet" href="mistwood-side-caches.css?v=2"><script src="mistwood-side-caches.js?v=3"></script>
 <script src="wildlife-cues.js?v=3" defer></script><script src="wildlife-departure.js?v=1"></script>
 <script src="kevin-six.js?v=6"></script>
@@ -473,6 +476,26 @@ function startFalls(i){
  set("intro",["Follow the beck at eye level. Three carvings along the water tell you how to open the hidden cache.","Walk the oakwood at eye level. Find three old bindings leading to the cache in the hollow.","Climb to the observatory. Read three clues and consult the earlier seals in your fieldbook."][i]);
  walkFalls("arrival",false);
 }
+function renderFoxDenCharm(stage,spots,markers){
+ const label="Pick up the Fox Den charm";
+ const status=document.createElement("p");status.className="flat-stones-result";status.setAttribute("role","status");stage.append(status);
+ const pin=btn("",pickUp);pin.className="hotspot fox-den-charm";pin.style.setProperty("--x","13%");pin.style.setProperty("--y","84%");spots.append(pin);
+ const control=btn(label,pickUp);control.dataset.trailTone="find";markers.append(control);
+ function update(owned){
+  pin.dataset.collected=String(owned);pin.textContent=owned?"✓":"";
+  const text=owned?"Fox Den charm already in your backpack":label;
+  pin.setAttribute("aria-label",text);pin.title=text;control.textContent=text;
+ }
+ function pickUp(){
+  if(cacheKit.hasCharm("fox")){
+   update(true);status.textContent="You’ve already picked up the Fox Den charm. It’s in your backpack.";return;
+  }
+  if(cacheKit.keepCharm("fox")||cacheKit.hasCharm("fox")){
+   update(true);status.textContent="Fox Den charm picked up and saved in your backpack.";
+  }else status.textContent="The charm couldn’t be saved. Tap it again to try.";
+ }
+ update(cacheKit.hasCharm("fox"));
+}
 function walkFalls(key,focus=true){
  scouting++;pending=-1;watch=-1;window.TrailWildlifeDeparture?.cancel(by("scene"));rememberRegionalStep(key);fallsStop=key;by("natureHints").open=false;const f=walkScenes[current][key], img=by("picture");
  img.src=fallsFile(key);img.alt=f.alt;
@@ -510,6 +533,7 @@ function walkFalls(key,focus=true){
    if(box.top<0||box.bottom>innerHeight)answer.scrollIntoView({block:"center",behavior:"instant"});
   },66,65);
  }
+ if(current===1&&key==="fox-den")renderFoxDenCharm(stage,spots,markers);
  if(current===2&&key==="ring"&&!hasStarglass())action("Take the brass starglass from the shelf","✦",takeStarglass,22,61);
  if(current===2&&key==="skylight"&&hasStarglass())action("Use the brass starglass","◎",openStarglass,64,35);
  if(f.clue){const [num,x,y,label]=f.clue;action(label,"◇",()=>current===2&&num===1?openBronzeRing():readTrailClue(num,label),x,y,num)}
@@ -695,12 +719,11 @@ const optionalMoments=[{"key":"beck-spring","spec":["Watch the mist catch the li
 
 delete walkScenes[1].clearing.nature[16];
 walkScenes[1].log.routes.push(["Follow the fox tracks","fox-den",81,69]);
-walkScenes[1]["fox-den"]={title:"The little fox den",caption:"From the path you can just see three curious fox kits beneath the oak roots. Stay here and watch quietly.",alt:"Three red fox kits rest at the entrance to their woodland den beneath an oak root, seen from the path.",wide:true,routes:[["Back to the fallen oak","log",27,82]],nature:{16:[64,54]}};
+walkScenes[1]["fox-den"]={title:"The little fox den",caption:"From the path you can just see three curious fox kits beneath the oak roots. Stay here and watch quietly. A bronze charm lies by the path, well away from the den.",alt:"Three red fox kits rest at the entrance to their woodland den beneath an oak root, seen from the path.",wide:true,routes:[["Back to the fallen oak","log",27,82]],nature:{16:[64,54]}};
 const trailJournal=window.TrailJournal?.({
  title:"Mistwood nature journal",atlas:"mistwood-atlas.webp",
  places:levels.map(l=>l.name),records:nature,isLogged:(area,j)=>saves.nature[area].includes(j),
- onLog:(area,j)=>{if(area!==current||!unlocked(area)||saves.nature[area].includes(j))return;saves.nature[area].push(j);if(area===1&&j===16)cacheKit.keepCharm("fox");save();drawNature();draw()},
- rewardLabel:(area,j)=>area===1&&j===16?"Fox Den charm saved in your backpack.":null,
+ onLog:(area,j)=>{if(area!==current||!unlocked(area)||saves.nature[area].includes(j))return;saves.nature[area].push(j);save();drawNature();draw()},
  where:(area,j)=>{const found=Object.entries(walkScenes[area]).find(([,e])=>e.nature?.[j]);return found?{file:"mistwood-walk-"+["","hollow-","stars-"][area]+found[0]+".webp",title:found[1].title}:null;},
  paintUrl:(area,j)=>"trail-journal-uk-"+area+"-"+j+".webp",paintSlot:slot+":watercolours",
  required:requiredFinds,activeArea:()=>current>=0?current:Math.min(saves.seals.length,levels.length-1),facts:sightingCopy,onClose:(area,j)=>area===current?by("spots").querySelector('[data-walk-nature="'+j+'"]'):null
