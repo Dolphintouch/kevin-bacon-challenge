@@ -1,9 +1,0 @@
-.trail-reset-dialog {width:min(28rem,calc(100% - 2rem));padding:1.2rem;border:1px solid #bba0c5;border-radius:1rem;color:#fcf1ff;background:#211c37;box-shadow:0 1rem 3rem #0009}
-.trail-reset-dialog::backdrop {background:#090815b9}
-.trail-reset-dialog h2 {margin-top:0;color:#f6dba9;font:1.6rem Georgia,serif}
-.trail-reset-explorer {font-weight:700}
-.trail-reset-actions {display:flex;flex-wrap:wrap;gap:.55rem;justify-content:flex-end}
-.trail-reset-actions > button {min-height:44px;color:#fff1fc;background:#31254c;border:1px solid #bba0c5;border-radius:.5rem;padding:.5rem .75rem;font:inherit}
-.trail-reset-actions > button:last-child {background:#702941;border-color:#e58ea9}
-.trail-reset-status:not(:empty) {color:#ffd0d4}
-.trail-reset-trigger {margin-top:.6rem;min-height:44px}

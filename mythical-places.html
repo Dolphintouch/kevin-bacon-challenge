@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Roseglass Trails · Dolphintouch</title><link rel="stylesheet" href="mythical-places.css?v=book-pocket-1"><script src="trail-reset.js?v=1" defer></script><script src="mythical-lore.js?v=3" defer></script><script src="mythical-watercolor.js?v=1" defer></script><script src="mythical-places.js?v=book-pocket-1" defer></script></head><body>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Roseglass Trails · Dolphintouch</title><link rel="stylesheet" href="mythical-places.css?v=folio-1"><script src="trail-reset.js?v=1" defer></script><script src="mythical-lore.js?v=3" defer></script><script src="mythical-watercolor.js?v=1" defer></script><script src="mythical-places.js?v=folio-1" defer></script></head><body>
 <header class="site"><a id="trail-back" href="trail-of-little-wonders.html">← Back to the trail</a><span>Dolphintouch · Roseglass Trails</span></header>
 <main>
  <div class="eyebrow" id="region-label">An optional folklore walk</div>
@@ -19,7 +19,20 @@
 <dialog id="mythical-journal" aria-labelledby="journal-title">
  <div class="journal-head"><div><p class="eyebrow">From the Roseglass Trails</p><h2 id="journal-title">Mythical Journal</h2></div><form method="dialog"><button type="submit" autofocus>Close journal</button></form></div>
  <nav class="actions journal-pages" aria-label="Countries" id="journal-pages"></nav>
- <p id="journal-count" class="note"></p><div id="journal-entries"></div>
+ <p id="journal-count" class="note"></p>
+ <nav class="myth-folio-nav" aria-label="Turn the Mythical Journal pages">
+  <button type="button" class="quiet" id="myth-page-prev">‹ Previous page</button>
+  <output id="myth-page-count" aria-live="polite"></output>
+  <button type="button" class="quiet" id="myth-page-next">Next page ›</button>
+ </nav>
+ <div class="myth-stump" id="myth-stump">
+  <div class="myth-folio" id="myth-folio">
+   <div id="journal-entries" class="myth-folio-pages" aria-label="Open journal pages"></div>
+   <img class="myth-cover" src="moonlight-mythical-journal-cover.webp" alt="" aria-hidden="true">
+  </div>
+ </div>
+
+ <button type="button" class="quiet" id="myth-page-sound" aria-pressed="false">Page sounds off</button>
  <details id="journal-storytellers" class="journal-storytellers" hidden>
   <summary>Listen to the storytellers</summary>
   <p>These links take you to public readings and tellings at the source. They aren’t game encounters and don’t count towards your journal.</p>
