@@ -33,6 +33,17 @@
  font:600 clamp(.78rem,2.7vw,.94rem)/1.35 system-ui,sans-serif;text-align:center;pointer-events:none
 }
 .flat-stones-result:empty{opacity:0;padding:0;border:0;box-shadow:none}
+.walking-falls .scene .mistwood-moonbow-light{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;z-index:1
+}
+.mistwood-moonbow-mist{
+ position:absolute;left:43%;top:55%;width:33%;height:21%;z-index:1;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 60%,#ddedfab0,transparent 69%);filter:blur(6px);opacity:.22;
+}
+@media(prefers-reduced-motion:no-preference){
+ .mistwood-moonbow-mist{animation:mistwood-mist-drift 6s ease-in-out infinite alternate}
+ @keyframes mistwood-mist-drift{from{transform:translate(-4%,3%) scale(.94);opacity:.16}to{transform:translate(7%,-8%) scale(1.12);opacity:.4}}
+}
 .falls-place{position:absolute;z-index:1;inset:.7rem auto auto .7rem;margin:0;padding:.35rem .65rem;border-radius:2rem;background:#111b2be8;color:#fff4db;border:1px solid #f4dd9566;pointer-events:none;font-size:.86rem}
 .walking-falls .scene .hotspot{font-size:1.12rem;background:#102335dc}
 .walking-falls .toolbar button{flex:0 1 auto}
@@ -67,7 +78,7 @@
 <link rel="stylesheet" href="trail-seasonal-travellers.css?v=bridge-ribbon-1"><script src="trail-seasonal-travellers.js?v=bridge-ribbon-1"></script>
 <link rel="stylesheet" href="trail-discovery-recap.css?v=1"><script src="trail-discovery-recap.js?v=1"></script>
 <link rel="stylesheet" href="trail-travelling-tags.css?v=painted-tidekeeper-1"><script src="trail-travelling-tags.js?v=painted-tidekeeper-1"></script>
-<link rel="stylesheet" href="trail-camera.css?v=moonrise-post-1"><link rel="stylesheet" href="trail-book-pocket.css?v=full-size-books-1"><script src="trail-book-pocket.js?v=mythical-folio-1" defer></script><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-camera.js?v=mistwood-wildlife-1" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
+<link rel="stylesheet" href="trail-camera.css?v=moonrise-post-1"><link rel="stylesheet" href="trail-book-pocket.css?v=full-size-books-1"><script src="trail-book-pocket.js?v=mythical-folio-1" defer></script><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-camera.js?v=moonbow-photo-1" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
 <link rel="stylesheet" href="trail-backpack-style.css?v=backpack-view-1"><script src="trail-backpack-style.js?v=show-clipped-charms-1" defer></script><link rel="stylesheet" href="trail-backpack-charms.css?v=dangle-1"><script src="trail-backpack-charms.js?v=brass-camera-dipper-1"></script>
 <link rel="stylesheet" href="mistwood-wayfarer-ember.css?v=roof-2"><script src="mistwood-wayfarer-ember.js?v=roof-3"></script>
 <link rel="stylesheet" href="trail-cache-shop.css?v=creek-lights-1"><link rel="stylesheet" href="trail-regional-shops.css?v=hazel-cottage-large-1"><script src="trail-shopkeeper-motion.js?v=storybook-wardrobe-1"></script><script src="trail-cache-shop.js?v=creek-lights-1"></script><script src="trail-regional-shops.js?v=hidden-stars-1"></script>
@@ -377,6 +388,14 @@ walkScenes[0]["beck-spring"]={"title":"Beck spring","caption":"A trickle from de
 walkScenes[0]["beck-bank"]={"title":"Sheltered beck bank","caption":"Here the stream slackens among the alder and reeds. Pause to watch the water and check the edge for signs of life.","alt":"A shallow stream sheltered by alder and grass, with warm light over the water.","routes":[["Back around the bend to the quiet pool","pool",48,90]],"nature":{}};
 walkScenes[0].bank.routes.push(["Follow the trickle up to the spring","beck-spring",41,34]);
 walkScenes[0].pool.routes.push(["Explore the sheltered beck bank","beck-bank",73,33]);
+walkScenes[0]["beck-bank"].routes.unshift(["Follow the beck up to the falls","moonbow-lookout",80,48]);
+walkScenes[0]["beck-bank"].caption+=" A path climbs on the far side of the alder trees.";
+walkScenes[0]["moonbow-lookout"]={
+ title:"Moonbow Lookout",wide:true,
+ caption:"The trees fall away. Far below, the beck winds out between the fells. Wait at the stone wall and watch what the moonlight does to the spray.",
+ alt:"A high slate lookout overlooks a deep valley, a silver waterfall, and a lower footpath on the right.",
+ routes:[["Take the stone steps behind the falls","ledge",93,69],["Back down to the sheltered bank","beck-bank",11,86]],nature:{}
+};
 walkScenes[0]["pool"].nature[6]=[15,88];
 walkScenes[0]["bank"].nature[7]=[41,84];
 walkScenes[0]["beck-bank"].nature[8]=[57,74];
@@ -465,6 +484,22 @@ function walkFalls(key,focus=true){
   const walk=()=>walkFalls(k);
   if(key!=="balloon-mooring"||!window.MistwoodCaptainBramble?.board(stage,k,walk))walk();
  },x,y,undefined,regionalDirection(k,label)));
+ if(current===0&&key==="moonbow-lookout"){
+  const mist=document.createElement("span");mist.className="mistwood-moonbow-mist";mist.setAttribute("aria-hidden","true");spots.prepend(mist);
+  const answer=document.createElement("p");answer.className="flat-stones-result";answer.setAttribute("role","status");spots.append(answer);
+  const rainbow=document.createElement("img");rainbow.className="mistwood-moonbow-light";rainbow.alt="";rainbow.hidden=true;
+  rainbow.src="mistwood-moonbow-light.svg";spots.insertBefore(rainbow,mist);
+  action("Wait for the moonbow","✧",()=>{
+   rainbow.getAnimations().forEach(a=>a.cancel());
+   rainbow.hidden=false;
+   if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    rainbow.animate?.([{opacity:.04},{opacity:.3,offset:.47},{opacity:1}],{duration:2150,easing:"ease-out"});
+   }
+   answer.textContent="A moonbow gathers in the spray. You can keep it with the camera.";
+   const box=answer.getBoundingClientRect();
+   if(box.top<0||box.bottom>innerHeight)answer.scrollIntoView({block:"center",behavior:"instant"});
+  },66,65);
+ }
  if(current===2&&key==="ring"&&!hasStarglass())action("Take the brass starglass from the shelf","✦",takeStarglass,22,61);
  if(current===2&&key==="skylight"&&hasStarglass())action("Use the brass starglass","◎",openStarglass,64,35);
  if(f.clue){const [num,x,y,label]=f.clue;action(label,"◇",()=>current===2&&num===1?openBronzeRing():readTrailClue(num,label),x,y,num)}
@@ -684,7 +719,7 @@ const gpsGrid = ["B2","D4","F2"];
 function regionalFix(area,key){
  const k=Object.keys(gpsAreas[area].spots).indexOf(String(key)), target=Object.keys(gpsAreas[area].spots).indexOf(String(gpsAreas[area].cacheKey));
  const offsets=[[0,-22],[-10,-12],[12,-7],[4,4],[-20,-3],[18,9],[11,-15]], at=key==="lantern-grotto"?[offsets[target][0]+2,offsets[target][1]+3]:offsets[k]||offsets[0], to=offsets[target]||offsets[0];
- const sideFix={"pool-roots":[-3,12],"coppice-rail":[18,18],"star-terrace":[1,20],"lantern-grotto":[14,-4],"moonveil-hollow":[19,-1],"tarn-lookout":[24,17],"moonrise-ridge":[31,27],"balloon-mooring":[37,33],"balloon-day":[41,39],"balloon-sunset":[41,39]};
+ const sideFix={"moonbow-lookout":[24,19],"pool-roots":[-3,12],"coppice-rail":[18,18],"star-terrace":[1,20],"lantern-grotto":[14,-4],"moonveil-hollow":[19,-1],"tarn-lookout":[24,17],"moonrise-ridge":[31,27],"balloon-mooring":[37,33],"balloon-day":[41,39],"balloon-sunset":[41,39]};
  const fix=sideFix[key]||at;
  const east=fix[0]-to[0],north=fix[1]-to[1],x=32*area+east,y=25*area+north;
  const m=coords[area].match(/N (\d+)° ([\d.]+)′ · W (\d+)° ([\d.]+)′/);const lat=+m[2]+north*60/111320,lon=+m[4]-east*60/(111320*Math.cos((+m[1]+(+m[2])/60)*Math.PI/180));const readout="N "+m[1]+"° "+lat.toFixed(3)+"′ · W "+m[3]+"° "+lon.toFixed(3)+"′";
@@ -758,8 +793,10 @@ mapView();refreshRegionalControls();
 if(allowed){
  by("regionalMap").append(by("atlasView"));
  const fromRoseglass=location.hash==="#roseglass-return";
- if(fromRoseglass)history.replaceState(null,"",location.pathname+location.search);
- enter(fromRoseglass?0:Math.min(saves.seals.length,levels.length-1),false);
+ const waterfallStart=location.hash==="#beck-bank"?"beck-bank":location.hash==="#moonbow-lookout"?"moonbow-lookout":"";
+ if(fromRoseglass||waterfallStart)history.replaceState(null,"",location.pathname+location.search);
+ enter(fromRoseglass||waterfallStart?0:Math.min(saves.seals.length,levels.length-1),false);
+ if(waterfallStart)walkFalls(waterfallStart,false);
  if(fromRoseglass){by("fallsCaption").tabIndex=-1;by("fallsCaption").focus({preventScroll:true});by("scene").scrollIntoView({block:"start"});}
 }
 if(allowed)set("saveNote",player?"Playing as "+player+". Your Mistwood progress saves in this browser.":"Your Mistwood progress saves in this browser.");

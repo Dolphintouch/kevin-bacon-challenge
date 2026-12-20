@@ -36,6 +36,7 @@ const marineSubjects={
  dolphin:{file:"moonwater-dolphin-swimmer.webp",name:"Bottlenose dolphin",scene:"moonlight-painted-reef-whale-hall.webp"}
 };
 const landSubjects={
+ moonbow:{file:"mistwood-moonbow-light.svg",name:"Moonbow",match:/^mistwood-walk-moonbow-lookout\.webp$/},
  riverfish:{file:"moonlight-river-jumping-fish.webp",name:"Freshwater fish",match:/^moonlight-painted-wood-dragonfly-bend\.webp$/},
  riverdragonfly:{file:"moonlight-river-dragonfly.webp",name:"Dragonfly",match:/^moonlight-painted-wood-dragonfly-bend\.webp$/},
  humpback:{file:"moonlight-headland-humpback.webp",name:"Humpback whale",match:/^moonlight-painted-coast-headland-open-sea\.webp$/},
