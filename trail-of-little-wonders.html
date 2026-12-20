@@ -413,9 +413,9 @@ body:has(dialog[open]){overflow:hidden}
 
 .headland-whales{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
 :is(.painted-stage,.trail-optics-glass) .headland-whales .headland-ripple{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:1.45%;opacity:0;border-radius:50%;border:1px solid #e2f6facc;box-shadow:0 0 .25rem #b8edff85;animation:headland-ripple 2.1s var(--delay) ease-out both}
-:is(.painted-stage,.trail-optics-glass) .headland-whales .headland-breach{position:absolute;left:22%;bottom:56%;width:7.8%;max-width:82px;height:auto;opacity:0;transform-origin:48% 91%;filter:drop-shadow(0 1px 2px #031122b3);animation:headland-breach 2.15s 2.8s ease-in-out both}
+:is(.painted-stage,.trail-optics-glass) .headland-whales .headland-breach{position:absolute;left:12.5%;bottom:56%;width:5.2%;max-width:56px;height:auto;opacity:0;transform-origin:48% 91%;filter:drop-shadow(0 1px 2px #031122b3);animation:headland-breach 2.15s 2.8s ease-in-out both}
 :is(.painted-stage,.trail-optics-glass) .headland-whales .headland-blow{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:3.6%;opacity:0;transform-origin:50% 100%;background:radial-gradient(ellipse at 51% 80%,#cde9efb0,transparent 43%),radial-gradient(ellipse at 48% 36%,#e1f6fa9c,transparent 56%);animation:headland-blow 1.65s var(--delay) ease-out both}
-:is(.painted-stage,.trail-optics-glass) .headland-whales .headland-splash{position:absolute;left:var(--x);top:var(--y);width:9%;height:2.8%;opacity:0;background:radial-gradient(ellipse closest-side,#f0fdffd1 4%,#cdeeff75 42%,transparent 100%);animation:headland-splash 1.5s var(--delay) ease-out both}
+:is(.painted-stage,.trail-optics-glass) .headland-whales .headland-splash{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:2.1%;opacity:0;background:radial-gradient(ellipse closest-side,#f0fdffd1 4%,#cdeeff75 42%,transparent 100%);animation:headland-splash 1.5s var(--delay) ease-out both}
 .trail-optics-glass .headland-whales .headland-breach{max-width:none}
 @keyframes headland-ripple{0%{opacity:0;transform:translate(-50%,-50%) scale(.38)}27%{opacity:.85}100%{opacity:0;transform:translate(-50%,-50%) scale(1.35,1.15)}}
 @keyframes headland-breach{0%{opacity:0;transform:translate(-50%,47%) rotate(-22deg) scale(.7);clip-path:inset(0 0 85%)}20%{opacity:1}54%{opacity:1;transform:translate(-49%,-15%) rotate(-9deg) scale(1);clip-path:inset(0)}85%{opacity:1}100%{opacity:0;transform:translate(-7%,39%) rotate(50deg) scale(.85);clip-path:inset(0 0 88%)}}
@@ -624,7 +624,7 @@ body:has(dialog[open]){overflow:hidden}
 .pack-charm-thumb{width:3.4rem;height:3.4rem;object-fit:contain;flex:none}
 @media(max-width:560px){.stump-scene:is([data-rows="4"],[data-rows="5"],[data-rows="6"]){min-height:calc(18rem + var(--swag-stump-extra,0rem))}.stump-scene[data-rows="4"]{--swag-stump-extra:13rem}.stump-scene[data-rows="5"]{--swag-stump-extra:19rem}.stump-scene[data-rows="6"]{--swag-stump-extra:25rem}}
 </style>
-<link rel="stylesheet" href="trail-toolbar-art.css?v=colour-buttons-3"><link rel="stylesheet" href="trail-binoculars.css?v=1"><script src="trail-binoculars.js?v=headland-whales-1" defer></script>
+<link rel="stylesheet" href="trail-toolbar-art.css?v=colour-buttons-3"><link rel="stylesheet" href="trail-binoculars.css?v=1"><script src="trail-binoculars.js?v=headland-offshore-1" defer></script>
 <link rel="stylesheet" href="trail-christmas-scenes.css?v=painted-caches-1"><link rel="stylesheet" href="trail-santa-sleigh.css?v=painted-sleigh-1"><link rel="stylesheet" href="trail-sleigh-loot.css?v=1"><script src="trail-sleigh-loot.js?v=1"></script><script src="trail-santa-sleigh.js?v=sleigh-presents-1"></script><script src="trail-christmas-scenes.js?v=sleigh-presents-caches-1"></script>
 <link rel="stylesheet" href="trail-seasonal-travellers.css?v=bridge-ribbon-1"><script src="trail-seasonal-travellers.js?v=bridge-ribbon-1"></script>
 <link rel="stylesheet" href="trail-discovery-recap.css?v=1"><script src="trail-discovery-recap.js?v=1"></script>
@@ -2548,10 +2548,10 @@ const painted=(()=>{
    e.style.setProperty("--x",x+"%");e.style.setProperty("--y",y+"%");e.style.setProperty("--w",w+"%");e.style.setProperty("--delay",delay+"s");
    layer.appendChild(e);
   };
-  effect("ripple",12,39,5,.65);effect("blow",12,39,2.1,.82);effect("ripple",22,44,8,1.75);effect("blow",22,44,3.2,1.94);
+  effect("ripple",6.7,46.5,3.4,.65);effect("blow",6.7,46.5,1.6,.82);effect("ripple",12.5,44,5,1.75);effect("blow",12.5,44,2.2,1.94);
   const whale=element("img","");whale.className="headland-breach";whale.alt="";whale.src="moonlight-headland-whale.webp";
   whale.addEventListener("error",()=>whale.remove(),{once:true});layer.appendChild(whale);
-  effect("splash",25,44,9,4.25);effect("ripple",25,44,9,4.7);mount.appendChild(layer);
+  effect("splash",14.6,44,5.7,4.25);effect("ripple",14.6,44,5.7,4.7);mount.appendChild(layer);
   if(reduced){status.textContent="Two humpbacks surface offshore. One rises clear of the water, turns and splashes back down.";done();return cleanup;}
   const later=(ms,fn)=>timers.push(setTimeout(()=>{if(layer.isConnected)fn();},ms));
   status.textContent="Watch the open water for a ripple.";
@@ -2709,7 +2709,7 @@ const painted=(()=>{
  stage.addEventListener("trail-optics-configure",event=>{
   if(at!=="coast-headland")return;
   stopHeadlandWatch?.();stopHeadlandWatch=null;note.textContent="";
-  event.detail.encounter={x:.21,y:.37,step:2,play:playHeadlandWatch};
+  event.detail.encounter={x:.119,y:.427,step:3,steps:[1.4,2,2.8,4.6],play:playHeadlandWatch};
  });
  expand.addEventListener("click",()=>{if(dialog.open){close();return}el("painted-mount").appendChild(el("painted-inner"));expand.textContent="Exit full view";dialog.showModal();expand.focus()});
  dialog.addEventListener("close",()=>{if(!dialog.open&&el("painted-mount").contains(el("painted-inner")))close()});

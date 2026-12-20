@@ -156,9 +156,11 @@
     for (const [sprite, copy] of renderedSprites) if (!visible.has(sprite)) {copy.remove(); renderedSprites.delete(sprite);}
   }
 
+  const zoomSteps = () => encounter?.steps ?? steps;
+
   function metrics() {
     const w = optic.clientWidth, h = optic.clientHeight;
-    const scale = Math.max(w / source.width, h / source.height) * steps[step];
+    const scale = Math.max(w / source.width, h / source.height) * zoomSteps()[step];
     return {w, h, scale, xRange: w / (2 * source.width * scale), yRange: h / (2 * source.height * scale)};
   }
   function within(n, l, r) { return Math.max(l, Math.min(r, n)); }
@@ -182,8 +184,8 @@
     }));
     const note = nearest ? "In view: " + nearest.label : "Scan for a little glint, or look more closely at the landscape.";
     if (!encounter && note !== lastReport) {lastReport = note; report.textContent = note;}
-    strength.textContent = steps[step] + "×";
-    lower.disabled = step === 0; higher.disabled = step === steps.length - 1;
+    strength.textContent = zoomSteps()[step] + "×";
+    lower.disabled = step === 0; higher.disabled = step === zoomSteps().length - 1;
   }
   function move(dx, dy) {
     const {scale, w, h} = metrics();
@@ -192,7 +194,7 @@
     render();
   }
   function magnify(delta) {
-    step = within(step + delta, 0, steps.length - 1); render();
+    step = within(step + delta, 0, zoomSteps().length - 1); render();
   }
   function startEncounter() {
     stopEncounter?.();
