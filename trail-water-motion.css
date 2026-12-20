@@ -1,0 +1,5 @@
+.trail-water-motion{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;user-select:none}
+.trail-water-motion[hidden],.painted-stage.moment-view>.trail-water-motion{display:none}
+.painted-stage.arriving>.trail-water-motion{animation:trail-water-reveal 1s ease both}
+@keyframes trail-water-reveal{0%,65%{opacity:0}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.trail-water-motion{display:none!important;animation:none!important}}

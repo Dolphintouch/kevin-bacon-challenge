@@ -1,0 +1,32 @@
+/* Local movement instead of sliding the painting and its hit targets together. */
+.trail-woodland-motion {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  mask-image: var(--woodland-mask);
+  -webkit-mask-image: var(--woodland-mask);
+}
+.trail-woodland-motion::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--woodland-art);
+  background-size: var(--woodland-size);
+  background-position: var(--woodland-position);
+  background-repeat: no-repeat;
+  animation: trail-woodland-breeze var(--woodland-time) ease-in-out var(--woodland-delay) infinite;
+  animation-play-state: paused;
+}
+.trail-woodland-motion[data-in-view]::before { animation-play-state: running; }
+@keyframes trail-woodland-breeze {
+  0%, 100% { transform: translate(0, 0); }
+  22% { transform: translate(var(--woodland-x), var(--woodland-y)); }
+  47% { transform: translate(0, .6px); }
+  66% { transform: translate(-1.8px, 1px); }
+  83% { transform: translate(1.4px, -.9px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trail-woodland-motion { display: none !important; }
+  .trail-woodland-motion::before { animation: none !important; }
+}
