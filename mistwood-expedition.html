@@ -44,6 +44,14 @@
  .mistwood-moonbow-mist{animation:mistwood-mist-drift 6s ease-in-out infinite alternate}
  @keyframes mistwood-mist-drift{from{transform:translate(-4%,3%) scale(.94);opacity:.16}to{transform:translate(7%,-8%) scale(1.12);opacity:.4}}
 }
+.walking-falls .scene img.coppice-wren{
+ position:absolute;left:34%;top:41%;z-index:3;width:clamp(35px,6.7%,75px);height:auto;
+ pointer-events:none;transform:translate(-50%,-50%);filter:drop-shadow(0 2px 2px #151812c9)
+}
+.walking-falls .scene img.coppice-ivy-rustle{
+ position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:fill;
+ clip-path:ellipse(9% 12% at 22% 45%);pointer-events:none
+}
 .falls-place{position:absolute;z-index:1;inset:.7rem auto auto .7rem;margin:0;padding:.35rem .65rem;border-radius:2rem;background:#111b2be8;color:#fff4db;border:1px solid #f4dd9566;pointer-events:none;font-size:.86rem}
 .walking-falls .scene .hotspot{font-size:1.12rem;background:#102335dc}
 .walking-falls .toolbar button{flex:0 1 auto}
@@ -78,7 +86,7 @@
 <link rel="stylesheet" href="trail-seasonal-travellers.css?v=bridge-ribbon-1"><script src="trail-seasonal-travellers.js?v=bridge-ribbon-1"></script>
 <link rel="stylesheet" href="trail-discovery-recap.css?v=1"><script src="trail-discovery-recap.js?v=1"></script>
 <link rel="stylesheet" href="trail-travelling-tags.css?v=painted-rowan-1"><script src="trail-travelling-tags.js?v=painted-rowan-1"></script>
-<link rel="stylesheet" href="trail-camera.css?v=moonrise-post-1"><link rel="stylesheet" href="trail-book-pocket.css?v=full-size-books-1"><script src="trail-book-pocket.js?v=mythical-folio-1" defer></script><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-camera.js?v=oak-squirrel-photo-1" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
+<link rel="stylesheet" href="trail-camera.css?v=moonrise-post-1"><link rel="stylesheet" href="trail-book-pocket.css?v=full-size-books-1"><script src="trail-book-pocket.js?v=mythical-folio-1" defer></script><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-camera.js?v=coppice-wren-photo-1" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
 <link rel="stylesheet" href="trail-backpack-style.css?v=backpack-view-1"><script src="trail-backpack-style.js?v=show-clipped-charms-1" defer></script><link rel="stylesheet" href="trail-backpack-charms.css?v=dangle-1"><script src="trail-backpack-charms.js?v=brass-camera-dipper-1"></script>
 <link rel="stylesheet" href="mistwood-wayfarer-ember.css?v=roof-2"><script src="mistwood-wayfarer-ember.js?v=roof-3"></script>
 <link rel="stylesheet" href="trail-cache-shop.css?v=creek-lights-1"><link rel="stylesheet" href="trail-regional-shops.css?v=hazel-cottage-large-1"><script src="trail-shopkeeper-motion.js?v=storybook-wardrobe-1"></script><script src="trail-cache-shop.js?v=creek-lights-1"></script><script src="trail-regional-shops.js?v=hidden-stars-1"></script>
@@ -534,7 +542,22 @@ function walkFalls(key,focus=true){
   };
   set("fallsCaption",f.caption+" · "+sideCache.list);
   const [look,x,y,empty]=sideCache.wrong;
-  action(look,"⌕",()=>reveal(empty),x,y);
+  let wren, wrenMotion, leafMotion;
+  function watchIvy(){
+   if(!wren){
+    wren=document.createElement("img");wren.className="coppice-wren";wren.src="mistwood-wild-coppice-wren.webp";wren.alt="A little wren perched by the ivy";wren.draggable=false;spots.append(wren);
+   }
+   if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    wrenMotion?.cancel();
+    wrenMotion=wren.animate?.([{transform:"translate(-72%,-24%) scale(.8)",opacity:0},{transform:"translate(-48%,-67%) scale(.96)",opacity:1,offset:.52},{transform:"translate(-50%,-50%)",opacity:1}],{duration:580,easing:"ease-out"});
+    leafMotion?.cancel();
+    const leaves=document.createElement("img");leaves.className="coppice-ivy-rustle";leaves.src=img.src;leaves.alt="";leaves.setAttribute("aria-hidden","true");spots.prepend(leaves);
+    leafMotion=leaves.animate?.([{transform:"none"},{transform:"translate(3px,-2px)",offset:.35},{transform:"translate(-1px,1px)",offset:.61},{transform:"none"}],{duration:420});
+    if(leafMotion)leafMotion.finished.then(()=>leaves.remove(),()=>leaves.remove());else leaves.remove();
+   }
+   reveal("The ivy rustles. A tiny wren hops onto the wall. No cache here, but it’ll sit for a photo.");
+  }
+  action(look,"⌕",sideCache.key==="coppice-rail"?watchIvy:()=>reveal(empty),x,y);
   action(sideCache.search,"⌕",()=>sideCaches.open(sideCache),...sideCache.pin);
   action("Read the cache hint","",()=>reveal(sideCache.hint));
  }
@@ -795,9 +818,11 @@ if(allowed){
  const fromRoseglass=location.hash==="#roseglass-return";
  const waterfallStart=location.hash==="#beck-bank"?"beck-bank":location.hash==="#moonbow-lookout"?"moonbow-lookout":"";
  const oakDoorway=location.hash==="#oak-doorway"&&unlocked(1);
- if(fromRoseglass||waterfallStart||oakDoorway)history.replaceState(null,"",location.pathname+location.search);
- enter(oakDoorway?1:fromRoseglass||waterfallStart?0:Math.min(saves.seals.length,levels.length-1),false);
+ const coppiceRail=location.hash==="#coppice-rail"&&unlocked(1);
+ if(fromRoseglass||waterfallStart||oakDoorway||coppiceRail)history.replaceState(null,"",location.pathname+location.search);
+ enter(oakDoorway||coppiceRail?1:fromRoseglass||waterfallStart?0:Math.min(saves.seals.length,levels.length-1),false);
  if(waterfallStart)walkFalls(waterfallStart,false);
+ if(coppiceRail)walkFalls("coppice-rail",false);
  if(fromRoseglass){by("fallsCaption").tabIndex=-1;by("fallsCaption").focus({preventScroll:true});by("scene").scrollIntoView({block:"start"});}
 }
 if(allowed)set("saveNote",player?"Playing as "+player+". Your Mistwood progress saves in this browser.":"Your Mistwood progress saves in this browser.");
