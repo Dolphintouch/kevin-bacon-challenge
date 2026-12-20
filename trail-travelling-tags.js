@@ -75,11 +75,12 @@
   say(message);return null;
  }
  function portrait(tag){
-  if(tag.id!=="tide")return flatPortrait(tag);
-  const image=node("img","trail-traveller-portrait tidekeeper-painted");
+  const painted=tag.id==="tide"?"tidekeeper":tag.id==="rowan"?"rowan":null;
+  if(!painted)return flatPortrait(tag);
+  const image=node("img","trail-traveller-portrait "+painted+"-painted");
   image.alt="";image.draggable=false;image.decoding="async";
   image.addEventListener("error",()=>image.replaceWith(flatPortrait(tag)),{once:true});
-  image.src="trail-tidekeeper-painted.webp";
+  image.src="trail-"+painted+"-painted.webp";
   return image;
  }
  function flatPortrait(tag){
