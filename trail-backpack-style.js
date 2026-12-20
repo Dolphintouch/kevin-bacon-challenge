@@ -212,16 +212,20 @@ inspectClose.type="button";
 inspectHead.append(inspectTitle,inspectClose);
 const inspectArt=node("div",null,"trail-pack-inspect-art");
 inspectArt.setAttribute("role","img");
-const inspectHint=node("p","Gear and clipped charms are hidden in this view only.","trail-pack-inspect-hint");
+const inspectHint=node("p",null,"trail-pack-inspect-hint");
 inspect.append(inspectHead,inspectArt,inspectHint);
 document.body.append(inspect);
-let inspectStyle="";
 function drawInspect(style) {
- if(inspectStyle===style.key)return;
- inspectStyle=style.key;
  inspectTitle.textContent=style.name;
  inspectArt.setAttribute("aria-label",style.name+" backpack. "+style.note+".");
- inspectArt.replaceChildren(packThumbnail(style.key,"trail-pack-inspect-drawing"));
+ const drawing=packThumbnail(style.key,"trail-pack-inspect-drawing");
+ // Reuse the gear view’s current artwork and anchors. Style thumbnails
+ // remain uncluttered, and reopening shows any charms just moved or removed.
+ const live=illustration.querySelector(".stump-tipping > .trail-charm-layer");
+ const names=Array.from(live?.children||[],charm=>window.TrailBackpackCharms?.items[charm.dataset.charm]?.name).filter(Boolean);
+ if(names.length)drawing.append(live.cloneNode(true));
+ inspectHint.textContent=names.length?"Clipped on: "+names.join(", ")+".":"No charms are clipped to this backpack yet.";
+ inspectArt.replaceChildren(drawing);
 }
 viewButton.addEventListener("click",()=>{
  if(!pack.open||inspect.open)return;
