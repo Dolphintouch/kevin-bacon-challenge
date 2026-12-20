@@ -95,6 +95,20 @@
 #regionalMap .regional-map-stump{margin-top:.7rem;padding:clamp(.6rem,3vw,2.2rem)}
 .regional-map-stump .atlas{border:1px solid #96724e;border-radius:.36rem}
 .regional-map-stump .map-paper-roll{z-index:5}
+
+#scene .willowglass-veil{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.willowglass-veil i,.willowglass-waterlight{position:absolute;display:block;pointer-events:none}
+.willowglass-mote{left:var(--mx);top:var(--my);width:var(--size);height:var(--size);border-radius:50%;opacity:.22;background:#fff4b1;box-shadow:0 0 4px 2px #ffe376b0,0 0 11px 4px #ecb8544f}
+.willowglass-ripple{left:var(--mx);top:var(--my);width:24%;height:5.5%;border:1.5px solid #ffd884d9;border-radius:50%;opacity:0;box-shadow:0 0 6px #f2b95986}
+.willowglass-waterlight{inset:37% 8% 11% 23%;opacity:0;background:radial-gradient(ellipse at 58% 61%,#ffe99738 0%,#ffc26c24 22%,transparent 69%)}
+.willowglass-status:empty{display:none}.willowglass-status{width:100%;margin:.4rem 0;color:#ffe5b4}
+.willowglass-awake .willowglass-mote{opacity:.46;animation:willowglass-rise 5.8s var(--wait) ease-in-out both}
+.willowglass-awake .willowglass-ripple{animation:willowglass-ring 3.7s var(--wait) ease-out both}
+.willowglass-awake .willowglass-waterlight{animation:willowglass-gold 7s ease-in-out both}
+@keyframes willowglass-rise{0%{opacity:.22;transform:translate(-8px,6px) scale(.55)}23%{opacity:.98}54%{opacity:.84;transform:translate(var(--drift),var(--rise)) scale(1.08)}79%{opacity:.42}100%{opacity:.36;transform:translate(calc(var(--drift) * 1.4),calc(var(--rise) - 12px)) scale(.72)}}
+@keyframes willowglass-ring{0%{opacity:0;transform:translate(-50%,-50%) scale(.11)}17%{opacity:.94}100%{opacity:0;transform:translate(-50%,-50%) scale(1.25)}}
+@keyframes willowglass-gold{0%,100%{opacity:0}35%,65%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.willowglass-awake .willowglass-mote,.willowglass-awake .willowglass-ripple,.willowglass-awake .willowglass-waterlight{animation:none}.willowglass-awake .willowglass-waterlight{opacity:.7}.willowglass-awake .willowglass-ripple{opacity:.44;transform:translate(-50%,-50%) scale(.62)}}
 </style>
 <style>
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
@@ -352,7 +366,8 @@ const fieldRoutes=[
   {title:"Sandy island",caption:"The island is barely above the water. On one side the mud holds tracks; on the other the current carries lantern light downstream.",alt:"A sandy island with a bell lantern hanging above the river.",routes:[["Cross to the boardwalk",3,72,46],["Follow the bank to Willow Inlet",5,53,59],["Back to the cypress bend",1]],clue:[1,22,23,"Inspect the island lantern"],nature:{2:[80,69],3:[57,82],7:[34,73]}},
   {title:"Lowest landing",caption:"The boards creak above the river. Look along the railing, then take a closer look where it meets the landing.",alt:"A low wooden boardwalk with lanterns and a small copper-bound chest.",routes:[["Back to the sandy island",2,25,75]],clue:[2,42,49,"Read the marks on the railing"],hide:[80,68],nature:{5:[90,37]}},
   {title:"Birch Backwater",caption:"Peeling birch bark catches the last light, and low plants gather where the bank dips into the water. The narrow path continues around the quiet backwater.",alt:"A first-person trail beside the glowing Savannah River backwater, with pink-barked birch trees, violet berries and orange jewelweed.",routes:[["Continue along the bank to Willow Inlet",5,19,53],["Back to the cypress bend",1]],nature:{8:[34,30],9:[47,76],10:[87,68],11:[8,76],16:[62,58]}},
-  {title:"Willow Inlet",caption:"A willow hangs over a sheltered inlet, its branches brushing the water. Watch for a turtle on the fallen wood and follow the bank towards the sandy island.",alt:"A first-person view of a sheltered river inlet, with a leaning willow, red and blue flowers and a turtle on a partly submerged log.",routes:[["Follow the bank to the sandy island",2,22,34],["Back to Birch Backwater",4]],nature:{12:[81,19],13:[35,83],14:[33,53],15:[11,67],17:[83,76],18:[60,89]}}
+  {title:"Willow Inlet",caption:"A willow hangs over a sheltered inlet, its branches brushing the water. Watch for a turtle on the fallen wood and follow the bank towards the sandy island.",alt:"A first-person view of a sheltered river inlet, with a leaning willow, red and blue flowers and a turtle on a partly submerged log.",routes:[["Duck beneath the willow branches",6,47,36],["Follow the bank to the sandy island",2,22,34],["Back to Birch Backwater",4]],nature:{12:[81,19],13:[35,83],14:[33,53],15:[11,67],17:[83,76],18:[60,89]}},
+  {title:"Willowglass Pool",caption:"The low willow branches part above a still pocket of river. Stay on the bank and let your eyes adjust to the dark.",alt:"A still, moonlit river pool framed by weeping willows, with mossy roots and a little footpath at the bank.",wide:true,routes:[["Back beneath the willow to Willow Inlet",5,17,87],["Follow the riverbank to Sandy Island",2]],nature:{}}
  ]},
  {intro:"Take the sandy paths through the longleaf pines. Three clues will help you put the lanterns back in order.",cache:"The pinewood gate cache",cacheNote:"A small pine-and-brass box sits at the hinge post. The four lanterns need to go back in the right order.",
  spots:[
@@ -428,6 +443,31 @@ function walkTo(stop,focus=true){
    if(current===1&&stop===4&&k===3)spots.lastElementChild?.classList.add("glade-onward-pin");
   }
  });
+ if(current===0&&stop===6){
+  const veil=document.createElement("span");veil.className="willowglass-veil";veil.setAttribute("aria-hidden","true");
+  const glow=document.createElement("span");glow.className="willowglass-waterlight";veil.append(glow);
+  const scatter=[[31,38],[37,43],[41,37],[44,54],[48,46],[52,53],[54,35],[58,48],[61,53],[64,42],[66,58],[68,37],[71,46],[73,55],[77,45],[80,54],[83,39],[85,49],[49,35],[57,30]];
+  scatter.forEach(([x,y],i)=>{
+   const mote=document.createElement("i");mote.className="willowglass-mote";
+   mote.style.cssText="--mx:"+x+"%;--my:"+y+"%;--rise:"+(-18-(i*13)%43)+"px;--drift:"+(-31+(i*19)%67)+"px;--wait:"+((i*27)%220)/100+"s;--size:"+(2+i%4)+"px";
+   veil.append(mote);
+  });
+  for(const [x,y,delay] of [[45,69,.75],[61,73,1.6],[71,65,2.15]]){
+   const ripple=document.createElement("i");ripple.className="willowglass-ripple";
+   ripple.style.cssText="--mx:"+x+"%;--my:"+y+"%;--wait:"+delay+"s";veil.append(ripple);
+  }
+  spots.prepend(veil);
+  const story=document.createElement("p");story.className="willowglass-status";story.setAttribute("role","status");
+  const watch=action("Watch the willow light up","✦",()=>{
+   veil.classList.remove("willowglass-awake");void veil.offsetWidth;
+   veil.classList.add("willowglass-awake");
+   watch.textContent="Watch the willow light up again";
+   story.textContent="Fireflies rise from the willow roots. Their gold light ripples across the still water.";
+   stage.scrollIntoView({block:"nearest"});
+  });
+  markers.append(story);
+ }
+
  if(gate){
   const label=pineGateOpen?"Close the gate":"Open the gate";
   const toggle=action(label,pineGateOpen?"↶":"↷",(e)=>{
@@ -561,7 +601,7 @@ const gpsAreas = levels.map((level,i)=>({name:level.name,spots:fieldRoutes[i].sp
 const gpsGrid = ["B4","D3","F2"];
 function regionalFix(area,key){
  const k=Object.keys(gpsAreas[area].spots).indexOf(String(key)), target=Object.keys(gpsAreas[area].spots).indexOf(String(gpsAreas[area].cacheKey));
- const offsets=[[0,-22],[-10,-12],[12,-7],[4,4],[-21,-6],[-6,-1],[-16,11]], at=area===1&&key===6?[14,16]:offsets[k]||offsets[0], to=offsets[target]||offsets[0];
+ const offsets=[[0,-22],[-10,-12],[12,-7],[4,4],[-21,-6],[-6,-1],[-16,11]], at=area===0&&key===6?[2,-16]:area===1&&key===6?[14,16]:offsets[k]||offsets[0], to=offsets[target]||offsets[0];
  const east=at[0]-to[0],north=at[1]-to[1],x=32*area+east,y=25*area+north;
  const readout="Atlas "+gpsGrid[area]+" · E "+(50+east)+" · N "+(50+north);
  return {x,y,readout};
@@ -609,9 +649,10 @@ if(allowed){
  by("regionalMap").append(by("atlasView"));
  const placedHideStop=window.TrailCacheShop?.regionalHideArrival("us",location.hash);
  const fromRoseglass=location.hash==="#roseglass-return";
- if(fromRoseglass||placedHideStop!==undefined)history.replaceState(null,"",location.pathname+location.search);
- enter(fromRoseglass||placedHideStop!==undefined?0:Math.min(saves.seals.length,levels.length-1),false);
- if(placedHideStop!==undefined){walkTo(placedHideStop,false);by("scene").scrollIntoView({block:"start"});}
+ const inletStart=location.hash==="#willow-inlet";
+ if(fromRoseglass||inletStart||placedHideStop!==undefined)history.replaceState(null,"",location.pathname+location.search);
+ enter(fromRoseglass||inletStart||placedHideStop!==undefined?0:Math.min(saves.seals.length,levels.length-1),false);
+ if(placedHideStop!==undefined||inletStart){walkTo(inletStart?5:placedHideStop,false);by("scene").scrollIntoView({block:"start"});}
  if(fromRoseglass){by("fallsCaption").tabIndex=-1;by("fallsCaption").focus({preventScroll:true});by("scene").scrollIntoView({block:"start"});}
 }
 if(allowed)set("saveNote",player?"Playing as "+player+". Your American trail progress saves in this browser.":"Your American trail progress saves in this browser.");
