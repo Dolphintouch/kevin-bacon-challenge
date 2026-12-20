@@ -7,6 +7,7 @@
   kangaroo:{name:"Kangaroo charm",image:"moonlight-kangaroo-charm.webp",where:"A keepsake from logging the eastern grey kangaroo at the crossroads."},
   dolphin:{name:"Silver Dolphin Charm",image:"moonwater-item-dolphin-painted.webp",where:"A silver dolphin from the Moonpool Cave bonus cache."},
   amethyst:{name:"Amethyst Firefly Brooch",image:"moonheart-swag-firefly.webp",where:"A prize from the hollow stump puzzle in Moonheart Grove.",brooch:true},
+  dipper:{name:"Dipper charm",image:"regional-pack-uk-1.webp",where:"A little white-bibbed dipper from the Mistwood Expedition. Unclip it before offering it at a Mistwood cache."},
   fox:{name:"Fox Den charm",image:"regional-bonus-charm-fox.webp",where:"A keepsake from watching the red fox kits in Glassroot Hollow."},
   firefly:{name:"Firefly Lantern charm",image:"regional-bonus-charm-firefly.webp",where:"A keepsake from the lights at Firefly Overlook."}
  };
@@ -32,11 +33,15 @@
  const suffix=name=>encodeURIComponent(profile(name));
  const read=key=>{try{return JSON.parse(localStorage.getItem(key)||"null")}catch{return null}};
  const pinKey=name=>"dolphintouch-trail-backpack-charms-v1:"+suffix(name);
- function available(name,kangaroo,dolphin,brooch){
+ function available(name,kangaroo,dolphin,brooch,dipper){
   const first=read(progressKey),people=read("dolphintouch-little-wonders-players-v1");
   const au=profile(first?.player)===profile(name)?first:Array.isArray(people)?people.find(p=>profile(p?.name)===profile(name))?.progress:null;
   const b=(region,id)=>{const saved=read("dolphintouch-"+region+"-v1:"+suffix(name)+":cache-kit-v1");return Array.isArray(saved?.charms)&&saved.charms.includes(id)};
+  const ukKey="dolphintouch-mistwood-v1:"+suffix(name),ukKit=read(ukKey+":cache-kit-v1");
+  const hasDipper=Array.isArray(ukKit?.stock?.pack)?ukKit.stock.pack.includes("Dipper charm"):
+   Boolean(ukKit||read(ukKey)||Object.values(read(pinKey(name))||{}).includes("dipper"));
   return [
+   ...((dipper??hasDipper)?["dipper"]:[]),
    ...(window.TrailSleighLoot?.unlocked("bell",name)?["sleigh-bell"]:[]),
    ...((kangaroo??(au?.keptKangaroo===true||Array.isArray(au?.nature)&&au.nature.includes(31)))?["kangaroo"]:[]),
    ...((dolphin??ownsDolphin(au))?["dolphin"]:[]),

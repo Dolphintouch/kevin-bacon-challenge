@@ -82,7 +82,7 @@
   const whalePhoto=button("Take a whale photo",()=>{
     if(!encounter||takingWhalePhoto)return;
     const query={mode:"binoculars"};scene.dispatchEvent(new CustomEvent("headland-camera-check",{detail:query}));
-    if(query.error||!query.ready){report.textContent=query.error||"The trail camera is not ready yet.";return;}
+    if(query.error||!query.ready){report.textContent=query.error||"The camera is not ready yet.";return;}
     takingWhalePhoto=true;whalePhoto.disabled=true;replay.disabled=true;
     fx=encounter.x;fy=encounter.y;step=encounter.step;render();
     startEncounter(whale=>{

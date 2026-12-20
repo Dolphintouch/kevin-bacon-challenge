@@ -26,6 +26,9 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
   if(!spec)return null;
   const {key,name,points,art}=spec;return {key,name,points,art};
  };
+ const isDipper=token=>chapter==="uk"&&token==="Dipper charm";
+ const ownedCharms=()=>window.TrailBackpackCharms?.available(player,undefined,undefined,undefined,chapter==="uk"?packItems.some(isDipper):undefined)||[...charms];
+ const dipperClipped=token=>isDipper(token)&&Boolean(window.TrailBackpackCharms?.worn(player,ownedCharms(),"dipper"));
  const nameOf=token=>meta(token)?.name||"Unknown item";
  const value=token=>meta(token)?.points||0;
  const valueText=token=>value(token)+" "+(value(token)===1?"point":"points");
@@ -85,7 +88,7 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
   const wanted=bonusStock[key];
   return {
    item:meta(wanted),
-   offers:packItems.flatMap((t,index)=>t!==wanted&&value(t)>=value(wanted)?[{index,...meta(t)}]:[])
+   offers:packItems.flatMap((t,index)=>t!==wanted&&!dipperClipped(t)&&value(t)>=value(wanted)?[{index,...meta(t)}]:[])
   };
  }
  function tradeBonus(key,index,expectedName,expectedOfferName){
@@ -95,6 +98,7 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
   const wanted=bonusStock[key],offered=itemAt(packItems,index);
   if(nameOf(wanted)!==expectedName)return fail("The cache contents changed. Check what’s inside and choose again.");
   if(!offered||(expectedOfferName!==undefined&&nameOf(offered)!==expectedOfferName))return fail("Your backpack changed. Choose what to leave again.");
+  if(dipperClipped(offered))return fail("Unclip the Dipper charm before swapping it.");
   if(wanted===offered)return fail("Choose a different item to leave.");
   if(value(offered)<value(wanted))return fail("Leave an item worth the same number of points or more.");
   packItems[index]=wanted;bonusStock[key]=offered;
@@ -130,7 +134,7 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
   function pick(label,placeholder,list,initial){
    const wrap=el("label",label),input=el("select");
    const blank=el("option",placeholder);blank.value="";input.append(blank);
-   list.forEach((item,j)=>{const o=el("option",named(item));o.value=j;input.append(o)});
+   list.forEach((item,j)=>{const o=el("option",named(item));o.value=j;if(list===giveSnapshot&&dipperClipped(item)){o.disabled=true;o.textContent+=" · Unclip first"}input.append(o)});
    input.value=Number.isInteger(initial)?String(initial):"";wrap.append(input);pairs.append(wrap);return input;
   }
   const giveSnapshot=packItems.slice(),takeSnapshot=caches[i].slice();
@@ -141,9 +145,10 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
   const read=input=>input.value===""?null:Number(input.value);
   function examine(){
     const g=read(give),t=read(take),offered=itemAt(giveSnapshot,g),wanted=itemAt(takeSnapshot,t);
-    const full=!!(offered&&wanted),fair=full&&value(offered)>=value(wanted)&&offered!==wanted;
+    const full=!!(offered&&wanted),fair=full&&!dipperClipped(offered)&&value(offered)>=value(wanted)&&offered!==wanted;
     confirm.disabled=!fair;compare.dataset.fair=String(fair);
     if(!full)compare.textContent="Choose one item on each side.";
+    else if(dipperClipped(offered))compare.textContent="Unclip the Dipper charm before swapping it.";
     else if(offered===wanted)compare.textContent="Those are the same item. Choose a different one.";
     else if(!fair)compare.textContent="Too low: "+valueText(offered)+" offered; "+valueText(wanted)+" needed. Pick a higher-value item to leave.";
     else compare.textContent="Leave "+valueText(offered)+" and take "+valueText(wanted)+". This swap is allowed.";
@@ -152,7 +157,7 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
   give.onchange=take.onchange=examine;
   form.onsubmit=event=>{
    event.preventDefault();const {g,t,offered,wanted,fair}=examine();if(!fair)return;
-   if(!refresh()||itemAt(packItems,g)!==offered||itemAt(caches[i],t)!==wanted){
+   if(!refresh()||dipperClipped(offered)||itemAt(packItems,g)!==offered||itemAt(caches[i],t)!==wanted){
     onDone("The items changed. Check what’s here and choose again.",g);return;
    }
    packItems[g]=wanted;caches[i][t]=offered;
@@ -166,15 +171,15 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
  }
 
  function displayPack(message="",focusPiece=false){
-  const shared=window.TrailBackpackCharms,owned=shared?.available(player)||[...charms];
-  const portable=owned.map(id=>{const item=shared?.items[id]||charmSpecs[id];return {key:"charm:"+id,charmId:id,kind:"keepsake",name:item.name,where:item.where,img:item.image||"regional-bonus-charm-"+id+".webp"}});
+  const shared=window.TrailBackpackCharms,owned=ownedCharms();
+  const portable=owned.filter(id=>chapter!=="uk"||id!=="dipper").map(id=>{const item=shared?.items[id]||charmSpecs[id];return {key:"charm:"+id,charmId:id,kind:"keepsake",name:item.name,where:item.where,img:item.image||"regional-bonus-charm-"+id+".webp"}});
   shared?.render(scene,player,owned);
-  const pieces=[...packItems.map((name,i)=>({key:"swap:"+i,kind:"swap",name,img:tokenArt(name),index:i})),
+  const pieces=[...packItems.map((name,i)=>({key:"swap:"+i,kind:"swap",name,img:tokenArt(name),index:i,charmId:isDipper(name)?"dipper":null})),
     ...portable,...(fieldGear?.()||[]).map(t=>({...t,kind:"gear"})),
     ...(carriedRewards?.()||[]).map(i=>({key:"reward:"+i,kind:"card",name:rewards[i],img:"regional-cache-"+chapter+"-"+i+".webp",area:i}))];
   function image(src,cl){const n=el("img",null,cl);n.alt="";n.src=src;n.decoding="async";return n}
   const loose=pieces.filter(t=>!t.charmId||!shared?.worn(player,owned,t.charmId));
-  shared?.inUseList(panel,player,owned,id=>{selected="charm:"+id;displayPack("",true)});
+  shared?.inUseList(panel,player,owned,id=>{selected=id==="dipper"&&chapter==="uk"?"swap:"+packItems.findIndex(isDipper):"charm:"+id;displayPack("",true)});
   const pageSize=6,pages=Math.max(1,Math.ceil(loose.length/pageSize));packPage=Math.min(packPage,pages-1);
   const displayed=loose.slice(packPage*pageSize,(packPage+1)*pageSize);
   scene.dataset.rows=String(Math.ceil(displayed.length/3));
@@ -194,8 +199,14 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
   const realCache=atCache>=0&&q("fallsCache").open;
   if(pick.kind==="swap"){
 
-   panel.append(el("p",valueText(pick.name)+(realCache?" · Choose what to take from this cache.":" · Bring it to an open cache to swap it.")));
-   if(realCache){panel.append(swapForm(atCache,{given:pick.index,onDone:(notice,i)=>{
+   const clipped=dipperClipped(pick.name);
+   panel.append(el("p",valueText(pick.name)+(clipped?" · Unclip it before offering it at a cache.":realCache?" · Choose what to take from this cache.":" · Bring it to an open cache to swap it.")));
+   if(pick.charmId){
+    const actions=el("div",null,"stump-use-actions");
+    shared?.addControl(actions,{name:player,owned,id:pick.charmId,refresh:ownedCharms,update:msg=>{if(realCache)draw(atCache,(carriedRewards?.()||[]).includes(atCache));displayPack(msg,true)}});
+    panel.append(actions);
+   }
+   if(realCache&&!clipped){panel.append(swapForm(atCache,{given:pick.index,onDone:(notice,i)=>{
      selected="swap:"+i;draw(atCache,(carriedRewards?.()||[]).includes(atCache));displayPack(notice,true);
    }}),button("Leave items as they are",()=>displayPack("You left the cache items where they were.",true)));}
 
@@ -207,7 +218,7 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
    panel.append(el("p",spot?"In use · "+spot.name+(["amethyst","dolphin"].includes(pick.charmId)?". If it’s tradeable, remove it before offering it in Map I.":"."):pick.where?pick.where+(pick.charmId==="amethyst"?" You can pin it on here, or trade it at a cache in Map I.":pick.charmId==="dolphin"?" You can clip it on here. The trade version can still be swapped in Map I.":" This charm is yours to keep, not a swap."):"A keepsake from "+records[pick.area]+". This one stays with you."));
    if(pick.charmId){
     const actions=el("div",null,"stump-use-actions");
-    shared?.addControl(actions,{name:player,owned,id:pick.charmId,refresh:()=>shared.available(player),update:msg=>displayPack(msg,true)});
+    shared?.addControl(actions,{name:player,owned,id:pick.charmId,refresh:ownedCharms,update:msg=>displayPack(msg,true)});
     panel.append(actions);
    }
   }

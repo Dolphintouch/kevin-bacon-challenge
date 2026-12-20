@@ -54,7 +54,7 @@ function install(stage,markers,scene){
    if(!motion.matches)photo.animate?.([{filter:"brightness(.91)"},{filter:"brightness(1)"}],{duration:450,easing:"ease-out"});
    say("The geese lift from the tarn, leaving gold ripples. Take a photo to keep this view.");
   }else{
-   say("The lake catches the last light. Your trail camera can still save the sunset.");
+   say("The lake catches the last light. Your camera can still save the sunset.");
   }
   watch.textContent="Watch the golden lake again";watch.removeAttribute("aria-disabled");
  }

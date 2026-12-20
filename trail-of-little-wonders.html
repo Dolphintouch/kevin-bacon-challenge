@@ -707,14 +707,14 @@ body:has(dialog[open]){overflow:hidden}
 .pack-charm-thumb{width:3.4rem;height:3.4rem;object-fit:contain;flex:none}
 @media(max-width:560px){.stump-scene:is([data-rows="4"],[data-rows="5"],[data-rows="6"]){min-height:calc(18rem + var(--swag-stump-extra,0rem))}.stump-scene[data-rows="4"]{--swag-stump-extra:13rem}.stump-scene[data-rows="5"]{--swag-stump-extra:19rem}.stump-scene[data-rows="6"]{--swag-stump-extra:25rem}}
 </style>
-<link rel="stylesheet" href="trail-toolbar-art.css?v=colour-buttons-3"><link rel="stylesheet" href="trail-binoculars.css?v=1"><script src="moonlight-headland-sea.js?v=2"></script><script src="trail-binoculars.js?v=headland-photos-1" defer></script>
+<link rel="stylesheet" href="trail-toolbar-art.css?v=colour-buttons-3"><link rel="stylesheet" href="trail-binoculars.css?v=1"><script src="moonlight-headland-sea.js?v=2"></script><script src="trail-binoculars.js?v=brass-camera-1" defer></script>
 <link rel="stylesheet" href="trail-christmas-scenes.css?v=painted-caches-1"><link rel="stylesheet" href="trail-santa-sleigh.css?v=painted-sleigh-1"><link rel="stylesheet" href="trail-sleigh-loot.css?v=1"><script src="trail-sleigh-loot.js?v=1"></script><script src="trail-santa-sleigh.js?v=sleigh-presents-1"></script><script src="trail-christmas-scenes.js?v=sleigh-presents-caches-1"></script>
 <link rel="stylesheet" href="trail-seasonal-travellers.css?v=bridge-ribbon-1"><script src="trail-seasonal-travellers.js?v=bridge-ribbon-1"></script>
 <link rel="stylesheet" href="trail-discovery-recap.css?v=1"><script src="trail-discovery-recap.js?v=1"></script>
 <link rel="stylesheet" href="trail-travelling-tags.css?v=painted-tidekeeper-1"><script src="trail-travelling-tags.js?v=painted-tidekeeper-1"></script>
 <link rel="stylesheet" href="trail-cache-shop.css?v=hidden-stars-1"><link rel="stylesheet" href="trail-shared-hides.css?v=1"><script src="trail-shared-hides.js?v=regional-keepsakes-1"></script><link rel="stylesheet" href="trail-hide-scroll.css?v=1"><script src="trail-hide-scroll.js?v=1"></script><script src="trail-shopkeeper-motion.js?v=storybook-wardrobe-1"></script><script src="trail-cache-shop.js?v=hidden-stars-1"></script>
-<link rel="stylesheet" href="trail-camera.css?v=moonrise-post-1"><link rel="stylesheet" href="trail-book-pocket.css?v=full-size-books-1"><script src="trail-book-pocket.js?v=mythical-folio-1" defer></script><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-camera.js?v=dragonfly-bend-1" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
-<link rel="stylesheet" href="trail-backpack-style.css?v=backpack-view-1"><script src="trail-backpack-style.js?v=backpack-view-1" defer></script><link rel="stylesheet" href="trail-backpack-charms.css?v=dangle-1"><script src="trail-backpack-charms.js?v=sleigh-presents-1"></script>
+<link rel="stylesheet" href="trail-camera.css?v=moonrise-post-1"><link rel="stylesheet" href="trail-book-pocket.css?v=full-size-books-1"><script src="trail-book-pocket.js?v=mythical-folio-1" defer></script><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-camera.js?v=brass-camera-dipper-1" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
+<link rel="stylesheet" href="trail-backpack-style.css?v=backpack-view-1"><script src="trail-backpack-style.js?v=backpack-view-1" defer></script><link rel="stylesheet" href="trail-backpack-charms.css?v=dangle-1"><script src="trail-backpack-charms.js?v=brass-camera-dipper-1"></script>
 <link rel="stylesheet" href="trail-reset.css?v=1"><script src="trail-reset.js?v=1"></script>
 <style id="glade-stars-ui">
 #painted-beacons .glade-star-hit{position:absolute;pointer-events:auto;z-index:1;left:46.5%;bottom:0;transform:translateX(-50%);width:max(58px,10%);height:max(44px,15%);display:block;margin:0;padding:0;border:0;border-radius:12px 12px 0 0;background:transparent;box-shadow:none;cursor:pointer;touch-action:manipulation}
@@ -2548,7 +2548,7 @@ const painted=(()=>{
    "wood-gum-canopy":{title:"Moonlit Crown",art:"wood-gum-canopy",alt:"A broad ghost-gum branch looks out over moonlit forest and the winding creek far below.",parent:"wood-gum-spiral",returnMarker:[11,82],text:"You can see the little falls far below. Up here, the leaves whisper and the creek catches the moon all the way through the valley. You can stay for a photo before climbing back down. Something pink catches the moonlight in a dry nook.",steps:[]},
    "wood-bridge":{title:"Lanternwood Footbridge",art:"wood-bridge",alt:"Weathered wood, a knotted handrail and a view down to the ferns.",parent:"wood",text:"Look at what’s changed along the rail and what hasn’t. Or keep going to where the planks meet the far bank.",zone:1,steps:[["wood-far-bank","Cross to the far bank",62,34],["wood-bank","Follow the steps back to the creek",24,67],["wood-hollow","Take the path behind the bridge",70,57]]},
    "wood-far-bank":{title:"Lanternwood Far Bank",art:"wood-far-bank",alt:"Beyond the weathered timber footbridge, a dry path climbs past pale eucalypts and ferns with the creek on the left.",parent:"wood-bridge",returnMarker:[13,76],returnText:"Cross back over the footbridge",text:"The planks give way to dry earth. The creek is on your left now, and a little path rises through the ferns towards Fernlight Hollow. There’s room to stop and take a photo, or follow the water around the bend.",steps:[["wood-dragonfly-bend","Follow the river to Dragonfly Bend",37,59],["wood-hollow","Follow the far-bank path to Fernlight Hollow",72,48]]},
-   "wood-dragonfly-bend":{title:"Dragonfly Bend",art:"wood-dragonfly-bend",alt:"A deep twilight pool curves past ferns and pale gums, with reeds along the sandy riverbank.",parent:"wood-far-bank",returnMarker:[87,83],returnText:"Back along the river to the far bank",text:"The current slows here. Dragonflies skim the reeds, and a little silver fish breaks the surface. Wait for a ripple, or catch the jump with your trail camera.",steps:[]},
+   "wood-dragonfly-bend":{title:"Dragonfly Bend",art:"wood-dragonfly-bend",alt:"A deep twilight pool curves past ferns and pale gums, with reeds along the sandy riverbank.",parent:"wood-far-bank",returnMarker:[87,83],returnText:"Back along the river to the far bank",text:"The current slows here. Dragonflies skim the reeds, and a little silver fish breaks the surface. Wait for a ripple, or catch the jump with your camera.",steps:[]},
    ridge:{title:"Starlight Ridge",art:"ridge",alt:"Moonlit ridge, aurora and a brass telescope beyond a field of wildflowers.",text:"A wildflower track leads to the ridge. Keep climbing to reach the old viewfinder.",steps:[["ridge-track","Walk through the wildflowers",30,66],["ridge-ledge","Climb to the viewfinder",79,64]]},
    "ridge-track":{title:"Starlight Ridge Wildflower Track",art:"ridge-track",alt:"A rugged moonlit track past a wallaby and pink wildflowers.",parent:"ridge",text:"The little track bends between flowering plants. Some of the smallest visitors have wings.",wild:[3,19,30],steps:[["ridge-ledge","Climb the last rocky bend",74,56]]},
    "ridge-ledge":{title:"Starlight Viewfinder Ledge",art:"ridge-ledge",alt:"An old brass telescope watches the aurora sweep over the valley.",parent:"ridge",text:"The valley opens below you. Check the flat rocks and the old viewing platform.",telescope:true,zone:2,steps:[["ridge-track","Return to the wildflower track",29,70]]},
@@ -2685,7 +2685,7 @@ const painted=(()=>{
   const watch=control("Watch for jumping fish",false,()=>jump());
   const shutter=control("Take a wildlife photo",false,()=>{
    const ready={};stage.dispatchEvent(new CustomEvent("river-camera-check",{detail:ready}));
-   if(!ready.ready){note.textContent=ready.error||"The trail camera is not ready yet.";return;}
+   if(!ready.ready){note.textContent=ready.error||"The camera is not ready yet.";return;}
    jump(shutter);
   });
   if(!reduced.matches)later(()=>jump(null,true),2200);
@@ -2803,7 +2803,7 @@ const painted=(()=>{
    });
    const photoButton=control("Take a whale photo",false,()=>{
     const query={mode:"lookout"};stage.dispatchEvent(new CustomEvent("headland-camera-check",{detail:query}));
-    if(query.error||!query.ready){note.textContent=query.error||"The trail camera is not ready yet.";return;}
+    if(query.error||!query.ready){note.textContent=query.error||"The camera is not ready yet.";return;}
     photoButton.disabled=true;
     stopHeadlandWatch?.();stopHeadlandWatch=playHeadlandWatch(stage,note,()=>{watch.textContent="Watch the whales again";},whale=>{
      photoButton.disabled=false;
