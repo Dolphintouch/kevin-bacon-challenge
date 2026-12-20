@@ -8,6 +8,7 @@ const regions={
 };
 const params=new URLSearchParams(location.search),region=params.get("region");
 const current=Object.hasOwn(regions,region)?region:"au", config=regions[current];
+const crownEntry=current==="au"&&params.get("from")==="moonlit-crown";
 const auKey="dolphintouch-little-wonders-expedition",active=read(auKey);
 const person=s=>String(s||"").trim().slice(0,40).toLowerCase();
 const owner=person(active?.player), key="dolphintouch-mythical-journal-v1:"+encodeURIComponent(owner);
@@ -285,8 +286,10 @@ function journalPage(r){
 for(const [r,area] of Object.entries(regions)){
  const b=button(area.country,()=>journalPage(r));b.dataset.region=r;q("journal-pages").append(b);
 }
-q("journal-open").onclick=()=>{state=fromStore();journalPage(page);journal.showModal();};
-q("trail-back").href=config.back;q("locked-back").href=config.back;
+q("journal-open").onclick=()=>{state=fromStore();journalPage(page);if(!journal.open)journal.showModal();};
+const back=crownEntry?"trail-of-little-wonders.html?v=roseglass-nook-1#moonlit-crown":config.back;
+q("trail-back").href=back;q("locked-back").href=back;
+if(crownEntry)q("trail-back").textContent="← Back to Moonlit Crown";
 showPath();
 q("locked").hidden=access(current);q("explore").hidden=!access(current);
 if(access(current)){
@@ -295,4 +298,5 @@ if(access(current)){
  paint();
  const preload=new Image();preload.src=idFor(current,"revealed",path);
 }
+if(crownEntry&&params.get("journal")==="open")q("journal-open").click();
 })();

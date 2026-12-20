@@ -434,6 +434,12 @@ body:has(dialog[open]){overflow:hidden}
 .starter-stash-dialog h2{margin:.1rem 0;font-size:clamp(1.6rem,5vw,2.65rem)}
 .starter-stash-dialog img{display:block;width:min(100%,23rem);max-height:51dvh;object-fit:cover;border:1px solid #bca98099;border-radius:.75rem;margin:.75rem auto}
 .starter-stash-dialog button{min-height:44px}.starter-stash-dialog p{margin:.45rem 0 .65rem}
+.painted-stage .gum-journal-pin{position:absolute;left:34%;top:78%;min-width:46px;min-height:46px;display:grid;place-items:center;transform:translate(-50%,-50%);padding:0;border:1px solid transparent;border-radius:50%;background:transparent;box-shadow:none;pointer-events:auto;touch-action:manipulation}
+.gum-journal-pin span{width:.76rem;height:.46rem;border-radius:65%;background:radial-gradient(ellipse,#ffe8ef,#e697b5 41%,#cf608ca0 62%,transparent 74%);box-shadow:0 0 .54rem #f28bb1b5;transform:rotate(-17deg)}
+.gum-journal-pin:hover span,.gum-journal-pin:focus-visible span{filter:brightness(1.35)}
+.gum-journal-pin:focus-visible{outline:2px solid #ffd0e4;outline-offset:1px}
+.gum-journal-dialog img{width:min(100%,29rem);aspect-ratio:3/2;max-height:51dvh}
+.gum-journal-actions{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
 .gum-fireflies{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
 .gum-fireflies i{position:absolute;width:clamp(2px,.5%,5px);aspect-ratio:1;border-radius:50%;background:#ffeab0;box-shadow:0 0 .45rem .065rem #faca6896;opacity:.32;animation:gum-mote var(--life) var(--offset) ease-in-out infinite alternate}
 @keyframes gum-mote{0%{opacity:.08;transform:translate(0,9px) scale(.7)}45%{opacity:.8}100%{opacity:.16;transform:translate(var(--drift),-13px) scale(.9)}}
@@ -2507,7 +2513,7 @@ const painted=(()=>{
    "wood-hollow":{title:"Fernlight Hollow",art:"wood-hollow",alt:"A pale gum arches over a moonlit creek and tall tree ferns. Fireflies lead between mossy stones up into the hollow.",parent:"wood-bank",text:"Under the old gum, even the creek goes quiet. The path curls towards the bridge, but there’s another gap beneath the pale roots.",moment:["Pause by the little falls","Step back from the falls","The creek slips over a ledge and breaks into copper ripples where the lantern touches it.",22,65,"creek"],steps:[["wood-gum-root","Duck beneath the old gum roots",49,53],["wood-bridge","Take the high path to the footbridge",64,53]]},
    "wood-gum-root":{title:"Under the Old Gum",art:"wood-gum-root",alt:"Huge pale roots arch over a mossy walk beside a moonlit creek, with a dark gap ahead.",parent:"wood-hollow",returnMarker:[14,83],text:"The creek murmurs just outside the roots. The rock is dry underfoot, and a trail of fireflies disappears into a hollow in the trunk.",steps:[["wood-gum-spiral","Slip inside the hollow trunk",70,45]]},
    "wood-gum-spiral":{title:"The Firefly Spiral",art:"wood-gum-spiral",alt:"Natural steps of twisting wood lead upwards inside a giant tree towards the moon.",parent:"wood-gum-root",returnMarker:[18,66],text:"You thought the hollow would end here. Instead, the old wood curls upwards like a staircase, and a little line of fireflies shows which way to climb.",steps:[["wood-gum-canopy","Climb into the moonlit crown",77,28]]},
-   "wood-gum-canopy":{title:"Moonlit Crown",art:"wood-gum-canopy",alt:"A broad ghost-gum branch looks out over moonlit forest and the winding creek far below.",parent:"wood-gum-spiral",returnMarker:[11,82],text:"You can see the little falls far below. Up here, the leaves whisper and the creek catches the moon all the way through the valley. You can stay for a photo before climbing back down.",steps:[]},
+   "wood-gum-canopy":{title:"Moonlit Crown",art:"wood-gum-canopy",alt:"A broad ghost-gum branch looks out over moonlit forest and the winding creek far below.",parent:"wood-gum-spiral",returnMarker:[11,82],text:"You can see the little falls far below. Up here, the leaves whisper and the creek catches the moon all the way through the valley. You can stay for a photo before climbing back down. Something pink catches the moonlight in a dry nook.",steps:[]},
    "wood-bridge":{title:"Lanternwood Footbridge",art:"wood-bridge",alt:"Weathered wood, a knotted handrail and a view down to the ferns.",parent:"wood",text:"Look at what’s changed along the rail and what hasn’t. The old bridge hides its secrets well.",zone:1,steps:[["wood-bank","Follow the steps back to the creek",24,67],["wood-hollow","Take the path behind the bridge",70,57]]},
    ridge:{title:"Starlight Ridge",art:"ridge",alt:"Moonlit ridge, aurora and a brass telescope beyond a field of wildflowers.",text:"A wildflower track leads to the ridge. Keep climbing to reach the old viewfinder.",steps:[["ridge-track","Walk through the wildflowers",30,66],["ridge-ledge","Climb to the viewfinder",79,64]]},
    "ridge-track":{title:"Starlight Ridge Wildflower Track",art:"ridge-track",alt:"A rugged moonlit track past a wallaby and pink wildflowers.",parent:"ridge",text:"The little track bends between flowering plants. Some of the smallest visitors have wings.",wild:[3,19,30],steps:[["ridge-ledge","Climb the last rocky bend",74,56]]},
@@ -2611,6 +2617,28 @@ const painted=(()=>{
    groups:labels.map(([label,keys])=>({label,places:keys.filter(canFastTravel).map(key=>({key,name:nodes[key].title,count:count(key)}))})),
    onTravel:key=>{if(canFastTravel(key))painted.visit(key);}
   });
+ }
+ function addCrownJournal(){
+  const label="Inspect the rose-lit nook";
+  const pin=element("button","");pin.className="gum-journal-pin";pin.type="button";pin.setAttribute("aria-label",label);
+  const glint=element("span","");glint.setAttribute("aria-hidden","true");pin.append(glint);
+  const discover=opener=>{
+   if(at!=="wood-gum-canopy"||document.querySelector(".gum-journal-dialog[open]"))return;
+   const box=element("dialog","");box.className="starter-stash-dialog gum-journal-dialog";box.setAttribute("aria-labelledby","gum-journal-title");
+   const heading=element("header",""),title=element("h2","The Mythical Journal");title.id="gum-journal-title";
+   const close=button("Back to the crown",()=>box.close());close.className="quiet";heading.append(title,close);
+   const picture=element("img","");picture.src="moonlight-gum-mythical-journal.webp";picture.alt="A worn plum leather journal and round rose-tinted glasses tucked in the dry fork of the old gum.";
+   const words=element("p","Under a curl of bark is a weathered journal and a pair of rose-coloured glasses. The pages are for the strange things glimpsed along the Roseglass Trails.");
+   const actions=element("div","");actions.className="gum-journal-actions";
+   const source="mythical-places.html?region=au&from=moonlit-crown";
+   const openBook=button("Open the Mythical Journal",()=>location.assign(source+"&journal=open"));openBook.className="cache-action";
+   const walk=button("Visit the Roseglass Trail",()=>location.assign(source));walk.className="quiet";
+   actions.append(openBook,walk);box.append(heading,picture,words,actions);document.body.append(box);
+   box.addEventListener("close",()=>{box.remove();if(opener.isConnected)opener.focus({preventScroll:true});},{once:true});
+   box.showModal();close.focus({preventScroll:true});
+  };
+  pin.addEventListener("click",()=>discover(pin));markers.append(pin);
+  const b=control(label,false,()=>discover(b));
  }
  function addStarterStash(key){
   const index=starterSwag.findIndex(x=>x.key===key),item=starterSwag[index];
@@ -2838,6 +2866,7 @@ const painted=(()=>{
   window.MoonlightLantern?.mount({site:at,stage,controls:foot,observe:()=>openSighting("nature",29,()=>{note.textContent="Lanternwood night moth added to your nature journal.";}),isLogged:()=>state.nature.includes(29)});
   trailShop?.renderScene(key,foot,markers);
   addStarterStash(key);
+  if(key==="wood-gum-canopy")addCrownJournal();
   if(key.startsWith("wood-gum-")){
    const motes=element("div","");motes.className="gum-fireflies";motes.setAttribute("aria-hidden","true");
    const positions=key.endsWith("spiral")?[[42,72],[54,62],[61,52],[69,44],[73,35]]:key.endsWith("canopy")?[[20,58],[28,61],[76,52],[73,57]]:[[31,62],[42,54],[60,60],[70,56]];
@@ -2909,6 +2938,9 @@ if(location.hash==="#moonwater-photo-memory"){
 }else if(location.hash==="#cache-workshop"){
  history.replaceState(null,"",location.pathname+location.search);
  painted.openShopWorkshop();
+}else if(location.hash==="#moonlit-crown"){
+ history.replaceState(null,"",location.pathname+location.search);
+ painted.visit("wood-gum-canopy");el("painted-title").scrollIntoView({block:"start"});
 }else if(location.hash==="#roseglass-return"||location.hash==="#natural-magic-return"){
  history.replaceState(null,"",location.pathname+location.search);
  painted.visit("crossing");el("painted-title").scrollIntoView({block:"start"});
