@@ -85,6 +85,49 @@
 #trailJournal .tj-missing-names li{display:grid;gap:.15rem;padding:.5rem .05rem;border-bottom:1px solid #76552b37;overflow-wrap:anywhere}
 #trailJournal .tj-missing-names small{color:#5a432c}
 #trailJournal .tj-unseen-count{font-size:.9em;margin:.22rem 0 .62rem;color:#5a432c}
+@property --trail-map-unrolled{syntax:"<percentage>";inherits:true;initial-value:100%}
+ .regional-map-stump{
+ position:relative;min-width:0;padding:clamp(.85rem,3.15vw,2.65rem) clamp(.85rem,3.45vw,2.95rem) clamp(1.15rem,4vw,3.5rem);
+ background:#41271b url("moonlight-map-stump.webp") center/cover no-repeat;
+ border:1px solid #b88c61;border-radius:clamp(.72rem,2vw,1.25rem);
+ box-shadow:inset 0 0 2rem #1d080b70,0 .7rem 1.15rem #100a18a0;
+}
+.map-parchment{position:relative;min-width:0;--trail-map-unrolled:100%}
+.map-paper-sheet{
+ padding:clamp(.35rem,1vw,.7rem);
+ background:radial-gradient(ellipse at 35% 25%,#fff1c8,transparent 69%),linear-gradient(94deg,#b07746,#e1b985 9%,#f3ddb0 51%,#d6a26f 94%,#965e39);
+ border:1px solid #8e5e3b;border-radius:.36rem;box-shadow:0 .52rem .8rem #200d10ac;
+ clip-path:inset(-.75rem calc(100% - var(--trail-map-unrolled)) -.75rem -.75rem);
+}
+ .regional-map-stump .atlas{border:1px solid #96724e;border-radius:.36rem}
+.map-paper-roll{
+ pointer-events:none;position:absolute;z-index:1;top:-.23rem;bottom:-.24rem;width:clamp(.56rem,1.55vw,1.22rem);
+ transform:translateX(-50%);border-radius:.51rem;
+ background:linear-gradient(90deg,#64391f,#ba8053 16%,#ffe3ac 44%,#eab981 64%,#9d643e 87%,#694026);
+ box-shadow:.2rem .13rem .35rem #2d170faa,inset 0 0 0 1px #77472e7d;
+}
+.map-paper-roll::before,.map-paper-roll::after{
+ content:"";position:absolute;left:0;right:0;height:.31rem;border-radius:50%;
+ background:radial-gradient(ellipse,#4f301d 7%,#a96d49 19%,#deb381 33%,#774629 44%,#f9d79d 60%,#a26742 75%);
+}
+.map-paper-roll::before{top:-.04rem}.map-paper-roll::after{bottom:-.04rem}
+.map-paper-roll-start{left:0}
+.map-paper-roll-leading{left:var(--trail-map-unrolled);box-shadow:.22rem .16rem .42rem #241318d7,inset 0 0 0 1px #77472ea6}
+@media(max-width:620px){
+  .regional-map-stump .route{width:max-content;max-width:41%;min-height:44px;gap:.2rem;padding:.29rem .35rem;white-space:normal;line-height:1.17}
+  .regional-map-stump .route small{margin-top:.15rem}
+}
+@keyframes trail-unroll-map{from{--trail-map-unrolled:5%}to{--trail-map-unrolled:100%}}
+@media(prefers-reduced-motion:no-preference){
+ #regionalMap[open] .map-parchment{animation:trail-unroll-map 1.25s cubic-bezier(.22,.67,.23,1) both}
+ .map-parchment:focus-within .map-paper-sheet{clip-path:none}
+ .map-parchment:focus-within .map-paper-roll-leading{left:100%}
+}
+
+
+#regionalMap .regional-map-stump{margin-top:.7rem;padding:clamp(.6rem,3vw,2.2rem)}
+.regional-map-stump .atlas{border:1px solid #96724e;border-radius:.36rem}
+.regional-map-stump .map-paper-roll{z-index:5}
 </style>
 <style>
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
@@ -131,7 +174,7 @@
  <button type="button" id="regionalLast" disabled>Last cache</button>
  <button type="button" id="regionalSound" aria-pressed="false" aria-label="Wildlife sound off">Sound off</button><button class="regional-mobile-expand" id="regionalMobileExpand" type="button">Fill screen</button>
  </div></nav>
-<section id="atlasView" aria-label="Expedition map"><div class="atlas"><img src="mistwood-atlas.webp" alt="A silver waterfall, tangled forest roots and a mountaintop observatory connected by trails."><div id="pins"></div></div></section>
+<section id="atlasView" aria-label="Expedition map"><div class="regional-map-stump"><div class="map-parchment"><div class="map-paper-sheet"><div class="atlas"><img src="mistwood-atlas.webp" alt="A silver waterfall, tangled forest roots and a mountaintop observatory connected by trails."><div id="pins"></div></div></div><span class="map-paper-roll map-paper-roll-start" aria-hidden="true"></span><span class="map-paper-roll map-paper-roll-leading" aria-hidden="true"></span></div></div></section>
 <section id="locked" class="panel" hidden><span class="eyebrow">The mist gate is closed</span><h2>Open the Moonlight Chest first</h2><p>Return to the first expedition and open its final chest. Come back in the same browser and named save to continue here.</p><a class="button strong" href="trail-of-little-wonders.html">Return to the Moonlight Expedition</a></section>
 <section id="done" class="panel unlock" hidden><span class="cache-seal" aria-hidden="true">✦</span><h2>Mistwood cache opened</h2><p>Three seals sit safely in your fieldbook. The observatory’s lantern is shining again.</p><button id="viewSeals" type="button">View my fieldbook</button> <a class="button strong" href="starlit-american-expedition.html?v=55-trail-finds">Continue to Map III: USA →</a></section>
 <section id="level" aria-labelledby="location" hidden><div class="row"><div><span id="stageNo" class="eyebrow"></span><h2 id="location" tabindex="-1"></h2></div><span id="gps" class="badge" hidden></span></div><p id="intro"></p><div class="trail-goal-block"><p id="trailNatureGoal" class="trail-nature-goal" role="status"></p><details id="targetHints"><summary>Hints for the two required finds</summary><ul id="targetHintList"></ul></details></div><div id="scene" class="scene"><img id="picture" alt=""><span id="fallsPlace" class="falls-place" hidden></span><div id="spots"></div></div><div id="markers" class="toolbar" aria-label="Clues in this scene"></div><p class="regional-direction-key"><span><strong aria-hidden="true">↑</strong> Onward</span><span><strong aria-hidden="true">↶</strong> Back to an earlier spot</span></p><p id="fallsCaption" class="walk-caption" aria-live="polite" hidden></p><p id="fallsClue" class="clue walk-copy" role="status" hidden></p>

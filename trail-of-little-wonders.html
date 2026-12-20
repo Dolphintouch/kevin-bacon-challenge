@@ -343,7 +343,7 @@ body:has(dialog[open]){overflow:hidden}
 }
 @keyframes trail-unroll-map{from{--trail-map-unrolled:5%}to{--trail-map-unrolled:100%}}
 @media(prefers-reduced-motion:no-preference){
- #map-dialog[open] .map-parchment{animation:trail-unroll-map .9s cubic-bezier(.22,.67,.23,1) both}
+ #map-dialog[open] .map-parchment{animation:trail-unroll-map 1.25s cubic-bezier(.22,.67,.23,1) both}
  .map-parchment:focus-within .map-paper-sheet{clip-path:none}
  .map-parchment:focus-within .map-paper-roll-leading{left:100%}
 }
