@@ -46,7 +46,13 @@ const landSubjects={
  frog:{file:"moonlight-nature-frog.webp",name:"Lanternwood tree frog",match:/^moonlight-painted-wood/},
  moth:{file:"moonlight-nature-moth.webp",name:"Silvermoth",match:/^moonlight-painted-ridge/},
  gecko:{file:"moonlight-nature-gecko.webp",name:"Ridge gecko",match:/^moonlight-painted-ridge/},
- falcon:{file:"mistwood-peregrine-flight.webp",name:"Peregrine falcon",match:/^mistwood-walk-stars-/}
+ falcon:{file:"mistwood-peregrine-flight.webp",name:"Peregrine falcon",match:/^mistwood-walk-stars-/},
+ mistwoodwagtail:{file:"mistwood-wild-wagtail.webp",name:"Grey wagtail",match:/^mistwood-walk-pool\.webp$/},
+ mistwoodfrog:{file:"mistwood-wild-frog.webp",name:"Common frog",match:/^mistwood-walk-beck-bank\.webp$/},
+ mistwooddemoiselle:{file:"mistwood-wild-demoiselle.webp",name:"Beautiful demoiselle",match:/^mistwood-walk-beck-bank\.webp$/},
+ mistwoodvole:{file:"mistwood-wild-vole.webp",name:"Water vole",match:/^mistwood-walk-beck-bank\.webp$/},
+ mistwoodwoodlice:{file:"mistwood-wild-woodlice.webp",name:"Woodlice",match:/^mistwood-walk-beck-spring\.webp$/}
+
 };
 const animalArt={...marineSubjects,...landSubjects};
 // Painted animals are tied to their artwork, not to a nearby journal marker.
@@ -58,6 +64,7 @@ const paintedAnimals={
  "moonlight-painted-reef-kelp":[["Eastern blue groper",22,65],["Yellowtail scad",80,39]],
  "moonlight-painted-reef-dolphin":[["Bottlenose dolphin",42,43]],
  "moonlight-painted-reef-whale":[["Humpback whale",40,30]],
+ "mistwood-walk-bank":[["White-throated dipper",12,61]],
  "mistwood-walk-hollow-fox-den":[["Red fox kits",66,54]],
  "us-walk-savannah-1":[["Great blue heron",43,58]],
  "us-walk-sandhills-2":[["Red-cockaded woodpecker",29,34]],
