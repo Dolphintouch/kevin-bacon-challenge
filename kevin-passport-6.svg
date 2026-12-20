@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 180">
+<title>Illustrated placeholder for Kevin Travel Bug 6</title>
+<defs>
+<linearGradient id="frame" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f5d7a3"/><stop offset=".5" stop-color="#a47a43"/><stop offset="1" stop-color="#f3cb7f"/></linearGradient>
+<linearGradient id="tag" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#164d6a"/><stop offset=".58" stop-color="#11324b"/><stop offset="1" stop-color="#1a1c35"/></linearGradient>
+</defs>
+<path fill="#11162b" d="M0 0h150v180H0z"/>
+<path d="M56 17q19-19 38 0" fill="none" stroke="#d0c9b8" stroke-width="4" stroke-dasharray="1 4" stroke-linecap="round"/>
+<rect x="25" y="15" width="100" height="151" rx="15" fill="url(#frame)" stroke="#120e1a" stroke-width="2"/>
+<rect x="30" y="20" width="90" height="141" rx="11" fill="url(#tag)" stroke="#ffe3ae"/>
+<circle cx="75" cy="29" r="4" fill="#171827" stroke="#deb87e"/>
+<g stroke="#e9c67c" fill="none"><circle cx="75" cy="92" r="27"/><ellipse cx="75" cy="92" rx="13" ry="27"/><path d="M49 92h52M53 77q22 8 44 0M53 107q22-8 44 0"/></g>
+<path d="M47 52l2 4 4 2-4 2-2 4-2-4-4-2 4-2zm56 70 2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#edcc8d"/>
+<text x="75" y="55" text-anchor="middle" fill="#ffe0a1" font-family="Georgia,serif" font-size="12" font-weight="bold">DOLPHINTOUCH</text>
+<text x="75" y="147" text-anchor="middle" fill="#f8dba5" font-family="Georgia,serif" font-size="17" font-weight="bold">KEVIN 6</text>
+</svg>

@@ -1,0 +1,38 @@
+.trail-traveller-pin{
+ position:absolute;transform:translate(-50%,-50%);z-index:4;min-width:44px;min-height:44px;
+ display:grid;place-content:center;padding:0;background:none;border:1px solid transparent;border-radius:.5rem;box-shadow:none;
+ pointer-events:auto;cursor:pointer;isolation:isolate
+}
+.trail-traveller-pin .trail-traveller-portrait{width:clamp(22px,3.5vw,42px);height:auto;transform:rotate(17deg);filter:drop-shadow(0 2px 4px #111522b9)}
+.trail-traveller-pin:hover,.trail-traveller-pin:focus-visible{outline:2px solid #e8d1a5;outline-offset:2px;background:#1e293a70}
+.trail-traveller-pin:hover .trail-traveller-portrait,.trail-traveller-pin:focus-visible .trail-traveller-portrait{transform:rotate(6deg)}
+.trail-traveller-look,.trail-traveller-action,.trail-traveller-primary{min-height:44px}
+.trail-traveller-dialog,.trail-traveller-pack,.trail-traveller-cache{
+ border:1px solid #ad967079;border-radius:.65rem;background:linear-gradient(150deg,#253449,#1e2536);
+ color:#f4eada;font-size:.9rem;box-sizing:border-box
+}
+.trail-traveller-dialog{width:min(34rem,calc(100% - 1rem));padding:1rem}
+.trail-traveller-dialog::backdrop{background:#0b1022cd}
+.trail-traveller-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.55rem;flex-wrap:wrap}
+.trail-traveller-head h2,.trail-traveller-pack h3,.trail-traveller-cache h4{margin:.12rem 0;color:#ffe1ae}
+.trail-traveller-eyebrow{letter-spacing:.06em;color:#cfbfaa;font-size:.8rem}
+.trail-traveller-feature{display:flex;align-items:center;gap:.86rem}
+.trail-traveller-feature .trail-traveller-portrait{width:clamp(70px,20vw,104px);height:auto}
+.trail-traveller-primary{background:#efd4a8!important;color:#2b2230!important;font-weight:750}
+.trail-traveller-wish{font-style:italic;color:#e8d9b9}
+.trail-traveller-note{color:#ffdfaf}.trail-traveller-note:empty{display:none}
+.trail-traveller-pack,.trail-traveller-cache{margin:.7rem 0;padding:.65rem .8rem}
+.trail-traveller-pack[hidden],.trail-traveller-cache[hidden]{display:none!important}
+.trail-traveller-line{min-width:0;display:flex;align-items:center;gap:.56rem;flex-wrap:wrap;margin:.28rem 0;padding:.15rem 0}
+.trail-traveller-line .trail-traveller-portrait{width:44px;height:44px;flex:none}
+.trail-traveller-line p{margin:.05rem 0;font-size:.84rem;color:#d1ccbf}
+.trail-traveller-cache .trail-traveller-line button{margin-inline-start:auto}
+.trail-traveller-log{margin:.05rem 0 .55rem;padding:.3rem .4rem!important;box-shadow:none!important;background:transparent!important;font-size:.84rem}
+.trail-traveller-log ul{padding-left:1.5rem;margin:.3rem 0 .4rem}
+.trail-traveller-live{position:absolute;width:1px;height:1px;clip-path:inset(50%);padding:0;border:0;white-space:nowrap;overflow:hidden}
+
+/* The bronze Tidekeeper is a painted prop, not a recoloured badge icon. */
+.trail-traveller-portrait.tidekeeper-painted{object-fit:contain;flex:none;filter:drop-shadow(0 5px 8px #090f1eb5)}
+.trail-traveller-feature .tidekeeper-painted{width:clamp(100px,32vw,168px);height:auto}
+.trail-traveller-pin .tidekeeper-painted{width:clamp(28px,4vw,48px);transform:rotate(0)}
+.trail-traveller-pin:hover .tidekeeper-painted,.trail-traveller-pin:focus-visible .tidekeeper-painted{transform:rotate(-6deg)}

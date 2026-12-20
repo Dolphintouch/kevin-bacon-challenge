@@ -1,0 +1,26 @@
+#scene .mistwood-captain-figure {
+ position:absolute;left:61%;top:83%;z-index:2;width:clamp(44px,9.5%,104px);
+ min-height:44px;min-width:44px;display:block;padding:0;border:0;background:none;
+ box-shadow:none;cursor:pointer;touch-action:manipulation;transform:translate(-50%,-100%);
+}
+#scene .mistwood-captain-figure:hover,#scene .mistwood-captain-figure:active {background:none;box-shadow:none}
+#scene .mistwood-captain-art {
+ display:block;width:100%;height:auto;object-fit:contain;transform-origin:50% 99%;
+ filter:drop-shadow(1px 4px 3px #1f190dc0);pointer-events:none;
+}
+.mistwood-captain-label {
+ position:absolute;top:100%;left:50%;transform:translateX(-50%);
+ width:max-content;max-width:130px;margin-top:2px;padding:2px 5px;border-radius:4px;
+ border:1px solid #a6815366;background:#211c16ea;color:#fff1ca;
+ text-shadow:0 1px 2px #291c17;font:bold clamp(.6rem,1.4vw,.8rem)/1.2 system-ui,sans-serif;
+}
+.mistwood-captain-speech {
+ width:fit-content;max-width:100%;margin:.55rem 0;padding:.5rem .8rem;border-radius:.45rem;
+ border-left:3px solid #dbb77e;background:#2c283f;color:#fff0ce;
+ font:italic 1rem/1.5 Georgia,serif;
+}
+.mistwood-captain-speech:empty {display:none}
+.mistwood-captain-speaker {font:bold .82rem system-ui,sans-serif;margin-right:.2em}
+@media(max-width:500px) {
+ #scene .mistwood-captain-art {width:84%;margin-inline:auto}
+}

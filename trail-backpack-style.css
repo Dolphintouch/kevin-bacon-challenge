@@ -1,0 +1,159 @@
+/* Pigment is a masked overlay on the original shaded canvas. */
+.trail-pack-fabric{display:none;pointer-events:none}
+[data-pack-style="teal"] [data-pack-fabric="teal"],
+[data-pack-style="plum"] [data-pack-fabric="plum"],
+[data-pack-style="fox"] [data-pack-fabric="fox"],
+[data-pack-style="whale"] [data-pack-fabric="whale"],
+[data-pack-style="dolphin"] [data-pack-fabric="dolphin"],
+[data-pack-style="raccoon"] [data-pack-fabric="raccoon"],
+[data-pack-style="dingo"] [data-pack-fabric="dingo"],
+[data-pack-style="squirrel"] [data-pack-fabric="squirrel"],
+[data-pack-style="eagle"] [data-pack-fabric="eagle"],
+[data-pack-style="badger"] [data-pack-fabric="badger"],
+[data-pack-style="deer"] [data-pack-fabric="deer"]{display:inline}
+.trail-pack-stitches{opacity:.98;filter:brightness(1.18) saturate(1.08) drop-shadow(0 1px .65px #261b18cd)}
+
+/* Contact compresses the canvas before it gathers into a soft fold. The
+   familiar cue names keep the buckle, books and gear on their original beats. */
+.trail-pack-sling-outside,.trail-pack-loose-carrier{display:none}
+@media(prefers-reduced-motion:no-preference){
+ :is(#stump-dialog,#regionalBackpack).opening .stump-tipping{
+  animation-duration:1.13s;animation-timing-function:linear;
+ }
+ :is(#stump-dialog,#regionalBackpack).opening .stump-lid-flap{
+  animation-duration:.78s;animation-delay:.95s;animation-timing-function:linear;
+ }
+ :is(#stump-dialog,#regionalBackpack).opening .stump-lid-shadow{animation-duration:1.13s}
+ :is(#stump-dialog,#regionalBackpack).opening .trail-pack-sling-normal{
+  animation:trail-pack-still-loop 1.22s step-end both;
+ }
+ :is(#stump-dialog,#regionalBackpack).opening .trail-pack-sling-outside,
+ :is(#stump-dialog,#regionalBackpack).opening .trail-pack-loose-carrier{
+  display:inline;animation:trail-pack-moving-loop 1.22s step-end both;
+ }
+ :is(#stump-dialog,#regionalBackpack).opening .trail-pack-loose-carrier{
+  transform-box:view-box;transform-origin:54px 203px;
+  animation:trail-pack-moving-loop 1.22s step-end both,trail-pack-strap-drop 1.22s linear both;
+ }
+ @keyframes stump-tip-in {
+  0%{transform:translate(0,0) rotate(0deg) skewX(0deg) scale(1);animation-timing-function:cubic-bezier(.31,.09,.67,.95)}
+  46%{transform:translate(60px,11px) rotate(43deg) skewX(-2.5deg) scale(1.01,.98);animation-timing-function:cubic-bezier(.39,.13,.69,1)}
+  65%{transform:translate(89px,24px) rotate(65deg) skewX(1.5deg) scale(1.025,.8);animation-timing-function:cubic-bezier(.2,.4,.43,1)}
+  77%{transform:translate(94px,27px) rotate(71deg) skewX(6deg) scale(1.07,.68);animation-timing-function:cubic-bezier(.15,.48,.6,1)}
+  90%{transform:translate(96px,24px) rotate(68.8deg) skewX(2deg) scale(1.025,.755);animation-timing-function:ease-out}
+  100%{transform:translate(96px,22px) rotate(68deg) skewX(0deg) scale(1,.79)}
+ }
+ @keyframes stump-flap-up{
+  0%{transform:translate(5px,39px) rotate(6deg) skewY(2deg) scaleY(1.34);animation-timing-function:cubic-bezier(.27,.7,.48,1)}
+  48%{transform:translate(1px,5px) rotate(-2.2deg) skewY(-2.8deg) scaleY(1.065);animation-timing-function:ease-out}
+  68%{transform:translate(-1px,-2px) rotate(-4deg) skewY(-2deg) scaleY(1.035);animation-timing-function:ease-in-out}
+  87%{transform:translate(1px,1px) rotate(.8deg) skewY(.65deg) scaleY(.985);animation-timing-function:ease-out}
+  100%{transform:none}
+ }
+ @keyframes stump-shadow {
+  0%{transform:none;opacity:.5}
+  56%{transform:translate(68px,16px) scale(1.15,.74);opacity:.57}
+  77%{transform:translate(89px,26px) scale(1.47,.69);opacity:.85}
+  100%{transform:translate(87px,25px) scale(1.35,.77);opacity:.74}
+ }
+ @keyframes trail-pack-still-loop{
+  0%{visibility:visible}53%{visibility:hidden}100%{visibility:visible}
+ }
+ @keyframes trail-pack-moving-loop{
+  0%{visibility:hidden}53%{visibility:visible}100%{visibility:hidden}
+ }
+ @keyframes trail-pack-strap-drop{
+  0%,53%,100%{transform:none}
+  64%{transform:translate(-1px,0) rotate(-5.5deg) scaleX(.97)}
+  81%{transform:translate(1px,.7px) rotate(2.2deg)}
+  93%{transform:rotate(-.6deg)}
+ }
+}
+.trail-pack-style-bar{display:flex;align-items:center;gap:.58rem;flex-wrap:wrap;margin:.23rem 0 .65rem}
+.trail-pack-style-toggle{min-height:44px}
+.trail-pack-style-current{color:#e9d5b2;font-size:.88rem}
+.trail-pack-style-menu[hidden]{display:none!important}
+.trail-pack-style-menu{border:1px solid #cfba855e;background:#142439;border-radius:.62rem;padding:.66rem;margin:0 0 .7rem}
+.trail-pack-style-heading{display:flex;flex-wrap:wrap;align-items:baseline;gap:.26rem .55rem;margin:0 0 .55rem;color:#f9e1ba}
+.trail-pack-style-heading span{color:#ddd4d8;font-size:.82rem}
+.trail-pack-style-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
+button.trail-pack-style-choice{width:100%;display:flex;align-items:center;text-align:left;min-width:0;min-height:50px;gap:.55rem;color:#ffe9c4;background:#202e44;border:1px solid #927b69}
+button.trail-pack-style-choice[aria-pressed="true"]{border-color:#ffda91;background:#403746;box-shadow:inset 0 0 0 1px #ffda91}
+.trail-pack-style-choice small{display:block;font-size:.74rem;line-height:1.24;color:#e2dbdc;margin-top:.12rem}
+.trail-pack-thumbnail{display:block;flex:none;aspect-ratio:1;overflow:visible}
+.trail-pack-style-preview{width:2.28rem;height:2.28rem;filter:drop-shadow(0 1px 2px #0b1119ad)}
+.trail-pack-style-toggle{display:inline-flex;gap:.35rem;align-items:center}
+.trail-pack-button-art{width:1.35rem;height:1.35rem}
+.trail-pack-style-toggle:focus-visible,.trail-pack-style-choice:focus-visible{outline:2px solid #ffeaac;outline-offset:2px}
+@media(max-width:530px){
+ .trail-pack-style-options{grid-template-columns:1fr}
+ button.trail-pack-style-choice{min-height:46px;padding:.34rem .55rem}
+}
+
+/* The style chooser is a clean comparison shelf: the exact cloth art,
+   never the scene, tools or clipped charms, appears in each choice. */
+.trail-pack-style-menu .trail-pack-style-choice{
+ display:grid;justify-items:center;align-content:start;text-align:center;gap:.24rem;
+ padding:.48rem .45rem .58rem;
+}
+.trail-pack-style-menu .trail-pack-style-preview{
+ width:min(100%,6.6rem);height:auto;aspect-ratio:1;
+ filter:drop-shadow(0 6px 6px #0b1119c4);
+}
+.trail-pack-style-choice > span{width:100%;min-width:0}
+.trail-pack-style-choice strong{display:block;line-height:1.2}
+.trail-pack-style-choice small{margin-top:.24rem}
+@media(max-width:530px){
+ .trail-pack-style-menu .trail-pack-style-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem}
+ .trail-pack-style-menu .trail-pack-style-choice{padding:.3rem .16rem .45rem;font-size:clamp(.62rem,2.7vw,.82rem)}
+ .trail-pack-style-menu .trail-pack-style-preview{width:min(100%,5.3rem)}
+ .trail-pack-style-menu .trail-pack-style-choice small{display:none}
+}
+
+/* Thread close-ups make the craft legible without spilling any gear into the
+   comparison, while the real stitched placement stays visible on each bag. */
+.trail-pack-collection-heading{
+ margin:.8rem 0 .42rem;padding-top:.55rem;border-top:1px solid #b49b684a;
+ color:#f9e1ba;font-weight:700;font-size:.86rem;
+}
+.trail-pack-style-menu .trail-pack-style-animals{
+ grid-template-columns:repeat(3,minmax(0,1fr));
+}
+.trail-pack-style-choice .trail-pack-preview-frame{
+ position:relative;display:grid;justify-items:center
+}
+.trail-pack-thread-detail{
+ position:absolute;right:4%;bottom:-3%;width:41%;height:44%;
+ object-fit:contain;filter:drop-shadow(0 1px 2px #0b1119);
+ pointer-events:none;
+}
+ .trail-pack-country+.trail-pack-country{margin-top:.65rem}
+.trail-pack-country-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:.2rem .65rem;margin:.15rem 0 .36rem}
+.trail-pack-country-heading strong{font-size:.84rem;color:#f3d9ab}
+.trail-pack-country-status{color:#ded5cf;font-size:.77rem}
+.trail-pack-style-choice:disabled{
+ cursor:not-allowed;background:#182539;border-style:dashed;opacity:.72;
+}
+@media(max-width:530px){.trail-pack-thread-detail{right:0}}
+
+.trail-pack-inspect-button{min-height:44px}
+.trail-pack-inspect{
+ box-sizing:border-box;width:min(37rem,calc(100% - 1.2rem));max-width:none;max-height:94dvh;
+ overflow:auto;border:1px solid #c09a65;border-radius:.88rem;padding:clamp(.7rem,3vw,1.3rem);
+ background:#1d293b;color:#f8e4bd;box-shadow:0 1.2rem 3.5rem #080c16b8;
+}
+.trail-pack-inspect::backdrop{background:#0b0e17c9;backdrop-filter:blur(4px)}
+.trail-pack-inspect-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.45rem .8rem;margin-bottom:.7rem}
+.trail-pack-inspect-title{font:700 clamp(1.25rem,4vw,1.86rem)/1.13 Georgia,serif;color:#ffe2a7;margin:0}
+.trail-pack-inspect-close{min-height:44px}
+.trail-pack-inspect-art{
+ display:grid;place-items:center;min-height:0;min-width:0;isolation:isolate;overflow:hidden;
+ padding:clamp(.3rem,2vw,.9rem);border:1px solid #ba945157;border-radius:.62rem;
+ background:radial-gradient(ellipse at 49% 44%,#62635c,#384455 57%,#222d3c);
+}
+.trail-pack-inspect-drawing{
+ width:min(100%,max(12rem,57dvh),29rem);height:auto;aspect-ratio:232/219;
+ filter:drop-shadow(0 .28rem .44rem #100d15b3);
+}
+.trail-pack-inspect-hint{margin:.65rem 0 0;color:#e0d8cc;font:normal .87rem/1.35 system-ui,sans-serif}
+.trail-pack-inspect :focus-visible,.trail-pack-inspect-button:focus-visible{outline:2px solid #ffeaac;outline-offset:2px}

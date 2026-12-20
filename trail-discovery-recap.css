@@ -1,0 +1,32 @@
+.trail-discovery-recap{
+ box-sizing:border-box;margin:.85rem 0 .75rem;padding:clamp(.75rem,3vw,1.05rem);width:100%;
+ border:1px solid #a991655e;border-left:3px solid #d7b785;border-radius:.62rem;
+ color:#eee2d3;background:linear-gradient(135deg,#272838,#182436);
+}
+.trail-discovery-recap[hidden],.trail-discovery-recap [hidden]{display:none!important}
+.trail-discovery-recap .trail-recap-heading{font:500 clamp(1.22rem,4vw,1.57rem) Georgia,serif;line-height:1.14;color:#f7deb0;margin:0 0 .3rem}
+.trail-discovery-recap .trail-recap-intro,.trail-discovery-recap .trail-recap-required,.trail-discovery-recap .trail-recap-hint p{margin:0;line-height:1.44;font-size:.88rem}
+.trail-recap-required{color:#ffe5ad!important;margin:.5rem 0!important}
+.trail-discovery-recap .trail-recap-categories{
+ padding:0;margin:.55rem 0;display:flex;gap:.38rem;flex-wrap:wrap;list-style:none;
+}
+.trail-discovery-recap .trail-recap-categories li{
+ margin:0;padding:.24rem .55rem;border-radius:1rem;background:#142033;border:1px solid #8a7b625f;
+ color:#eee2d3;font:normal .83rem system-ui,sans-serif;text-align:left;
+}
+.trail-recap-categories b{color:#f9d8a2}
+.trail-discovery-recap .trail-recap-hint{
+ margin:.2rem 0 .55rem;border:0;background:none;box-shadow:none;padding:0;
+}
+.trail-discovery-recap .trail-recap-hint summary{
+ cursor:pointer;min-height:44px;display:list-item;align-content:center;padding:.17rem .15rem;color:#e2e4d5;font-size:.86rem;font-weight:650;
+}
+.trail-discovery-recap .trail-recap-hint p{border-left:1px solid #d7b78599;padding-left:.65rem;color:#d9dce3}
+.trail-discovery-recap .trail-recap-actions{display:flex;flex-wrap:wrap;gap:.45rem}
+.trail-discovery-recap .trail-recap-revisit{min-height:44px;white-space:normal}
+.trail-discovery-recap button.trail-recap-revisit{
+ color:#fff4df;background:linear-gradient(165deg,#254745,#193234);border-color:#73bca5;
+}
+.trail-discovery-recap button.trail-recap-revisit:focus-visible,.trail-recap-hint summary:focus-visible{
+ outline:2px solid #fff0b3;outline-offset:2px;
+}

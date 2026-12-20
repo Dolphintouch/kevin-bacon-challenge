@@ -1,0 +1,96 @@
+/* Keep two landing lanes on the wood outside the clickable gear grid.
+   The reserved space remains even when the bag holds another row of loot. */
+:is(#stump-dialog,#regionalBackpack) .stump-scene{
+ --book-lane:clamp(4.75rem,17%,8.25rem);
+ --book-gap:.45rem;
+ --stump-album-width:clamp(3.6rem,11vw,6.6rem);
+ --stump-journal-flight:clamp(7.3rem,39vw,25rem);
+}
+/* A real album on the wood, not a control floating over the forest. */
+.stump-scene button.trail-camera-stump-book{
+ top:43%;left:calc((var(--book-lane) - var(--stump-album-width)) / 2);width:var(--stump-album-width);min-height:44px;
+ display:grid;justify-items:center;gap:.25rem;padding:.2rem .1rem;
+ border:0;background:none;box-shadow:none;color:#ffe9c4;
+}
+.trail-camera-stump-book .trail-camera-stump-cover{
+ width:clamp(2.3rem,6.5vw,4.2rem);aspect-ratio:5/4;
+ transform:perspective(10rem) rotateX(23deg) rotate(-11deg);
+ box-shadow:1px 2px 0 #cba976,2px 4px 0 #7b5550,4px 8px 6px #2b190fb8;
+}
+.trail-camera-stump-book > span:last-child{
+ padding:.02rem .27rem .09rem;border-radius:.22rem;
+ background:#2a1b17ee;white-space:nowrap;font-size:clamp(.62rem,1.7vw,.81rem);
+}
+@media(max-width:560px){
+ .stump-scene button.trail-camera-stump-book{top:41%}
+}
+@media(prefers-reduced-motion:no-preference){
+ dialog.opening button.trail-camera-stump-book{
+  visibility:visible;pointer-events:none;
+  animation:scrapbook-tumbles-out .83s 1.22s cubic-bezier(.26,.59,.38,1) both;
+ }
+ dialog.closing button.trail-camera-stump-book{
+  visibility:visible;pointer-events:none;
+  animation:scrapbook-tumbles-in .55s ease-in both;
+ }
+}
+@keyframes scrapbook-tumbles-out{
+ 0%{opacity:0;transform:translate(clamp(4rem,17vw,17rem),-1.85rem) rotate(32deg) scale(.55);filter:brightness(.8)}
+ 24%{opacity:1}
+ 62%{transform:translate(-.09rem,.25rem) rotate(-8deg) scale(1.05)}
+ 78%{transform:translate(.06rem,-.13rem) rotate(3deg) scale(1.02)}
+ 100%{opacity:1;transform:none;filter:none}
+}
+@keyframes scrapbook-tumbles-in{
+ to{opacity:0;transform:translate(clamp(4rem,17vw,17rem),-1.4rem) rotate(27deg) scale(.58)}
+}
+
+/* All rows of gear remain in the centre; the journal and album do not
+   share a column with the Kelp Leaf Token or any other movable item. */
+#stump-dialog .stump-scene .stump-items{
+ margin-left:max(20%,calc(var(--book-lane) + var(--book-gap)));
+ margin-right:calc(var(--book-lane) + var(--book-gap));
+}
+#regionalBackpack .stump-scene[data-rows] .stump-items{
+ left:max(32%,calc(var(--book-lane) + var(--book-gap)));
+ right:calc(var(--book-lane) + var(--book-gap));
+}
+@media(max-width:560px){
+ #stump-dialog .stump-scene .stump-items{margin-left:max(24%,calc(var(--book-lane) + var(--book-gap)))}
+ #regionalBackpack .stump-scene[data-rows] .stump-items{left:max(26%,calc(var(--book-lane) + var(--book-gap)))}
+}
+
+/* Both books read as objects resting on the stump, with small name labels. */
+:is(#stump-dialog,#regionalBackpack) .stump-scene button.stump-journal{
+ left:calc(100% - var(--book-lane) / 2);top:49%;width:clamp(3.9rem,10vw,6.2rem);
+ display:grid;justify-items:center;gap:.25rem;padding:.2rem .1rem;
+ border:0;background:none;box-shadow:none!important;color:#ffe9c4;
+}
+:is(#stump-dialog,#regionalBackpack) .stump-scene .stump-journal img{
+ width:clamp(1.9rem,4.5vw,3.4rem);height:auto;max-height:none;
+ transform:perspective(10rem) rotateX(23deg) rotate(10deg);
+ box-shadow:1px 2px 0 #be956f,3px 6px 6px #2b190fb8;
+}
+:is(#stump-dialog,#regionalBackpack) .stump-scene .stump-journal span{
+ padding:.02rem .27rem .09rem;border-radius:.22rem;background:#2a1b17ee;
+ white-space:nowrap;font:700 clamp(.62rem,1.7vw,.81rem) system-ui,sans-serif;text-shadow:none;
+}
+:is(#stump-dialog,#regionalBackpack) .stump-scene .stump-journal:not(:focus-visible){outline:none}
+:is(#stump-dialog,#regionalBackpack) .stump-scene .stump-journal:hover img{filter:brightness(1.1)}
+@media(max-width:560px){
+ :is(#stump-dialog,#regionalBackpack) .stump-scene button.stump-journal{top:48%}
+}
+
+
+/* Same settle and pickup beats as before; the longer flight follows the
+   new journal position without appearing out of the empty right edge. */
+@keyframes stump-journal-land{
+ 0%{opacity:0;transform:translate(calc(-50% - var(--stump-journal-flight)),-90%) rotate(-24deg) scale(.66)}
+ 26%{opacity:1}
+ 74%{transform:translate(-50%,-44%) rotate(4deg) scale(1.025)}
+ 89%{transform:translate(-50%,-53%) rotate(-1deg)}
+ 100%{transform:translate(-50%,-50%) rotate(0)}
+}
+@keyframes stump-journal-return{
+ to{opacity:0;transform:translate(calc(-50% - var(--stump-journal-flight)),-90%) rotate(-22deg) scale(.66)}
+}

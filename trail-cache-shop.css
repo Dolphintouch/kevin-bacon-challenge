@@ -1,0 +1,210 @@
+/* Ember-lit shop and personal caches, used only on the painted Australian trail. */
+.trail-cache-shop{
+ color:#f7e8c8;background:radial-gradient(ellipse at top,#35293b,#162438 58%);
+ border:1px solid #a98a59;border-radius:1rem;width:min(50rem,calc(100% - 1rem));max-width:none;
+ max-height:calc(100dvh - 1rem);overscroll-behavior:contain;padding:clamp(.75rem,2.7vw,1.4rem);
+ box-sizing:border-box;overflow:auto;font:1rem/1.45 system-ui,sans-serif;
+}
+.trail-cache-shop::backdrop{background:#050910d9;backdrop-filter:blur(5px)}
+.trail-cache-shop h2,.trail-cache-shop h3,.trail-cache-shop h4{
+ margin:0;color:#ffdc9b;font-family:Georgia,serif;line-height:1.18;
+}
+.trail-cache-shop h2{font-size:clamp(1.55rem,5vw,2.32rem)}.trail-cache-shop h3{margin:.85rem 0 .55rem;font-size:1.24rem}
+.trail-cache-shop h4{font-size:1.04rem}.trail-cache-shop p{margin:.35rem 0}
+.trail-shop-head,.trail-shop-nav,.trail-stock-controls,.trail-place-controls,.trail-shop-pack-purse,.trail-workshop-top{
+ display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .62rem;
+}
+.trail-shop-head{justify-content:space-between;align-items:start}
+.trail-cache-shop button,.trail-cache-shop select,.trail-cache-shop input{min-height:44px;font-size:.9rem}
+.trail-cache-shop button:focus-visible,.trail-cache-shop select:focus-visible,.trail-cache-shop input:focus-visible,.trail-shop-pin:focus-visible{
+ outline:2px solid #fff5b6;outline-offset:2px;
+}
+.trail-cache-shop button:disabled{opacity:.62;cursor:not-allowed}
+.trail-cache-shop button[hidden]{display:none!important}
+.trail-cache-shop select,.trail-cache-shop input{
+ color:#fbedd1;background:#182237;border:1px solid #9d8869;border-radius:.45rem;
+ padding:.46rem .52rem;max-width:100%;min-width:0;box-sizing:border-box;
+}
+.trail-shop-lead,.trail-cache-shop small{color:#e1dbc8}
+.trail-cache-shop small,.trail-shop-status{font-size:.83rem}
+.trail-shop-purse{
+ background:#252c3f;border:1px solid #a4844f;border-radius:.6rem;padding:.26rem .6rem;
+ display:flex;align-items:center;gap:.38rem;margin:.7rem 0!important;color:#ffe29d;
+}
+.shop-art{width:3rem;display:inline-block;flex:none;vertical-align:middle}
+.shop-art svg{display:block;width:100%;height:auto}
+.trail-shop-purse .shop-art,.trail-shop-pack-purse .shop-art{width:2.35rem}
+.trail-shop-nav{margin:.7rem 0;position:sticky;top:-.12rem;z-index:1;padding:.28rem;background:#192337;border-radius:.6rem}
+.trail-shop-nav button[aria-pressed="true"]{background:#4b3c53;color:#ffedbe;border-color:#d1aa72}
+.trail-shop-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}
+.trail-shop-wares,.trail-workshop-hide{padding:.65rem;border:1px solid #746451;border-radius:.7rem;background:#182639;min-width:0}
+.trail-shop-wares{display:flex;align-items:flex-start;flex-direction:column}
+.trail-shop-wares>.shop-art{
+ display:grid;place-items:center;width:100%;height:clamp(5.8rem,16vw,7.2rem);
+ margin:0 0 .45rem;border-radius:.48rem;
+ background:radial-gradient(ellipse at 47% 68%,#475253 0%,#293849 44%,#192738 78%);
+ box-shadow:inset 0 0 0 1px #cba46b24;
+}
+.trail-shop-wares>.shop-art svg{width:auto;height:100%;max-width:96%;max-height:100%}
+.trail-shop-wares p{font-size:.85rem;color:#dedbcf;flex-grow:1}
+.trail-cache-shop .trail-shop-buy{
+ color:#271c1a;background:linear-gradient(155deg,#ffe2a1,#dfab6d);
+ border:1px solid #deb783;border-radius:.52rem;padding:.42rem .65rem;font-weight:700;
+}
+.trail-shop-status{min-height:1.3em;color:#b9e8ca;margin-top:.65rem!important}
+.trail-workshop-hide{margin:.65rem 0}.trail-workshop-count{color:#d7bea0;font-size:.82rem}
+.trail-hide-contents{padding:0;margin:.42rem 0 .58rem;list-style:none}
+.trail-hide-contents li{background:#222c3f;border-radius:.43rem;padding:.26rem .45rem;margin:.24rem 0}
+.trail-hide-content{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
+.trail-hide-content>.shop-art,.trail-hide-content>img{width:2.05rem;height:2.05rem;object-fit:contain}
+.trail-hide-content button{margin-left:auto}
+.trail-stock-controls,.trail-place-controls{margin:.44rem 0}
+.trail-stock-controls>small{flex-basis:100%}
+.trail-visit-art>.shop-art{width:6rem}
+.trail-shop-pack-purse{
+ margin:.48rem 0;background:#1c2d3d;border:1px solid #a48253;border-radius:.56rem;padding:.28rem .5rem;
+ color:#ffe2aa;font-size:.89rem;justify-content:start;
+}
+.trail-shop-pack-purse button{min-height:44px}
+#painted-beacons .trail-shop-pin{
+ position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;height:44px;
+ min-height:44px;border-radius:50%;padding:.18rem;border:1px solid #ffd88b;
+ background:#202735da;color:#ffe5aa;z-index:5;pointer-events:auto;
+ box-shadow:0 0 .7rem #edc87969;
+}
+#painted-beacons .trail-shop-pin:hover{background:#463e3a}
+#painted-beacons .trail-shop-pin .shop-art{width:2rem}
+#painted-foot .trail-shop-scene-action{
+ color:#fff0c9;background:linear-gradient(165deg,#624628,#3c2a23);border-color:#dbac72;
+}
+@media(max-width:560px){
+ .trail-shop-shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .trail-shop-head{align-items:center}.trail-shop-nav{position:static}
+}
+@media(max-width:345px){.trail-shop-shelf{grid-template-columns:1fr}}
+
+/* The shelves are part of the room, not separate floating cards. */
+.trail-cache-shop:not(.trail-personal-hide){
+ background:radial-gradient(ellipse at 18% 0%,#854d30a6 0%,transparent 43%),
+   repeating-linear-gradient(92deg,#1b151600 0 46px,#09070b46 48px 50px,#b98b5820 51px 52px,#1b151600 53px 95px),
+   linear-gradient(120deg,#3f2c30,#1e2531 70%);
+ border-color:#bc945f;box-shadow:0 1.5rem 5rem #080910c9,inset 0 0 0 3px #654c3f;
+}
+.trail-cache-shop:not(.trail-personal-hide) .trail-shop-head{
+ position:relative;isolation:isolate;align-items:center;padding:.75rem .75rem .75rem 3.5rem;min-height:4.45rem;
+ border:1px solid #9e724b;border-radius:.6rem;
+ background:radial-gradient(ellipse at 0% 52%,#d3844278,transparent 57%),linear-gradient(166deg,#503632,#292432);
+ box-shadow:0 .24rem .45rem #100c18a3,inset 0 1px #e8b47b59;
+}
+.trail-cache-shop:not(.trail-personal-hide) .trail-shop-head::before{
+ content:"";position:absolute;top:50%;left:.67rem;width:2.2rem;height:3.15rem;transform:translateY(-50%);
+ background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 55'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23ebbc79'/%3E%3Cstop offset='1' stop-color='%23633629'/%3E%3C/linearGradient%3E%3CradialGradient id='b'%3E%3Cstop stop-color='%23fff9be'/%3E%3Cstop offset='.65' stop-color='%23ffc261'/%3E%3Cstop offset='1' stop-color='%23bc653b'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M15 11V7a4 4 0 0 1 8 0v4' fill='none' stroke='%23cc9c65' stroke-width='2'/%3E%3Cpath d='M8 18 14 11h10l6 7-2 25H10Z' fill='url(%23a)' stroke='%2365432a'/%3E%3Cpath d='m12 20 2 19h10l2-19Z' fill='url(%23b)' stroke='%238a5a35'/%3E%3Cpath d='M20 24q-7 8-5 12 4 5 8 0 2-4-3-9 1 4-2 5Z' fill='%23fff0a8'/%3E%3Cpath d='M10 17h18m-9 2v21M9 43h20l3 5H6Z' stroke='%23b58550' fill='none' stroke-width='2'/%3E%3C/svg%3E");
+ filter:drop-shadow(0 0 .55rem #ffc873a3);
+}
+.trail-cache-shop .trail-shop-shelf{
+ padding:.5rem;border-radius:.58rem;border:1px solid #977351;
+ background:linear-gradient(180deg,#21191b,#403036 91%,#21171b);
+ box-shadow:inset 0 .3rem .7rem #100d19b3,0 .32rem 0 -.1rem #755139,0 .6rem .7rem #0e0b15a8;
+}
+.trail-cache-shop .trail-shop-wares{
+ background:linear-gradient(175deg,#2d2529,#241e29);border-color:#8f6954;
+ box-shadow:inset 0 1px #c192672b;
+}
+.trail-cache-shop .trail-shop-wares>.shop-art{
+ position:relative;overflow:hidden;
+ background:radial-gradient(ellipse at 47% 39%,#ffd69a43 0%,#aa633398 42%,transparent 78%),
+ linear-gradient(180deg,#251722 0%,#38292c 73%,#916244 74%,#51313a 100%);
+}
+.trail-cache-shop .trail-shop-wares>.shop-art::after{
+ content:"";position:absolute;bottom:0;left:0;right:0;height:.36rem;pointer-events:none;
+ background:linear-gradient(180deg,#db9b63 0%,#8f5839 27%,#4f2e26 100%);
+}
+.trail-cache-shop .trail-shop-wares>.shop-art svg{z-index:1}
+.trail-cache-shop .trail-shop-body>h3{margin-top:1.15rem;text-shadow:0 2px #19121d}
+@media(max-width:560px){
+ .trail-cache-shop:not(.trail-personal-hide) .trail-shop-head{padding:.5rem .48rem .52rem 2.8rem}
+ .trail-cache-shop:not(.trail-personal-hide) .trail-shop-head::before{left:.32rem;width:2rem}
+ .trail-cache-shop .trail-shop-shelf{padding:.35rem;gap:.4rem}
+}
+
+
+/* The hut is a full scene object, not an inventory icon. */
+#painted-beacons .trail-shop-hut{
+ position:absolute;left:64.75%;top:79.5%;transform:translate(-50%,-50%);
+ display:grid;place-items:center;width:clamp(78px,24.5%,265px);aspect-ratio:1;
+ min-height:44px;padding:0;border:0;border-radius:.65rem;background:transparent;
+ box-shadow:none;cursor:pointer;pointer-events:auto;z-index:2;color:#fff1cc;
+}
+#painted-beacons .trail-shop-hut img{
+ width:100%;height:100%;object-fit:contain;pointer-events:none;
+ filter:drop-shadow(0 .32rem .35rem #101013d9);
+}
+#painted-beacons .trail-shop-hut span{
+ position:absolute;bottom:-.5em;padding:.12em .5em;border:1px solid #e0a764;
+ border-radius:.3em;background:#2c211bea;font-size:clamp(.65rem,1.4vw,.91rem);
+ white-space:nowrap;pointer-events:none
+}
+#painted-beacons .trail-shop-hut:hover img{filter:brightness(1.15) drop-shadow(0 .25rem .35rem #18120fe0)}
+#painted-beacons .trail-shop-hut:focus-visible{outline:2px solid #ffeaac;outline-offset:.26rem}
+#trail-cache-shop{width:min(58rem,calc(100% - .85rem));scroll-padding-top:.65rem}
+.trail-shop-counter{
+ position:relative;isolation:isolate;overflow:hidden;margin:.65rem 0 .5rem;
+ border:1px solid #a7784d;border-radius:.72rem;background:#39291e;
+}
+.trail-shop-counter>img{display:block;width:100%;aspect-ratio:3/2;max-height:48dvh;object-fit:cover;object-position:center 46%}
+.trail-shop-greeting{
+ position:absolute;bottom:0;inset-inline:0;padding:clamp(.6rem,2.6vw,1.4rem);
+ background:linear-gradient(0deg,#20150ff7 0%,#20150fdd 56%,#20150f00 100%)
+}
+.trail-shop-greeting h3{margin:.3rem 0}.trail-shop-greeting p{margin:.15rem 0;max-width:50ch}
+#trail-cache-shop .trail-shop-nav{top:0}.trail-shop-body:focus{outline:none}
+@media(max-width:620px){
+ .trail-shop-counter>img{aspect-ratio:3/2;max-height:none}
+ .trail-shop-greeting{position:static;background:#2b2019}
+ #trail-cache-shop .trail-shop-nav button{flex:1 1 8rem}
+}
+
+
+/* One shared shop pouch in the backpack on all three trails. */
+.trail-pack-shop-pouch{
+ margin:.5rem 0 .75rem;padding:.14rem .66rem;color:#fff0cf;background:#182638;
+ border:1px solid #aa8f61;border-radius:.62rem;
+}
+.trail-pack-shop-pouch summary{min-height:44px;cursor:pointer;line-height:normal;align-content:center;padding:.1rem 0}
+.trail-pack-shop-pouch summary .shop-art{width:1.7rem;margin-inline:.24rem .36rem}
+.trail-pack-shop-pouch small{display:block;color:#e1d6b8;font-size:.8rem}
+.trail-pack-shop-pouch summary small{display:inline;margin-inline-start:.6rem}
+.trail-pack-shop-pouch .trail-pouch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:.42rem;list-style:none;padding:0;margin:.3rem 0}
+.trail-pouch-grid>li{display:flex;align-items:center;gap:.45rem;border-radius:.48rem;background:#26364a;padding:.34rem .55rem}
+.trail-pouch-grid>li .shop-art{width:2.45rem}
+.trail-pouch-grid>li.trail-pouch-placed{display:block;grid-column:1/-1}
+.trail-pouch-placed ul{margin:.25rem 0;padding-inline-start:1.25rem;font-size:.88rem}
+.trail-pack-shop-pouch .trail-pouch-go{display:inline-flex;align-items:center;min-height:44px;margin:.3rem 0;color:inherit}
+.trail-pack-shop-pouch summary:focus-visible,.trail-pouch-go:focus-visible{outline:2px solid #ffde8f;outline-offset:2px}
+
+
+/* Product cutouts share the lantern light, with their base at the shelf edge. */
+.shop-art>.trail-ware-render{display:block;width:100%;height:auto;object-fit:contain;pointer-events:none}
+.trail-cache-shop .trail-shop-wares>.shop-art{
+ height:clamp(6.4rem,18vw,8rem);
+ background:radial-gradient(ellipse at 49% 44%,#9b644080 0%,#66422855 46%,transparent 78%),
+ linear-gradient(180deg,#221922 0%,#35262a 79%,#6b4734 80%,#4a2d2b 100%);
+}
+.trail-cache-shop .trail-shop-wares>.shop-art>.trail-ware-render{
+ position:absolute;z-index:1;left:2%;bottom:.24rem;width:96%;height:calc(100% - .42rem);object-fit:contain;object-position:center bottom;
+ filter:drop-shadow(.03rem .26rem .26rem #120b10ba);
+}
+
+@media(max-width:560px){#painted-beacons .trail-shop-hut{left:68%}}
+
+/* Tiny amber glints, with a substantially larger invisible touch target. */
+#painted-beacons .trail-hidden-star,#spots .trail-hidden-star{position:absolute;z-index:3;transform:translate(-50%,-50%);width:44px;height:44px;min-height:0;min-width:0;margin:0;padding:0;display:grid;place-items:center;pointer-events:auto;background:transparent;border:0;border-radius:50%;box-shadow:none;cursor:pointer;touch-action:manipulation}
+.trail-hidden-star::before,.trail-hidden-star::after{content:"";position:absolute;pointer-events:none}
+.trail-hidden-star::before{width:20px;height:20px;background:radial-gradient(circle,#ffd47cb0,transparent 68%);opacity:.56}
+.trail-hidden-star::after{width:12px;height:12px;background:linear-gradient(150deg,#fff5c0,#f8c26a 60%,#ae6133);clip-path:polygon(50% 0,58% 40%,88% 21%,65% 44%,100% 50%,65% 57%,89% 82%,58% 64%,50% 100%,42% 64%,12% 82%,35% 57%,0 50%,35% 44%,12% 21%,42% 40%);opacity:.87}
+.trail-hidden-star:hover::before,.trail-hidden-star:focus-visible::before{opacity:1}
+.trail-hidden-star:hover::after,.trail-hidden-star:focus-visible::after{opacity:1}
+#painted-beacons .trail-hidden-star:focus-visible,#spots .trail-hidden-star:focus-visible{outline:2px solid #fff0bf;outline-offset:-3px}
+.trail-star-notice{position:absolute;z-index:4;pointer-events:none;bottom:8px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);padding:.4rem .65rem;color:#fff3d5;background:#191b30f5;border:1px solid #d3ab67;border-radius:.6rem;font-size:.8rem;line-height:1.35;text-align:center}
+.trail-star-notice:empty{padding:0;border:0}
+.trail-star-pouch{margin:.45rem .15rem;font-size:.85em;color:#ffdda3}

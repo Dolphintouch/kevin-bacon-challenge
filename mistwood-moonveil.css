@@ -1,0 +1,9 @@
+.mistwood-moonveil-light {position:absolute;inset:0;pointer-events:none;overflow:hidden;--pool-x:57.5%;--pool-y:61%}
+.moonveil-ring {position:absolute;left:var(--pool-x);top:var(--pool-y);width:15%;height:5%;translate:-50% -50%;border:1px solid #e6f5ffab;border-radius:100%;box-shadow:0 0 .35rem #a9dbf477;opacity:0;animation:moonveil-ripple 2.9s calc(var(--i)*.43s) ease-out both}
+.moonveil-mote {position:absolute;left:var(--x);top:var(--y);width:4px;height:4px;background:#e9fff5;border-radius:100%;box-shadow:0 0 7px 2px #99f3de99;opacity:0;animation:moonveil-float 3.4s calc(.6s + var(--i)*.16s) ease-in-out both}
+@keyframes moonveil-ripple {0%{transform:scale(.13);opacity:0}22%{opacity:.8}100%{transform:scale(1);opacity:0}}
+@keyframes moonveil-float {0%{transform:translateY(.35rem);opacity:0}45%{opacity:.74}100%{transform:translateY(-.65rem);opacity:.32}}
+@media(prefers-reduced-motion:reduce){
+ .moonveil-ring,.moonveil-mote{animation:none;opacity:.65}
+ .moonveil-ring{transform:scale(calc(.3 + var(--i)*.3))}
+}

@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en-AU"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10162c"><meta name="description" content="Three illustrated American geocaching trials inspired by the travels of Kevin #5."><title>Beyond Moonheart · Kevin’s Starlit American Trail</title>
+<style>
+:root{color-scheme:dark;--ink:#fff1dc;--muted:#ded5dc;--gold:#f7d699;--line:#b09c725b;--panel:#141d33;--light:#b2e8da}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 3%,#302944,transparent 55rem),#10162a;color:var(--ink);font:1rem/1.5 system-ui,sans-serif}a{color:var(--light)}a:focus-visible,button:focus-visible{outline:3px solid #ffdf9e;outline-offset:3px}h1,h2,h3{font-weight:400;font-family:Georgia,serif;color:var(--gold);line-height:1.12}h1{font-size:clamp(2.1rem,7vw,4.3rem);margin:.18em 0}h2{font-size:clamp(1.65rem,4vw,2.55rem);margin:.24em 0}h3{font-size:1.25rem;margin:.4rem 0}p{margin:.5rem 0 1rem}.shell{width:min(100% - 1.4rem,72rem);margin-inline:auto}header{padding:1rem 0;border-bottom:1px solid var(--line)}header .shell,.row{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem .85rem;justify-content:space-between}main{padding:1.5rem 0 2.5rem}.eyebrow{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.18em;color:var(--light);font-weight:700}.intro{max-width:60ch;color:var(--muted)}button,.button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:44px;padding:.45rem .8rem;background:#262943;color:var(--ink);border:1px solid var(--line);border-radius:.55rem;font:inherit;cursor:pointer}button:hover,.button:hover{background:#454264}button:disabled{cursor:default;opacity:.42}button.strong,.button.strong{background:#e5c287;color:#202039;font-weight:700}button.strong:hover,.button.strong:hover{background:#ffe3aa}.atlas,.scene{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:.95rem;box-shadow:0 18px 36px #080a18a0;background:linear-gradient(135deg,#263449,#282745)}.atlas img,.scene img{display:block;width:100%;height:100%;object-fit:cover}.atlas{aspect-ratio:1.9}.atlas img{position:absolute;inset:0}.atlas:after,.scene:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 38px #12162b76;pointer-events:none}.route{position:absolute;left:var(--x);top:var(--y);z-index:1;transform:translate(-50%,-50%);display:grid;text-align:left;place-items:start;background:#17172ae9;padding:.3rem .7rem;border-color:#ffe1aaab;box-shadow:0 0 17px #ffde8c57;white-space:nowrap}.route:disabled{opacity:.85;color:#ece3df;box-shadow:none;background:#161b31dd}.route small{color:var(--light);font-size:.76rem}.toolbar{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0}.panel{border:1px solid var(--line);border-radius:.85rem;padding:clamp(.8rem,3vw,1.3rem);background:linear-gradient(155deg,#22243d,#141d33);margin:.85rem 0}.scene{aspect-ratio:2;min-height:180px}.scene .hotspot{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);z-index:2;min-width:46px;border:1px solid #ffe4b7;border-radius:50%;background:#201d37e8;box-shadow:0 0 16px #ffde8c92}.scene .hotspot[data-reading="true"]{border-color:#98e8ce;box-shadow:0 0 7px #9be2bc72;color:#a5e9db}.notice,.status{color:#bbeddc}.clue{border-left:3px solid #d4b180;padding:.3rem .7rem;background:#131c31;color:#fff1de}.choices{display:flex;flex-wrap:wrap;gap:.45rem}.stack{display:grid;gap:.5rem}ol.order{display:flex;min-height:2.6em;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;counter-reset:steps}ol.order li{background:#121c30;border:1px solid var(--line);border-radius:.45rem;padding:.4rem .55rem;counter-increment:steps}ol.order li:before{content:counter(steps) " · ";color:#dcbf92}.badge{display:inline-flex;gap:.35em;border:1px solid var(--line);border-radius:20px;padding:.25em .7em;font-size:.85rem}.good{color:#adf3ca}.muted{color:var(--muted)}[hidden]{display:none!important}dialog{width:min(41rem,calc(100% - 1rem));max-height:calc(100dvh - 1rem);border-radius:1rem;color:#352e32;border:1px solid #d9b582;padding:1rem;background:#f1dfbb;box-shadow:0 1.4rem 4rem #070912d9}dialog::backdrop{background:#060a19db;backdrop-filter:blur(6px)}dialog h2,dialog h3{color:#40333d}dialog ul,dialog ol{padding-left:1.4rem}dialog li{margin:.46rem 0}.unlock{background:radial-gradient(ellipse at 20% 30%,#374b4b,#1d2740);border-color:#dec689}.save-note{margin-top:1rem;color:#ddd2d2;font-size:.87rem}footer{border-top:1px solid var(--line);padding:.85rem 0 1.25rem}.compact{margin:.35rem 0}.cache-seal{font-size:2.1rem;color:#ffe2a2;text-shadow:0 0 20px #ffdc8a;line-height:1}@media(max-width:580px){.atlas{aspect-ratio:1.37}.atlas img{object-fit:cover}.route{padding:.2rem .32rem;font-size:.72rem;white-space:normal;max-width:30%}.toolbar button{flex:1 1 7rem}.scene{aspect-ratio:1.55}.row{gap:.45rem}.shell{width:calc(100% - .85rem)}}
+.nature-panel summary{cursor:pointer;min-height:44px;align-content:center}.hotspot.nature{color:#d2f5ce;border-color:#b3e5ac;background:#16342eea;min-width:44px;min-height:44px}.hotspot.nature[data-logged=true]{box-shadow:0 0 18px #b3e5ac66}.nature-panel a{color:#d2f5ce}
+.field-sighting-note{margin:.6rem 0;padding:.5rem .62rem;border:1px solid #a9ccaa60;border-radius:.55rem;background:#182c32}.field-sighting-note p{margin:.22rem 0;font-size:.91rem}.field-sighting-note a{color:#c7edc4;text-decoration:underline}
+.walking-falls .scene{aspect-ratio:1.51;min-height:0;isolation:isolate}
+.falls-place{position:absolute;z-index:1;inset:.7rem auto auto .7rem;margin:0;padding:.35rem .65rem;border-radius:2rem;background:#111b2be8;color:#fff4db;border:1px solid #f4dd9566;pointer-events:none;font-size:.86rem}
+.walking-falls .scene .hotspot{font-size:1.12rem;background:#102335dc}
+.walking-falls .toolbar button{flex:0 1 auto}
+.walking-falls #markers{margin-bottom:.35rem}
+.walking-falls .walk-caption{min-height:2.1rem;margin:.45rem 0;color:#e4dded}
+.walking-falls .walk-copy{margin:.45rem 0;border:1px solid var(--line);border-radius:.55rem}
+.falls-modal{color:var(--ink);background:#151e32;border-color:#d9b582}
+.falls-modal h2,.falls-modal h3{color:var(--gold)}
+.falls-modal .panel{margin:0;padding:.7rem;border:0;background:none}
+.falls-modal .walk-tip{margin:.5rem 0}
+.falls-modal #natureReadout{margin-top:.9rem}
+@media(max-width:580px){.walking-falls .toolbar button{flex:1 1 8rem}.walking-falls .scene .hotspot{min-width:44px;min-height:44px;padding:.25rem}}
+
+.lock-how{margin:.55rem 0 .5rem;padding:.48rem .65rem;border-radius:.48rem;background:#272c46;color:#fff1d7}
+.lock-recap{margin:.35rem 0 .68rem;border-bottom:1px solid var(--line)}
+.lock-recap summary{cursor:pointer;min-height:44px;align-content:center;color:var(--light);font-weight:660}
+.lock-recap ul{margin:.15rem 0 .7rem;padding-left:1.2rem}
+.lock-recap li{margin:.34rem 0}
+.lock-label{font-size:.88rem;font-weight:650;margin:.35rem 0 .4rem}
+#sequence li[data-empty="true"]{border-style:dashed;opacity:.75}
+#lockPickCount{margin-left:.3rem;font-size:.84rem}
+/* A visible, low-growing cactus beside the gate, separate from its journal marker. */
+#scene .pinewood-prickly-pear{position:absolute;left:27.7%;bottom:8%;transform:translateX(-50%);width:11.8%;height:auto;object-fit:contain;pointer-events:none;z-index:1;filter:drop-shadow(1px 4px 2px #3d302aa8)}
+/* Panoramic glade: move the arrow clear of low nature and cache markers on narrow screens. */
+@media(max-width:640px){.scene .hotspot.glade-onward-pin{left:47%;top:37%}}
+@media(max-width:390px){.scene:has(.glade-onward-pin) .falls-place{left:auto;right:.45rem;top:.45rem;padding:.24rem .5rem;font-size:.73rem}}
+</style>
+<style>
+.wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
+</style>
+<link rel="stylesheet" href="moonlight-field-kit.css"><link rel="stylesheet" href="trail-nature-journal.css?v=9"><script src="regional-cache-kit.js?v=book-pocket-1"></script><script src="regional-handheld.js?v=2"></script><script src="us-lost-postcard.js?v=2"></script><script src="us-side-caches.js?v=3"></script><link rel="stylesheet" href="us-lost-postcard.css?v=3"><script src="regional-trail-moments.js?v=1"></script><link rel="stylesheet" href="us-pineglade.css?v=1"><script src="us-pineglade.js?v=1"></script><link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="trail-nature-journal.js?v=5"></script><link rel="stylesheet" href="regional-hidden-matches.css?v=stump-2"><script src="regional-hidden-matches.js?v=stump-2"></script>
+<script src="wildlife-cues.js?v=3" defer></script><script src="wildlife-departure.js?v=1"></script>
+<script src="kevin-six.js?v=6"></script>
+<link rel="stylesheet" href="trail-toolbar-art.css?v=colour-buttons-3"><link rel="stylesheet" href="trail-binoculars.css?v=1"><script src="trail-binoculars.js?v=2" defer></script>
+<link rel="stylesheet" href="trail-christmas-scenes.css?v=painted-caches-1"><link rel="stylesheet" href="trail-santa-sleigh.css?v=painted-sleigh-1"><link rel="stylesheet" href="trail-sleigh-loot.css?v=1"><script src="trail-sleigh-loot.js?v=1"></script><script src="trail-santa-sleigh.js?v=sleigh-presents-1"></script><script src="trail-christmas-scenes.js?v=sleigh-presents-caches-1"></script>
+<link rel="stylesheet" href="trail-seasonal-travellers.css?v=bridge-ribbon-1"><script src="trail-seasonal-travellers.js?v=bridge-ribbon-1"></script>
+<link rel="stylesheet" href="trail-discovery-recap.css?v=1"><script src="trail-discovery-recap.js?v=1"></script>
+<link rel="stylesheet" href="trail-travelling-tags.css?v=painted-tidekeeper-1"><script src="trail-travelling-tags.js?v=painted-tidekeeper-1"></script>
+<link rel="stylesheet" href="trail-camera.css?v=moonrise-post-1"><link rel="stylesheet" href="trail-book-pocket.css?v=mythical-1"><script src="trail-book-pocket.js?v=mythical-folio-1" defer></script><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-camera.js?v=keep-every-print-1" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
+<link rel="stylesheet" href="trail-backpack-style.css?v=backpack-view-1"><script src="trail-backpack-style.js?v=backpack-view-1" defer></script><link rel="stylesheet" href="trail-backpack-charms.css?v=dangle-1"><script src="trail-backpack-charms.js?v=sleigh-presents-1"></script>
+<link rel="stylesheet" href="trail-cache-shop.css?v=hidden-stars-1"><link rel="stylesheet" href="trail-regional-shops.css?v=painted-1"><script src="trail-shopkeeper-motion.js?v=storybook-wardrobe-1"></script><script src="trail-cache-shop.js?v=hidden-stars-1"></script><script src="trail-regional-shops.js?v=hidden-stars-1"></script>
+<link rel="stylesheet" href="trail-reset.css?v=1"><script src="trail-reset.js?v=1"></script>
+<style id="regional-directions">
+#spots .hotspot[data-direction="back"]{color:#f1e0ff;background:#292646ed;border-color:#c4b2ef;box-shadow:0 0 .7rem #b396e595}
+#spots .hotspot[data-direction="back"]:hover{background:#504375}
+#markers>button[data-direction="back"],#regionalReturn[data-direction="back"]{color:#f3e9ff;border-color:#b399e1;background:linear-gradient(150deg,#393251,#242346)}
+.regional-direction-icon{display:inline-block;margin-inline-end:.35em;font-size:1.12em;color:#c5f4dd;line-height:.9}
+[data-direction="back"]>.regional-direction-icon{color:#e9d3ff}
+.regional-direction-key{display:flex;flex-wrap:wrap;gap:.25rem 1rem;margin:.3rem 0 .25rem;font-size:.78rem;color:#ded4ec}
+.regional-direction-key strong{color:#c7f3df;margin-inline-end:.2rem}
+.regional-direction-key span:last-child strong{color:#e8d4ff}
+</style>
+<body class="regional"><header><div class="shell"><a href="mistwood-expedition.html?v=55-trail-finds">← The Mistwood Expedition</a><span class="badge">✧ Map III · An American adventure</span></div></header>
+<main class="shell">
+<div class="row"><div><span class="eyebrow">Beyond the Mistwood cache</span><h1>Kevin’s Starlit American Trail</h1></div><span id="count" class="badge" hidden></span></div>
+<p class="intro">Follow three fictional hides from a moonlit Georgia riverbank through the Carolina Sandhills to a Virginia river bluff. Solve the cache locks and collect three postcards and keep a nature journal along the way.</p>
+<nav id="tools" class="toolbar regional-bar" aria-label="Expedition tools">
+ <button id="map" type="button" aria-label="Expedition map">Map</button>
+ <button id="regionalGpsOpen" type="button" disabled>GPS</button>
+ <button id="natureJournalOpen" type="button" disabled>Nature journal</button>
+ <button id="regionalMoreToggle" class="regional-more-toggle" type="button" aria-expanded="false" aria-controls="regionalMore">More</button><div id="regionalMore" class="regional-more">
+ <button id="regionalPackOpen" class="cache-pack-open" type="button">Backpack</button><button id="book" data-tool-art="postcards" type="button" disabled>Postcards & save</button>
+ <a class="button" href="trail-of-little-wonders.html">Map I</a>
+ <a class="button" href="mistwood-expedition.html?v=55-trail-finds">Map II</a>
+ <button type="button" data-kevin-passport>Six Kevins passport</button>
+ <button type="button" id="regionalLast" disabled>Last cache</button>
+ <button type="button" id="regionalSound" aria-pressed="false" aria-label="Wildlife sound off">Sound off</button><button class="regional-mobile-expand" id="regionalMobileExpand" type="button">Fill screen</button>
+ </div></nav>
+<section id="atlasView" aria-label="Expedition map"><div class="atlas"><img src="us-atlas.webp" alt="An imagined map of Georgia’s river valley, the Carolina Sandhills and a Virginia river bluff."><div id="pins"></div></div></section>
+<section id="locked" class="panel" hidden><span class="eyebrow">The American trail is locked</span><h2>Open the final Mistwood cache first</h2><p>You can look over the map and read the diary now. Finish Map II and come back in the same browser with the same explorer name to start playing.</p><a class="button strong" href="mistwood-expedition.html?v=55-trail-finds">Return to the Mistwood Expedition</a></section>
+<section id="done" class="panel unlock" hidden><span class="cache-seal" aria-hidden="true">✦</span><h2>Your American trail is complete</h2><p>Three postcards sit safely in your fieldbook. The last light along the James River is shining again.</p><button id="viewSeals" type="button">View my fieldbook</button></section>
+<section id="level" aria-labelledby="location" hidden><div class="row"><div><span id="stageNo" class="eyebrow"></span><h2 id="location" tabindex="-1"></h2></div><span id="gps" class="badge" hidden></span></div><p id="intro"></p><div class="trail-goal-block"><p id="trailNatureGoal" class="trail-nature-goal" role="status"></p><details id="targetHints"><summary>Hints for the two required finds</summary><ul id="targetHintList"></ul></details></div><div id="scene" class="scene"><img id="picture" alt=""><span id="fallsPlace" class="falls-place" hidden></span><div id="spots"></div></div><div id="markers" class="toolbar" aria-label="Walk or search this spot"></div><p class="regional-direction-key"><span><strong aria-hidden="true">↑</strong> Onward</span><span><strong aria-hidden="true">↶</strong> Back to an earlier spot</span></p><p id="fallsCaption" class="walk-caption" aria-live="polite" hidden></p><p id="fallsClue" class="clue walk-copy" role="status" hidden></p>
+<details class="trail-nature-hints" id="natureHints" hidden><summary>Nature clues</summary><div id="natureOptions" class="toolbar" aria-label="Optional hints for this spot"></div></details>
+<div class="regional-foot"><button id="regionalSceneGps" type="button">GPS</button><button id="regionalReturn" type="button">Back to trail start</button><button id="regionalExpand" type="button" aria-pressed="false">Fill screen</button></div><div class="panel"><h3>Field clue</h3><p id="readout" class="clue" role="status">Inspect the marked places.</p></div>
+<section id="cachePanel" class="panel" aria-labelledby="lockTitle"><h3 id="lockTitle">Cache lock</h3><p id="rule"></p><p id="cacheNatureGoal" class="cache-nature-goal" role="status"></p><div id="challenge" hidden><p id="lockHow" class="lock-how"></p><details id="lockRecap" class="lock-recap"><summary>Read the three clues again</summary><ul id="lockClues"></ul></details><p class="compact"><strong>Your sequence</strong> <span id="lockPickCount" class="muted" role="status"></span></p><ol id="sequence" class="order" aria-label="Your symbols in the order you picked them"></ol><p class="lock-label">Tap a symbol below to add it:</p><div id="keys" class="choices" aria-label="Symbols to choose from"></div><div class="toolbar"><button id="undo" type="button">Undo</button><button id="clear" type="button">Clear</button><button id="try" type="button" class="strong">Try the lock</button><button id="hint" type="button">Hint</button></div></div><p id="status" class="status" role="status"></p><div id="regionalCacheInside" class="cache-inside" hidden></div><div id="six-kevin-reward" hidden></div><button id="next" type="button" class="strong" hidden></button></section></section>
+<details class="panel"><summary><strong>The real Kevin #5 journey behind the trail</strong></summary><p>Beastee logged that Kevin #5 had arrived in Augusta, Georgia, on 6 November 2026. The diary records a South Carolina visit on 9 November, followed by later adventures in North Carolina and Virginia. This game is inspired by that route. Its hides and habitats are imaginary, not real stops or directions.</p><p><a href="american-adventure.html">Read the real travel diary and see the photos →</a></p></details><p id="saveNote" class="save-note" hidden></p>
+</main>
+ <dialog class="tool-dialog" id="regionalMap" aria-labelledby="regionalMapTitle"><div class="row"><h2 id="regionalMapTitle">Expedition map</h2><button id="regionalMapClose" type="button" autofocus>Close map</button></div></dialog>
+ <dialog id="field-gps" class="field-receiver" aria-labelledby="regionalGpsTitle"><h2 class="receiver-sr" id="regionalGpsTitle">Handheld trail GPS</h2><div class="receiver-antenna" aria-hidden="true"></div><div class="gps-casing"><div class="receiver-top"><p class="gps-brand" id="regionalGpsBrand"></p><button id="regionalGpsClose" type="button" class="receiver-power" aria-label="Close GPS" title="Close GPS" autofocus>⏻</button></div><div class="gps-screen"><label for="gps-waypoint">Go to waypoint</label><select id="gps-waypoint"></select><span class="gps-target" id="gps-target"></span><span class="gps-fix-label">Your current fix</span><span class="gps-fix" id="gps-current"></span><div class="gps-compass"><svg class="gps-rose" aria-hidden="true" viewBox="0 0 70 70"><circle cx="35" cy="35" r="30" fill="#c1d69e" stroke="#476049"/><path d="M35 6v7m0 44v7M6 35h7m44 0h7" stroke="#53694d" stroke-width="2"/><g id="gps-arrow" class="gps-arrow"><path d="m35 12 13 38-13-9-13 9z" fill="#27472e" stroke="#173125"/><path d="M35 12v29" stroke="#c6e4a8" opacity=".65"/></g></svg><div><output id="gps-distance" class="gps-distance"></output><span id="gps-bearing" class="gps-bearing"></span><span id="gps-direction" class="gps-bearing"></span></div></div></div><div class="receiver-control-face"><div class="receiver-grille" aria-hidden="true"></div><div class="gps-controls"><button id="gps-walk-next" class="fieldkit-button" type="button"><span aria-hidden="true">▲</span> Walk toward waypoint</button><button id="gps-search-here" class="fieldkit-button" type="button"><span aria-hidden="true">◎</span> Search this waypoint</button></div></div><p class="receiver-virtual">Virtual coordinates · game only</p><p id="gps-message" class="receiver-sr" role="status"></p></div></dialog>
+ <dialog id="fallsCache" class="falls-modal" aria-labelledby="fallsCacheTitle"><div class="row"><h2 id="fallsCacheTitle">The trail cache</h2><button id="fallsCacheClose" autofocus type="button">Back to the trail</button></div><button id="walkFieldbook" type="button">Check the fieldbook</button><p id="cacheNote" class="walk-tip"></p></dialog>
+<dialog id="regionalBackpack" aria-labelledby="regionalPackTitle">
+ <div class="stump-head"><h2 id="regionalPackTitle">Your trail backpack</h2><button id="regionalPackClose" type="button" autofocus>Close backpack</button></div>
+ <div class="stump-scene" id="regionalStump">
+  <img id="regionalStumpPhoto" alt="A canvas backpack on a mossy stump in moonlit woods." data-src="moonlight-backpack-stump.webp">
+  <svg class="stump-lid" aria-hidden="true" viewBox="0 0 720 480" preserveAspectRatio="xMinYMid slice"><defs><clipPath id="stump-background-clip"><path d="M52 32Q63 5 124 1Q186 -7 216 10Q238 32 238 68L248 122L247 181Q226 211 163 222L45 234L14 230L5 198L13 140Z"/></clipPath><clipPath id="stump-body-clip"><path d="M61 51Q79 39 124 43L187 40Q208 49 211 74L227 118L241 162Q248 189 228 199Q102 231 37 211Q16 198 18 174Q22 147 41 119L57 88Z"/></clipPath><clipPath id="stump-flap-clip"><path d="M49 43Q48 19 75 16L158 9Q186 10 199 18Q214 31 214 52L204 63Q169 54 135 63L108 80Q80 77 67 64Z"/></clipPath><linearGradient id="stump-patch-tone" x2="0" y2="1"><stop stop-color="#1a2435" stop-opacity=".17"/><stop offset="1" stop-color="#25172e" stop-opacity="0"/></linearGradient><radialGradient id="stump-contact"><stop stop-color="#27162a" stop-opacity=".75"/><stop offset="1" stop-color="#1b172c" stop-opacity="0"/></radialGradient></defs><g clip-path="url(#stump-background-clip)"><image href="moonlight-backpack-stump.webp" x="-302" y="-8" width="720" height="480"/><rect x="0" y="0" width="258" height="243" fill="url(#stump-patch-tone)"/></g><ellipse class="stump-lid-shadow" cx="134" cy="198" rx="103" ry="38" fill="url(#stump-contact)"/><g class="stump-tipping"><image href="moonlight-backpack-stump.webp" width="720" height="480" clip-path="url(#stump-body-clip)"/><g class="stump-lid-flap"><image href="moonlight-backpack-stump.webp" width="720" height="480" clip-path="url(#stump-flap-clip)"/></g></g></svg>
+  
+  <div class="stump-items" id="regionalStumpItems" role="group" aria-label="Items laid out on the stump"></div>
+ </div>
+ <div class="stump-tip-row"><p class="stump-hint">Tap a piece of gear, or choose a book from the inside pocket.</p><button type="button" id="regionalPackSkip" hidden>Skip opening</button></div>
+ <section class="book-pocket" aria-labelledby="book-pocket-title">
+ <h3 id="book-pocket-title">Inside pocket · Books</h3>
+ <div class="book-pocket-art">
+  <button id="regionalPackJournal" type="button" class="book-pocket-choice book-pocket-journal" data-pocket-dialog="trailJournal" aria-pressed="false" aria-controls="trailJournal" aria-describedby="book-pocket-help">
+   <span class="book-pocket-cover" aria-hidden="true"><img src="moonlight-leather-journal.webp" alt="" decoding="async"></span><span class="book-pocket-label">Field journal</span>
+  </button>
+  <button id="pack-scrapbook" type="button" class="book-pocket-choice book-pocket-scrapbook" data-pocket-dialog="trail-photo-scrapbook" aria-pressed="false" aria-controls="trail-photo-scrapbook" aria-describedby="book-pocket-help">
+   <span class="book-pocket-cover" aria-hidden="true"><img src="moonlight-trail-scrapbook-cover.webp" alt="" decoding="async"></span><span class="book-pocket-label">Scrapbook</span>
+  </button>
+  <button id="pack-mythical-journal" type="button" class="book-pocket-choice book-pocket-mythical" data-pocket-dialog="pocket-mythical-dialog" aria-pressed="false" aria-controls="pocket-mythical-dialog" aria-describedby="book-pocket-help">
+   <span class="book-pocket-cover" aria-hidden="true"><img src="moonlight-mythical-journal-cover.webp" alt="" decoding="async"></span><span class="book-pocket-label">Mythical Journal</span>
+  </button>
+ </div>
+ <p id="book-pocket-help" role="status" aria-atomic="true">Tap a book to lift it, then tap again to open it on the stump.</p>
+</section><section id="regionalPackContents" aria-label="Selected item"></section>
+</dialog>
+<dialog id="trailJournal" class="trail-journal" aria-labelledby="trailJournalTitle">
+ <div class="tj-bar"><h2 id="trailJournalTitle">Nature journal</h2><button id="tj-close" type="button" autofocus>Close journal</button></div>
+ <nav id="tj-controls" class="tj-controls" aria-label="Journal pages"><button id="tj-prev" type="button">‹ Back</button><button id="tj-index-button" type="button">Contents</button><output id="tj-count" aria-live="polite"></output><button id="tj-next" type="button">Next ›</button></nav>
+ <div id="tj-stage" class="tj-stage"></div>
+</dialog>
+<dialog id="diary" aria-labelledby="diaryTitle"><div class="row"><h2 id="diaryTitle">American fieldbook</h2><button id="bookClose" type="button" autofocus>Close</button></div><p id="fieldCount" class="muted"></p><div id="notes"></div><button class="trail-reset-trigger" type="button" id="trail-reset-map">Reset United States (Map III)…</button></dialog>
+<dialog id="lostPostcard" class="lp-dialog" aria-labelledby="lostPostcardTitle">
+ <div class="lp-head"><h2 id="lostPostcardTitle">Kevin’s Lost Postcard</h2><button id="lostPostcardClose" autofocus>Close postcard</button></div>
+ <p id="lostPostcardIntro"></p>
+ <div class="lp-card" id="lostPostcardView">
+  <span class="lp-piece lp-left"><img alt="Watercolour of fireflies and a moonlit bend in the James River"></span>
+  <span class="lp-piece lp-right"><img alt=""></span>
+  <img id="lostPostcardPhoto" src="us-postcard-virginia.webp" loading="lazy" alt="Sunset over wooded ridges from Tye River Overlook in Virginia" hidden>
+ </div>
+ <p class="lp-credit" id="lostPostcardCredit" hidden>Scenery inspiration, not Kevin’s actual stop: Tye River Overlook, James River State Park. <a href="https://commons.wikimedia.org/wiki/File:Tye_River_overlook_at_James_River_State_Park_sunset_below_blue_ridge_mountains_(37351180435).jpg">Photo by Virginia State Parks</a>, resized, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</p>
+ <div class="lp-story" id="lostPostcardStory" hidden>
+  <p>You used a virtual waypoint to join this postcard. On Kevin #5’s real Virginia travels, Beastee shared a memory of meeting Gladys West, whose work modelling Earth helped lay the groundwork for GPS.</p>
+  <p><a href="american-adventure.html#small-town-virginia" target="_blank" rel="noopener">Read Kevin #5’s Virginia diary</a> · <a href="https://www.navsea.navy.mil/Media/News/Article/3591993/dr-gladys-west-honored-with-freedom-of-the-seas-exploration-and-innovation-award/" target="_blank" rel="noopener">Read about Gladys West</a></p>
+ </div>
+ <p class="lp-status" id="lostPostcardStatus" role="status"></p>
+ <footer><button id="lostPostcardAction" type="button"></button><button id="lostPostcardFlip" type="button" hidden>Flip postcard</button><a class="lp-link" id="lostPostcardDownload" download="Kevins-Lost-Postcard.webp" hidden>Save the watercolour</a></footer>
+</dialog>
+<footer><div class="shell">Dolphintouch · Fictional trails and virtual coordinates. No GPS or account is needed. Nature inspiration: <a href="https://dnr.sc.gov/wildlife/rcw.html">South Carolina’s red-cockaded woodpeckers</a> · <a href="https://thejamesriver.org/about-the-james-river/">James River wildlife</a>.</div></footer>
+<script>
+"use strict";
+const levels=[{"name":"Lanterns on the Savannah","file":"us-savannah.webp","alt":"Moonlit southeastern river and glowing lanterns among cypresses.","xy":[21,49],"intro":"Beside the Savannah River, floating lanterns mark the first Kevin cache. Their positions tell you how its latch works.","rule":"Arrange the three marks in the order you would pass them while floating downstream. Leave out the mark from dry land.","clues":[["Cypress bend",25,61,"A Pine lantern is caught in the first bend above the sandy island."],["Sandy island",57,67,"The Bell lantern passes the island after Pine but before the boardwalk."],["Boardwalk railing",74,44,"The Star is the lantern by the lowest landing. The Boot hangs over dry ground."]],"tiles":["Boot","Star","Pine","Bell"],"answer":["Pine","Bell","Star"],"hint":"Follow the water from the cypress bend to the island and then to the boardwalk.","seal":"River Postcard","mark":"Copper","reward":"Under the lid you find the Copper River Postcard. Its word matters in Virginia."},{"name":"Longleaf Lanterns","file":"us-sandhills.webp","alt":"A sandy trail through Carolina longleaf pines under a moonlit sky.","xy":[50,60],"intro":"Four lanterns hang on a pinewood gate. Restoring the right order opens the Sandhills cache.","rule":"Arrange the four lanterns from left to right. Use each once.","clues":[["Sandy fork",24,69,"Fern stands immediately to the left of Ember."],["Old woodpecker tree",54,42,"Pine goes to the right of Ember."],["Gate hinge",78,57,"The Moth lantern is last."]],"tiles":["Pine","Moth","Ember","Fern"],"answer":["Fern","Ember","Pine","Moth"],"hint":"Start with the two neighbours; the final lantern is Moth.","seal":"Sandhills Postcard","mark":"Indigo","reward":"The cache contains the Indigo Sandhills Postcard. Keep it in the fieldbook."},{"name":"Starlight on the James","file":"us-james.webp","alt":"Violet fireflies and a ruined stone shelter beside a wooded Virginia river.","xy":[78,35],"intro":"The third cache is a brass cabinet overlooking the James River. Your first two postcards now act as keys.","rule":"Choose the emblem for the Georgia postcard, then the Carolina postcard, then the mark beneath the Virginia shelter.","clues":[["River shelf",27,53,"Copper pairs with Heron. Silver pairs with Eagle."],["Bluff trail",54,67,"Indigo pairs with Pine. Amber pairs with Acorn."],["Stone shelter",77,41,"Beneath the shelter’s window is a little eight-pointed Star."]],"tiles":["Acorn","Eagle","Star","Pine","Heron"],"answer":["Heron","Pine","Star"],"hint":"Look up the colour on each of your two postcards first.","seal":"Virginia Postcard","mark":"Starlight","reward":"The cabinet opens. You’ve made it across all three stars of Kevin’s American-inspired trail!"}];
+const coords=["Atlas B4","Atlas D3","Atlas F2"];
+const nature=[[["Quiet shallows",38,45,"Great blue heron","The long legs and spear-like bill belong to a patient hunter that often stands very still.","Wildlife"],["Knobbly roots",12,74,"Bald cypress","Look for woody knees that rise around some of the trunks in wet ground.","Plant"],["Silvery bend",71,45,"River ripples","Fine ripples break the lantern reflection into tiny flecks of light.","Water"],["Muddy edge",48,85,"Raccoon tracks","Five slender toes leave a little hand-shaped print in the mud.","Tracks"],["Tall jointed stems",15,81,"River cane","Long narrow leaves grow from upright, jointed green stems near the river.","Plant"],["Pale pincushions by the railing",90,37,"Buttonbush","A white ball of little flowers grows on a glossy-leaved shrub above the water.","Plant"],["Grey threads overhead",12,28,"Spanish moss","Silvery threads drape over the path high above the cypress roots.","Plant"],["Pearl glint in the sand",34,73,"Freshwater mussel shell","An empty shell in the sand flashes pale on its inner surface.","Shell"],["Copper bark over the backwater",24,26,"River birch","Thin curls of copper-coloured bark catch the light on a riverside trunk.","Plant"],["Orange flowers at the muddy edge",70,65,"Spotted jewelweed","Small hanging flowers are orange with darker flecks, close to the damp bank.","Plant"],["Purple beads in the clearing",88,46,"American beautyberry","Little rings of violet berries gather around an arching twig.","Plant"],["Low fans beneath the birch",13,76,"Dwarf palmetto","Large green fans rise from the floodplain floor with no visible trunk.","Plant"],["Narrow leaves over the inlet",91,28,"Black willow","Long, finely toothed leaves droop above the slow water.","Plant"],["Green fronds and brown beads",84,81,"Sensitive fern","Broad green fronds surround an upright brown stalk with bead-like divisions.","Plant"],["Blue flower spike in the shallows",23,61,"Pickerelweed","A spike of blue-purple flowers rises from shallow water.","Plant"],["Scarlet bloom at the bank",15,82,"Cardinal flower","A tall splash of scarlet blooms just above the damp bank.","Plant"],["White dragonfly above the reed",58,45,"Common whitetail","A broad white abdomen flashes above the backwater.","Wildlife"],["Striped turtle on a log",65,66,"Yellow-bellied slider","A turtle with yellow head markings is resting on a half-submerged log.","Wildlife"],["Pale cut on the short branch",39,84,"Beaver gnaw marks","Two chisel-like grooves run into a branch shaved down to a point.","Tracks"]],[["Pine trunk",34,34,"Red-cockaded woodpecker","Look for a large white cheek patch on a small black-and-white bird of mature southeastern pine woods.","Wildlife"],["Sandy bank",63,77,"Longleaf pine","Its very long needles grow in bundles of three.","Plant"],["Dry needles off the path",83,65,"Longleaf pine cone","A fallen cone sits in the pine litter, each scale edged with a tiny point.","Seed cone"],["Bare sand patch",18,82,"Sand ripples","The wind has drawn little parallel ridges in the bare sand.","Sand"],["Fine tuft beside the fork",59,65,"Carolina wiregrass","A tuft of very fine wiry blades grows out of the sandy soil.","Plant"],["Yellow-flowered pads at the sandy edge",34,86,"Eastern prickly pear","Low, rounded cactus pads spread over the sand below the left gatepost. A small yellow flower catches the lantern light.","Plant"],["Deep-lobed leaves off the path",22,48,"Turkey oak","Pointed lobes spread out from a leaf, a little like a bird’s footprint.","Plant"],["Winding lines on fallen pine bark",33,82,"Bark beetle galleries","A loose pine bark fragment has a wavy main channel and smaller trails.","Tracks"],["Lobes above the sand",0,0,"Turkey oak","A stiff, deeply cut leaf catches a little moonlight.","Plant"],["A fruit beneath the needles",0,0,"Gopher apple","A low spray of glossy leaves hides a pale fruit.","Plant"],["Fronds in the clearing",0,0,"Bracken fern","A broad, finely divided frond rises over the sandy bank.","Plant"],["A flicker on the stump",0,0,"Eastern fence lizard","A small, rough-scaled lizard freezes against the bark.","Wildlife"],["A call from the grass",0,0,"Northern bobwhite","A little quail slips through the grass, almost level with the path.","Wildlife"],["Green among the reeds",0,0,"Pine Barrens treefrog","A jewel-green frog rests between two slender stems.","Wildlife"],["Golden trumpets",0,0,"Yellow pitcher plant","Tall trumpet-shaped leaves glow warmly on the wet bank.","Plant"],["Dew that doesn't dry",0,0,"Pink sundew","A tiny red rosette is strung with glittering droplets.","Plant"],["A flash of orchid pink",0,0,"Common grass-pink orchid","A magenta orchid is almost hidden behind the sedges.","Plant"],["A cinnamon-coloured spike",0,0,"Cinnamon fern","A rusty upright spike stands among green fronds.","Plant"]],[["High treetop",68,19,"Bald eagle","An adult has a white head and tail that stand out against its dark body.","Wildlife"],["Pale blossoms",38,65,"Flowering dogwood","What look like four white petals are bracts surrounding the small central flowers.","Plant"],["Rock at the bluff edge",85,72,"Gold crust lichen","A little gold crust hugs the weathered surface of the bluff.","Lichen"],["Soft silt by the shallows",15,83,"River otter tracks","A cluster of rounded toe marks leads back towards the water.","Tracks"],["Evergreen fronds at the landing",12,77,"Christmas fern","A low evergreen fern spreads narrow, glossy fronds beside the landing.","Plant"],["Mottled bark above the path",92,35,"American sycamore","Cream, grey and green patches make a patchwork on a tall trunk.","Plant"],["Dark wings by the shaded water",22,70,"Ebony jewelwing","A slender insect with dark wings and a glint of turquoise settles near the water.","Wildlife"],["A blue crest among the branches",69,30,"Blue jay","Black and white markings frame a bright blue crest high in the branches.","Wildlife"],["Still water under the willow",0,0,"Green heron","A stocky little heron watches the shallows without moving.","Wildlife"],["Purple flowers in the shallows",0,0,"Pickerelweed","Violet spikes stand above a cluster of heart-shaped leaves.","Plant"],["Moving rock near the mud",0,0,"Common snapping turtle","A rough shell and pointed beak emerge near the waterline.","Wildlife"],["Low branch over the inlet",0,0,"Belted kingfisher","A blue-grey bird with a shaggy crest watches for fish.","Wildlife"],["Stone scallop at the inlet",0,0,"Fossil scallop","A fan of ribs is pressed into a weathered shell in the bank.","Fossil"],["Green fruit below the lookout",0,0,"Common pawpaw","Two green fruits hang under long, drooping leaves.","Plant"],["Knocking on the old trunk",0,0,"Pileated woodpecker","A bright red crest gives away the bird clinging to the old tree.","Wildlife"],["Pale point on the bluff",0,0,"Raw quartz crystal","A pale crystal sticks out of the weathered rock. Leave it where it is and sketch it instead.","Stone"],["Five toes in a patch of mud",0,0,"American black bear tracks","Five toe marks sit above a broad pad in the soft trail.","Trace"],["Tulip-shaped bloom in the canopy",0,0,"Tuliptree","A green-and-orange bloom sits among four-lobed leaves.","Plant"]]];
+
+function moveWildlife(options){
+ const motion=window.TrailWildlifeDeparture;
+ if(motion){motion.play({...options,sound:regionSound});return;}
+ if(regionSound&&options.cue)window.WildlifeCue?.play(options.cue);
+ if(options.stillHere())options.finish();
+}
+
+const by=id=>document.getElementById(id);
+function get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch{return null}}
+function put(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
+const first=get("dolphintouch-little-wonders-expedition");
+const player=typeof first?.player==="string"?first.player.trim().slice(0,40):"";
+const who=encodeURIComponent(player.toLowerCase());
+const uk=get("dolphintouch-mistwood-v1:"+who);
+const allowed=window.TrailReset?.access(player,first,uk).us??(first?.won===true && Array.isArray(uk?.seals) && [0,1,2].every(i=>uk.seals.includes(i)));
+const slot="dolphintouch-american-v1:"+who;
+const data=get(slot);const seals=Array.isArray(data?.seals)?levels.map((_,i)=>i).filter(i=>levels.slice(0,i+1).every((_,j)=>data.seals.includes(j))):[];
+const bag=levels.map((_,i)=>Array.isArray(data?.clues?.[i])?[...new Set(data.clues[i].filter(j=>Number.isInteger(j)&&j>=0&&j<3))]:[]);
+const sightings=nature.map((items,i)=>Array.isArray(data?.nature?.[i])?[...new Set(data.nature[i].filter(j=>Number.isInteger(j)&&j>=0&&j<items.length))]:[]);
+const saves={seals,clues:bag,nature:sightings};let current=-1,sequence=[],attempts=0,watch=-1,scouting=0,pending=-1;
+const observedCount=()=>saves.nature.flat().length;
+
+const requiredFinds=[[0,1],[0,3],[0,9]];
+const targetNames=(area)=>requiredFinds[area].map(i=>nature[area][i][3]);
+function detailGoal(area){
+ const keys=requiredFinds[area],counts=keys.filter(j=>saves.nature[area].includes(j)).length,done=saves.seals.includes(area);
+ return {counts,ready:done||counts===keys.length,done};
+}
+function updateNatureGoal(){
+ if(current<0)return;const g=detailGoal(current),names=targetNames(current);
+ set("trailNatureGoal",g.done?"Level complete · Extra sightings are optional.":g.counts+" / 2 required: "+names.join(" + ")+(g.ready?" · Goal met.":""));
+ set("cacheNatureGoal",g.ready?"Nature goal met · 2 / 2":"Before trying the lock, log "+names.join(" and ")+". "+g.counts+" / 2 found.");
+ by("cacheNatureGoal").dataset.ready=String(g.ready);
+ const list=by("targetHintList");
+ list.replaceChildren(...requiredFinds[current].map(j=>{const n=document.createElement("li"),e=nature[current][j];n.textContent=(saves.nature[current].includes(j)?"✓ ":"")+e[3]+" · "+e[0]+".";return n;}));
+}
+
+
+const natureTotal=nature.reduce((sum,items)=>sum+items.length,0);
+const unlocked=i=>allowed&&i<=saves.seals.length;
+const set=(id,txt)=>by(id).textContent=txt;
+function btn(label,fn){const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=fn;return b}
+function save(){set("saveNote",(put(slot,saves)?(player?"Progress saved as "+player+" in this browser.":"Progress saved in this browser."):"Progress is available for this visit, but the browser couldn’t save it."))}
+function announce(area){if(typeof window!=="undefined"&&typeof CustomEvent==="function")window.dispatchEvent(new CustomEvent("starlit-america:scene",{detail:{area,name:levels[area]?.name||"Expedition map",coordinates:coords[area]||null}}))}
+function mapView(focus=false){closeOverlays();scouting++;pending=-1;current=-1;fillRegional(false);refreshRegionalControls();announce("atlas");by("level").hidden=true;by("atlasView").hidden=false;by("locked").hidden=allowed;by("done").hidden=!allowed||saves.seals.length<3;by("count").hidden=!allowed;set("count",saves.seals.length+" / 3 postcards · "+observedCount()+" / "+natureTotal+" nature finds");by("saveNote").hidden=!allowed;
+ renderAtlas();if(focus)by("done").querySelector("button")?.focus();
+}
+function renderAtlas(){
+ const list=by("pins");list.replaceChildren();
+ levels.forEach((l,i)=>{const found=saves.seals.includes(i),b=btn("",()=>enter(i));b.className="route";b.style.setProperty("--x",l.xy[0]+"%");b.style.setProperty("--y",l.xy[1]+"%");b.disabled=!unlocked(i);b.append(document.createTextNode(l.name));b.title="Fictional grid · "+coords[i].replace("Atlas ","");const mini=document.createElement("small");mini.textContent=(found?"✓ Postcard logged":unlocked(i)?"Start level "+(i+1):"Locked")+" · Grid "+["B4","D3","F2"][i];b.append(mini);list.append(b)});
+
+}
+function enter(i,focus=true){
+ if(!unlocked(i))return;routeTrail.length=0;if(by("regionalMap").open)by("regionalMap").close();scouting++;pending=-1;current=i;sequence=[];attempts=0;by("atlasView").hidden=true;by("done").hidden=true;by("level").hidden=false;const a=levels[i];set("gps","Fictional grid · "+coords[i]);announce(i);set("stageNo","Level "+(i+1)+" of 3");by("targetHints").open=false;set("location",a.name);set("intro",a.intro);set("rule",a.rule);by("lockRecap").open=false;set("readout","Inspect each marked place to collect its clue.");set("status","");set("count",saves.seals.length+" / 3 postcards · "+observedCount()+" / "+natureTotal+" nature finds");
+ closeOverlays();set("intro",fieldRoutes[i].intro);set("fallsCacheTitle",fieldRoutes[i].cache);set("cacheNote",fieldRoutes[i].cacheNote);
+ walkTo(0,false);if(focus)by("location").focus({preventScroll:true});refreshRegionalControls();
+}
+function drawNature(){
+ if(current<0)return;
+ const options=by("natureOptions"),hints=by("natureHints"),spots=by("spots");options.replaceChildren();
+ spots.querySelectorAll(".nature").forEach(p=>p.remove());
+ const points=fieldRoutes[current].spots[trailStop].nature||{};
+ nature[current].forEach(([spot,,,name],j)=>{
+  if(!points[j])return;const [x,y]=points[j],found=saves.nature[current].includes(j);
+  const pin=btn("✦",()=>peekNature(j));pin.className="hotspot nature";pin.dataset.logged=found;pin.dataset.walkNature=j;pin.dataset.required=String(requiredFinds[current].includes(j));pin.dataset.grade=String(current+1);
+  pin.setAttribute("aria-label",found?"Revisit "+name:"Look closely: "+spot);
+  pin.style.setProperty("--x",x+"%");pin.style.setProperty("--y",y+"%");spots.append(pin);
+  options.append(btn("Look near "+spot,()=>peekNature(j)));
+ });
+ hints.hidden=!options.childElementCount;
+ set("count",saves.seals.length+" / 3 postcards · "+observedCount()+" / "+natureTotal+" nature finds");
+}
+function peekNature(j){
+ if(current<0||!unlocked(current)||!nature[current][j])return;
+ let [,x,y,name,,kind]=nature[current][j];const point=fieldRoutes[current].spots[trailStop].nature?.[j];if(!point)return;[x,y]=point;
+ if(kind!=="Wildlife"){scouting++;pending=-1;showNatureReadout(j);return;}
+ if(pending===j)return;const area=current,t=++scouting;pending=j;
+ const moving=/slider|turtle/i.test(name)?"turtle":/whitetail|jewelwing|dragonfly|beetle/i.test(name)?"insect":/frog/i.test(name)?"swim":/lizard|mouse/i.test(name)?"run":"fly";
+ const cue=j===0?["blue-heron","red-cockaded-woodpecker","bald-eagle"][area]:null;
+ moveWildlife({stage:by("scene"),x,y,mode:moving,cue,name,stillHere:()=>{
+  if(t!==scouting)return false;pending=-1;return area===current&&!by("diary").open;
+ },finish:()=>showNatureReadout(j)});
+}
+function showNatureReadout(j){
+ if(current>=0)trailJournal?.openSighting(current,j,document.activeElement);
+}
+function inspect(j){if(current<0)return;const a=levels[current];if(!saves.clues[current].includes(j)){saves.clues[current].push(j);save()}set("fallsClue",a.clues[j][3]);by("fallsClue").hidden=false;draw()}
+function draw(){
+ if(current<0)return;
+ const a=levels[current],found=saves.seals.includes(current),opened=found||cacheKit.isOpen(current),g=saves.clues[current],natureReady=detailGoal(current).ready;
+ updateNatureGoal();
+ by("challenge").hidden=opened||g.length<3;by("rule").hidden=opened;by("cacheNatureGoal").hidden=opened;by("next").hidden=!found;
+ set("next",current===2?"Return to the American atlas":"Continue to "+levels[current+1].name);
+ set("lockTitle",found?"✓ "+a.seal+" collected":opened?"Cache opened · Sign the logbook":g.length===3?"Cache lock · All 3 clues found":"Cache lock · "+g.length+"/3 clues");
+ if(found)set("status",a.reward);
+ else if(opened)set("status","The latch clicked open. Now you can see inside.");
+ else if(g.length<3)set("status","You’ve read "+g.length+" of 3 clues. Keep exploring to find the rest.");
+ else if(by("status").textContent.startsWith("You’ve read"))set("status","");
+ cacheKit.draw(current,found);
+ window.TrailTravellingTags?.cache(by("next"),"us",current,found);
+ refreshTrailRecap?.();
+ window.KevinSix?.reward(found?(current===0?4:current===2?5:-1):-1,by("six-kevin-reward"));
+ document.querySelectorAll("[data-marker]").forEach(e=>e.dataset.reading=String(g.includes(+e.dataset.marker)));
+ const needed=a.answer.length, extra=a.tiles.length-needed;
+ set("lockHow","Tap "+needed+" symbols in the order the clues describe."+(!extra?" Use each symbol once.":extra===1?" Leave one symbol unused.":" Leave "+extra+" symbols unused.")+" Then press Try the lock.");
+ set("lockPickCount",sequence.length+" / "+needed+" selected");
+ if(g.length===3&&by("lockClues").dataset.level!==String(current)){
+  by("lockClues").dataset.level=current;
+  by("lockClues").replaceChildren(...a.clues.map(([name,,,line])=>{const li=document.createElement("li"),label=document.createElement("strong");label.textContent=name+": ";li.append(label,document.createTextNode(line));return li}));
+ }
+ by("sequence").replaceChildren(...Array.from({length:needed},(_,i)=>{const slot=document.createElement("li");slot.textContent=sequence[i]||"Choose a symbol";slot.dataset.empty=String(!sequence[i]);return slot}));
+ by("keys").replaceChildren(...a.tiles.map(k=>{const b=btn(k,()=>{sequence.push(k);set("status","");draw();(by("try").disabled?(by("keys").querySelector("button:not(:disabled)")||by("undo")):by("try"))?.focus({preventScroll:true})});b.disabled=sequence.includes(k)||sequence.length>=needed;return b}));
+
+ by("try").disabled=sequence.length!==a.answer.length||!natureReady;
+ by("try").title=natureReady?"":"Log the two named nature finds first.";
+ by("undo").disabled=by("clear").disabled=sequence.length===0;
+}
+function attempt(){
+ if(current<0||saves.seals.includes(current)||cacheKit.isOpen(current)||saves.clues[current].length<3||!detailGoal(current).ready)return;
+ const a=levels[current];if(sequence.length!==a.answer.length)return;
+ if(!a.answer.every((x,i)=>sequence[i]===x)){
+  attempts++;set("status",attempts>1?"Not quite. Open ‘Read the three clues again’ or tap Hint. Use Undo or Clear to change your choices.":"Not quite. Check the symbols and their order, then use Undo or Clear to try again.");return
+ }
+ cacheKit.open(current);draw();by("cacheInsideTitle")?.focus();
+}
+const fieldFacts=[[["A tall bird stands almost motionless where the gold reflection reaches the reeds.","Great blue herons can strike quickly with their bill once prey comes within reach.","https://www.allaboutbirds.org/guide/Great_Blue_Heron","Cornell Lab"],["Woody knobs rise like little knees from the waterlogged ground around the trunk.","Bald cypress often develops these woody projections from its roots on wet sites.","https://research.fs.usda.gov/feis/species-reviews/taxspp","US Forest Service"],["Tiny ripples stretch the lantern reflection into narrow gold threads.","A ripple tilts the water surface as it passes, shifting where reflected light reaches your eyes."],["Five slender toe marks make a little hand-shaped print in the soft mud.","Raccoons have five toes on each foot. Their foreprints can look like small hands."],["A clump of slender green canes bends over the damp bank.","River cane is a native bamboo. Dense patches are called canebrakes.","https://plants.ces.ncsu.edu/plants/arundinaria-gigantea/","NC State Extension"],["Creamy round flower heads hang beside the boardwalk like tiny pincushions.","Each white ball is a cluster of many small tubular flowers, not one big bloom.","https://plants.ces.ncsu.edu/plants/cephalanthus-occidentalis/","NC State Extension"],["Tangled, silvery stems hang in long curtains from a branch.","Despite its name, Spanish moss is a flowering plant. It uses the tree as a perch, not as a source of food.","https://fieldreport.caes.uga.edu/publications/B999/the-truth-about-slime-molds-spanish-moss-lichens-and-mistletoe/","University of Georgia Extension"],["Two dark valves sit half open, showing a gleam of pale lining.","When alive, freshwater mussels filter tiny particles such as algae and bacteria from the water. An empty shell alone is not enough to identify this mussel.","https://www.fws.gov/species/atlantic-pigtoe-fusconaia-masoni","U.S. Fish and Wildlife Service"],["Papery layers of salmon-coloured bark curl away from the trunk.","River birch can tolerate extended flooding, which helps it grow along rivers.","https://plants.ces.ncsu.edu/plants/betula-nigra/","NC State Extension"],["A curl of orange petals hangs from a slender stem above the mud.","When ripe, the seed capsules spring open and scatter their seeds.","https://plants.ces.ncsu.edu/plants/impatiens-capensis/","NC State Extension"],["Tight clusters of violet fruit circle the twig where the broad leaves join it.","Several birds, including American robins and eastern towhees, eat the berries.","https://plants.ces.ncsu.edu/plants/callicarpa-americana/","NC State Extension"],["Broad green fans open from a low clump amid the leaf litter.","Its stem is often underground, so the fans can look as though they grow straight out of the soil.","https://plants.ces.ncsu.edu/plants/sabal-minor/","NC State Extension"],["A branch of very narrow leaves leans across the inlet.","Willow cuttings can root readily, a trait used when restoring streambanks.","https://harvest.cals.ncsu.edu/plantguidedb/index.cfm?ViewPlantID=10732","NC State University wetland plant guide"],["The soft-looking green fronds are quite unlike the upright brown ones beside them.","The bead-like fertile fronds carry spores and can remain standing through winter.","https://plants.ces.ncsu.edu/plants/onoclea-sensibilis/","NC State Extension"],["Glossy leaves rise from the mud under a violet flower spike.","The small flowers on each spike open from the bottom upwards.","https://plants.ces.ncsu.edu/plants/pontederia-cordata/","NC State Extension"],["Several vivid red flowers project from one tall stem at the water’s edge.","Hummingbirds visit the red tubular flowers for nectar and can carry pollen between them.","https://plants.ces.ncsu.edu/plants/lobelia-cardinalis/","NC State Extension"],["A dragonfly with a chalky-white abdomen and dark wing bands settles on the end of a reed.","The chalky white abdomen helps identify a mature male; females have a dark abdomen patterned with pale spots.","https://mdc.mo.gov/discover-nature/field-guide/common-whitetail","Missouri Department of Conservation"],["A small freshwater turtle raises its striped head above the edge of its oval shell.","Sliders use logs, rocks and other objects above the water as basking platforms.","https://www.georgiaaquarium.org/animal/yellowbelly-slider/","Georgia Aquarium"],["A pale patch of wood has parallel tooth grooves and a tapered edge.","A beaver’s front teeth keep growing and wear down as it gnaws wood.","https://www.nps.gov/romo/learn/nature/beavers.htm","U.S. National Park Service"]],[["A black-and-white bird works its way up the pine, white cheeks bright against the bark.","Red-cockaded woodpeckers excavate nest cavities in living pines.","https://dnr.sc.gov/wildlife/rcw.html","South Carolina DNR"],["Long needles gather like green brushes at the ends of the branches.","Longleaf pine usually has three needles per bundle.","https://www.srs.fs.usda.gov/pubs/gtr/gtr_so016.pdf#page=208","US Forest Service"],["A broad cone rests on the dry needles, its stout scales edged with tiny points.","Pine cones carry seeds between their scales; they aren’t fruits."],["Wind has combed the bare sand into rows of narrow, parallel ridges.","Wind moves grains in little hops. Sand can build into ripples as those grains land and dislodge others."],["Fine blades arc outward from a tight bunch at the fork.","Wiregrass may persist for years without flowering; fire during the growing season can stimulate flowering.","https://auth1.dpr.ncparks.gov/flora/species_account.php?id=3693","North Carolina State Parks"],["Flat green pads hug the ground beside the pinewood gate.","The pads are flattened stems. They can carry tiny barbed bristles even when large spines aren’t obvious.","https://plants.ces.ncsu.edu/plants/opuntia-humifusa/","NC State Extension"],["Sharply pointed leaves with deep gaps between their lobes catch the moonlight.","The spreading leaf lobes are often compared to a turkey’s foot, which gives the tree its common name.","https://plants.ces.ncsu.edu/plants/quercus-laevis/","NC State Extension"],["Fine grooves branch from a deeper winding channel inside a shed piece of bark.","Some bark beetles dig egg tunnels under bark. The southern pine beetle often makes a winding S-shaped gallery, but a single fragment is not enough for a species ID.","https://www.fs.usda.gov/foresthealth/docs/fidls/FIDL-49-SouthernPineBeetle.pdf#page=2","U.S. Forest Service"],["Deeply divided leaves and a small acorn on a scrubby oak.","Its name comes from leaves with lobes that can look like a turkey’s foot.","https://research.fs.usda.gov/silvics/turkey-oak","USDA Forest Service"],["Low evergreen shoots with a pale oval fruit almost touching the sand.","Most of the plant is underground: spreading stems send up new leafy shoots.","https://explorer.natureserve.org/Taxon/ELEMENT_GLOBAL.2.140210/Licania_michauxii","NatureServe"],["A triangular fern frond with three broad divisions.","Bracken can send up new fronds from an underground network of rhizomes.","https://www.dnr.sc.gov/marine/mrri/acechar/speciesgallery/Plants/BrackenFern/index.html","South Carolina DNR"],["Brown-grey scales blend into a weathered stump.","Adult males can have vivid blue patches on the sides of the belly and throat.","https://www.ncwildlife.gov/species/eastern-fence-lizard","NC Wildlife Resources Commission"],["A rounded, ground-dwelling bird with a sharply marked face.","The familiar two-part ‘bob-WHITE!’ whistle gives this quail its name.","https://www.allaboutbirds.org/guide/Northern_Bobwhite/lifehistory","Cornell Lab of Ornithology"],["A green treefrog with a dark eye stripe edged in pale cream.","This bright frog breeds in shallow acidic wetlands that many other frogs avoid.","https://www.ncwildlife.gov/species/pine-barrens-treefrog","NC Wildlife Resources Commission"],["Upright yellow-green tubes with flared hoods.","These tubes are modified leaves; insects that tumble inside provide extra nutrients.","https://plants.ces.ncsu.edu/plants/sarracenia-flava/","NC State Extension"],["A ground-hugging rosette of reddish leaves tipped with beads.","The droplets are sticky mucilage, not dew; they catch tiny insects.","https://plants.ces.ncsu.edu/plants/drosera-capillaris/","NC State Extension"],["Pink petals frame a small yellow tuft on the upper lip of the flower.","The hinged lip can tip a visiting insect toward the flower’s pollen.","https://plants.ces.ncsu.edu/plants/calopogon-tuberosus-var-tuberosus/","NC State Extension"],["A cinnamon-brown fertile frond rises above the green fern leaves.","The separate cinnamon-coloured fronds carry spores, while the green fronds don’t.","https://plants.ces.ncsu.edu/plants/osmundastrum-cinnamomeum/","NC State Extension"]],[["High in the treetop, a white head and tail stand out against the bird’s dark body.","Bald eagles sometimes chase ospreys to make them drop a fish.","https://www.allaboutbirds.org/guide/Bald_Eagle/overview","Cornell Lab"],["Four pale shapes frame a tight cluster of tiny flowers above the trail.","The showy white structures are bracts, not petals. The actual flowers are in the centre.","https://www.nps.gov/frla/upload/Plant-Guide-By-Plant-Location.pdf#page=42","US National Park Service"],["A thin golden crust hugs the bluff so closely it seems painted on the stone.","Crustose lichens grow tightly against their surface. Colour alone doesn’t identify the species."],["A cluster of rounded toe marks disappears where the silt meets the water.","River otters have webbed feet, but the webbing does not always show clearly in their prints.","https://home.nps.gov/yell/learn/nature/river-otter.htm","US National Park Service"],["Dark green fronds lean into the path at the river landing.","Each leaflet has a little lobe at its base that looks like the toe of a stocking.","https://www.nnva.gov/DocumentCenter/View/11858/Native-Plants-for-Southeast-Virginia-Guide#page=28","Native Plants for Southeast Virginia"],["Pale patches of bark catch the moonlight above the bluff path.","Outer bark flakes away in irregular patches and exposes lighter bark beneath.","https://www.vt.edu/content/pubs_ext_vt_edu/en/426/426-610/426-610.html","Virginia Cooperative Extension"],["The black wings of a male damselfly sit above a slender metallic green body.","Males have dark wings all the way to the tips; females have brownish wings with a white spot near the tip.","https://ask.ifas.ufl.edu/publication/IN1193","University of Florida IFAS"],["A blue-crested bird perches briefly above the landing, its wings marked with neat bars.","Blue jays carry acorns away and bury them for later. Some forgotten acorns can grow into new oaks.","https://www.allaboutbirds.org/guide/Blue_jay/lifehistory/","Cornell Lab"],["A chestnut-necked bird crouches close to the water, its dark cap almost disappearing in the shadows.","Green herons sometimes drop a twig or insect on the water as bait to bring fish within reach.","https://www.allaboutbirds.org/guide/Green_Heron/overview","Cornell Lab of Ornithology"],["Tall spikes of tiny lavender-blue flowers rise above broad leaves rooted in the shallows.","The purple spike is made of many individual flowers, not one large bloom.","https://vnps.org/pause-for-pickerelweed/","Virginia Native Plant Society"],["A broad brown turtle with a hooked beak sits just where wet mud meets water.","In eastern Virginia, some snapping turtles take much longer than seven years to become adults.","https://dwr.virginia.gov/wp-content/uploads/Status-of-Snapping-Turtles-in-Coastal-Plain-of-Virginia.pdf#page=2","Virginia Department of Wildlife Resources"],["A stocky bird perches above the inlet, its pointed bill aimed at the water.","Instead of building a twig nest in a tree, a pair digs a tunnel into an earthen bank.","https://www.allaboutbirds.org/guide/Belted_Kingfisher/lifehistory","Cornell Lab of Ornithology"],["A fan of ribs is pressed into a weathered shell in the bank.","The extinct scallop Chesapecten jeffersonius is Virginia’s state fossil.","https://www.dof.virginia.gov/whats-in-the-woods-today-dec-27-2017/","Virginia Department of Forestry"],["The smooth green fruits tuck themselves under a fan of broad, drooping leaves.","In shade, pawpaw leaves fan out along the branches to catch more light.","https://vnps.org/the-curious-pawpaw/","Virginia Native Plant Society"],["A crow-sized woodpecker with a red crest works its way up the shaded trunk.","It chisels out distinctive rectangular holes while looking for carpenter ants.","https://www.allaboutbirds.org/guide/Pileated_Woodpecker/lifehistory","Cornell Lab of Ornithology"],["A rough white crystal tip catches a sliver of moonlight in the bluff stone.","Quartz can grow into six-sided crystals. In the Piedmont it is also common as white seams in rock.","https://www.dhr.virginia.gov/projectiles-lithics/vein-quartz/","Virginia Department of Historic Resources"],["A broad print with five rounded toes crosses the damp edge of the footpath; no bear is in sight.","Of the three North American bear species, only the American black bear lives in Virginia.","https://dwr.virginia.gov/wildlife/information/black-bear/","Virginia Department of Wildlife Resources"],["A pale cup with an orange band catches the light between the oddly squared-off leaves.","Despite the nicknames tulip poplar and yellow poplar, it belongs to the magnolia family.","https://www.nps.gov/shen/learn/nature/tuliptree.htm","National Park Service"]]];
+const sightingRegions=[["Shallow water at rivers, lakes, marshes and coasts across much of North America.","Floodplains and swamps in the southeastern United States.","Rivers, lakes and pools when wind or moving water disturbs the surface.","Muddy banks and damp ground where raccoons pass, widely across North America.","Floodplains and banks of slower rivers and streams in the southeastern United States.","Wet places such as stream edges, swamps and floodplains across much of eastern North America.","On branches in humid woods and wetlands of the southeastern United States.","Freshwater stream and river beds. Empty shells may wash up on the shore.","Riverbanks, streambanks and floodplains in eastern North America.","Damp shade and wet soils along streams, low woods and marsh edges in eastern and central North America.","Woodland edges, thickets and openings in the southeastern United States.","Wet woods, floodplains and coastal areas of the southeastern United States.","Streamsides, swamps and floodplains across eastern and central North America.","Moist woods, swamps and shaded stream edges in eastern North America.","Shallow water and muddy shores of ponds and slow rivers in much of eastern North America.","Moist streambanks, wet meadows and woodland seepages in North America.","Shallow ponds, marshes and quiet stream edges across much of North America.","Vegetated ponds, swamps and slower rivers in the southeastern United States.","Wetland edges, streambanks and pond shores where North American beavers feed or gather branches."],["Mature pine woods of the southeastern United States, including South Carolina’s Sandhills.","The sandy Coastal Plain and Sandhills of the southeastern United States.","On the ground beneath mature longleaf pines across the southeastern United States.","Exposed sandy ground such as dunes, dry banks and open patches.","Longleaf pine woods, savannas and sandy uplands in the Carolina Sandhills and coastal plain.","Dry sandy or rocky places in eastern North America, including open pine country.","Dry sandy ridges, dunes and longleaf pine woods in the southeastern United States.","On the inner surface of loose bark and the surface of wood in North American pine country.","Dry, sandy uplands and open pine–oak woods in the southeastern Coastal Plain.","Dry sandy pinelands, sandhills and coastal dunes in the southeastern United States.","Open woods and sandy clearings, including southeastern pine country.","Open forests, woodland edges and sandy pine habitats where there are logs or trunks to bask on.","Grassy openings, brushy edges and open pine woods in the eastern and central United States.","Acidic seeps, bogs and pools in several separated populations, including the Carolina Sandhills.","Sunny, acidic bogs, wet pine savannas and seepage areas of the southeastern Coastal Plain.","Wet sandy soil in bogs, seepages and wet pine savannas of the southeastern United States.","Sunny bogs, wet meadows and damp pine savannas in eastern North America.","Swamps, seepages and moist woods in eastern North America."],["Near large rivers, lakes and coasts across North America, including Virginia’s James River.","Deciduous woodland and edges in eastern North America.","Bare rock, bark and other hard surfaces; the golden patch in the game is only identified as a crust lichen.","Riverbanks, lake edges and wetlands across much of North America, especially soft silt and mud.","Wooded slopes and shaded banks across eastern North America, including Virginia.","Riverbanks and floodplain woods in eastern and central North America.","Shady, slower streams and their wooded banks in eastern North America.","Oak woods, forest edges, parks and wooded yards in eastern and central North America.","Wooded ponds, quiet river margins, marshes and estuaries.","Shallow freshwater ponds, marshes and quiet stream margins, especially in Virginia’s Coastal Plain.","Freshwater rivers, ponds and wetlands, especially quiet stretches with soft bottoms.","Near streams, rivers and lakes, especially where steep earthen banks offer nesting sites.","Fossil beds in Virginia’s Coastal Plain, including parts of the lower James River.","Rich woods and well-drained floodplains, especially in Virginia’s Coastal Plain and Piedmont.","Mature woods with large trees and standing or fallen dead wood.","Rock veins and loose stones across the Virginia Piedmont, including in bluff country.","Muddy ground or snow in and around wooded areas; black bears use a variety of habitats.","Rich, moist woods and sheltered valleys in the eastern United States."]];
+
+function sightingCopy(host,scene,j){
+ const [description,fact,url,source,kind]=fieldFacts[scene][j];
+ const add=(name,text)=>{const p=document.createElement("p"),b=document.createElement("strong");b.textContent=name+": ";p.append(b,document.createTextNode(text));host.append(p);return p;};
+ add("What you saw",description);
+ add("Usually found",sightingRegions[scene][j]);
+ const detail=add(kind||"A little fact",fact);
+ if(url){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=source+" ↗";a.setAttribute("aria-label","Read more from "+source+" (opens in a new tab)");detail.append(document.createTextNode(" "),a);}
+}
+
+function book(){const notes=by("notes");notes.replaceChildren();set("fieldCount","Your cache clues and postcards. Nature finds live in the Nature journal.");levels.forEach((l,i)=>{const h=document.createElement("h3");h.textContent=l.name;notes.append(h);const ul=document.createElement("ul");const item=t=>{const e=document.createElement("li");e.textContent=t;ul.append(e)};for(const j of saves.clues[i])item(l.clues[j][0]+": "+l.clues[j][3]);if(saves.seals.includes(i))item(l.seal+" · "+l.mark);if(!ul.childElementCount)item("No clues collected here yet.");notes.append(ul);});lostPostcard?.paintBook(notes);sideCaches?.paintBook(notes);if(!by("diary").open)by("diary").showModal()}
+window.TrailReset?.mount("us",by("trail-reset-map"),()=>player);
+by("map").onclick=regionalMapOpen;by("book").onclick=by("viewSeals").onclick=book;by("bookClose").onclick=()=>by("diary").close();by("undo").onclick=()=>{sequence.pop();set("status","");draw();if(by("undo").disabled)by("keys").querySelector("button:not(:disabled)")?.focus()};by("clear").onclick=()=>{sequence=[];set("status","");draw();by("keys").querySelector("button:not(:disabled)")?.focus()};by("try").onclick=attempt;by("hint").onclick=()=>{if(current>=0)set("status",levels[current].hint)};by("next").onclick=()=>{if(current===2)mapView(true);else enter(current+1)};
+
+const fieldRoutes=[
+ {intro:"Follow the river from the cypresses to the lowest landing. Look for the lanterns, and keep an eye on the water.",cache:"The boardwalk cache",cacheNote:"At the lowest landing, there’s a little chest tucked against a boardwalk post. The lanterns are the key.",
+ spots:[
+  {title:"Where the cypresses meet",caption:"Spanish moss brushes the path. One way follows the bend; the other crosses to a sandy island.",alt:"A moonlit path forks beside the Savannah River under moss-draped cypresses.",routes:[["Follow the cypress bend",1,31,69],["Cross to the sandy island",2,72,66]],nature:{4:[15,81],6:[12,28]}},
+  {title:"Cypress bend",caption:"Something tall and still stands in the shallows. A copper lantern glows above the cypress roots.",alt:"A heron in moonlit shallows beside cypress roots and a hanging lantern.",routes:[["Follow the water to the island",2,24,52],["Follow the side path to Birch Backwater",4,55,78],["Back to the cypresses",0]],clue:[0,78,25,"Inspect the lantern at the bend"],nature:{0:[42,59],1:[73,74]}},
+  {title:"Sandy island",caption:"The island is barely above the water. On one side the mud holds tracks; on the other the current carries lantern light downstream.",alt:"A sandy island with a bell lantern hanging above the river.",routes:[["Cross to the boardwalk",3,72,46],["Follow the bank to Willow Inlet",5,53,59],["Back to the cypress bend",1]],clue:[1,22,23,"Inspect the island lantern"],nature:{2:[80,69],3:[57,82],7:[34,73]}},
+  {title:"Lowest landing",caption:"The boards creak above the river. Look along the railing, then take a closer look where it meets the landing.",alt:"A low wooden boardwalk with lanterns and a small copper-bound chest.",routes:[["Back to the sandy island",2,25,75]],clue:[2,42,49,"Read the marks on the railing"],hide:[80,68],nature:{5:[90,37]}},
+  {title:"Birch Backwater",caption:"Peeling birch bark catches the last light, and low plants gather where the bank dips into the water. The narrow path continues around the quiet backwater.",alt:"A first-person trail beside the glowing Savannah River backwater, with pink-barked birch trees, violet berries and orange jewelweed.",routes:[["Continue along the bank to Willow Inlet",5,19,53],["Back to the cypress bend",1]],nature:{8:[34,30],9:[47,76],10:[87,68],11:[8,76],16:[62,58]}},
+  {title:"Willow Inlet",caption:"A willow hangs over a sheltered inlet, its branches brushing the water. Watch for a turtle on the fallen wood and follow the bank towards the sandy island.",alt:"A first-person view of a sheltered river inlet, with a leaning willow, red and blue flowers and a turtle on a partly submerged log.",routes:[["Follow the bank to the sandy island",2,22,34],["Back to Birch Backwater",4]],nature:{12:[81,19],13:[35,83],14:[33,53],15:[11,67],17:[83,76],18:[60,89]}}
+ ]},
+ {intro:"Take the sandy paths through the longleaf pines. Three clues will help you put the lanterns back in order.",cache:"The pinewood gate cache",cacheNote:"A small pine-and-brass box sits at the hinge post. The four lanterns need to go back in the right order.",
+ spots:[
+  {title:"Sandhills trailhead",caption:"The sand holds the last warmth of the day. Follow the open path or wander under the pines.",alt:"Two sandy paths branch through longleaf pines at moonrise.",routes:[["Take the sandy fork",1,34,67],["Walk among the old pines",2,68,62]],nature:{4:[59,81],6:[22,48]}},
+  {title:"Sandy fork",caption:"The wind has drawn lines in the sand. A small trail marker tells you something about the lanterns ahead.",alt:"A sandy fork with wind ripples and long pine needles.",routes:[["Take the left path to the old pine",2,27,52],["Back to the trailhead",0]],clue:[0,79,51,"Check the sandy-fork marker"],nature:{1:[19,26],3:[55,70]}},
+  {title:"Old woodpecker tree",caption:"A flicker of black and white climbs the bark. The lanterns are brighter where the pines thin out.",alt:"A woodpecker clings to a longleaf pine above a carpet of needles and a fallen cone.",routes:[["Walk up to the pinewood gate",3,55,75],["Back to the sandy fork",1]],clue:[1,19,59,"Read the marker on the old pine"],nature:{0:[31,33],2:[80,41],7:[33,82]}},
+  {title:"Pinewood gate",caption:"The gate throws long shadows over the sand. Look behind the little stack of wood beside its hinge.",alt:"An old gate with hanging lanterns beside a small wooden cache.",routes:[["Back to the woodpecker tree",2,24,77]],clue:[2,53,48,"Inspect the lantern by the hinge"],hide:[83,68],nature:{5:[34,86]},pricklyPear:true}
+ ]},
+ {intro:"Follow the James from the river shelf to the ridge. Bring the clues from your first two postcards with you.",cache:"The shelter’s brass cabinet",cacheNote:"Under the window, there’s a cabinet with three emblem slots. Your two earlier postcards and the shelter’s mark belong here.",
+ spots:[
+  {title:"James River landing",caption:"Fireflies drift over the water. A low trail skirts the river; a steeper path climbs to the bluff.",alt:"A misty riverside path and an uphill trail under eastern hardwoods.",routes:[["Walk down to the river shelf",1,29,69],["Climb the bluff trail",2,72,63]],nature:{4:[12,77],7:[69,30]}},
+  {title:"River shelf",caption:"The river laps against a wide slab of rock. Search the silt and glance up to see what’s flying overhead.",alt:"An exposed river shelf with tracks in the soft silt and an eagle in flight.",routes:[["Climb from the shelf to the bluff",2,61,49],["Back to the landing",0]],clue:[0,46,67,"Read the river-shelf chart"],nature:{0:[88,16],3:[57,84],6:[22,70]}},
+  {title:"Bluff trail",caption:"The river bends below the pale dogwood blossoms. Up ahead, a low stone wall catches the starlight.",alt:"Dogwood blooms beside a high path that overlooks the James River.",routes:[["Step into the stone shelter",3,65,47],["Back down to the river shelf",1]],clue:[1,49,66,"Read the route chart on the bluff"],nature:{1:[23,48],2:[83,72],5:[92,35]}},
+  {title:"Inside the stone shelter",caption:"Cool stone hushes the outside sounds. Through the window, the stars lead your eye down to a brass cabinet.",alt:"The James River valley appears through an open stone window above a brass cabinet.",routes:[["Back to the bluff trail",2,23,77]],clue:[2,59,53,"Look for the mark under the window"],hide:[80,71]}
+ ]}
+];
+
+let trailStop=0,pineGateOpen=false;
+const routeTrail=[];
+function rememberRegionalStep(destination){
+ const prior=routeTrail.lastIndexOf(destination);
+ if(prior<0)routeTrail.push(destination);
+ else routeTrail.length=prior+1; // A retraced branch can be walked onward again.
+}
+function regionalDirection(destination,label){
+ return routeTrail.includes(destination)||/(?:^return\b|\bback\b)/i.test(label)?"back":"onward";
+}
+function markRegionalDirection(button,direction,glyph,paintedPin=false){
+ button.dataset.direction=direction;
+ button.setAttribute("aria-description",direction==="back"?"Returns to an earlier spot":"Continues along the trail");
+ if(!paintedPin){
+  const sign=document.createElement("span");sign.textContent=glyph;sign.className="regional-direction-icon";
+  sign.setAttribute("aria-hidden","true");button.prepend(sign);
+ }
+}
+
+const gatePic="us-walk-sandhills-gate-open.webp";
+const trailFile=(level,stop)=>"us-walk-"+["savannah","sandhills","james"][level]+"-"+stop+".webp";
+function closeOverlays(){
+ trailJournal?.close();sideCaches?.close();if(by("fallsCache").open)by("fallsCache").close();if(by("lostPostcard").open)by("lostPostcard").close();
+}
+function walkTo(stop,focus=true){
+ scouting++;pending=-1;watch=-1;window.TrailWildlifeDeparture?.cancel(by("scene"));rememberRegionalStep(stop);trailStop=stop;by("natureHints").open=false;const f=fieldRoutes[current].spots[stop], img=by("picture");
+ const gate=current===1&&stop===3;
+ img.src=gate&&pineGateOpen?gatePic:trailFile(current,stop);
+ img.alt=gate&&pineGateOpen?"The wooden gate is open to a moonlit trail between lantern-lit posts.":f.alt;
+ if(gate&&!pineGateOpen){const preload=new Image();preload.src=gatePic;}
+ if(gate&&pineGateOpen){const preload=new Image();preload.src=trailFile(current,6);}
+
+ const stage=by("scene");stage.dataset.fitArt=String(!!f.wide);
+ if(f.wide){const fit=()=>{if(stage.dataset.fitArt==="true"&&img.naturalWidth&&img.naturalHeight)stage.style.setProperty("--art-ratio",String(img.naturalWidth/img.naturalHeight))};
+   if(img.complete&&img.naturalWidth)fit();else img.addEventListener("load",fit,{once:true});}
+
+ if(!matchMedia("(prefers-reduced-motion: reduce)").matches)img.animate?.(gate?[{opacity:.62},{opacity:1}]:[{opacity:.22,transform:"scale(1.035)"},{opacity:1,transform:"scale(1)"}],{duration:gate?320:420,easing:"ease-out"});
+ for(const id of ["fallsPlace","fallsCaption"])by(id).hidden=false;
+ set("fallsPlace",f.title);set("fallsCaption",gate&&pineGateOpen?"The gate is open. A sandy path leads into pines dotted with fireflies.":f.caption);by("fallsClue").hidden=true;
+ const spots=by("spots"),markers=by("markers");spots.replaceChildren();markers.replaceChildren();
+ if(f.pricklyPear){
+  const pear=document.createElement("img");pear.className="nature-creature pinewood-prickly-pear";
+  pear.src="us-prickly-pear-pinewood.webp";pear.alt="";pear.setAttribute("aria-hidden","true");
+  spots.append(pear);
+ }
+
+ function action(label,icon,fn,x,y,clueNo,direction){
+  if(direction==="back")icon="↶";
+  const b=btn(label,fn);if(icon==="↑")b.dataset.trailTone="map";else if(icon==="⌕")b.dataset.trailTone="find";else if(icon&&!direction)b.dataset.trailTone="read";if(direction)markRegionalDirection(b,direction,icon);markers.append(b);
+  if(x!=null){const pin=btn(icon,fn);pin.className="hotspot";if(icon==="↑"||direction)pin.dataset.wayfinderRoute="true";pin.setAttribute("aria-label",label);pin.title=label;if(direction)markRegionalDirection(pin,direction,icon,true);pin.style.setProperty("--x",x+"%");pin.style.setProperty("--y",y+"%");if(clueNo!=null)pin.dataset.marker=clueNo;spots.append(pin)}
+  return b;
+ }
+ f.routes.forEach(([label,k,x,y])=>{
+  if(current!==2||k!==6||lostPostcard?.hasClue()){
+   action(label,"↑",()=>walkTo(k),x,y,undefined,regionalDirection(k,label));
+   if(current===1&&stop===4&&k===3)spots.lastElementChild?.classList.add("glade-onward-pin");
+  }
+ });
+ if(gate){
+  const label=pineGateOpen?"Close the gate":"Open the gate";
+  const toggle=action(label,pineGateOpen?"↶":"↷",(e)=>{
+   const moved=e.currentTarget.classList.contains("hotspot");
+   pineGateOpen=!pineGateOpen;
+   walkTo(3,false);
+   const target=pineGateOpen?(moved?spots:markers):markers;
+   target.querySelector(pineGateOpen?'[data-pine-walk]':'[data-pine-toggle]')?.focus({preventScroll:true});
+  },pineGateOpen?70:34,pineGateOpen?46:39);
+  toggle.dataset.pineToggle="";
+  if(pineGateOpen){
+   action("Walk through the gate","↑",()=>walkTo(6),54,66,undefined,regionalDirection(6,"Walk through the gate")).dataset.pineWalk="";
+   spots.lastElementChild.dataset.pineWalk="";
+  }
+ }
+
+ if(current===2&&stop===5){
+  action("Inspect the firefly trail marker","✦",e=>lostPostcard?.openFirst(e),48,65);
+  spots.insertAdjacentHTML("afterbegin",'<svg class="lp-trail-post" viewBox="0 0 76 102" aria-hidden="true"><defs><linearGradient id="lp-oak"><stop stop-color="#533c28"/><stop offset=".55" stop-color="#a67f52"/><stop offset="1" stop-color="#49311c"/></linearGradient></defs><path d="M34 27 41 25 50 98 40 100Z" fill="url(#lp-oak)"/><path d="M11 35 14 15 57 8 66 18 60 36 20 45Z" fill="url(#lp-oak)" stroke="#57432a" stroke-width="2"/><path d="M17 33 59 20M22 38l26-7m-26-8 24-7m-6 33 5 42" fill="none" stroke="#d0ad6e" opacity=".45"/><path d="m35 30 6-6 6 3-6 4z" fill="#f0d38e"/><circle cx="12" cy="13" r="2.2"/><circle cx="63" cy="10" r="2"/><circle cx="69" cy="42" r="2.4"/></svg>');
+ }
+ if(current===2&&stop===6&&lostPostcard?.hasClue())action("Search beneath the loose capstone","⌕",e=>lostPostcard?.openSecond(e),75,65);
+ if(f.clue){const [num,x,y,label]=f.clue;action(label,"◇",()=>inspect(num),x,y,num)}
+ if(f.hide)action(saves.seals.includes(current)?"Revisit the cache":"Search for the cache","⌕",()=>{rememberRegionalCache();if(!by("fallsCache").open)by("fallsCache").showModal()},...f.hide);
+ if(saves.seals.includes(current))action(current===2?"Return to the American atlas":"Continue to "+levels[current+1].name,"",()=>by("next").click());
+ window.PinegladeLantern?.mount({stage,spots,markers,active:current===1&&stop===6,slot,player,button:btn});
+ if(current===0&&stop===0)action("Explore the Roseglass Trail","↑",()=>location.assign("mythical-places.html?region=us"));
+ const moment=optionalMoments[current];window.installTrailMoment?.(by("scene"),by("markers"),moment?.key===stop?moment.spec:null,()=>cacheKit.keepCharm("firefly"));
+ if(moment?.key===stop&&window.openTrailSwagPuzzle){
+  const loc=[22,65],run=()=>window.openTrailSwagPuzzle("us",current,(prize,level)=>cacheKit.awardSwag(prize,level),slot);
+  const pin=btn("◇",run);pin.className="hotspot regional-swag-pin";pin.setAttribute("aria-label","Search the bonus trail marker");pin.style.setProperty("--x",loc[0]+"%");pin.style.setProperty("--y",loc[1]+"%");
+  by("spots").append(pin);by("markers").append(btn("Search the bonus trail marker",run));
+ }
+
+ window.TrailTravellingTags?.scene({region:"us",area:current,stop:stop,spots,controls:markers});
+ window.TrailCacheShop?.regionalPouch(document.querySelector("#regionalBackpack .stump-head"),player);
+ window.TrailRegionalShops?.render({region:"us",area:current,stop:stop,spots,controls:markers,player});
+ const matchLevel=current;
+ window.RegionalHiddenMatches?.render({region:"us",level:matchLevel,stop:stop,arrival:0,spots,markers,kit:cacheKit,active:()=>current===matchLevel&&trailStop===stop&&unlocked(matchLevel)});
+ const sideCache=sideCaches?.forStop(current,stop);
+  if(sideCache){action(sideCache.label,sideCache.icon,sideCache.run,sideCache.x,sideCache.y);spots.lastElementChild.classList.add("us-side-pin");}
+  drawNature();draw();if(focus){by("fallsCaption").tabIndex=-1;by("fallsCaption").focus({preventScroll:true})}
+ for(const [,k] of f.routes){if(current===2&&k===6&&!lostPostcard?.hasClue())continue;const preload=new Image();preload.src=trailFile(current,k)}
+}
+by("cachePanel").classList.add("panel");
+by("fallsCache").append(by("cachePanel"));
+
+by("level").classList.add("walking-falls");
+
+by("readout").parentElement.hidden=true;
+by("walkFieldbook").onclick=book;
+by("fallsCacheClose").onclick=()=>by("fallsCache").close();
+
+fieldRoutes[1].spots[4]={"title":"Moonlit Sand Glade","caption":"Loose sand muffles your steps. The cliff of darkness between the pines turns out to be a low wall of scrub oak, with plenty of life close to the ground. The pale path ahead leads to Pinewood Gate.","alt":"Eye-level path through a moonlit longleaf pine and scrub oak clearing on pale sand.","wide":true,"routes":[["Follow the sandy path to Pinewood Gate",3,52,64],["Back to the lantern pines",2,28,79]],"nature":{}};
+fieldRoutes[1].spots[2].routes.push(["Step into the sandy glade",4,76,59]);
+fieldRoutes[1].spots[4].routes.push(["Follow the path back to Lantern Pine Glade",6,48,63]);
+fieldRoutes[1].spots[5]={"title":"Pitcher-Plant Seep","caption":"Follow the quiet trickle to a little seep where the sand stays wet. Take a close look at the plants without stepping off the path.","alt":"Eye-level view into a wet Carolina pine seep with sedges, golden pitcher plants, and fern fronds.","wide":true,"routes":[["Back to the sandy fork",1,28,79]],"nature":{}};
+fieldRoutes[1].spots[1].routes.push(["Follow the trickle to the seep",5,72,70]);
+(fieldRoutes[1].spots[4].nature||= {})[8]=[26,23];
+(fieldRoutes[1].spots[4].nature||= {})[9]=[63,58];
+(fieldRoutes[1].spots[4].nature||= {})[10]=[95,73];
+(fieldRoutes[1].spots[4].nature||= {})[11]=[87,59];
+(fieldRoutes[1].spots[4].nature||= {})[12]=[44,86];
+(fieldRoutes[1].spots[5].nature||= {})[13]=[24,51];
+(fieldRoutes[1].spots[5].nature||= {})[14]=[10,46];
+(fieldRoutes[1].spots[5].nature||= {})[15]=[51,83];
+(fieldRoutes[1].spots[5].nature||= {})[16]=[75,47];
+(fieldRoutes[1].spots[5].nature||= {})[17]=[93,54];
+fieldRoutes[1].spots[6]={
+ title:"Lantern Pine Glade",
+ caption:"Beyond the gate, a sandy path winds between the tall pines. Fireflies drift above the grass. Follow the sandy path between the pines, or look at the lantern on the flat rock.",
+ alt:"A moonlit longleaf pine glade with a dry sandy trail, low grasses and golden fireflies.",
+ wide:true,nature:{},routes:[["Follow the sandy path to Moonlit Sand Glade",4,32,53],["Back to the Pinewood gate",3,39,83]]
+};
+
+fieldRoutes[2].spots[4]={"title":"Moonpool Inlet","caption":"Step off the rock shelf and the river hushes to a whisper. Watch the shadows by the reeds and the branches over the water.","alt":"Moonlit Virginia river inlet seen from a muddy path among reeds, with purple pickerelweed, a turtle and birds.","wide":true,"routes":[["Back to the river shelf",1,20,85]],"nature":{}};
+fieldRoutes[2].spots[1].routes.push(["Slip down to the moonlit inlet",4,22,78]);
+fieldRoutes[2].spots[5]={"title":"Firefly Overlook","caption":"A short footpath climbs through the hardwoods. One more bend and the whole river opens below, silver in the moonlight.","alt":"Leafy Virginia hardwood trail on a bluff overlooking moonlit bends in the James River.","wide":true,"routes":[["Back to the bluff trail",2,22,78]],"nature":{}};
+fieldRoutes[2].spots[2].routes.push(["Follow the fireflies uphill",5,74,28]);
+fieldRoutes[2].spots[5].routes.push(["Follow the wall toward the hidden bend",6,54,43]);
+fieldRoutes[2].spots[6]={title:"The Hidden Bluff Bend",caption:"The river curves far below. The GPS points to the end of the wall, where a loose capstone rests over a dry space.",alt:"Moonlit Virginia river bluff, fireflies, and a low stone wall with a loose capstone near the path.",wide:true,routes:[["Back to Firefly Overlook",5,30,82]],nature:{}};
+(fieldRoutes[2].spots[4].nature||= {})[8]=[14,31];
+(fieldRoutes[2].spots[4].nature||= {})[9]=[88,46];
+(fieldRoutes[2].spots[4].nature||= {})[10]=[44,72];
+(fieldRoutes[2].spots[4].nature||= {})[11]=[83,16];
+(fieldRoutes[2].spots[4].nature||= {})[12]=[70,87];
+(fieldRoutes[2].spots[5].nature||= {})[13]=[66,70];
+(fieldRoutes[2].spots[5].nature||= {})[14]=[15,17];
+(fieldRoutes[2].spots[5].nature||= {})[15]=[85,82];
+(fieldRoutes[2].spots[5].nature||= {})[16]=[46,92];
+(fieldRoutes[2].spots[5].nature||= {})[17]=[84,30];
+const optionalMoments=[{"key":4,"spec":["Watch the lantern reflections","lanterns","Little lights drift along the backwater, leaving ribbons of gold behind.",[47,61]]},{"key":5,"spec":["Watch the seep ripple","ripples","A silver ring spreads from one drop and reaches the pitcher plants.",[50,65]]},{"key":5,"spec":["Watch the fireflies gather","fireflies","The river goes quiet while pinpoints of lime and gold gather over the bluff.",[60,56]]}];
+const trailJournal=window.TrailJournal?.({
+ title:"American Trail nature journal",atlas:"us-atlas.webp",
+ places:levels.map(l=>l.name),records:nature,isLogged:(area,j)=>saves.nature[area].includes(j),
+ onLog:(area,j)=>{if(area!==current||!unlocked(area)||saves.nature[area].includes(j))return;saves.nature[area].push(j);save();drawNature();draw()},
+ where:(area,j)=>{const k=fieldRoutes[area].spots.findIndex(e=>e.nature?.[j]);return k<0?null:{file:trailFile(area,k),title:fieldRoutes[area].spots[k].title};},
+ paintUrl:(area,j)=>"trail-journal-us-"+area+"-"+j+".webp",paintSlot:slot+":watercolours",
+ required:requiredFinds,activeArea:()=>current>=0?current:Math.min(saves.seals.length,levels.length-1),facts:sightingCopy,onClose:(area,j)=>area===current?by("spots").querySelector('[data-walk-nature="'+j+'"]'):null
+});
+
+let rememberedCache=saves.seals.at(-1)??-1,regionSound=get("dolphintouch-regional-wildlife-sound")===true;
+function rememberRegionalCache(){rememberedCache=current;refreshRegionalControls()}
+function refreshRegionalControls(){
+ by("regionalGpsOpen").disabled=current<0;by("natureJournalOpen").disabled=!allowed;by("book").disabled=!allowed;by("regionalLast").disabled=rememberedCache<0;
+}
+function canRegionalTravel(i,key){
+ return unlocked(levels.length-1)&&unlocked(i)&&Number.isInteger(key)&&!!fieldRoutes[i].spots[key]&&(i!==2||key!==6||lostPostcard?.hasClue());
+}
+function spotsForFastTravel(i){
+ return fieldRoutes[i].spots.flatMap((n,key)=>canRegionalTravel(i,key)?[{key:i+":"+key,name:n.title,count:Object.keys(n.nature||{}).filter(j=>!saves.nature[i].includes(Number(j))).length}]:[]);
+}
+function regionalMapOpen(){
+ const dialog=by("regionalMap");
+ const ready=unlocked(levels.length-1);
+ const groups=levels.map((l,i)=>({label:l.name,places:spotsForFastTravel(i)}));
+ window.TrailFastTravel?.show({dialog,after:by("regionalMapTitle").parentElement,ready,lockedText:"Unlock the last level on this map to fast travel between trail spots.",groups,current:current+":"+trailStop,onTravel:value=>{
+  const [i,key]=value.split(":").map(Number);
+  if(!canRegionalTravel(i,key))return;
+  if(i!==current)enter(i,false);else dialog.close();
+  walkTo(key);by("scene").scrollIntoView({block:"nearest"});
+ }});
+ renderAtlas();dialog.append(by("atlasView"));by("atlasView").hidden=false;
+ if(!dialog.open)dialog.showModal();
+}
+function setRegionalSound(){by("regionalSound").setAttribute("aria-pressed",String(regionSound));set("regionalSound","Sound "+(regionSound?"on":"off"));by("regionalSound").setAttribute("aria-label","Wildlife sound "+(regionSound?"on":"off"))}
+by("regionalSound").onclick=()=>{regionSound=!regionSound;put("dolphintouch-regional-wildlife-sound",regionSound);setRegionalSound()};
+by("regionalMapClose").onclick=()=>by("regionalMap").close();
+by("regionalMap").addEventListener("close",()=>{if(!allowed)by("locked").before(by("atlasView"))});
+
+const gpsAreas = levels.map((level,i)=>({name:level.name,spots:fieldRoutes[i].spots,cacheKey:3}));
+const gpsGrid = ["B4","D3","F2"];
+function regionalFix(area,key){
+ const k=Object.keys(gpsAreas[area].spots).indexOf(String(key)), target=Object.keys(gpsAreas[area].spots).indexOf(String(gpsAreas[area].cacheKey));
+ const offsets=[[0,-22],[-10,-12],[12,-7],[4,4],[-21,-6],[-6,-1],[-16,11]], at=area===1&&key===6?[14,16]:offsets[k]||offsets[0], to=offsets[target]||offsets[0];
+ const east=at[0]-to[0],north=at[1]-to[1],x=32*area+east,y=25*area+north;
+ const readout="Atlas "+gpsGrid[area]+" · E "+(50+east)+" · N "+(50+north);
+ return {x,y,readout};
+}
+const handheld=window.RegionalHandheld?.({
+ brand:"STARLIT",grid:gpsGrid,areas:gpsAreas,point:regionalFix,current:()=>({area:current,key:trailStop}),
+ canEnter:unlocked,enter,walk:walkTo,search:()=>{rememberRegionalCache();by("fallsCache").showModal()},
+ extraWaypoint:()=>lostPostcard?.hasClue()&&unlocked(2)?{area:2,spot:6,grid:"F2",name:"Kevin’s Lost Postcard",search:()=>lostPostcard.openSecond()}:null
+});
+by("regionalGpsOpen").onclick=by("regionalSceneGps").onclick=()=>handheld?.open();
+by("regionalReturn").onclick=()=>{if(current>=0)walkTo(0)};
+by("regionalLast").onclick=()=>{if(rememberedCache>=0&&unlocked(rememberedCache)){if(current!==rememberedCache)enter(rememberedCache,false);if(!by("fallsCache").open)by("fallsCache").showModal()}};
+function fillRegional(isFull){by("level").classList.toggle("regional-fill",isFull);by("regionalExpand").setAttribute("aria-pressed",String(isFull));set("regionalExpand",isFull?"Exit full view":"Fill screen");
+ if(isFull)by("level").scrollTop=0;
+}
+
+by("regionalExpand").onclick=()=>{fillRegional(!by("level").classList.contains("regional-fill"));fitTrailSoon()};
+by("regionalMobileExpand").onclick=()=>{by("regionalMoreToggle").click();by("regionalExpand").click();by("regionalExpand").focus({preventScroll:true})};
+by("regionalMoreToggle").onclick=()=>{const t=by("regionalMoreToggle"),on=t.getAttribute("aria-expanded")!=="true";t.setAttribute("aria-expanded",String(on));by("regionalMore").classList.toggle("is-open",on)};
+document.addEventListener("pointerdown",e=>{if(!by("tools").contains(e.target)&&by("regionalMore").classList.contains("is-open"))by("regionalMoreToggle").click()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&by("level").classList.contains("regional-fill")&&!document.querySelector("dialog[open]")){fillRegional(false);by("regionalExpand").focus({preventScroll:true})}});
+
+const cacheKit=window.RegionalCacheKit({
+ chapter:"us",slot,player,records:levels.map(l=>l.name),bonusItems:[...(window.USSideCaches?.stock(slot)||[]),...(window.RegionalHiddenMatches?.stock("us")||[])],
+ carriedRewards:()=>saves.seals,soundAllowed:()=>regionSound,
+ onSign:(area)=>{if(area!==current||!unlocked(area))return;
+   if(saves.seals.length===area)saves.seals.push(area);
+   save();drawNature();draw();
+ }
+});
+const lostPostcard=window.USLostPostcard?.({slot,waypoint:regionalFix(2,6).readout,openGps:()=>handheld?.open("postcard"),refresh:()=>walkTo(trailStop,false)});
+const sideCaches=window.USSideCaches?.({slot,player,cacheKit,active:(area,stop)=>current===area&&trailStop===stop&&unlocked(area),refresh:()=>walkTo(trailStop,false)});
+const refreshTrailRecap=window.TrailDiscoveryRecap?.watch(
+ ()=>by("next"),()=>{
+  const area=current;
+  if(area<0||!saves.seals.includes(area))return null;
+  return window.TrailDiscoveryRecap.regional({
+   area,region:"us",slot,kit:cacheKit,items:nature[area],seen:saves.nature[area],stops:fieldRoutes[area].spots,label:levels[area].name,
+   revisit:()=>{by("fallsCache").close();const trail=by("fallsCaption");trail.tabIndex=-1;trail.focus({preventScroll:true});trail.scrollIntoView({block:"nearest",behavior:"auto"});}
+  });
+ });
+setRegionalSound();
+mapView();refreshRegionalControls();
+if(allowed){
+ by("regionalMap").append(by("atlasView"));
+ const fromRoseglass=location.hash==="#roseglass-return";
+ if(fromRoseglass)history.replaceState(null,"",location.pathname+location.search);
+ enter(fromRoseglass?0:Math.min(saves.seals.length,levels.length-1),false);
+ if(fromRoseglass){by("fallsCaption").tabIndex=-1;by("fallsCaption").focus({preventScroll:true});by("scene").scrollIntoView({block:"start"});}
+}
+if(allowed)set("saveNote",player?"Playing as "+player+". Your American trail progress saves in this browser.":"Your American trail progress saves in this browser.");
+</script></html>
+

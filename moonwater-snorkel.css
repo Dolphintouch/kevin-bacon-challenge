@@ -1,0 +1,87 @@
+.reef-cache-dialog{color:#eef8f5;background:linear-gradient(145deg,#24364c,#10202f);border:1px solid #94c7c29c;border-radius:1rem;width:min(43rem,calc(100% - 1.45rem));max-height:calc(100dvh - 1.35rem);overflow:auto;padding:clamp(.85rem,3vw,1.5rem)}
+.reef-cache-dialog::backdrop{background:#071425db}
+.reef-cache-head,.reef-cache-actions{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;justify-content:space-between}
+.reef-cache-head h2{margin:0;color:#ffdea3;font-size:clamp(1.7rem,5vw,2.65rem)}
+.reef-cache-art{display:block;width:100%;max-height:min(38dvh,23rem);object-fit:cover;border-radius:.66rem}
+.reef-cache-icon{width:4.9rem;background:#1a3648;border-radius:.6rem;float:left;margin:0 .8rem .3rem 0}
+.reef-cache-lead{display:flow-root;margin:.9rem 0}
+.reef-cache-lead p{color:#e9f1ee}
+.reef-cache-goodies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:.8rem 0}
+.reef-cache-goodies section{min-width:0;display:flex;gap:.5rem;padding:.65rem;border:1px solid #8ab8bb66;border-radius:.7rem;background:#192f3f}
+.reef-cache-goodies section img{width:2.65rem;height:2.65rem;object-fit:contain}
+.reef-cache-goodies strong{color:#f9dcaa}
+.reef-cache-goodies p{font-size:.87rem;line-height:1.35;margin:.2rem 0 .45rem}
+.reef-cache-dialog button{min-height:44px;-webkit-tap-highlight-color:transparent}
+.reef-cache-status{margin-bottom:.05rem;color:#c0eee0}
+.reef-wake{position:absolute;inset:0;z-index:3;pointer-events:none}
+.reef-wake i{position:absolute;left:var(--x);top:var(--y);background:#b2fff5;border-radius:50%;width:clamp(3px,.6vw,7px);height:clamp(3px,.6vw,7px);box-shadow:0 0 .7rem .2rem #63e8e9;opacity:.8;animation:reef-bubbles 1.3s var(--delay) ease-out both}
+@keyframes reef-bubbles{0%{opacity:0;transform:translateY(7px) scale(.4)}48%{opacity:.95}100%{opacity:.3;transform:translateY(-12px) scale(.7)}}
+.painted-stage[data-underwater=water]::after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(108deg,transparent 8%,#c7fbff25 21%,transparent 52%,#99f5e510 73%,transparent);animation:reef-surface 6s ease-in-out infinite alternate}
+@keyframes reef-surface{to{opacity:.4;transform:translateX(6%)}}
+@media(max-width:550px){.reef-cache-goodies{grid-template-columns:1fr}.reef-cache-actions{justify-content:start}}
+@media(prefers-reduced-motion:reduce){.reef-wake i,.painted-stage[data-underwater=water]::after{animation:none}}
+.reef-cache-listing{color:#a8ddd2;font-size:.82rem;letter-spacing:.025em;margin:.5rem 0 0}
+.painted-stage .reef-hide-pin{border-color:#ffd083aa;background:#222333db}
+.painted-stage .reef-shore-log{position:absolute;left:78%;top:82%;width:clamp(48px,12%,124px);height:auto;transform:translate(-50%,-45%) rotate(-7deg);pointer-events:none;z-index:2;filter:drop-shadow(1px 6px 3px #35251e9d)}
+#reef-cache-log{border:1px solid #93cabe64;border-radius:.55rem;margin:.55rem 0;padding:.52rem .65rem}
+#reef-cache-log summary{cursor:pointer;color:#c6eee5}
+#reef-cache-log ul{margin:.45rem 0 .15rem;padding-left:1.25rem}
+.reef-cache-head{position:sticky;top:-.87rem;z-index:3;background:#203145;padding:.35rem 0;border-radius:.35rem}
+@media(max-width:550px){
+ .reef-cache-dialog[data-cache=cave] .reef-cache-goodies{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .reef-cache-dialog[data-cache=cave] .reef-cache-goodies section{display:block}
+ .reef-cache-dialog[data-cache=cave] .reef-cache-goodies section img{width:1.85rem;height:1.85rem;float:right}
+ .reef-cache-dialog[data-cache=cave] .reef-cache-goodies section p{font-size:.78rem}
+}
+.reef-cache-dialog[data-stage] .reef-cache-art{width:100%;height:auto;max-height:min(49dvh,27rem);object-fit:contain;background:#101b28}
+.reef-cache-dialog[data-stage=inside] .reef-cache-art{animation:reef-reveal .4s ease-out}
+@keyframes reef-reveal{from{opacity:.3;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.reef-cache-dialog[data-stage=inside] .reef-cache-art{animation:none}}
+.painted-stage .reef-hide-pin{-webkit-tap-highlight-color:transparent}
+.painted-stage[data-underwater] img.reef-swimmer:not(.is-swimming):not(.is-drifting){animation:none}
+.reef-swimmer{position:absolute;pointer-events:none;z-index:3;will-change:transform,opacity;object-fit:contain!important;height:auto!important;max-width:none;filter:drop-shadow(0 3px 5px #12375260)}
+.reef-swimmer-whale{width:clamp(110px,45%,485px)!important;left:29%;top:43%;transform:translate(-50%,-50%) rotate(-3deg)}
+.painted-stage[data-underwater] img.reef-swimmer-whale.is-drifting{animation:reef-whale-drift 10.2s ease-in-out infinite}
+@keyframes reef-whale-drift{
+ 0%,100%{transform:translate(-50%,-50%) rotate(-3deg) skewY(0deg)}
+ 28%{transform:translate(-46%,-56%) rotate(-1deg) skewY(1.1deg) scaleY(1.016)}
+ 55%{transform:translate(-49%,-43%) rotate(-4.3deg) skewY(-1deg) scaleY(.98)}
+ 76%{transform:translate(-52%,-51%) rotate(-2.3deg) skewY(.7deg)}
+}
+.reef-sound-credit{font-size:.74rem;color:#cde5e8;margin:auto .4rem;padding:.45rem .2rem;align-self:center}
+.reef-swimmer-dolphin{width:clamp(74px,28%,260px)!important;left:33%;top:66%;transform:translate(-50%,-50%) rotate(-4deg)}
+.painted-stage[data-underwater] img.reef-swimmer-whale.is-swimming{animation:reef-whale-arch 3.9s linear both}
+.painted-stage .reef-swimmer-dolphin.is-swimming{animation:reef-dolphin-rise 1.85s cubic-bezier(.3,.17,.42,.95) both}
+.painted-stage .reef-swimmer.has-left{visibility:hidden}
+@keyframes reef-whale-arch{
+ 0%{left:29%;top:43%;transform:var(--reef-launch,translate(-50%,-50%) rotate(-3deg));opacity:1;animation-timing-function:ease-in-out}
+ 23%{left:38%;top:46%;transform:translate(-50%,-50%) rotate(9deg) scale(.95,.98);opacity:1}
+ 50%{left:59%;top:58%;transform:translate(-50%,-50%) rotate(11deg) scale(.74,.68);opacity:1}
+ 75%{left:74%;top:65%;transform:translate(-50%,-50%) rotate(-6deg) scale(.47,.53);opacity:.96}
+ 100%{left:85%;top:67%;transform:translate(-50%,-50%) rotate(-5deg) scale(.24,.25);opacity:0}
+}
+@keyframes reef-dolphin-rise{
+ 0%{left:33%;top:66%;transform:translate(-50%,-50%) rotate(-4deg) scale(1);opacity:1}
+ 32%{left:49%;top:54%;transform:translate(-50%,-50%) rotate(-13deg) scale(.93,.88);opacity:1}
+ 68%{left:68%;top:39%;transform:translate(-50%,-50%) rotate(-23deg) scale(.64,.69);opacity:.96}
+ 100%{left:81%;top:26%;transform:translate(-50%,-50%) rotate(-9deg) scale(.39,.4);opacity:0}
+}
+.reef-wake.dolphin-rings i{width:clamp(13px,3.5vw,34px);height:clamp(8px,1.9vw,18px);border-radius:50%;background:transparent;border:2px solid #cafef5ba;box-shadow:0 0 .75rem #6bece6a0;animation:reef-ring 1.7s var(--delay) ease-out both}
+@keyframes reef-ring{0%{opacity:0;transform:translateY(5px) scale(.3)}35%{opacity:.88}100%{opacity:.49;transform:translateY(-10px) scale(1.2)}}
+.reef-fair-swap{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:start;gap:.55rem}
+.reef-fair-swap>p,.reef-fair-swap>button,.reef-swap-preview{grid-column:1/-1}
+.reef-fair-swap>p{margin:.25rem 0}
+.reef-fair-swap label{font-size:.86rem;color:#ffdba7}
+.reef-fair-swap select{display:block;width:100%;margin-top:.3rem;min-height:43px;background:#23394c;color:#f2f5f7;border:1px solid #91b6b9aa;border-radius:.45rem;padding:0 .42rem}
+.reef-swap-preview{display:flex;flex-wrap:wrap;gap:.6rem}
+.reef-swap-preview>div{display:flex;align-items:center;gap:.3rem;padding:.25rem .4rem;border-radius:.4rem;background:#132b39;color:#e2eee5;font-size:.85rem}
+.reef-swap-preview img{width:2.75rem;height:2.75rem}
+.reef-swap-hint{color:#c7eada;font-size:.88rem}
+@media(max-width:450px){.reef-fair-swap{grid-template-columns:1fr!important}}
+@media(prefers-reduced-motion:reduce){.painted-stage[data-underwater] img.reef-swimmer:is(.is-swimming,.is-drifting),.reef-wake.dolphin-rings i{animation:none}}
+/* The in-scene silhouette is cut from Dolphintouch's original photo, not a redraw. */
+.dingo-trail-hide{position:absolute!important;left:20%;top:65%;width:24%!important;height:auto!important;object-fit:contain;z-index:1;pointer-events:none;clip-path:polygon(33.6% 69%,34.5% 61%,34.7% 52%,35.8% 43%,38.3% 39%,39.3% 34%,38.4% 28.5%,41.6% 31.8%,47% 25%,54% 21.2%,61% 20.8%,64% 24%,65.2% 28%,66.4% 27%,67.7% 4%,69.5% 2%,70% 7.4%,71.7% 5.2%,72.2% 8.2%,73.7% 5.9%,73.5% 15.7%,72.8% 37%,74.4% 37.3%,74.8% 49.5%,73.2% 57.5%,73.3% 66%,72.2% 82%,70.5% 91%,66.2% 97%,60% 99%,49% 98%,42% 94%,37% 87%,34.8% 78%);filter:brightness(.8) saturate(.86)}
+.reef-cache-dialog .dingo-cache-photo{display:block;width:min(100%,72vh);height:auto;max-height:none;aspect-ratio:1100/841;object-fit:cover;object-position:58% center;margin-inline:auto;background:#141925}
+.dingo-cache-credit{font-size:.87rem;color:#d4c8af}
+.dingo-cache-log{margin:1rem 0;padding:1rem 1.3rem;border:1px solid #b18a58;border-radius:.38rem;color:#352319;background:repeating-linear-gradient(0deg,#f5e6bc 0 1.75rem,#dac39c 1.76rem 1.8rem);box-shadow:inset 0 0 1rem #8f623955}
+.dingo-cache-log strong{color:#513313;font:700 1.3rem Georgia,serif}

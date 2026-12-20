@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="en-AU"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10162c"><meta name="description" content="Three harder, illustrated geocaching trials beyond the Moonlight Chest."><title>Beyond Moonheart · The Mistwood Expedition</title>
+<style>
+:root{color-scheme:dark;--ink:#fff1dc;--muted:#ded5dc;--gold:#f7d699;--line:#b09c725b;--panel:#141d33;--light:#b2e8da}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 3%,#302944,transparent 55rem),#10162a;color:var(--ink);font:1rem/1.5 system-ui,sans-serif}a{color:var(--light)}a:focus-visible,button:focus-visible{outline:3px solid #ffdf9e;outline-offset:3px}h1,h2,h3{font-weight:400;font-family:Georgia,serif;color:var(--gold);line-height:1.12}h1{font-size:clamp(2.1rem,7vw,4.3rem);margin:.18em 0}h2{font-size:clamp(1.65rem,4vw,2.55rem);margin:.24em 0}h3{font-size:1.25rem;margin:.4rem 0}p{margin:.5rem 0 1rem}.shell{width:min(100% - 1.4rem,72rem);margin-inline:auto}header{padding:1rem 0;border-bottom:1px solid var(--line)}header .shell,.row{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem .85rem;justify-content:space-between}main{padding:1.5rem 0 2.5rem}.eyebrow{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.18em;color:var(--light);font-weight:700}.intro{max-width:60ch;color:var(--muted)}button,.button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:44px;padding:.45rem .8rem;background:#262943;color:var(--ink);border:1px solid var(--line);border-radius:.55rem;font:inherit;cursor:pointer}button:hover,.button:hover{background:#454264}button:disabled{cursor:default;opacity:.42}button.strong,.button.strong{background:#e5c287;color:#202039;font-weight:700}button.strong:hover,.button.strong:hover{background:#ffe3aa}.atlas,.scene{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:.95rem;box-shadow:0 18px 36px #080a18a0;background:linear-gradient(135deg,#263449,#282745)}.atlas img,.scene img{display:block;width:100%;height:100%;object-fit:cover}.atlas{aspect-ratio:1.9}.atlas img{position:absolute;inset:0}.atlas:after,.scene:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 38px #12162b76;pointer-events:none}.route{position:absolute;left:var(--x);top:var(--y);z-index:1;transform:translate(-50%,-50%);display:grid;text-align:left;place-items:start;background:#17172ae9;padding:.3rem .7rem;border-color:#ffe1aaab;box-shadow:0 0 17px #ffde8c57;white-space:nowrap}.route:disabled{opacity:.85;color:#ece3df;box-shadow:none;background:#161b31dd}.route small{color:var(--light);font-size:.76rem}.toolbar{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0}.panel{border:1px solid var(--line);border-radius:.85rem;padding:clamp(.8rem,3vw,1.3rem);background:linear-gradient(155deg,#22243d,#141d33);margin:.85rem 0}.scene{aspect-ratio:2;min-height:180px}.scene .hotspot{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);z-index:2;min-width:46px;border:1px solid #ffe4b7;border-radius:50%;background:#201d37e8;box-shadow:0 0 16px #ffde8c92}.scene .hotspot[data-reading="true"]{border-color:#98e8ce;box-shadow:0 0 7px #9be2bc72;color:#a5e9db}.notice,.status{color:#bbeddc}.clue{border-left:3px solid #d4b180;padding:.3rem .7rem;background:#131c31;color:#fff1de}.choices{display:flex;flex-wrap:wrap;gap:.45rem}.stack{display:grid;gap:.5rem}ol.order{display:flex;min-height:2.6em;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;counter-reset:steps}ol.order li{background:#121c30;border:1px solid var(--line);border-radius:.45rem;padding:.4rem .55rem;counter-increment:steps}ol.order li:before{content:counter(steps) " · ";color:#dcbf92}.badge{display:inline-flex;gap:.35em;border:1px solid var(--line);border-radius:20px;padding:.25em .7em;font-size:.85rem}.good{color:#adf3ca}.muted{color:var(--muted)}[hidden]{display:none!important}dialog{width:min(41rem,calc(100% - 1rem));max-height:calc(100dvh - 1rem);border-radius:1rem;color:#352e32;border:1px solid #d9b582;padding:1rem;background:#f1dfbb;box-shadow:0 1.4rem 4rem #070912d9}dialog::backdrop{background:#060a19db;backdrop-filter:blur(6px)}dialog h2,dialog h3{color:#40333d}dialog ul,dialog ol{padding-left:1.4rem}dialog li{margin:.46rem 0}.unlock{background:radial-gradient(ellipse at 20% 30%,#374b4b,#1d2740);border-color:#dec689}.save-note{margin-top:1rem;color:#ddd2d2;font-size:.87rem}footer{border-top:1px solid var(--line);padding:.85rem 0 1.25rem}.compact{margin:.35rem 0}.cache-seal{font-size:2.1rem;color:#ffe2a2;text-shadow:0 0 20px #ffdc8a;line-height:1}@media(max-width:580px){.atlas{aspect-ratio:1.37}.atlas img{object-fit:cover}.route{padding:.2rem .32rem;font-size:.72rem;white-space:normal;max-width:30%}.toolbar button{flex:1 1 7rem}.scene{aspect-ratio:1.55}.row{gap:.45rem}.shell{width:calc(100% - .85rem)}}
+.nature-panel summary{cursor:pointer;min-height:44px;align-content:center}.hotspot.nature{color:#d2f5ce;border-color:#b3e5ac;background:#16342eea;min-width:44px;min-height:44px}.hotspot.nature[data-logged=true]{box-shadow:0 0 18px #b3e5ac66}.nature-panel a{color:#d2f5ce}
+.field-sighting-note{margin:.6rem 0;padding:.5rem .62rem;border:1px solid #a9ccaa60;border-radius:.55rem;background:#182c32}.field-sighting-note p{margin:.22rem 0;font-size:.91rem}.field-sighting-note a{color:#c7edc4;text-decoration:underline}
+
+.walking-falls .scene{aspect-ratio:1.51;min-height:0;isolation:isolate}
+.falls-place{position:absolute;z-index:1;inset:.7rem auto auto .7rem;margin:0;padding:.35rem .65rem;border-radius:2rem;background:#111b2be8;color:#fff4db;border:1px solid #f4dd9566;pointer-events:none;font-size:.86rem}
+.walking-falls .scene .hotspot{font-size:1.12rem;background:#102335dc}
+.walking-falls .toolbar button{flex:0 1 auto}
+.walking-falls #markers{margin-bottom:.35rem}
+.walking-falls .walk-caption{min-height:2.1rem;margin:.45rem 0;color:#e4dded}
+.walking-falls .walk-copy{margin:.45rem 0;border:1px solid var(--line);border-radius:.55rem}
+.falls-modal{color:var(--ink);background:#151e32;border-color:#d9b582}
+.falls-modal h2,.falls-modal h3{color:var(--gold)}
+.falls-modal .panel{margin:0;padding:.7rem;border:0;background:none}
+.falls-modal .walk-tip{margin:.5rem 0}
+.falls-modal #natureReadout{margin-top:.9rem}
+@media(max-width:580px){.walking-falls .toolbar button{flex:1 1 8rem}.walking-falls .scene .hotspot{min-width:44px;min-height:44px;padding:.25rem}}
+
+.lock-how{margin:.55rem 0 .5rem;padding:.48rem .65rem;border-radius:.48rem;background:#272c46;color:#fff1d7}
+.lock-recap{margin:.35rem 0 .68rem;border-bottom:1px solid var(--line)}
+.lock-recap summary{cursor:pointer;min-height:44px;align-content:center;color:var(--light);font-weight:660}
+.lock-recap ul{margin:.15rem 0 .7rem;padding-left:1.2rem}
+.lock-recap li{margin:.34rem 0}
+.lock-label{font-size:.88rem;font-weight:650;margin:.35rem 0 .4rem}
+#sequence li[data-empty="true"]{border-style:dashed;opacity:.75}
+#lockPickCount{margin-left:.3rem;font-size:.84rem}
+</style>
+<style>
+.wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
+</style>
+<link rel="stylesheet" href="moonlight-field-kit.css"><link rel="stylesheet" href="trail-nature-journal.css?v=9"><script src="regional-cache-kit.js?v=book-pocket-1"></script><script src="regional-handheld.js?v=clue-compass-1"></script><link rel="stylesheet" href="mistwood-clue-compass.css?v=1"><script src="regional-trail-moments.js?v=1"></script><link rel="stylesheet" href="mistwood-moonveil.css?v=1"><script src="mistwood-moonveil.js?v=1"></script><link rel="stylesheet" href="mistwood-moonrise.css?v=1"><script src="mistwood-moonrise.js?v=1"></script><link rel="stylesheet" href="mistwood-captain-bramble.css?v=1"><script src="mistwood-captain-bramble.js?v=1"></script><link rel="stylesheet" href="mistwood-balloon.css?v=moonrise-post-1"><script src="mistwood-balloon.js?v=moonrise-post-1"></script><link rel="stylesheet" href="mistwood-golden-flight.css?v=1"><script src="mistwood-golden-flight.js?v=1"></script><link rel="stylesheet" href="mistwood-lantern-cache.css?v=1"><script src="mistwood-lantern-cache.js?v=2"></script><link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="trail-nature-journal.js?v=5"></script><link rel="stylesheet" href="regional-hidden-matches.css?v=stump-2"><script src="regional-hidden-matches.js?v=stump-2"></script>
+<link rel="stylesheet" href="mistwood-side-caches.css?v=2"><script src="mistwood-side-caches.js?v=3"></script>
+<script src="wildlife-cues.js?v=3" defer></script><script src="wildlife-departure.js?v=1"></script>
+<script src="kevin-six.js?v=6"></script>
+<link rel="stylesheet" href="trail-toolbar-art.css?v=colour-buttons-3"><link rel="stylesheet" href="trail-binoculars.css?v=1"><script src="trail-binoculars.js?v=2" defer></script>
+<link rel="stylesheet" href="trail-christmas-scenes.css?v=painted-caches-1"><link rel="stylesheet" href="trail-santa-sleigh.css?v=painted-sleigh-1"><link rel="stylesheet" href="trail-sleigh-loot.css?v=1"><script src="trail-sleigh-loot.js?v=1"></script><script src="trail-santa-sleigh.js?v=sleigh-presents-1"></script><script src="trail-christmas-scenes.js?v=sleigh-presents-caches-1"></script>
+<link rel="stylesheet" href="trail-seasonal-travellers.css?v=bridge-ribbon-1"><script src="trail-seasonal-travellers.js?v=bridge-ribbon-1"></script>
+<link rel="stylesheet" href="trail-discovery-recap.css?v=1"><script src="trail-discovery-recap.js?v=1"></script>
+<link rel="stylesheet" href="trail-travelling-tags.css?v=painted-tidekeeper-1"><script src="trail-travelling-tags.js?v=painted-tidekeeper-1"></script>
+<link rel="stylesheet" href="trail-camera.css?v=moonrise-post-1"><link rel="stylesheet" href="trail-book-pocket.css?v=mythical-1"><script src="trail-book-pocket.js?v=mythical-folio-1" defer></script><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-camera.js?v=keep-every-print-1" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
+<link rel="stylesheet" href="trail-backpack-style.css?v=backpack-view-1"><script src="trail-backpack-style.js?v=backpack-view-1" defer></script><link rel="stylesheet" href="trail-backpack-charms.css?v=dangle-1"><script src="trail-backpack-charms.js?v=sleigh-presents-1"></script>
+<link rel="stylesheet" href="mistwood-wayfarer-ember.css?v=roof-2"><script src="mistwood-wayfarer-ember.js?v=roof-3"></script>
+<link rel="stylesheet" href="trail-cache-shop.css?v=hidden-stars-1"><link rel="stylesheet" href="trail-regional-shops.css?v=hazel-cottage-large-1"><script src="trail-shopkeeper-motion.js?v=storybook-wardrobe-1"></script><script src="trail-cache-shop.js?v=hidden-stars-1"></script><script src="trail-regional-shops.js?v=hidden-stars-1"></script>
+<link rel="stylesheet" href="trail-reset.css?v=1"><script src="trail-reset.js?v=1"></script>
+<style id="regional-directions">
+#spots .hotspot[data-direction="back"]{color:#f1e0ff;background:#292646ed;border-color:#c4b2ef;box-shadow:0 0 .7rem #b396e595}
+#spots .hotspot[data-direction="back"]:hover{background:#504375}
+#markers>button[data-direction="back"],#regionalReturn[data-direction="back"]{color:#f3e9ff;border-color:#b399e1;background:linear-gradient(150deg,#393251,#242346)}
+.regional-direction-icon{display:inline-block;margin-inline-end:.35em;font-size:1.12em;color:#c5f4dd;line-height:.9}
+[data-direction="back"]>.regional-direction-icon{color:#e9d3ff}
+.regional-direction-key{display:flex;flex-wrap:wrap;gap:.25rem 1rem;margin:.3rem 0 .25rem;font-size:.78rem;color:#ded4ec}
+.regional-direction-key strong{color:#c7f3df;margin-inline-end:.2rem}
+.regional-direction-key span:last-child strong{color:#e8d4ff}
+</style>
+<body class="regional"><header><div class="shell"><a href="trail-of-little-wonders.html">← The Trail of Little Wonders</a><span class="badge">✧ Map II · A British woodland adventure</span></div></header>
+<main class="shell">
+<div class="row"><div><span class="eyebrow">Beyond the Moonlight Chest</span><h1>The Mistwood Expedition</h1></div><span id="count" class="badge" hidden></span></div>
+<p class="intro">Cross into a magical landscape inspired by England’s Lake District. Follow a beck through oakwoods and up into the fells. Solve three cache locks and discover the British wildlife and plants along the way.</p>
+<nav id="tools" class="toolbar regional-bar" aria-label="Expedition tools">
+ <button id="map" type="button" aria-label="Expedition map">Map</button>
+ <button id="regionalGpsOpen" type="button" disabled>GPS</button>
+ <button id="natureJournalOpen" type="button" disabled>Nature journal</button>
+ <button id="regionalMoreToggle" class="regional-more-toggle" type="button" aria-expanded="false" aria-controls="regionalMore">More</button><div id="regionalMore" class="regional-more">
+ <button id="regionalPackOpen" class="cache-pack-open" type="button">Backpack</button><button id="book" type="button" disabled>Seals & save</button>
+ <a class="button" href="trail-of-little-wonders.html">Map I</a>
+ <a class="button" href="starlit-american-expedition.html?v=55-trail-finds">Map III</a>
+ <button type="button" data-kevin-passport>Six Kevins passport</button>
+ <button type="button" id="regionalLast" disabled>Last cache</button>
+ <button type="button" id="regionalSound" aria-pressed="false" aria-label="Wildlife sound off">Sound off</button><button class="regional-mobile-expand" id="regionalMobileExpand" type="button">Fill screen</button>
+ </div></nav>
+<section id="atlasView" aria-label="Expedition map"><div class="atlas"><img src="mistwood-atlas.webp" alt="A silver waterfall, tangled forest roots and a mountaintop observatory connected by trails."><div id="pins"></div></div></section>
+<section id="locked" class="panel" hidden><span class="eyebrow">The mist gate is closed</span><h2>Open the Moonlight Chest first</h2><p>Return to the first expedition and open its final chest. Come back in the same browser and named save to continue here.</p><a class="button strong" href="trail-of-little-wonders.html">Return to the Moonlight Expedition</a></section>
+<section id="done" class="panel unlock" hidden><span class="cache-seal" aria-hidden="true">✦</span><h2>Mistwood cache opened</h2><p>Three seals sit safely in your fieldbook. The observatory’s lantern is shining again.</p><button id="viewSeals" type="button">View my fieldbook</button> <a class="button strong" href="starlit-american-expedition.html?v=55-trail-finds">Continue to Map III: USA →</a></section>
+<section id="level" aria-labelledby="location" hidden><div class="row"><div><span id="stageNo" class="eyebrow"></span><h2 id="location" tabindex="-1"></h2></div><span id="gps" class="badge" hidden></span></div><p id="intro"></p><div class="trail-goal-block"><p id="trailNatureGoal" class="trail-nature-goal" role="status"></p><details id="targetHints"><summary>Hints for the two required finds</summary><ul id="targetHintList"></ul></details></div><div id="scene" class="scene"><img id="picture" alt=""><span id="fallsPlace" class="falls-place" hidden></span><div id="spots"></div></div><div id="markers" class="toolbar" aria-label="Clues in this scene"></div><p class="regional-direction-key"><span><strong aria-hidden="true">↑</strong> Onward</span><span><strong aria-hidden="true">↶</strong> Back to an earlier spot</span></p><p id="fallsCaption" class="walk-caption" aria-live="polite" hidden></p><p id="fallsClue" class="clue walk-copy" role="status" hidden></p>
+<details class="trail-nature-hints" id="natureHints" hidden><summary>Nature clues</summary><div id="natureOptions" class="toolbar" aria-label="Optional hints for this spot"></div></details>
+<div class="regional-foot"><button id="regionalSceneGps" type="button">GPS</button><button id="regionalClueCompass" type="button">Clue compass</button><button id="regionalReturn" type="button">Back to trail start</button><button id="regionalExpand" type="button" aria-pressed="false">Fill screen</button></div><div class="panel"><h3>Field clue</h3><p id="readout" class="clue" role="status">Inspect the marked places.</p></div>
+<i id="lockHome" hidden></i><section id="cachePanel" class="panel" aria-labelledby="lockTitle"><h3 id="lockTitle">Cache lock</h3><p id="rule"></p><p id="cacheNatureGoal" class="cache-nature-goal" role="status"></p><div id="challenge" hidden><p id="lockHow" class="lock-how"></p><details id="lockRecap" class="lock-recap"><summary>Read the three clues again</summary><ul id="lockClues"></ul></details><p class="compact"><strong>Your sequence</strong> <span id="lockPickCount" class="muted" role="status"></span></p><ol id="sequence" class="order" aria-label="Your symbols in the order you picked them"></ol><p class="lock-label">Tap a symbol below to add it:</p><div id="keys" class="choices" aria-label="Symbols to choose from"></div><div class="toolbar"><button id="undo" type="button">Undo</button><button id="clear" type="button">Clear</button><button id="try" type="button" class="strong">Try the lock</button><button id="hint" type="button">Hint</button></div></div><p id="status" class="status" role="status"></p><div id="regionalCacheInside" class="cache-inside" hidden></div><div id="six-kevin-reward" hidden></div><button id="next" type="button" class="strong" hidden></button></section></section>
+<p id="saveNote" class="save-note" hidden></p>
+</main>
+ <dialog class="tool-dialog" id="regionalMap" aria-labelledby="regionalMapTitle"><div class="row"><h2 id="regionalMapTitle">Expedition map</h2><button id="regionalMapClose" type="button" autofocus>Close map</button></div></dialog>
+ <dialog id="field-gps" class="field-receiver" aria-labelledby="regionalGpsTitle"><h2 class="receiver-sr" id="regionalGpsTitle">Handheld trail GPS</h2><div class="receiver-antenna" aria-hidden="true"></div><div class="gps-casing"><div class="receiver-top"><p class="gps-brand" id="regionalGpsBrand"></p><button id="regionalGpsClose" type="button" class="receiver-power" aria-label="Close GPS" title="Close GPS" autofocus>⏻</button></div><div class="gps-screen"><label for="gps-waypoint">Go to waypoint</label><select id="gps-waypoint"></select><span class="gps-target" id="gps-target"></span><span class="gps-fix-label">Your current fix</span><span class="gps-fix" id="gps-current"></span><div class="gps-compass"><svg class="gps-rose" aria-hidden="true" viewBox="0 0 70 70"><circle cx="35" cy="35" r="30" fill="#c1d69e" stroke="#476049"/><path d="M35 6v7m0 44v7M6 35h7m44 0h7" stroke="#53694d" stroke-width="2"/><g id="gps-arrow" class="gps-arrow"><path d="m35 12 13 38-13-9-13 9z" fill="#27472e" stroke="#173125"/><path d="M35 12v29" stroke="#c6e4a8" opacity=".65"/></g></svg><div><output id="gps-distance" class="gps-distance"></output><span id="gps-bearing" class="gps-bearing"></span><span id="gps-direction" class="gps-bearing"></span></div></div></div><div class="receiver-control-face"><div class="receiver-grille" aria-hidden="true"></div><div class="gps-controls"><button id="gps-clue-lock" class="fieldkit-button gps-clue-lock" type="button">Lock onto next clue</button><button id="gps-walk-next" class="fieldkit-button" type="button"><span aria-hidden="true">▲</span> Walk toward waypoint</button><button id="gps-search-here" class="fieldkit-button" type="button"><span aria-hidden="true">◎</span> Search this waypoint</button></div></div><p class="receiver-virtual">Virtual coordinates · game only</p><p id="gps-message" class="receiver-sr" role="status"></p></div></dialog>
+ <dialog id="starglass-view" class="tool-dialog" aria-labelledby="starglass-view-title">
+  <div class="row"><h2 id="starglass-view-title">Through the starglass</h2><button id="starglass-close" type="button" autofocus>Lower the starglass</button></div>
+  <p>Raise the brass tube towards the skylight. The far carving comes into focus.</p>
+  <div class="starglass-viewfinder"><div class="starglass-lens"><svg aria-label="A small bird carving with an upright tail" viewBox="0 0 140 100" role="img"><path d="M15 85h110M38 74l-7 11m26-8-1 8m-24-29 13-10c13-9 27-3 39-5l17-28 5 1-7 37c-6 17-29 29-47 28-20 0-32-10-20-23l-13-4z" fill="none" stroke="#e2c284" stroke-width="2.7" stroke-linejoin="round"/><path d="M49 67q21 1 37-19M92 47l10-23" fill="none" stroke="#e2c284" opacity=".7"/><circle cx="48" cy="53" r="1.8" fill="#fff0bd"/></svg></div></div>
+  <button id="starglass-read" type="button">Read the carving through the lens</button>
+  <p id="starglass-find" role="status"></p>
+ </dialog>
+ <dialog id="bronze-ring" class="tool-dialog" aria-labelledby="bronze-ring-title">
+  <div class="row"><h2 id="bronze-ring-title">The bronze ring</h2><button id="bronze-ring-close" type="button" autofocus>Back to the trail</button></div>
+  <p>Turn the ring until the direction engraved on your Root Seal lines up with the notch at the top.</p>
+  <div class="bronze-dial" role="img" aria-label="A rotating bronze ring with a fixed notch above it">
+   <div class="bronze-dial-marker" aria-hidden="true">▼</div>
+   <div class="bronze-dial-wheel" id="bronze-dial-wheel" aria-hidden="true"><i>N</i><i>E</i><i>S</i><i>W</i><b>✧</b></div>
+  </div>
+  <p id="bronze-ring-alignment" aria-live="polite"></p>
+  <div class="row bronze-dial-controls"><button type="button" id="bronze-left">↶ Turn left</button><button type="button" id="bronze-right">Turn right ↷</button><button type="button" id="bronze-lock">Lock the ring</button><button type="button" id="bronze-fieldbook">Open fieldbook</button></div>
+  <p id="bronze-ring-result" role="status"></p>
+ </dialog>
+ <dialog id="fallsCarving" class="tool-dialog" aria-labelledby="fallsCarvingTitle" aria-describedby="fallsCarvingText">
+  <div class="row"><h2 id="fallsCarvingTitle">Trail clue</h2><button id="fallsCarvingClose" type="button" autofocus>Back to the trail</button></div>
+  <p id="fallsCarvingText" class="clue"></p>
+  <p class="muted">You can read this clue again in your fieldbook.</p>
+ </dialog>
+ <dialog id="fallsCache" class="falls-modal" aria-labelledby="fallsCacheTitle"><div class="row"><h2 id="fallsCacheTitle">The slate cache</h2><button id="fallsCacheClose" autofocus type="button">Back to the trail</button><button id="walkFieldbook" type="button">Open fieldbook</button></div><p class="walk-tip">Behind the spray, a fitted slab conceals a cache. Its lock follows the river’s journey.</p></dialog>
+<dialog id="regionalBackpack" aria-labelledby="regionalPackTitle">
+ <div class="stump-head"><h2 id="regionalPackTitle">Your trail backpack</h2><button id="regionalPackClose" type="button" autofocus>Close backpack</button></div>
+ <div class="stump-scene" id="regionalStump">
+  <img id="regionalStumpPhoto" alt="A canvas backpack on a mossy stump in moonlit woods." data-src="moonlight-backpack-stump.webp">
+  <svg class="stump-lid" aria-hidden="true" viewBox="0 0 720 480" preserveAspectRatio="xMinYMid slice"><defs><clipPath id="stump-background-clip"><path d="M52 32Q63 5 124 1Q186 -7 216 10Q238 32 238 68L248 122L247 181Q226 211 163 222L45 234L14 230L5 198L13 140Z"/></clipPath><clipPath id="stump-body-clip"><path d="M61 51Q79 39 124 43L187 40Q208 49 211 74L227 118L241 162Q248 189 228 199Q102 231 37 211Q16 198 18 174Q22 147 41 119L57 88Z"/></clipPath><clipPath id="stump-flap-clip"><path d="M49 43Q48 19 75 16L158 9Q186 10 199 18Q214 31 214 52L204 63Q169 54 135 63L108 80Q80 77 67 64Z"/></clipPath><linearGradient id="stump-patch-tone" x2="0" y2="1"><stop stop-color="#1a2435" stop-opacity=".17"/><stop offset="1" stop-color="#25172e" stop-opacity="0"/></linearGradient><radialGradient id="stump-contact"><stop stop-color="#27162a" stop-opacity=".75"/><stop offset="1" stop-color="#1b172c" stop-opacity="0"/></radialGradient></defs><g clip-path="url(#stump-background-clip)"><image href="moonlight-backpack-stump.webp" x="-302" y="-8" width="720" height="480"/><rect x="0" y="0" width="258" height="243" fill="url(#stump-patch-tone)"/></g><ellipse class="stump-lid-shadow" cx="134" cy="198" rx="103" ry="38" fill="url(#stump-contact)"/><g class="stump-tipping"><image href="moonlight-backpack-stump.webp" width="720" height="480" clip-path="url(#stump-body-clip)"/><g class="stump-lid-flap"><image href="moonlight-backpack-stump.webp" width="720" height="480" clip-path="url(#stump-flap-clip)"/></g></g></svg>
+  
+  <div class="stump-items" id="regionalStumpItems" role="group" aria-label="Items laid out on the stump"></div>
+ </div>
+ <div class="stump-tip-row"><p class="stump-hint">Tap a piece of gear, or choose a book from the inside pocket.</p><button type="button" id="regionalPackSkip" hidden>Skip opening</button></div>
+ <section class="book-pocket" aria-labelledby="book-pocket-title">
+ <h3 id="book-pocket-title">Inside pocket · Books</h3>
+ <div class="book-pocket-art">
+  <button id="regionalPackJournal" type="button" class="book-pocket-choice book-pocket-journal" data-pocket-dialog="trailJournal" aria-pressed="false" aria-controls="trailJournal" aria-describedby="book-pocket-help">
+   <span class="book-pocket-cover" aria-hidden="true"><img src="moonlight-leather-journal.webp" alt="" decoding="async"></span><span class="book-pocket-label">Field journal</span>
+  </button>
+  <button id="pack-scrapbook" type="button" class="book-pocket-choice book-pocket-scrapbook" data-pocket-dialog="trail-photo-scrapbook" aria-pressed="false" aria-controls="trail-photo-scrapbook" aria-describedby="book-pocket-help">
+   <span class="book-pocket-cover" aria-hidden="true"><img src="moonlight-trail-scrapbook-cover.webp" alt="" decoding="async"></span><span class="book-pocket-label">Scrapbook</span>
+  </button>
+  <button id="pack-mythical-journal" type="button" class="book-pocket-choice book-pocket-mythical" data-pocket-dialog="pocket-mythical-dialog" aria-pressed="false" aria-controls="pocket-mythical-dialog" aria-describedby="book-pocket-help">
+   <span class="book-pocket-cover" aria-hidden="true"><img src="moonlight-mythical-journal-cover.webp" alt="" decoding="async"></span><span class="book-pocket-label">Mythical Journal</span>
+  </button>
+ </div>
+ <p id="book-pocket-help" role="status" aria-atomic="true">Tap a book to lift it, then tap again to open it on the stump.</p>
+</section><section id="regionalPackContents" aria-label="Selected item"></section>
+</dialog>
+<dialog id="trailJournal" class="trail-journal" aria-labelledby="trailJournalTitle">
+ <div class="tj-bar"><h2 id="trailJournalTitle">Nature journal</h2><button id="tj-close" type="button" autofocus>Close journal</button></div>
+ <nav id="tj-controls" class="tj-controls" aria-label="Journal pages"><button id="tj-prev" type="button">‹ Back</button><button id="tj-index-button" type="button">Contents</button><output id="tj-count" aria-live="polite"></output><button id="tj-next" type="button">Next ›</button></nav>
+ <div id="tj-stage" class="tj-stage"></div>
+</dialog>
+<dialog id="diary" aria-labelledby="diaryTitle"><div class="row"><h2 id="diaryTitle">Mistwood fieldbook</h2><button id="bookClose" type="button" autofocus>Close</button></div><p id="fieldCount" class="muted"></p><div id="notes"></div><button class="trail-reset-trigger" type="button" id="trail-reset-map">Reset United Kingdom (Map II)…</button></dialog>
+<footer><div class="shell">Dolphintouch · Fictional trails and virtual coordinates. No GPS or account is needed. Nature inspiration: <a href="https://www.nationaltrust.org.uk/visit/lake-district/borrowdale-and-derwent-water/wildlife-in-borrowdale-and-derwent-water">Borrowdale wildlife</a> · <a href="https://lakedistrict.gov.uk/learning/learning-resources/geography-resources/wildlife/">Lake District wildlife</a>.</div></footer>
+<script>
+"use strict";
+const levels=[
+ {name:"Whispering Falls",file:"mistwood-falls.webp",alt:"Turquoise pools and stepping stones below the falls.",xy:[23,32],intro:"A stone cache sits above the mist. Its lock follows the river’s journey.",rule:"Arrange the carved markers from the river’s source to the calm water below.",clues:[["Fern bank",27,67,"The small Reed marker sits right at the spring, before the water has reached the rocks."],["Falls ledge",53,37,"A Drop shape is etched midway down the falls, where the water first spills over the ledge."],["Quiet pool",72,73,"The Spiral sign marks the pool, after the falling water settles."]],tiles:["Spiral","Leaf","Drop","Reed"],answer:["Reed","Drop","Spiral"],hint:"Start with the marker at the spring. End in the quiet pool.",seal:"Water Seal",mark:"East",reward:"The Water Seal is engraved with the word EAST. Keep it for the observatory."},
+ {name:"Glassroot Hollow",file:"mistwood-hollow.webp",alt:"An old tree’s roots frame a moonlit woodland creek.",xy:[51,67],intro:"Four inlaid stones fell from a root-keeper’s latch. The old bindings tell you how to put them back.",rule:"Set the four stones from left to right. Use every stone once, with all three bindings in agreement.",clues:[["Silver root",27,52,"Alder must sit somewhere left of Amber."],["Glass shelf",55,39,"Amber touches Glass on its left: there is no stone between them."],["Vine loop",75,63,"Vine sits somewhere to the right of Glass."]],tiles:["Glass","Vine","Alder","Amber"],answer:["Alder","Amber","Glass","Vine"],hint:"Treat Amber and Glass as a pair; Alder and Vine must flank them.",seal:"Root Seal",mark:"North",reward:"The Root Seal is engraved with the word NORTH. Keep it for the observatory."},
+ {name:"Star Observatory",file:"mistwood-observatory.webp",alt:"A bronze armillary sphere beneath a star-filled sky.",xy:[77,32],intro:"The last cache is hidden in the star cabinet. Two route marks from your earlier seals tell you which creatures the cabinet expects.",rule:"Enter three star-signs: first the Water Seal’s route, then the Root Seal’s route, and finally the skylight’s sign. Open your fieldbook to cross-check the seals and chart.",clues:[["Compass stone",24,59,"The route chart pairs East with Heron and West with Owl."],["Bronze ring",56,40,"The ring pairs North with Fox and South with Moth."],["Open skylight",77,26,"The sky shows one clear Wren above the ring. It is the final sign."]],tiles:["Wren","Owl","Heron","Moth","Fox"],answer:["Heron","Fox","Wren"],hint:"Your Water Seal reads EAST; check the compass stone for its matching creature. Your Root Seal reads NORTH; check the bronze ring.",seal:"Star Seal",mark:"Starlight",reward:"The Star Seal has found its place. You opened the final Mistwood cache."}
+];
+const coords=["N 54° 31.338′ · W 003° 06.936′","N 54° 31.329′ · W 003° 06.917′","N 54° 31.319′ · W 003° 06.898′"];
+// Indices are persistent; append new finds rather than reordering.
+const nature=[[["Boulder in the beck",41,55,"White-throated dipper","Look for a dark little bird with a bright white bib on a rock in the fast water.","Wildlife"],["Fern-covered bank",14,59,"Wood sorrel","Three heart-shaped leaflets sit together low on the shaded woodland floor.","Plant"],["Slate beside the spray",83,56,"Silver-veined slate","A pale vein cuts diagonally through the dark, rain-washed rock.","Stone"],["Shallow eddy",56,82,"Circles in the beck","Ripples fan out from a loose leaf caught just outside the fast water.","Water"],["Hart’s-tongue fern",18,76,"Hart’s-tongue fern","Glossy green straps rise from a shaded crevice.","Plant"],["Marsh marigold",57,47,"Marsh marigold","Yellow cups gleam on the damp pool margin.","Plant"],["Grey bird at the pool edge",15,72,"Grey wagtail","A slim grey bird with a yellow underside flicks its long tail above the stones.","Wildlife"],["Lilac flowers by the beck",41,84,"Water mint","Rounded lilac flowerheads rise above opposite leaves at the wet edge.","Plant"],["Low moss by the near water",17,63,"Common frog","A brown-green frog with a dark mask crouches on wet moss.","Wildlife"],["Tiny tube between cobbles",51,68,"Caddisfly larval case","A short tube of tiny grains rests among the stream stones.","Invertebrate trace"],["Blue glint above water",60,37,"Beautiful demoiselle","A damselfly with metallic dark-blue wings flickers above the stream.","Wildlife"],["Pale green mat under the seep",79,54,"Opposite-leaved golden saxifrage","Small lime-green leaves and tiny flowers brighten a dripping bank.","Plant"],["Green rosettes in the slack water",77,68,"Water starwort","Small clusters of green leaves sit flat at the surface of the shallow water.","Plant"],["Red berries above the path",59,29,"Rowan berries","A cluster of orange-red berries hangs above the path beside toothed leaflets.","Plant"],["Woody cones over the beck",27,26,"Alder cones","Small woody cones hang from a branch above the beck.","Plant"],["Movement at the reed edge",92,50,"Water vole","A small brown shape with a blunt nose pauses among the reeds.","Wildlife"],["Tiny cups on a green splash-rock",18,49,"Thallose liverwort","Flat, branching ribbons of green on wet stone carry tiny round cups.","Plant"],["Still puddle under the spray",76,78,"Floating oak leaf","A brown lobed leaf lies flat in a small still patch beside the cascade.","Plant trace"],["Loose strip of wet bark",25,82,"Woodlice under bark","Several small segmented animals huddle under the loose lip of wet bark.","Wildlife"]],[["Old oak branch",33,27,"Red squirrel","A russet tail curls over the branch; look for the squirrel’s tufted ears.","Wildlife"],["Woodland floor",59,76,"English bluebell","The nodding, violet-blue bells hang on one side of the stalk.","Plant"],["Soft mud by the roots",40,83,"Deer tracks","Two halves of each hoofprint show in the mud between the roots.","Tracks"],["Wood under the oak",12,84,"Turkey tail bracket fungus","Thin, overlapping fans stripe the damp wood in browns and creams.","Fungi"],["Wood anemone",16,77,"Wood anemone","A little white star opens above divided leaves on the oak path.","Plant"],["Moss spore capsules",15,83,"Moss spore capsules","Coppery capsules stand on hair-thin stalks above a patch of moss.","Moss"],["Lobed leaves under the roots",17,73,"English oak acorns","Two olive-brown acorns on long stalks lie among the lobed leaves.","Plant trace"],["Movement high on the oak bark",29,27,"Eurasian nuthatch","A blue-grey bird points headfirst down the oak with a dark stripe across its eye.","Wildlife"],["Under the hazel branches",0,0,"Hazelnut husks","Look for a frilly green cup curled around a smooth nut.","Plant"],["Climber on the fallen oak",0,0,"Common ivy","Shiny, lobed leaves follow the grain of the old oak.","Plant"],["Prickles at the log’s end",0,0,"Common holly","Sharp-edged leaves shine near a cluster of red berries.","Plant"],["Fallen leaf on the path",0,0,"Common beech leaf","An olive-green oval curls on the damp path, its veins still clear.","Plant"],["Violet at the clearing edge",0,0,"Common dog-violet","A little purple flower rises above heart-shaped leaves.","Plant"],["Bright eyes on the fallen oak",0,0,"Wood mouse","A tiny russet face peeks over the moss on the fallen oak.","Wildlife"],["Bird on the oak trunk",0,0,"Nuthatch","A blue-grey bird clings head-down to the bark.","Wildlife"],["Tiny armour in the crevice",0,0,"Common woodlouse","A sliver of grey armour shows through a damp crack.","Wildlife"],["Quiet watching spot by the roots",65,53,"Red fox kits","Small rounded ears poke out of a den beneath the roots. We watch from the path without getting closer.","Wildlife"],["Winged seeds over the water",0,0,"Ash keys","A cluster of narrow, winged seeds hangs over the beck.","Plant"]],[["High crag",19,34,"Peregrine falcon","Look for pointed wings and a dark moustache-like stripe on this cliff hunter.","Wildlife"],["Purple fell slope",68,74,"Common heather","Look for masses of tiny purple blooms on a low, wiry shrub.","Plant"],["Exposed rock edge",87,52,"Map lichen","Greenish patches and dark edges look like miniature islands on the exposed rock.","Lichen"],["Open sky above the fell",49,13,"A sweep of stars","Far from the lanterns, a wash of faint stars stretches over the fell.","Sky"],["Bilberry",74,77,"Bilberry","Dark blue berries sit among oval leaves at the heather’s edge.","Plant"],["Orange rock lichen",21,76,"Orange rock lichen","A patch of tiny orange lobes hugs the exposed crag.","Lichen"],["White tufts in a boggy patch",40,80,"Hare’s-tail cottongrass","Single white cottony heads stand above a dark patch of wet grass.","Plant"],["Rust-coloured movement on the fell",90,55,"Red grouse","A stocky russet bird crouches low in the heather, with red above its eye.","Wildlife"],["Puffs by the tarn",0,0,"Common cotton-grass","White tufts nod above the wet ground.","Plant"],["A twitch on the bank",0,0,"Common frog","A brown little frog pauses on the damp bank.","Wildlife"],["Jointed reeds in the shallows",0,0,"Water horsetail","Green, jointed stems rise from the shallows.","Plant"],["A tiny whirl in the water",0,0,"Whirligig beetle","A shiny dark dot spins on the water.","Wildlife"],["Rosy tufts on the peat",0,0,"Red bog-moss","Rust-red moss grows in a low cushion.","Moss"],["Faint black tracery on a scree slab",0,0,"Graptolite fossil","Look for thin saw-toothed strokes in the dark stone, almost like ink.","Fossil"],["Little gold stars",0,0,"Tormentil","Four yellow petals catch the last of the light.","Plant"],["White seam through the rock",0,0,"Milky quartz","A creamy line runs across the dark rock.","Mineral"],["Feather-shaped fronds",0,0,"Hard fern","Neat rows of green leaflets edge the path.","Plant"],["Streaks on the lookout stone",0,0,"Meadow pipit","A little brown bird pauses on a rock.","Wildlife"]]];
+
+function moveWildlife(options){
+ const motion=window.TrailWildlifeDeparture;
+ if(motion){motion.play({...options,sound:regionSound});return;}
+ if(regionSound&&options.cue)window.WildlifeCue?.play(options.cue);
+ if(options.stillHere())options.finish();
+}
+
+const by=id=>document.getElementById(id);
+function get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch{return null}}
+function put(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
+const first=get("dolphintouch-little-wonders-expedition");
+const player=typeof first?.player==="string"?first.player.trim().slice(0,40):"";
+const slot="dolphintouch-mistwood-v1:"+encodeURIComponent(player.toLowerCase()) ;
+const data=get(slot);
+const allowed=window.TrailReset?.access(player,first,data).uk??(first?.won===true);const seals=Array.isArray(data?.seals)?levels.map((_,i)=>i).filter(i=>levels.slice(0,i+1).every((_,j)=>data.seals.includes(j))):[];
+const bag=levels.map((_,i)=>Array.isArray(data?.clues?.[i])?[...new Set(data.clues[i].filter(j=>Number.isInteger(j)&&j>=0&&j<3))]:[]);
+const sightings=nature.map((items,i)=>Array.isArray(data?.nature?.[i])?[...new Set(data.nature[i].filter(j=>Number.isInteger(j)&&j>=0&&j<items.length))]:[]);
+const saves={seals,clues:bag,nature:sightings};let current=-1,sequence=[],attempts=0,watch=-1,scouting=0,pending=-1;
+const observedCount=()=>saves.nature.flat().length;
+
+const requiredFinds=[[0,1],[2,3],[0,8]];
+const targetNames=(area)=>requiredFinds[area].map(i=>nature[area][i][3]);
+function detailGoal(area){
+ const keys=requiredFinds[area],counts=keys.filter(j=>saves.nature[area].includes(j)).length,done=saves.seals.includes(area);
+ return {counts,ready:done||counts===keys.length,done};
+}
+function updateNatureGoal(){
+ if(current<0)return;const g=detailGoal(current),names=targetNames(current);
+ set("trailNatureGoal",g.done?"Level complete · Extra sightings are optional.":g.counts+" / 2 required: "+names.join(" + ")+(g.ready?" · Goal met.":""));
+ set("cacheNatureGoal",g.ready?"Nature goal met · 2 / 2":"Before trying the lock, log "+names.join(" and ")+". "+g.counts+" / 2 found.");
+ by("cacheNatureGoal").dataset.ready=String(g.ready);
+ const list=by("targetHintList");
+ list.replaceChildren(...requiredFinds[current].map(j=>{const n=document.createElement("li"),e=nature[current][j];n.textContent=(saves.nature[current].includes(j)?"✓ ":"")+e[3]+" · "+e[0]+".";return n;}));
+}
+
+
+const natureTotal=nature.reduce((sum,items)=>sum+items.length,0);
+const unlocked=i=>allowed&&i<=saves.seals.length;
+const set=(id,txt)=>by(id).textContent=txt;
+function btn(label,fn){const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=fn;return b}
+function save(){set("saveNote",(put(slot,saves)?(player?"Progress saved as "+player+" in this browser.":"Progress saved in this browser."):"Progress is available for this visit, but the browser couldn’t save it."))}
+function announce(area){if(typeof window!=="undefined"&&typeof CustomEvent==="function")window.dispatchEvent(new CustomEvent("mistwood:scene",{detail:{area,name:levels[area]?.name||"Expedition map",coordinates:coords[area]||null}}))}
+function mapView(focus=false){resetFalls();scouting++;pending=-1;current=-1;fillRegional(false);refreshRegionalControls();announce("atlas");by("level").hidden=true;by("atlasView").hidden=false;by("locked").hidden=allowed;by("done").hidden=!allowed||saves.seals.length<3;by("count").hidden=!allowed;set("count",saves.seals.length+" / 3 seals · "+observedCount()+" / "+natureTotal+" nature finds");by("saveNote").hidden=!allowed;
+ renderAtlas();if(focus)by("done").querySelector("button")?.focus();
+}
+function renderAtlas(){
+ const list=by("pins");list.replaceChildren();
+ levels.forEach((l,i)=>{const found=saves.seals.includes(i),b=btn("",()=>enter(i));b.className="route";b.style.setProperty("--x",l.xy[0]+"%");b.style.setProperty("--y",l.xy[1]+"%");b.disabled=!unlocked(i);b.append(document.createTextNode(l.name));b.title="Virtual GPS · "+coords[i];const mini=document.createElement("small");mini.textContent=(found?"✓ Seal logged":unlocked(i)?"Start level "+(i+1):"Locked")+" · Grid "+["B2","D4","F2"][i];b.append(mini);list.append(b)});
+
+}
+function enter(i,focus=true){
+ if(!unlocked(i))return;routeTrail.length=0;if(by("regionalMap").open)by("regionalMap").close();resetFalls();scouting++;pending=-1;current=i;sequence=[];attempts=0;by("atlasView").hidden=true;by("done").hidden=true;by("level").hidden=false;const a=levels[i];set("gps","Virtual GPS · "+coords[i]);announce(i);set("stageNo","Level "+(i+1)+" of 3");by("targetHints").open=false;set("location",a.name);set("intro",a.intro);set("rule",a.rule);by("lockRecap").open=false;set("readout","Inspect each marked place to collect its clue.");set("status","");set("count",saves.seals.length+" / 3 seals · "+observedCount()+" / "+natureTotal+" nature finds");
+ startFalls(i);if(focus)by("location").focus({preventScroll:true});refreshRegionalControls();
+}
+function drawNature(){
+ if(current<0)return;
+ const options=by("natureOptions"),hints=by("natureHints"),spots=by("spots");options.replaceChildren();
+ spots.querySelectorAll(".nature,.regional-falcon").forEach(p=>p.remove());
+ const points=walkScenes[current][fallsStop].nature||{};
+ nature[current].forEach(([spot,,,name],j)=>{
+  if(!points[j])return;const [x,y]=points[j],found=saves.nature[current].includes(j);
+  if(current===2&&j===0){
+   const bird=document.createElement("img");bird.className="regional-falcon";bird.src="mistwood-peregrine-flight.webp";bird.alt="";bird.setAttribute("aria-hidden","true");
+   bird.style.left=x+"%";bird.style.top=y+"%";spots.append(bird);
+  }
+  const pin=btn("✦",()=>peekNature(j));pin.className="hotspot nature";
+  if(current===2&&j===0){pin.classList.add("falcon-spot");pin.title="Look at the falcon out over the valley";}pin.dataset.logged=found;pin.dataset.walkNature=j;pin.dataset.required=String(requiredFinds[current].includes(j));pin.dataset.grade=String(current+1);
+  const markerLabel=found?"Revisit "+name:"Look closely: "+spot;
+  pin.setAttribute("aria-label",markerLabel);
+  if(!pin.title)pin.title=markerLabel;
+  pin.style.setProperty("--x",x+"%");pin.style.setProperty("--y",y+"%");spots.append(pin);
+  options.append(btn("Look near "+spot,()=>peekNature(j)));
+ });
+ hints.hidden=!options.childElementCount;
+ set("count",saves.seals.length+" / 3 seals · "+observedCount()+" / "+natureTotal+" nature finds");
+}
+function peekNature(j){
+ if(current<0||!unlocked(current)||!nature[current][j])return;
+ let [,x,y,name,,kind]=nature[current][j];if(walkScenes[current][fallsStop].nature[j])[x,y]=walkScenes[current][fallsStop].nature[j];
+ if(kind!=="Wildlife"||(current===1&&j===16)){scouting++;pending=-1;showNatureReadout(j);return;}
+ if(pending===j)return;const area=current,t=++scouting;pending=j;
+ const extra=extraEncounters[area][j-6];
+ const moving=extra?.[1]||(/frog|turtle|tadpole/i.test(name)?"swim":/squirrel|mouse|woodlouse|hare/i.test(name)?"run":"fly");
+ const cue=extra?.[0]||(j===0?["dipper","red-squirrel","peregrine"][area]:null);
+ moveWildlife({stage:by("scene"),x,y,mode:moving,cue,name,sprite:area===2&&j===0?by("scene").querySelector(".regional-falcon"):null,stillHere:()=>{
+  if(t!==scouting)return false;pending=-1;return area===current&&!by("diary").open;
+ },finish:()=>showNatureReadout(j)});
+}
+function showNatureReadout(j){
+ if(current>=0)trailJournal?.openSighting(current,j,document.activeElement);
+}
+function inspect(j){if(current<0)return;const a=levels[current];if(!saves.clues[current].includes(j)){saves.clues[current].push(j);save()}set("readout",a.clues[j][0]+": "+a.clues[j][3]);set("fallsClue",a.clues[j][3]);by("fallsClue").hidden=false;draw()}
+const fallsCarving=by("fallsCarving");
+by("fallsCarvingClose").onclick=()=>fallsCarving.close();
+function readTrailClue(j,label){
+ inspect(j);
+ set("fallsCarvingTitle",label);
+ set("fallsCarvingText",levels[current].clues[j][3]);
+ if(!fallsCarving.open)fallsCarving.showModal();
+}
+function draw(){
+ if(current<0)return;
+ const a=levels[current],found=saves.seals.includes(current),opened=found||cacheKit.isOpen(current),g=saves.clues[current],natureReady=detailGoal(current).ready;
+ updateNatureGoal();
+ by("challenge").hidden=opened||g.length<3;by("rule").hidden=opened;by("cacheNatureGoal").hidden=opened;by("next").hidden=!found;
+ set("next",current===2?"Return to the Mistwood map":"Continue to "+levels[current+1].name);
+ set("lockTitle",found?"✓ "+a.seal+" collected":opened?"Cache opened · Sign the logbook":g.length===3?"Cache lock · All 3 clues found":"Cache lock · "+g.length+"/3 clues");
+ if(found)set("status",a.reward);
+ else if(opened)set("status","The latch clicked open. Now you can see inside.");
+ else {if(g.length<3)set("status","You’ve read "+g.length+" of 3 clues. Walk the trail to find the rest.");else if(by("status").textContent.startsWith("You’ve read"))set("status","");}
+ cacheKit.draw(current,found);
+ window.TrailTravellingTags?.cache(by("next"),"uk",current,found);
+ refreshTrailRecap?.();
+ window.KevinSix?.reward(found?(current===0?2:current===2?3:-1):-1,by("six-kevin-reward"));
+ document.querySelectorAll("[data-marker]").forEach(e=>e.dataset.reading=String(g.includes(+e.dataset.marker)));
+ const needed=a.answer.length, extra=a.tiles.length-needed;
+ set("lockHow","Tap "+needed+" symbols in the order the clues describe."+(!extra?" Use each symbol once.":extra===1?" Leave one symbol unused.":" Leave "+extra+" symbols unused.")+" Then press Try the lock.");
+ set("lockPickCount",sequence.length+" / "+needed+" selected");
+ if(g.length===3&&by("lockClues").dataset.level!==String(current)){
+  by("lockClues").dataset.level=current;
+  by("lockClues").replaceChildren(...a.clues.map(([name,,,line])=>{const li=document.createElement("li"),label=document.createElement("strong");label.textContent=name+": ";li.append(label,document.createTextNode(line));return li}));
+ }
+ by("sequence").replaceChildren(...Array.from({length:needed},(_,i)=>{const slot=document.createElement("li");slot.textContent=sequence[i]||"Choose a symbol";slot.dataset.empty=String(!sequence[i]);return slot}));
+ by("keys").replaceChildren(...a.tiles.map(k=>{const b=btn(k,()=>{sequence.push(k);set("status","");draw();(by("try").disabled?(by("keys").querySelector("button:not(:disabled)")||by("undo")):by("try"))?.focus({preventScroll:true})});b.disabled=sequence.includes(k)||sequence.length>=needed;return b}));
+
+ by("try").disabled=sequence.length!==a.answer.length||!natureReady;
+ by("try").title=natureReady?"":"Log the two named nature finds first.";
+ by("undo").disabled=by("clear").disabled=sequence.length===0;
+}
+function attempt(){
+ if(current<0||saves.seals.includes(current)||cacheKit.isOpen(current)||saves.clues[current].length<3||!detailGoal(current).ready)return;
+ const a=levels[current];if(sequence.length!==a.answer.length)return;
+ if(!a.answer.every((x,i)=>sequence[i]===x)){
+  attempts++;set("status",attempts>1?"Not quite. Open ‘Read the three clues again’ or tap Hint. Use Undo or Clear to change your choices.":"Not quite. Check the symbols and their order, then use Undo or Clear to try again.");return
+ }
+ cacheKit.open(current);draw();by("cacheInsideTitle")?.focus();
+}
+const fieldFacts=[[["A white bib flashes as a dark bird bobs on a wet boulder.","Dippers can walk underwater to hunt small aquatic invertebrates.","https://web-cdn.rspb.org.uk/birds-and-wildlife/dipper","RSPB"],["Three tiny green hearts spread above the moss, each on a slender stem.","Wood sorrel’s little white flowers often have purple veins.","https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/plants/wild-flowers/wood-sorrel","Woodland Trust"],["A silver-looking line crosses the wet slab, bright against the charcoal-grey stone.","Slate can split along flat planes. The pale line in the painting isn’t enough to identify its mineral."],["A leaf spins in the slack water and sends faint circles past the boulder.","Water circulating behind an obstacle can form an eddy, even when the main current keeps moving downstream."],["Glossy green straps rise from a shaded crevice.","Its leaves are undivided straps, unlike the feathery fronds of many other ferns.","https://www.rhs.org.uk/plants/12847/phyllitis-scolopendrium/details","RHS"],["Yellow cups gleam on the damp pool margin.","Despite its name, marsh marigold belongs to the buttercup family.","https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/marsh-marigold","The Wildlife Trusts"],["A slim grey bird with a yellow underside flicks its long tail above the stones.","Grey wagtails regularly bob or wag their long tails as they forage for insects.","https://www.bto.org/learn/about-birds/birdfacts/grey-wagtail","BTO"],["Rounded lilac flowerheads rise above opposite leaves at the wet edge.","Water mint has a strong mint scent when its leaves are crushed.","https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/water-mint","The Wildlife Trusts"],["A brown-green frog with a dark mask crouches on wet moss.","Common frogs return to water to breed but spend much of the year on land.","https://www.wildlifetrusts.org/wildlife-explorer/amphibians/common-frog","The Wildlife Trusts"],["A short tube of tiny grains rests among the stream stones.","Many caddisfly larvae build a protective case from materials such as sand, plant pieces or small stones.","https://www.fba.org.uk/lakefly-training/cased-caddisflies","Freshwater Biological Association"],["A damselfly with metallic dark-blue wings flickers above the stream.","Male beautiful demoiselles have broadly dark, metallic wings; females have brownish wings.","https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/damselflies/beautiful-demoiselle","The Wildlife Trusts"],["Small lime-green leaves and tiny flowers brighten a dripping bank.","The paired leaves sit opposite each other along the stem.","https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/opposite-leaved-golden-saxifrage","The Wildlife Trusts"],["Small clusters of green leaves sit flat at the surface of the shallow water.","Some water starworts grow small, flattened rosettes that float on the surface.","https://www.rhs.org.uk/plants/157329/callitriche/details","RHS"],["A cluster of orange-red berries hangs above the path beside toothed leaflets.","Birds eat rowan berries and can disperse their seeds.","https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/rowan","Woodland Trust"],["Small woody cones hang from a branch above the beck.","The cone-like female structures darken and can stay on the tree after releasing their seeds.","https://ati.woodlandtrust.org.uk/how-to-record/species-guides/alder/","Woodland Trust"],["A small brown shape with a blunt nose pauses among the reeds.","Water voles often crop grasses at an angle; feeding remains can be a clue to their presence.","https://www.wildlifetrusts.org/wildlife-explorer/mammals/water-vole","The Wildlife Trusts"],["Flat, branching ribbons of green on wet stone carry tiny round cups.","In some thallose liverworts, raindrops can splash small reproductive bodies out of the cups.","https://www.britishbryologicalsociety.org.uk/wp-content/uploads/2020/12/FB121_Beginners-Corner.-Budding-breaking-and-spreading.pdf#page=4","British Bryological Society"],["A brown lobed leaf lies flat in a small still patch beside the cascade.","Once a leaf falls into a stream, it becomes part of the food web as it breaks down.","",""],["Several small segmented animals huddle under the loose lip of wet bark.","Woodlice are crustaceans, not insects.","https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/crustacea-centipedes-and-millipedes/common-woodlouse","The Wildlife Trusts"]],[["A russet tail curves over the branch, then a pair of tufted ears appears above it.","Red squirrels can leap more than two metres.","https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/animals/mammals/red-squirrel","Woodland Trust"],["Violet-blue bells nod from one side of a curved stem beneath the oak.","In Britain, bluebells often carpet deciduous woodland in spring.","https://naturescalendar.woodlandtrust.org.uk/what-we-record-and-why/species-we-record/flowers/bluebell/","Woodland Trust"],["Two neat halves of a hoofprint are pressed into the mud between the roots.","A deer has a split hoof. The print is a clue to the animal, but this one isn’t enough to name the deer species."],["Small, overlapping fans stripe the fallen wood in rings of brown and cream.","On turkeytail, the underside has tiny pores rather than gills.","https://www.woodlandtrust.org.uk/blog/bracket-fungi-identification","Woodland Trust"],["A little white star opens above divided leaves on the oak path.","Wood anemone spreads slowly through underground stems.","https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/plants/wild-flowers/wood-anemone","Woodland Trust"],["Coppery capsules stand on hair-thin stalks above a patch of moss.","The capsules release spores rather than seeds.","https://www.britishbryologicalsociety.org.uk/","British Bryological Society"],["Two olive-brown acorns on long stalks lie among the lobed leaves.","The English oak’s acorns sit on long stalks; sessile oak’s are unstalked or nearly so.","https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/english-oak","Woodland Trust"],["A blue-grey bird points headfirst down the oak with a dark stripe across its eye.","Nuthatches can work their way headfirst down a tree trunk.","https://www.rspb.org.uk/birds-and-wildlife/nuthatch","RSPB"],["An oval nut sits inside a cup with a soft, leafy fringe.","Hazelnuts grow in clusters of up to four.","https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/hazel","Woodland Trust"],["A trail of waxy leaves winds over the bark.","Ivy flowers late in the year and can feed insects when few other plants are flowering.","https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/plants/wild-flowers/ivy","Woodland Trust"],["A red berry gleams between two spiny evergreen leaves.","Holly usually has separate male and female plants; female plants produce berries after pollination.","https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/holly","Woodland Trust"],["Thin veins run toward the gently wavy edge of a fallen leaf.","Beech nuts grow inside a bristly husk.","https://www.wildlifetrusts.org/wildlife-explorer/trees-and-shrubs/common-beech","The Wildlife Trusts"],["Rounded purple petals peek above a small gathering of green hearts.","Unlike sweet violet, common dog-violet flowers are unscented.","https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/common-dog-violet","The Wildlife Trusts"],["Round ears and bright eyes give away a little mouse poised on the log.","Wood mice are mostly nocturnal and often store seeds and berries for later.","https://www.wildlifetrusts.org/wildlife-explorer/mammals/wood-mouse","The Wildlife Trusts"],["A black stripe runs through the eye of the little bird on the trunk.","Nuthatches can climb down a trunk headfirst as well as up it.","https://www.wildlifetrusts.org/wildlife-explorer/birds/thrushes-chats-flycatchers-starling-dipper-and-wren/nuthatch","The Wildlife Trusts"],["A small grey creature squeezes along the bark on many little legs.","Woodlice are land-dwelling crustaceans, related to crabs and shrimps.","https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/crustacea-centipedes-and-millipedes/common-woodlouse","The Wildlife Trusts"],["Two cubs peep from the entrance while a third settles in the shade. The trail stays well back from the den.","Red foxes give birth in underground dens in spring. Their young are called cubs or kits.","https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/animals/mammals/fox","Woodland Trust"],["Flat little wings dangle together on thin stems above the water.","The wing on an ash seed helps the wind carry it away from the parent tree.","https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/ash","Woodland Trust"]],[["A pointed-winged falcon slips past the crag. Its dark cheek stripe catches the eye.","A peregrine’s steep hunting dive is called a stoop.","https://web-cdn.rspb.org.uk/birds-and-wildlife/peregrine-falcon","RSPB"],["Low, wiry shrubs give the slope a purple haze, with blossoms clustered along the stems.","Common heather (Calluna vulgaris) and bell heather (Erica cinerea) are different species.","https://www.woodlandtrust.org.uk/media/1822/wood-wise-open-space-habitats.pdf#page=4","Woodland Trust"],["Greenish islands with dark seams make the exposed rock look like a tiny atlas.","In map lichen, a dark border separates the greenish patches; that pattern gives it its name.","https://britishlichensociety.org.uk/resources/species-accounts/rhizocarpon-geographicum","British Lichen Society"],["Beyond the fell’s lanterns, a wash of faint stars seems to spill across the sky.","The star pattern is painted for the game; it isn’t a chart of real constellations.",null,null,"Story note"],["Dark blue berries sit among oval leaves at the heather’s edge.","Bilberry has green, angular stems.","https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/plants/wild-flowers/bilberry","Woodland Trust"],["A patch of tiny orange lobes hugs the exposed crag.","Some orange lichens thrive where birds enrich rocks with their droppings; colour alone does not identify this patch.","https://britishlichensociety.org.uk/resources/species-accounts/xanthoria-parietina","British Lichen Society"],["Single white cottony heads stand above a dark patch of wet grass.","Each flowering stem usually carries just one fluffy head.","https://www.rhs.org.uk/plants/57685/eriophorum-vaginatum/details","RHS"],["A stocky russet bird crouches low in the heather, with red above its eye.","Red grouse feed heavily on heather shoots.","https://www.bto.org/learn/about-birds/birdfacts/red-grouse","BTO"],["Several fluffy heads hang from each stem above narrow, dark leaves.","Despite its name, cotton-grass belongs to the sedge family.","https://www.wildlifetrusts.org/wildlife-explorer/grasses-sedges-and-rushes/common-cotton-grass","The Wildlife Trusts"],["An olive-brown frog with a dark patch behind each eye crouches just above the water.","Common frogs can roam up to 500 metres from a breeding pond outside the breeding season.","https://www.arc-trust.org/common-frog","Amphibian and Reptile Conservation"],["Look for the narrow stems with rings at each joint.","Instead of flowers, fertile stems carry blunt cones that release spores.","https://www.rhs.org.uk/plants/177800/equisetum-fluviatile/details","Royal Horticultural Society"],["A black oval beetle skates across the water, leaving tiny rings.","It has eyes looking above and below the water at the same time.","https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/beetles/whirligig-beetle","The Wildlife Trusts"],["Clustered red shoots give this little patch a bumpy surface.","These bog-mosses can turn green in shade instead of staying red.","https://www.britishbryologicalsociety.org.uk/wp-content/uploads/2020/12/Sphagnum-capillifolium-subsp.-capillifolium-rubellum.pdf","British Bryological Society"],["Look for thin saw-toothed strokes in the dark stone, almost like ink.","Graptolites were ancient colonial marine animals. Many left small dark impressions in mudstone.","https://webapps.bgs.ac.uk/Memoirs/docs/B06237.html","British Geological Survey"],["A low yellow flower nestles between the rocks.","Tormentil usually has four petals; a typical buttercup has five.","https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/tormentil","The Wildlife Trusts"],["A pale seam crosses the broken face of a grey boulder.","Quartz is among the most common minerals found in Lake District mineral veins.","https://earthwise.bgs.ac.uk/index.php/Mineralization_in_the_Lake_District","British Geological Survey"],["This evergreen fern has comb-like rows of paired leaflets.","Hard fern grows two types of frond: broader ones that spread out and narrower upright ones that carry spores.","https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/plants/ferns/hard-fern/","Woodland Trust"],["This small bird has fine, dark streaks and a sharp, piping call.","White outer tail feathers help identify a meadow pipit in flight.","https://www.rspb.org.uk/birds-and-wildlife/meadow-pipit","RSPB"]]];
+const sightingRegions=[["Fast, rocky rivers and streams, especially in western and northern Britain.","Shaded, damp woodland across Britain, often among moss.","Rocky uplands, including areas of the Lake District where slate is exposed.","Slow pockets beside faster streams, often behind a boulder or at the edge of a bend.","Damp, shaded banks, walls and rocky crevices.","Wet meadows, marshes and stream or pond margins.","Often beside fast streams and rivers, including upland becks.","Damp ground by streams, ponds and marshes.","Ponds for breeding; damp gardens, grassland and woods at other times.","Fresh water, including stony streams and ponds.","Shaded, clean flowing streams, especially in western Britain.","Damp, shady ground beside streams and springs.","Quiet fresh water in ditches, ponds and slow stream margins.","Woodland edges and uplands, including rocky slopes.","Waterlogged ground, riversides and wet woodland.","Slow-moving rivers, ditches and other waterways with thick bankside vegetation.","Damp soil, stone and other persistently moist surfaces.","Pools and quiet margins below trees.","Damp, sheltered places under logs, stones and leaf litter."],["Conifer and mixed woodland in parts of Britain, including parts of the Lake District.","Deciduous woods, hedgerows and some grasslands in Britain.","Soft mud, sand or snow on paths and near woodland edges where deer pass.","On dead hardwood, commonly on fallen branches, logs and stumps.","Deciduous woods, especially old woods before the canopy closes in spring.","Moss grows commonly on damp logs, soil and stones. Capsule season varies by species.","Under English oaks in woodland, parkland and hedgerows.","Mature broadleaved woodland, parks and large gardens.","Under taller trees in oakwoods, and in hedges and scrub.","Woodland floors, trunks, hedges and walls.","Oak and beech woodland, scrub and hedgerows.","Beech woods, mixed woodland, parks and hedges.","Woodland clearings, hedgebanks, grassland and pastures.","Woodland, rough grassland and gardens.","Mature broadleaf woods and parks with large trees.","Damp sheltered places under fallen wood, stones and leaf litter.","Wooded and agricultural parts of Britain, as well as towns and cities. Families use sheltered underground dens to rear cubs.","Woodland, hedgerows and rocky ground."],["Cliffs and rocky uplands, and also tall buildings in some British towns and cities.","Acidic heath, moorland and upland slopes in Britain.","Exposed, non-calcareous rock, especially in upland areas.","Dark, clear skies away from bright artificial lights. The exact pattern in this scene is fictional.","Acidic soil on moors and heath, and in some woodland.","Exposed rock, walls and bark. The habitat varies by species.","Wet, acidic peat on bogs and moorland.","Heather moorland in Britain and Ireland.","Boggy moorland, heaths and other wet ground.","Damp places with suitable ponds nearby, throughout Britain and Ireland.","Shallow standing water and permanently wet ground.","Ponds and slow stretches of rivers.","Acidic bogs and peatlands, where it can form raised cushions.","In some Ordovician marine mudstones of the northern Lake District’s Skiddaw Group.","Acid grassland, heath and moorland.","Mineral veins in Lake District rock outcrops.","Damp, acidic ground in woods, on moors and in sheltered spots on hillsides.","Open uplands, particularly grassy moors and rough pasture."]];
+
+function sightingCopy(host,scene,j){
+ const [description,fact,url,source,kind]=fieldFacts[scene][j];
+ const add=(name,text)=>{const p=document.createElement("p"),b=document.createElement("strong");b.textContent=name+": ";p.append(b,document.createTextNode(text));host.append(p);return p;};
+ add("What you saw",description);
+ add("Usually found",sightingRegions[scene][j]);
+ const detail=add(kind||"A little fact",fact);
+ if(url){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=source+" ↗";a.setAttribute("aria-label","Read more from "+source+" (opens in a new tab)");detail.append(document.createTextNode(" "),a);}
+}
+
+function book(){const notes=by("notes");notes.replaceChildren();set("fieldCount","Your cache clues and seals. Nature finds live in the Nature journal.");levels.forEach((l,i)=>{const h=document.createElement("h3");h.textContent=l.name;notes.append(h);const ul=document.createElement("ul");const item=t=>{const e=document.createElement("li");e.textContent=t;ul.append(e)};for(const j of saves.clues[i])item(l.clues[j][0]+": "+l.clues[j][3]);if(saves.seals.includes(i))item(l.seal+" · "+l.mark);if(!ul.childElementCount)item("No clues collected here yet.");notes.append(ul);});if(!by("diary").open)by("diary").showModal()}
+window.TrailReset?.mount("uk",by("trail-reset-map"),()=>player);
+by("map").onclick=regionalMapOpen;by("book").onclick=by("viewSeals").onclick=book;by("bookClose").onclick=()=>by("diary").close();by("undo").onclick=()=>{sequence.pop();set("status","");draw();if(by("undo").disabled)by("keys").querySelector("button:not(:disabled)")?.focus()};by("clear").onclick=()=>{sequence=[];set("status","");draw();by("keys").querySelector("button:not(:disabled)")?.focus()};by("try").onclick=attempt;by("hint").onclick=()=>{if(current>=0)set("status",levels[current].hint)};by("next").onclick=()=>{if(current===2)mapView(true);else enter(current+1)};
+
+const fallsWalk={
+ arrival:{title:"Stepping-stone crossing",caption:"The beck divides around the stepping stones. A path winds upstream through the ferns; another follows the pool.",alt:"Slate stepping stones cross a clear beck below distant waterfalls.",routes:[["Follow the fern bank","bank",36,68],["Walk down to the quiet pool","pool",79,73]],nature:{}},
+ bank:{title:"Fern bank",caption:"The sound of the falls swells. Look between the ferns and the fast water before taking the slippery path onwards.",alt:"A dipper stands midstream beside a wet trail and wood sorrel.",routes:[["Take the ledge behind the falls","ledge",65,45],["Back to the stepping stones","arrival"]],clue:[0,53,66,"Read the carving at the spring"],nature:{0:[14,57],1:[88,74]}},
+ ledge:{title:"Behind the waterfall",caption:"Mist beads on the rock. Behind the curtain of water, something has been fitted into the old slate wall.",alt:"A curtain of falling water hides a slate alcove beside a narrow footpath.",routes:[["Follow the water down to the pool","pool",40,74],["Back to the fern bank","bank"]],clue:[1,46,42,"Read the carving by the spray"],nature:{2:[61,62]},cache:[88,42]},
+ pool:{title:"Quiet pool",caption:"Here the water slows to a whisper. A leaf turns in the eddy between the rocks.",alt:"A moonlit pool reflects the falls and the oaks, with golden ripples on the right.",routes:[["Climb back to the waterfall ledge","ledge",24,48],["Back to the stepping stones","arrival"]],clue:[2,42,78,"Read the carving beside the pool"],nature:{3:[81,66]}}
+};
+const walkScenes=[fallsWalk,{"arrival":{"title":"Oak doorway","caption":"The path narrows between old oaks. Damp roots lead left; a trail of bluebells disappears under a shelf of stone.","alt":"A narrow woodland path draws towards an immense twisted oak.","routes":[["Follow the silver roots","root",30,64],["Walk beneath the stone shelf","shelf",69,61]],"nature":{"0":[62,36]}},"root":{"title":"Silver roots","caption":"Silver roots cross a shallow runnel. Look down before following the curve of the oak.","alt":"Twisted oak roots catch the light beside a shallow woodland stream.","routes":[["Follow the roots to the hollow","hollow",70,45],["Back to the oak doorway","arrival"]],"clue":[0,45,62,"Read the binding at the silver root"],"nature":{"2":[74,77]}},"shelf":{"title":"Glass shelf","caption":"The stone above the bluebells glints like wet glass. There are tiny striped fans on the fallen wood below.","alt":"Nodding bluebells grow on the floor under a wet stone shelf.","routes":[["Duck beneath the shelf to the hollow","hollow",72,53],["Back to the oak doorway","arrival"]],"clue":[1,60,51,"Read the binding on the glass shelf"],"nature":{"1":[23,70],"3":[48,81]}},"hollow":{"title":"Vine-loop hollow","caption":"Inside the hollow, a vine loops over the fitted cache. The last binding is cut into the wood beside it.","alt":"A painted oak hollow framed by hanging vines, with a fitted cache tucked into the bark.","routes":[["Follow the roots back","root",22,63],["Return under the glass shelf","shelf",70,74]],"clue":[2,44,56,"Read the binding under the vine loop"],"nature":{},"cache":[64,45]}},{"arrival":{"title":"Footpath to the observatory","caption":"Beyond the heather, a stone observatory stands against the starry sky. Follow the path to the compass stone.","alt":"A narrow uphill path runs through purple heather to a little stone observatory.","routes":[["Climb to the compass stone","crag",54,48]],"nature":{"1":[28,40],"3":[77,28]}},"crag":{"title":"Compass crag","caption":"The fell opens out beneath you. An old compass stone marks the entrance to the observatory.","alt":"A rocky ledge and ancient compass stone overlooking the English fells.","routes":[["Step through the observatory arch","ring",64,41],["Back to the heather path","arrival"]],"clue":[0,44,60,"Read the compass stone"],"nature":{"0":[68,19],"2":[78,73]}},"ring":{"title":"Bronze ring chamber","caption":"The bronze armillary catches a sliver of moonlight. A narrow passage leads to the open skylight.","alt":"An ancient bronze armillary stands in a small stone observatory.","routes":[["Walk beneath the skylight","skylight",79,43],["Back to the compass crag","crag"]],"clue":[1,46,48,"Turn the bronze ring"],"nature":{}},"skylight":{"title":"Under the skylight","caption":"Stars shine through the opening. Below the carved lintel, a little fitted cabinet waits in the wall.","alt":"The open skylight and a cabinet tucked into the stonework of the observatory.","routes":[["Return to the bronze ring","ring",25,58]],"clue":[2,48,30,"Look for the sign in the skylight"],"nature":{},"cache":[75,65]}}];
+walkScenes[0].arrival.nature[4]=[18,76];
+walkScenes[0].pool.nature[5]=[57,47];
+walkScenes[1].arrival.nature[4]=[16,77];
+walkScenes[1].hollow.nature[5]=[15,83];
+walkScenes[2].arrival.nature[4]=[74,77];
+walkScenes[2].crag.nature[5]=[21,76];
+walkScenes[0]["beck-spring"]={"title":"Beck spring","caption":"A trickle from deep in the fell runs over moss and cobbles. Look close to the damp rock and beneath the low bark before retracing your steps.","alt":"A sheltered rocky spring, with a thin rivulet running over moss and wet cobbles.","routes":[["Follow the trickle back to the fern bank","bank",57,87]],"nature":{}};
+walkScenes[0]["beck-bank"]={"title":"Sheltered beck bank","caption":"Here the stream slackens among the alder and reeds. Pause to watch the water and check the edge for signs of life.","alt":"A shallow stream sheltered by alder and grass, with warm light over the water.","routes":[["Back around the bend to the quiet pool","pool",48,90]],"nature":{}};
+walkScenes[0].bank.routes.push(["Follow the trickle up to the spring","beck-spring",41,34]);
+walkScenes[0].pool.routes.push(["Explore the sheltered beck bank","beck-bank",73,33]);
+walkScenes[0]["pool"].nature[6]=[15,72];
+walkScenes[0]["bank"].nature[7]=[41,84];
+walkScenes[0]["beck-bank"].nature[8]=[17,63];
+walkScenes[0]["beck-spring"].nature[9]=[51,68];
+walkScenes[0]["beck-bank"].nature[10]=[60,37];
+walkScenes[0]["beck-spring"].nature[11]=[79,54];
+walkScenes[0]["beck-bank"].nature[12]=[77,68];
+walkScenes[0]["arrival"].nature[13]=[59,29];
+walkScenes[0]["beck-bank"].nature[14]=[27,26];
+walkScenes[0]["beck-bank"].nature[15]=[92,50];
+walkScenes[0]["beck-spring"].nature[16]=[18,49];
+walkScenes[0]["ledge"].nature[17]=[76,78];
+walkScenes[0]["beck-spring"].nature[18]=[25,82];
+walkScenes[1]["root"].nature[6]=[17,73];
+walkScenes[1]["hollow"].nature[7]=[29,27];
+walkScenes[2]["arrival"].nature[6]=[40,80];
+walkScenes[2]["arrival"].nature[7]=[90,55];
+const extraEncounters=[[["chirp","fly"],null,["splash","swim"],null,["flutter","fly"],null,null,null,null,["rustle","run"],null,null,["scurry","run"]],[null,["chirp","fly"]],[null,["flutter","fly"]]];
+const cacheWalk=[
+ ["The slate cache","Behind the spray, a fitted slab conceals a cache. Its lock follows the river’s journey.","Search the slate hide"],
+ ["The root-keeper’s latch","A vine loops over an old wooden cache. Read the three bindings on nearby trails before trying its lock.","Search the cache in the hollow"],
+ ["The star cabinet","Read the Water Seal and Root Seal in your fieldbook, then use the clues from the observatory.","Search the star cabinet"]
+];
+let fallsStop="arrival";
+const routeTrail=[];
+function rememberRegionalStep(destination){
+ const prior=routeTrail.lastIndexOf(destination);
+ if(prior<0)routeTrail.push(destination);
+ else routeTrail.length=prior+1; // A retraced branch can be walked onward again.
+}
+function regionalDirection(destination,label){
+ return routeTrail.includes(destination)||/(?:^return\b|\bback\b)/i.test(label)?"back":"onward";
+}
+function markRegionalDirection(button,direction,glyph,paintedPin=false){
+ button.dataset.direction=direction;
+ button.setAttribute("aria-description",direction==="back"?"Returns to an earlier spot":"Continues along the trail");
+ if(!paintedPin){
+  const sign=document.createElement("span");sign.textContent=glyph;sign.className="regional-direction-icon";
+  sign.setAttribute("aria-hidden","true");button.prepend(sign);
+ }
+}
+
+const fallsFile=key=>key.startsWith("balloon-")?"mistwood-"+key+".webp":"mistwood-walk-"+["","hollow-","stars-"][current]+key+".webp";
+function resetFalls(){
+ window.MistwoodCaptainBramble?.reset(by("scene"));
+ mistwoodBalloon?.reset();window.MistwoodGoldenFlight?.reset();
+ window.MistwoodMoonrise?.install(by("scene"),by("markers"),false);
+ wayfarerEmber?.reset();
+ lanternCache?.reset();
+ sideCaches?.reset();
+ trailJournal?.close();if(by("fallsCache").open)by("fallsCache").close();
+ by("lockHome").after(by("cachePanel"));
+
+ by("level").classList.remove("walking-falls");
+ by("natureHints").hidden=true;by("natureHints").open=false;
+ by("readout").parentElement.hidden=false;
+ for(const id of ["fallsPlace","fallsCaption","fallsClue"])by(id).hidden=true;
+}
+function startFalls(i){
+ set("fallsCacheTitle",cacheWalk[i][0]);by("fallsCache").querySelector(".walk-tip").textContent=cacheWalk[i][1];
+ by("level").classList.add("walking-falls");
+ by("fallsCache").append(by("cachePanel"));
+
+ by("readout").parentElement.hidden=true;
+ set("intro",["Follow the beck at eye level. Three carvings along the water tell you how to open the hidden cache.","Walk the oakwood at eye level. Find three old bindings leading to the cache in the hollow.","Climb to the observatory. Read three clues and consult the earlier seals in your fieldbook."][i]);
+ walkFalls("arrival",false);
+}
+function walkFalls(key,focus=true){
+ scouting++;pending=-1;watch=-1;window.TrailWildlifeDeparture?.cancel(by("scene"));rememberRegionalStep(key);fallsStop=key;by("natureHints").open=false;const f=walkScenes[current][key], img=by("picture");
+ img.src=fallsFile(key);img.alt=f.alt;
+ const stage=by("scene");stage.dataset.fitArt=String(!!f.wide);
+ if(f.wide){const fit=()=>{if(stage.dataset.fitArt==="true"&&img.naturalWidth&&img.naturalHeight)stage.style.setProperty("--art-ratio",String(img.naturalWidth/img.naturalHeight))};
+   if(img.complete&&img.naturalWidth)fit();else img.addEventListener("load",fit,{once:true});}
+
+ if(!matchMedia("(prefers-reduced-motion: reduce)").matches)img.animate?.([{opacity:.22,transform:"scale(1.035)"},{opacity:1,transform:"scale(1)"}],{duration:420,easing:"ease-out"});
+ for(const id of ["fallsPlace","fallsCaption"])by(id).hidden=false;
+ set("fallsPlace",f.title);set("fallsCaption",f.caption);
+ by("fallsClue").hidden=true;
+ const spots=by("spots"),markers=by("markers");spots.replaceChildren();markers.replaceChildren();markers.setAttribute("aria-label","Walk or search this spot");
+ function action(label,icon,fn,x,y,clueNo,direction){
+  if(direction==="back")icon="↶";
+  const b=btn(label,fn);if(icon==="↑")b.dataset.trailTone="map";else if(icon==="⌕")b.dataset.trailTone="find";else if(icon&&!direction)b.dataset.trailTone="read";if(direction)markRegionalDirection(b,direction,icon);markers.append(b);
+  if(x!=null){const pin=btn(icon,fn);pin.className="hotspot";if(icon==="↑")pin.dataset.wayfinderRoute="true";pin.setAttribute("aria-label",label);pin.title=label;if(direction)markRegionalDirection(pin,direction,icon,true);pin.style.setProperty("--x",x+"%");pin.style.setProperty("--y",y+"%");if(clueNo!=null)pin.dataset.marker=clueNo;spots.append(pin)}
+ }
+ f.routes.forEach(([label,k,x,y])=>action(label,"↑",()=>{
+  const walk=()=>walkFalls(k);
+  if(key!=="balloon-mooring"||!window.MistwoodCaptainBramble?.board(stage,k,walk))walk();
+ },x,y,undefined,regionalDirection(k,label)));
+ if(current===2&&key==="ring"&&!hasStarglass())action("Take the brass starglass from the shelf","✦",takeStarglass,22,61);
+ if(current===2&&key==="skylight"&&hasStarglass())action("Use the brass starglass","◎",openStarglass,64,35);
+ if(f.clue){const [num,x,y,label]=f.clue;action(label,"◇",()=>current===2&&num===1?openBronzeRing():readTrailClue(num,label),x,y,num)}
+ if(saves.seals.includes(current))action(current===2?"Return to the Mistwood map":"Continue to "+levels[current+1].name,"",()=>{if(current===2)mapView(true);else enter(current+1)});
+ if(f.cache)action(saves.seals.includes(current)?"Revisit this cache":cacheWalk[current][2],"⌕",()=>{rememberRegionalCache();if(!by("fallsCache").open)by("fallsCache").showModal()},...f.cache);
+ if(current===0&&key==="arrival")action("Explore the Roseglass Trail","↑",()=>location.assign("mythical-places.html?region=uk"));
+ const moment=optionalMoments[current];window.installTrailMoment?.(by("scene"),by("markers"),moment?.key===key?moment.spec:null);
+ window.MistwoodMoonrise?.install(stage,markers,key==="moonrise-ridge");
+ window.MistwoodMoonveil?.install(stage,markers,current===0&&key==="moonveil-hollow");
+ mistwoodBalloon?.install(key);window.MistwoodGoldenFlight?.install(stage,markers,key);
+ window.MistwoodCaptainBramble?.install(stage,markers,key);
+ if(moment?.key===key&&window.openTrailSwagPuzzle){
+  const loc=[76,82],run=()=>window.openTrailSwagPuzzle("uk",current,(prize,level)=>cacheKit.awardSwag(prize,level),slot);
+  const pin=btn("◇",run);pin.className="hotspot regional-swag-pin";pin.setAttribute("aria-label","Search the bonus trail marker");pin.style.setProperty("--x",loc[0]+"%");pin.style.setProperty("--y",loc[1]+"%");
+  by("spots").append(pin);by("markers").append(btn("Search the bonus trail marker",run));
+ }
+
+ window.TrailTravellingTags?.scene({region:"uk",area:current,stop:key,spots,controls:markers});
+ window.TrailCacheShop?.regionalPouch(document.querySelector("#regionalBackpack .stump-head"),player);
+ window.TrailRegionalShops?.render({region:"uk",area:current,stop:key,spots,controls:markers,player});
+ const matchLevel=current;
+ window.RegionalHiddenMatches?.render({region:"uk",level:matchLevel,stop:key,arrival:"arrival",spots,markers,kit:cacheKit,active:()=>current===matchLevel&&fallsStop===key&&unlocked(matchLevel)});
+ const sideCache=sideCaches?.at(current,key);
+ if(sideCache){
+  const reveal=text=>{set("fallsClue",text);by("fallsClue").hidden=false;by("fallsClue").setAttribute("aria-live","polite")};
+  set("fallsCaption",f.caption+" · "+sideCache.list);
+  const [look,x,y,empty]=sideCache.wrong;
+  action(look,"⌕",()=>reveal(empty),x,y);
+  action(sideCache.search,"⌕",()=>sideCaches.open(sideCache),...sideCache.pin);
+  action("Read the cache hint","",()=>reveal(sideCache.hint));
+ }
+ if(current===0)lanternCache?.render(key);else lanternCache?.reset();
+ wayfarerEmber?.render(current===2&&key==="arrival");
+ drawNature();draw();handheld?.trailChanged();if(focus){by("fallsCaption").tabIndex=-1;by("fallsCaption").focus({preventScroll:true})}
+ for(const [,k] of f.routes){const preload=new Image();preload.src=fallsFile(k)}
+}
+const starglassKey=slot+":brass-starglass",starglassDialog=by("starglass-view");
+const hasStarglass=()=>get(starglassKey)===true;
+function takeStarglass(){
+ if(current!==2||fallsStop!=="ring"||hasStarglass())return;
+ if(put(starglassKey,true)){walkFalls("ring",false);set("fallsClue","Brass starglass packed. Try it beneath the skylight.");}
+ else set("fallsClue","The browser couldn’t save your gear. The starglass is still on the shelf.");
+ by("fallsClue").hidden=false;by("fallsClue").setAttribute("aria-live","polite");
+}
+function openStarglass(){
+ if(current!==2||fallsStop!=="skylight"||!hasStarglass()||starglassDialog.open)return;
+ by("starglass-read").hidden=false;set("starglass-find","");starglassDialog.classList.remove("starglass-focused");starglassDialog.showModal();
+}
+by("starglass-close").onclick=()=>starglassDialog.close();
+by("starglass-read").onclick=()=>{
+ if(current!==2||fallsStop!=="skylight")return;
+ inspect(2);starglassDialog.classList.add("starglass-focused");by("starglass-read").hidden=true;
+ set("starglass-find","A wren, with its little tail pointing up. The skylight clue is in your fieldbook.");
+ by("starglass-close").focus({preventScroll:true});
+};
+const ringDialog=by("bronze-ring");
+const ringDirections=["North","East","South","West"];
+let ringTurns=0,ringSet=false;
+function drawBronzeRing(){
+ const bearing=ringDirections[((ringTurns%4)+4)%4];
+ by("bronze-dial-wheel").style.setProperty("--ring-turn",(-ringTurns*90)+"deg");
+ set("bronze-ring-alignment","Aligned: "+bearing+(ringSet?" · Locked":""));
+ by("bronze-left").disabled=by("bronze-right").disabled=by("bronze-lock").disabled=ringSet;
+}
+function openBronzeRing(){
+ if(current!==2||fallsStop!=="ring"||ringDialog.open)return;
+ ringSet=saves.clues[2].includes(1);
+ ringTurns=ringSet?0:1;
+ set("bronze-ring-result",ringSet?"The ring is locked on North. North matches the Fox. This clue is in your fieldbook.":"");
+ drawBronzeRing();ringDialog.showModal();
+}
+function turnBronzeRing(delta){if(ringSet)return;ringTurns+=delta;set("bronze-ring-result","");drawBronzeRing()}
+by("bronze-left").onclick=()=>turnBronzeRing(1);
+by("bronze-right").onclick=()=>turnBronzeRing(-1);
+by("bronze-lock").onclick=()=>{
+ if(current!==2||fallsStop!=="ring"||ringSet)return;
+ if(((ringTurns%4)+4)%4!==ringDirections.indexOf(levels[1].mark)){
+  set("bronze-ring-result","The ring won’t catch. Check the direction on your Root Seal in the fieldbook.");return;
+ }
+ ringSet=true;inspect(1);drawBronzeRing();
+ set("bronze-ring-result","The ring clicks into place. A fox catches the light. Clue added to your fieldbook.");
+ by("bronze-ring-close").focus({preventScroll:true});
+};
+ringDialog.addEventListener("keydown",event=>{
+ if(event.key==="ArrowLeft"||event.key==="ArrowRight"){
+  event.preventDefault();turnBronzeRing(event.key==="ArrowLeft"?1:-1);
+ }
+});
+by("bronze-ring-close").onclick=()=>ringDialog.close();
+by("bronze-fieldbook").onclick=book;
+by("walkFieldbook").onclick=book;
+by("fallsCacheClose").onclick=()=>by("fallsCache").close();
+
+walkScenes[1]["log"]={"title":"The fallen oak","caption":"The old oak lies where it fell. Look into its damp crevices and along the leaves creeping over its bark.","alt":"A fallen oak under moonlit trees, with ivy at its foot and a trickle beside it.","wide":true,"routes":[["Return beneath the glass shelf","shelf",28,79]],"nature":{}};
+walkScenes[1]["shelf"].routes.push(["Step toward the fallen oak","log",39,62]);
+walkScenes[1]["clearing"]={"title":"Beckside clearing","caption":"The oaks part over a quiet bend in the beck. Search from the branches down to the violet-lined paths.","alt":"Moonlight reaches a tiny stream in an oakwood clearing edged by wildflowers.","wide":true,"routes":[["Return to the silver roots","root",28,79]],"nature":{}};
+walkScenes[1]["root"].routes.push(["Follow the beck into the clearing","clearing",20,46]);
+(walkScenes[1]["clearing"].nature||= {})[8]=[9,49];
+(walkScenes[1]["log"].nature||= {})[9]=[24,70];
+(walkScenes[1]["log"].nature||= {})[10]=[89,13];
+(walkScenes[1]["clearing"].nature||= {})[11]=[33,86];
+(walkScenes[1]["clearing"].nature||= {})[12]=[12,78];
+(walkScenes[1]["log"].nature||= {})[13]=[57,47];
+(walkScenes[1]["clearing"].nature||= {})[14]=[31,29];
+(walkScenes[1]["log"].nature||= {})[15]=[71,68];
+(walkScenes[1]["clearing"].nature||= {})[16]=[93,80];
+(walkScenes[1]["clearing"].nature||= {})[17]=[87,20];
+walkScenes[2]["tarn"]={"title":"Stillwater Tarn","caption":"The fell opens out around a small tarn. The last of the light catches the cotton-grass, and tiny ripples break the reflection.","alt":"A quiet Lake District tarn at dusk, bordered by peat, stones and cotton-grass","wide":true,"routes":[["Return to the trailhead","arrival",28,79]],"nature":{}};
+walkScenes[2]["arrival"].routes.push(["Follow the bank to the tarn","tarn",83,57]);
+walkScenes[2]["scree"]={"title":"Moonlit Scree","caption":"A narrow path curves between fallen rocks. In the moonlight, the pale seam in one boulder is much easier to see.","alt":"A rocky Lake District fell path under a violet evening sky","wide":true,"routes":[["Return to the crag","crag",28,79]],"nature":{}};
+walkScenes[2]["crag"].routes.push(["Follow the path across the scree","scree",89,51]);
+walkScenes[2]["tarn"].routes.push(["Follow the stone path uphill","tarn-lookout",86,65]);
+walkScenes[2]["tarn-lookout"]={
+ title:"Stillwater Lookout",
+ caption:"The stone path climbs above the tarn. From here the last light lies across the water, and the first stars are coming out over the fells.",
+ alt:"An elevated view back over Stillwater Tarn at twilight, with a stony footpath winding down among the heather.",
+ wide:true,nature:{},
+ routes:[["Follow the stone path back to Stillwater Tarn","tarn",85,78]]
+};
+
+(walkScenes[2]["tarn"].nature||= {})[8]=[12,73];
+(walkScenes[2]["tarn"].nature||= {})[9]=[49,71];
+(walkScenes[2]["tarn"].nature||= {})[10]=[24,67];
+(walkScenes[2]["tarn"].nature||= {})[11]=[42,60];
+(walkScenes[2]["tarn"].nature||= {})[12]=[36,82];
+(walkScenes[2]["scree"].nature||= {})[13]=[92,81];
+(walkScenes[2]["scree"].nature||= {})[14]=[8,78];
+(walkScenes[2]["scree"].nature||= {})[15]=[83,66];
+(walkScenes[2]["scree"].nature||= {})[16]=[30,64];
+(walkScenes[2]["scree"].nature||= {})[17]=[64,50];
+walkScenes[2]["scree"].routes.push(["Climb the zigzag path to Moonrise Ridge","moonrise-ridge",75,36]);
+walkScenes[2]["moonrise-ridge"]={
+ title:"Moonrise Ridge",
+ caption:"The last turn opens onto the ridge. Moonlight catches the loose slate, and far below, the valley is filling with mist.",
+ alt:"A Lake District ridge above a misty valley under the moon, with a stone path leading back down to the scree.",
+ wide:true,nature:{},
+ routes:[["Walk up to the waiting balloon","balloon-mooring",78,36],["Follow the steps back to Moonlit Scree","scree",83,81]]
+};
+
+walkScenes[2]["balloon-mooring"]={
+ title:"Moonrise Balloon Mooring",
+ caption:"Just above the switchback, a balloon waits on the fell. Climb into the wicker basket for a daylight flight, or wait for the evening launch.",
+ alt:"A tethered hot-air balloon with a wicker basket on a rocky ledge above the Lake District fells.",
+ wide:true,nature:{},
+ routes:[["Board for the daytime flight","balloon-day",77,72],["Board for the sunset flight","balloon-sunset"],["Walk back to Moonrise Ridge","moonrise-ridge",19,83]]
+};
+walkScenes[2]["balloon-day"]={
+ title:"Above Moonrise Ridge · Daylight",
+ caption:"The basket lifts above the ridge. Far below, the tarn flashes in the sun. Something is winging its way toward you.",
+ alt:"Sunlit mountains and a winding tarn seen from inside the balloon’s wicker basket.",
+ wide:true,nature:{},
+ routes:[["Land at the mooring","balloon-mooring"]]
+};
+walkScenes[2]["balloon-sunset"]={
+ title:"Above Moonrise Ridge · Sunset",
+ caption:"The evening light turns the fells rose-gold. The tarn catches the last of the sun. Bring out your trail camera if you’d like to keep the view.",
+ alt:"A rose-gold sunset over mountains and a winding tarn, seen from inside a wicker balloon basket.",
+ wide:true,nature:{},
+ routes:[["Land at the mooring","balloon-mooring"]]
+};
+
+const optionalMoments=[{"key":"beck-spring","spec":["Watch the mist catch the light","mist","Silver beads drift across the water where the spray catches the moon.",[40,44]]},{"key":"clearing","spec":["Pause by the violets","pollen","Tiny lilac lights rise from the damp flowers and drift across the beck.",[48,60]]},{"key":"scree","spec":["Trace the stars","constellation","A little constellation lights up above the fell, one star at a time.",[60,27]]}];
+
+delete walkScenes[1].clearing.nature[16];
+walkScenes[1].log.routes.push(["Follow the fox tracks","fox-den",81,69]);
+walkScenes[1]["fox-den"]={title:"The little fox den",caption:"From the path you can just see three curious fox kits beneath the oak roots. Stay here and watch quietly.",alt:"Three red fox kits rest at the entrance to their woodland den beneath an oak root, seen from the path.",wide:true,routes:[["Back to the fallen oak","log",27,82]],nature:{16:[64,54]}};
+const trailJournal=window.TrailJournal?.({
+ title:"Mistwood nature journal",atlas:"mistwood-atlas.webp",
+ places:levels.map(l=>l.name),records:nature,isLogged:(area,j)=>saves.nature[area].includes(j),
+ onLog:(area,j)=>{if(area!==current||!unlocked(area)||saves.nature[area].includes(j))return;saves.nature[area].push(j);if(area===1&&j===16)cacheKit.keepCharm("fox");save();drawNature();draw()},
+ rewardLabel:(area,j)=>area===1&&j===16?"Fox Den charm saved in your backpack.":null,
+ where:(area,j)=>{const found=Object.entries(walkScenes[area]).find(([,e])=>e.nature?.[j]);return found?{file:"mistwood-walk-"+["","hollow-","stars-"][area]+found[0]+".webp",title:found[1].title}:null;},
+ paintUrl:(area,j)=>"trail-journal-uk-"+area+"-"+j+".webp",paintSlot:slot+":watercolours",
+ required:requiredFinds,activeArea:()=>current>=0?current:Math.min(saves.seals.length,levels.length-1),facts:sightingCopy,onClose:(area,j)=>area===current?by("spots").querySelector('[data-walk-nature="'+j+'"]'):null
+});
+
+let rememberedCache=saves.seals.at(-1)??-1,regionSound=get("dolphintouch-regional-wildlife-sound")===true;
+function rememberRegionalCache(){rememberedCache=current;refreshRegionalControls()}
+function refreshRegionalControls(){
+ by("regionalGpsOpen").disabled=current<0;by("natureJournalOpen").disabled=!allowed;by("book").disabled=!allowed;by("regionalLast").disabled=rememberedCache<0;
+}
+function canRegionalTravel(i,key){
+ if(!unlocked(levels.length-1)||!unlocked(i)||!Object.hasOwn(walkScenes[i],key))return false;
+ if(key==="lantern-grotto"||key==="moonveil-hollow"){try{return localStorage.getItem(slot+":lantern-cache-v1")==="found";}catch{return false;}}
+ return true;
+}
+function spotsForFastTravel(i){
+ return Object.entries(walkScenes[i]).filter(([key])=>canRegionalTravel(i,key)).map(([key,n])=>({key:i+":"+key,name:n.title,count:Object.keys(n.nature||{}).filter(j=>!saves.nature[i].includes(Number(j))).length}));
+}
+function regionalMapOpen(){
+ const dialog=by("regionalMap");
+ const ready=unlocked(levels.length-1);
+ const groups=levels.map((l,i)=>({label:l.name,places:spotsForFastTravel(i)}));
+ window.TrailFastTravel?.show({dialog,after:by("regionalMapTitle").parentElement,ready,lockedText:"Unlock the last level on this map to fast travel between trail spots.",groups,current:current+":"+fallsStop,onTravel:value=>{
+  const [area,key]=value.split(":");const i=Number(area);
+  if(!canRegionalTravel(i,key))return;
+  if(i!==current)enter(i,false);else dialog.close();
+  walkFalls(key);by("scene").scrollIntoView({block:"nearest"});
+ }});
+ renderAtlas();dialog.append(by("atlasView"));by("atlasView").hidden=false;
+ if(!dialog.open)dialog.showModal();
+}
+function setRegionalSound(){by("regionalSound").setAttribute("aria-pressed",String(regionSound));set("regionalSound","Sound "+(regionSound?"on":"off"));by("regionalSound").setAttribute("aria-label","Wildlife sound "+(regionSound?"on":"off"))}
+by("regionalSound").onclick=()=>{regionSound=!regionSound;put("dolphintouch-regional-wildlife-sound",regionSound);setRegionalSound();lanternCache?.toggleSound();mistwoodBalloon?.toggleSound()};
+by("regionalMapClose").onclick=()=>by("regionalMap").close();
+by("regionalMap").addEventListener("close",()=>{if(!allowed)by("locked").before(by("atlasView"))});
+
+const gpsAreas = levels.map((level,i)=>({name:level.name,spots:walkScenes[i],cacheKey:["ledge","hollow","skylight"][i]}));
+const gpsGrid = ["B2","D4","F2"];
+function regionalFix(area,key){
+ const k=Object.keys(gpsAreas[area].spots).indexOf(String(key)), target=Object.keys(gpsAreas[area].spots).indexOf(String(gpsAreas[area].cacheKey));
+ const offsets=[[0,-22],[-10,-12],[12,-7],[4,4],[-20,-3],[18,9],[11,-15]], at=key==="lantern-grotto"?[offsets[target][0]+2,offsets[target][1]+3]:offsets[k]||offsets[0], to=offsets[target]||offsets[0];
+ const sideFix={"pool-roots":[-3,12],"coppice-rail":[18,18],"star-terrace":[1,20],"lantern-grotto":[14,-4],"moonveil-hollow":[19,-1],"tarn-lookout":[24,17],"moonrise-ridge":[31,27],"balloon-mooring":[37,33],"balloon-day":[41,39],"balloon-sunset":[41,39]};
+ const fix=sideFix[key]||at;
+ const east=fix[0]-to[0],north=fix[1]-to[1],x=32*area+east,y=25*area+north;
+ const m=coords[area].match(/N (\d+)° ([\d.]+)′ · W (\d+)° ([\d.]+)′/);const lat=+m[2]+north*60/111320,lon=+m[4]-east*60/(111320*Math.cos((+m[1]+(+m[2])/60)*Math.PI/180));const readout="N "+m[1]+"° "+lat.toFixed(3)+"′ · W "+m[3]+"° "+lon.toFixed(3)+"′";
+ return {x,y,readout};
+}
+const handheld=window.RegionalHandheld?.({
+ brand:"MISTWOOD",grid:gpsGrid,areas:gpsAreas,point:regionalFix,current:()=>({area:current,key:fallsStop}),
+ canEnter:unlocked,enter,walk:walkFalls,search:()=>{rememberRegionalCache();by("fallsCache").showModal()},
+ clueState:{
+  isRead:(area,id)=>saves.clues[area].includes(id),
+  aim:t=>{
+   const spots=by("spots");spots.querySelectorAll(".gps-clue-ping").forEach(n=>n.classList.remove("gps-clue-ping"));
+   if(t?.area===current&&t.spot===fallsStop)spots.querySelector('[data-marker="'+t.id+'"]')?.classList.add("gps-clue-ping");
+  },
+  reveal:(area,spot,id)=>{
+   if(area!==current||spot!==fallsStop)return;
+   const mark=by("spots").querySelector('[data-marker="'+id+'"]');
+   if(mark){mark.classList.add("gps-clue-ping");mark.focus({preventScroll:true});mark.scrollIntoView({block:"nearest",inline:"nearest"});}
+  }
+ }
+});
+by("regionalGpsOpen").onclick=by("regionalSceneGps").onclick=()=>handheld?.open();
+by("regionalClueCompass").onclick=()=>handheld?.open("next-clue");
+by("regionalReturn").onclick=()=>{if(current>=0)walkFalls("arrival")};
+by("regionalLast").onclick=()=>{if(rememberedCache>=0&&unlocked(rememberedCache)){if(current!==rememberedCache)enter(rememberedCache,false);if(!by("fallsCache").open)by("fallsCache").showModal()}};
+function fillRegional(isFull){by("level").classList.toggle("regional-fill",isFull);by("regionalExpand").setAttribute("aria-pressed",String(isFull));set("regionalExpand",isFull?"Exit full view":"Fill screen");
+ if(isFull)by("level").scrollTop=0;
+}
+
+by("regionalExpand").onclick=()=>{fillRegional(!by("level").classList.contains("regional-fill"));fitTrailSoon()};
+by("regionalMobileExpand").onclick=()=>{by("regionalMoreToggle").click();by("regionalExpand").click();by("regionalExpand").focus({preventScroll:true})};
+by("regionalMoreToggle").onclick=()=>{const t=by("regionalMoreToggle"),on=t.getAttribute("aria-expanded")!=="true";t.setAttribute("aria-expanded",String(on));by("regionalMore").classList.toggle("is-open",on)};
+document.addEventListener("pointerdown",e=>{if(!by("tools").contains(e.target)&&by("regionalMore").classList.contains("is-open"))by("regionalMoreToggle").click()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&by("level").classList.contains("regional-fill")&&!document.querySelector("dialog[open]")){fillRegional(false);by("regionalExpand").focus({preventScroll:true})}});
+
+const cacheKit=window.RegionalCacheKit({
+ chapter:"uk",slot,player,records:levels.map(l=>l.name),
+ bonusItems:[...(window.MistwoodSideCaches?.bonusItems(slot)||[]),...(window.RegionalHiddenMatches?.stock("uk")||[])],
+ carriedRewards:()=>saves.seals,soundAllowed:()=>regionSound,
+ fieldGear:()=>hasStarglass()?[{key:"gear:starglass",name:"brass starglass",img:"mistwood-brass-starglass.svg",
+  where:"A little brass telescope from the observatory shelf. Keep it for the skylight; it isn’t a swap.",
+  use:current===2&&fallsStop==="skylight"?openStarglass:null}]:[],
+ onSign:(area)=>{if(area!==current||!unlocked(area))return;
+   if(saves.seals.length===area)saves.seals.push(area);
+   save();drawNature();draw();
+ }
+});
+walkScenes[0]["lantern-grotto"]={title:"The Lantern Grotto",caption:"The roar softens to a hush. On the right, your lantern catches the spiral of an ammonite in a fitted piece of slate.",alt:"A quiet grotto behind silver falling water. Amber lantern light picks out an ammonite carving in the right-hand slate wall.",wide:true,routes:[["Step back through the spray","ledge",28,76],["Follow the dry ledge deeper","moonveil-hollow",47,62]],nature:{}};
+walkScenes[0]["lantern-grotto"].caption+=" The dry ledge keeps going around the bend.";
+walkScenes[0]["moonveil-hollow"]={
+ title:"Moonveil Hollow",
+ caption:"Behind the last curtain of spray lies a still pool. The moon rests in its reflection, and pale lights hover over the water.",
+ alt:"A cave opens over a still pool reflecting the moon, with silver spray and a dry ledge along the left.",
+ wide:true,nature:{},routes:[["Back along the ledge to the Lantern Grotto","lantern-grotto",23,75]]
+};
+const lanternCache=window.MistwoodLanternCache?.({stage:by("scene"),spots:by("spots"),markers:by("markers"),caption:by("fallsCaption"),slot,player,soundAllowed:()=>regionSound,walk:walkFalls});
+const sideCaches=window.MistwoodSideCaches?.({scenes:walkScenes,slot,player,cacheKit});
+const mistwoodBalloon=window.MistwoodBalloon?.({stage:by("scene"),spots:by("spots"),markers:by("markers"),slot,player,soundAllowed:()=>regionSound});
+const wayfarerEmber=window.MistwoodWayfarerEmber?.({stage:by("scene"),spots:by("spots"),markers:by("markers"),slot,player,soundAllowed:()=>regionSound});
+const refreshTrailRecap=window.TrailDiscoveryRecap?.watch(
+ ()=>by("next"),()=>{
+  const area=current;
+  if(area<0||!saves.seals.includes(area))return null;
+  return window.TrailDiscoveryRecap.regional({
+   area,region:"uk",slot,kit:cacheKit,items:nature[area],seen:saves.nature[area],stops:Object.values(walkScenes[area]),label:levels[area].name,
+   revisit:()=>{by("fallsCache").close();const trail=by("fallsCaption");trail.tabIndex=-1;trail.focus({preventScroll:true});trail.scrollIntoView({block:"nearest",behavior:"auto"});}
+  });
+ });
+setRegionalSound();
+mapView();refreshRegionalControls();
+if(allowed){
+ by("regionalMap").append(by("atlasView"));
+ const fromRoseglass=location.hash==="#roseglass-return";
+ if(fromRoseglass)history.replaceState(null,"",location.pathname+location.search);
+ enter(fromRoseglass?0:Math.min(saves.seals.length,levels.length-1),false);
+ if(fromRoseglass){by("fallsCaption").tabIndex=-1;by("fallsCaption").focus({preventScroll:true});by("scene").scrollIntoView({block:"start"});}
+}
+if(allowed)set("saveNote",player?"Playing as "+player+". Your Mistwood progress saves in this browser.":"Your Mistwood progress saves in this browser.");
+</script></html>
+

@@ -1,0 +1,25 @@
+.trail-toolbar .chapter-gate,.chapter-gate{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;text-decoration:none;min-height:44px;text-align:center;color:#ffebc7;background:#242b4f;border:1px solid #c4a7d2;border-radius:.56rem;padding:.35rem .64rem;font-weight:700}
+.trail-toolbar .chapter-gate:hover,.chapter-gate:hover{background:#4a3c65;color:#fff1d7}
+.trail-toolbar .fieldkit-button,#tools .fieldkit-button,.fieldkit-button{min-height:44px;cursor:pointer;color:#e9f2d0;background:#2b3b4f;border:1px solid #96b297;border-radius:.56rem;font:650 .93rem/1.2 system-ui,sans-serif;padding:.4rem .65rem}
+.fieldkit-button:hover{background:#495a5b}.fieldkit-button:focus-visible{outline:3px solid #beddb1;outline-offset:3px}
+.fieldkit-button[disabled]{opacity:.52;cursor:default}
+#field-gps,#field-sound{width:min(35rem,calc(100% - 1rem));max-width:none;max-height:calc(100dvh - 1rem);overflow:auto;padding:clamp(.65rem,2.4vw,1rem);border:1px solid #d2b68f;border-radius:1.15rem;box-shadow:0 1.4rem 4rem #020817b0;background:linear-gradient(145deg,#333e4f,#1b2638 78%);color:#f4e9d6;overscroll-behavior:contain}
+#field-gps::backdrop,#field-sound::backdrop{background:#080c1ce4;backdrop-filter:blur(6px)}
+.field-head{display:flex;align-items:center;justify-content:space-between;gap:.35rem;margin:.15rem .1rem .6rem}.field-head h2{font:clamp(1.42rem,5vw,2.05rem)/1.1 Georgia,serif;color:#f5d99c;margin:0}.field-head button{flex-shrink:0}
+.gps-casing{border:1px solid #c5af81;border-radius:1rem;background:linear-gradient(130deg,#5e5247,#2c373d 39%,#303946 70%,#665643);padding:clamp(.63rem,2vw,.85rem);box-shadow:inset 0 0 0 3px #35414b,0 .65rem 1.5rem #090a21ad}
+.gps-brand{color:#f4e5c5;letter-spacing:.16em;font:700 .68rem/1.3 system-ui,sans-serif;margin:0 0 .4rem}
+.gps-screen{background:radial-gradient(ellipse at 24% 11%,#d7e7a3,#a8c88e 74%);border:3px solid #1a292b;border-radius:.72rem;padding:.65rem .73rem;color:#192f27;box-shadow:inset 0 0 22px #3d592c83;position:relative;overflow:hidden}
+.gps-screen label,.gps-fix-label{font:750 .69rem/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#293f28}
+.gps-screen select{display:block;width:100%;min-height:44px;padding:.35rem .4rem;margin:.27rem 0 .47rem;border:1px solid #455a3f;background:#d8e5b7;color:#172f24;border-radius:.4rem;font:650 .91rem system-ui}
+.gps-target{font:750 clamp(1rem,4.35vw,1.82rem)/1.18 ui-monospace,monospace;letter-spacing:-.042em;color:#152f24;overflow-wrap:anywhere;display:block}
+.gps-fix{font:650 clamp(.76rem,3.1vw,1.16rem)/1.36 ui-monospace,monospace;display:block;margin:.12rem 0 .3rem}
+.gps-compass{display:grid;grid-template-columns:4.45rem 1fr;gap:.7rem;align-items:center;border-top:1px solid #465d43a5;padding-top:.45rem}
+.gps-rose{width:4.4rem;height:4.4rem;display:block}.gps-arrow{transform-origin:50% 50%;transform:rotate(var(--gps-angle,0deg));transition:transform .22s ease-out}
+.gps-distance{font:800 clamp(1.22rem,4.5vw,1.98rem)/1.1 ui-monospace,monospace;letter-spacing:-.03em}.gps-bearing{display:block;font-size:.85rem;font-weight:660;margin:.06rem 0}
+.gps-controls{display:flex;gap:.34rem;flex-wrap:wrap;margin:.6rem 0 0}
+.field-hint,.field-state{font-size:.86rem;margin:.55rem 0 .25rem;color:#e4deeb}.field-state{color:#c5f4d8;min-height:1.1em}
+.field-sound-tools{display:flex;flex-wrap:wrap;gap:.48rem;margin:.65rem 0}
+#field-sound .field-slider{display:grid;gap:.34rem;color:#f0e7d7}.field-slider input{width:100%;accent-color:#a0c497;min-height:36px}
+.sounds-sources{margin:.65rem 0 .25rem;color:#e2d7e5;font-size:.84rem}.sounds-sources a{color:#b4eddf}
+@media(max-width:550px){.trail-toolbar .chapter-gate,.trail-toolbar .fieldkit-button{flex:1 1 calc(33.33% - .32rem);min-width:min(30%,4.4rem)}.trail-toolbar .quiet{flex:1 1 calc(33.33% - .32rem)}.gps-controls>.fieldkit-button{flex-grow:1}}
+@media(prefers-reduced-motion:reduce){.gps-arrow{transition:none}}
