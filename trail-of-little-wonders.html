@@ -2529,7 +2529,8 @@ const painted=(()=>{
   else routeTrail.length=prior+1; // Erase retraced branches; onward remains onward on the way back through them.
  }
  function routeDirection(destination,label,n){
-  return destination===n.parent||routeTrail.includes(destination)||/^(?:back|return|take the path back)\b/i.test(label)?"back":"onward";
+  const namedReturn=/^(?:back|return)\b|\bback\s+(?:to|over|along|down|up)\b|\b(?:path|steps) back\b/i.test(label);
+  return destination===n.parent||routeTrail.includes(destination)||namedReturn?"back":"onward";
  }
  let stopHeadlandWatch,stopHeadlandSea;
  const emptyGlade=new Image();emptyGlade.src="moonlight-painted-glade-empty.webp";
