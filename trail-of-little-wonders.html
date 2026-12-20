@@ -411,6 +411,20 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:720px){#journal-dialog[data-page="0"][data-entry="false"] .book-page:nth-child(2){display:none}#journal-dialog:not([data-page="0"]) .book-page:first-child{display:none}#journal-dialog[data-opening="true"] .book-pages{min-height:49dvh}}
 @media(prefers-reduced-motion:reduce){.book-pages.leaf-right>.book-page:nth-child(2),.book-pages.leaf-left>.book-page:nth-child(2){animation:none}}
 
+.painted-stage .starter-stash-pin{position:absolute;min-width:46px;min-height:46px;display:grid;place-items:center;transform:translate(-50%,-50%);padding:0;background:transparent;border:1px solid transparent;box-shadow:none;pointer-events:auto;touch-action:manipulation;color:#f3dda3}
+.starter-stash-pin span{display:block;width:.56rem;height:.28rem;border-radius:70%;background:#dfb974;box-shadow:0 0 .45rem #dabe7c9c;transform:rotate(-18deg);opacity:.9}
+.starter-stash-pin[data-type="crossing"] span{background:#9ed5dd;box-shadow:0 0 .4rem #b3f7ef83}
+.starter-stash-pin:hover span,.starter-stash-pin:focus-visible span{filter:brightness(1.5)}
+.starter-stash-pin:focus-visible{outline:2px solid #fae5a9;outline-offset:1px;border-radius:50%}
+.starter-stash-hint{max-width:37rem;color:#e6dbf3;font-size:.87rem}
+.starter-stash-hint summary{cursor:pointer}
+.starter-stash-hint p{margin:.45rem 0}
+.starter-stash-dialog{box-sizing:border-box;width:min(36rem,calc(100% - 1.25rem));max-height:calc(100dvh - 1rem);overflow:auto;padding:clamp(.85rem,3vw,1.35rem);border:1px solid #b69c72;border-radius:1rem;color:#fff0d9;background:linear-gradient(145deg,#293343,#141c2e)}
+.starter-stash-dialog::backdrop{background:#07121cba}
+.starter-stash-dialog header{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}
+.starter-stash-dialog h2{margin:.1rem 0;font-size:clamp(1.6rem,5vw,2.65rem)}
+.starter-stash-dialog img{display:block;width:min(100%,23rem);max-height:51dvh;object-fit:cover;border:1px solid #bca98099;border-radius:.75rem;margin:.75rem auto}
+.starter-stash-dialog button{min-height:44px}.starter-stash-dialog p{margin:.45rem 0 .65rem}
 .headland-sea{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .painted-stage.arriving .headland-sea{animation:headland-sea-arrive .78s linear both}
 @keyframes headland-sea-arrive{0%,80%{opacity:0}100%{opacity:1}}
@@ -725,8 +739,13 @@ const cacheNames=[...listings.map(x=>x.label),"Moonlight Chest"];
 const reefSwag=window.MoonwaterSnorkel?.swags()||[];
 const groveSwag=window.MoonheartTreasure?.items()||[];
 const groveFirstId=5+reefSwag.length;
-const slotItems=["Sea-glass shell","Pressed fern","Moonstone pebble","Star charm","Campfire charm",...reefSwag.map(x=>x.name),...groveSwag.map(x=>x.name)];
-const swapPoints=[1,1,2,2,3,...reefSwag.map(x=>x.points),...groveSwag.map(x=>x.points)];
+const starterFirstId=groveFirstId+groveSwag.length;
+const starterSwag=[
+ {key:"glade",name:"Brass Firefly Token",points:3,src:"moonlight-starter-firefly-token.webp",hide:"moonlight-starter-firefly-hide.webp",alt:"A round engraved brass firefly token in an old canvas pouch.",text:"An amber firefly is set into a thick brass token, rubbed bright at the edges.",spot:"Look under the fern-side stone",hint:"Where the blue mushrooms give way to ferns, a rim of brass has caught the moonlight.",opened:"A tucked canvas pouch",x:27,y:75},
+ {key:"crossing",name:"Riverglass Button",points:2,src:"moonlight-starter-riverglass-button.webp",hide:"moonlight-starter-riverglass-hide.webp",alt:"A river-blue glass button tucked in linen beneath a curl of bark.",text:"A thick blue glass button with two holes and the sheen of water-worn edges.",spot:"Lift the curled bark near the bank",hint:"Look for a blue glint on the near bank, just before the stepping stones.",opened:"A curl of bark",x:52,y:81}
+];
+const slotItems=["Sea-glass shell","Pressed fern","Moonstone pebble","Star charm","Campfire charm",...reefSwag.map(x=>x.name),...groveSwag.map(x=>x.name),...starterSwag.map(x=>x.name)];
+const swapPoints=[1,1,2,2,3,...reefSwag.map(x=>x.points),...groveSwag.map(x=>x.points),...starterSwag.map(x=>x.points)];
 const worth=i=>swapPoints[i]||0;
 const isFairSwap=(offer,want)=>offer!==want&&worth(offer)>=worth(want)&&worth(want)>0;
 const packTime=v=>Number.isSafeInteger(v)&&v>0?v:0;
@@ -742,7 +761,7 @@ function readTags(a,won){
   return d;
  });
 }
-const cleanSwaps=()=>({items:[4,0,1,2,3],stamp:0,puzzleStash:[],bonus:{},groveClaims:[],groveSolved:[]});
+const cleanSwaps=()=>({items:[4,0,1,2,3],stamp:0,puzzleStash:[],bonus:{},groveClaims:[],groveSolved:[],starterClaims:[]});
 function readSwaps(v){
  const valid=v&&Array.isArray(v.items)&&v.items.length===5&&v.items.every(n=>Number.isInteger(n)&&n>=0&&n<slotItems.length);
  if(!valid)return cleanSwaps();
@@ -750,7 +769,8 @@ function readSwaps(v){
  if(!Array.isArray(v.puzzleStash)&&new Set(v.items).size!==5)return cleanSwaps();
  const groveClaims=[...new Set((Array.isArray(v.groveClaims)?v.groveClaims:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<3))];
  const groveSolved=[...new Set([...(Array.isArray(v.groveSolved)?v.groveSolved:[]),...groveClaims].filter(i=>i===0||i===1))];
- return {items:v.items.slice(),stamp:packTime(v.stamp),puzzleStash:stash,bonus:window.MoonwaterSnorkel?.readBonus(v.bonus,slotItems.length)||{},groveClaims,groveSolved};
+ const starterClaims=[...new Set((Array.isArray(v.starterClaims)?v.starterClaims:[]).filter(k=>starterSwag.some(x=>x.key===k)))];
+ return {items:v.items.slice(),stamp:packTime(v.stamp),puzzleStash:stash,bonus:window.MoonwaterSnorkel?.readBonus(v.bonus,slotItems.length)||{},groveClaims,groveSolved,starterClaims};
 }
 const profileKey="dolphintouch-little-wonders-players-v1";
 const guestKey="dolphintouch-little-wonders-unnamed-backup";
@@ -1471,11 +1491,12 @@ el("progress-file").addEventListener("change",async e=>{
   state.keptKangaroo=state.keptKangaroo===true||incoming.keptKangaroo===true;state.auReplayAccess=state.auReplayAccess===true||incoming.auReplayAccess===true;state.tags=readTags(state.tags.map((tag,i)=>incoming.tags[i].stamp>tag.stamp?incoming.tags[i]:tag),state.won||state.auReplayAccess);
   const groveClaims=[...new Set([...(state.swaps.groveClaims||[]),...(incoming.swaps.groveClaims||[])])];
   const groveSolved=[...new Set([...(state.swaps.groveSolved||[]),...(incoming.swaps.groveSolved||[])])];
+  const starterClaims=[...new Set([...(state.swaps.starterClaims||[]),...(incoming.swaps.starterClaims||[])])];
   const localShop=window.TrailCacheShop?.read((latestShopProgress()||state).shop);
   const packedHere=new Set((localShop?.hides||[]).flatMap(h=>h.stuff.filter(v=>v.from==="trail").map(v=>v.id)));
   const keepLocalSwaps=incoming.swaps.stamp>state.swaps.stamp&&incoming.swaps.puzzleStash.some(id=>packedHere.has(id));
   if(incoming.swaps.stamp>state.swaps.stamp&&!keepLocalSwaps)state.swaps=incoming.swaps;
-  state.swaps.groveClaims=groveClaims;state.swaps.groveSolved=groveSolved;
+  state.swaps.groveClaims=groveClaims;state.swaps.groveSolved=groveSolved;state.swaps.starterClaims=starterClaims;
   if(!state.player&&incoming.player&&!profiles().some(p=>playerKey(p.name)===playerKey(incoming.player)))state.player=incoming.player;
   if(prior===0&&incoming.found.length>0){state.role=incoming.role;if(state.stop===null){state.stop=incoming.stop;state.phase=incoming.phase;state.seal=incoming.seal;}}
   if(state.stop===3&&state.won)state.phase="won";else if(state.found.includes(state.stop))state.phase="reward";
@@ -1593,7 +1614,7 @@ const swapArt=[
  {file:"moonstone",alt:"A smooth violet-blue moonstone pebble with a pale sheen.",text:"The blue sheen shifts across the pebble when it catches the light."},
  {file:"star",alt:"A small antique-gold five-point star with a hanging loop.",text:"A little brass star etched like a keepsake from the ridge."},
  {file:"campfire",alt:"An amber flame charm with small crossed logs and a loop.",text:"A miniature campfire with a warm amber flame."},
- ...reefSwag,...groveSwag
+ ...reefSwag,...groveSwag,...starterSwag
 ];
 const tagImage=i=>tagArt[i].src||"moonlight-item-"+tagArt[i].file+".webp";
 const swapImage=i=>swapArt[i].src||"moonlight-item-"+swapArt[i].file+".webp";
@@ -1784,6 +1805,19 @@ function takeGroveSwag(i,owner){
  if(!save()){state.swaps=before;save();return fail("This browser didn’t save the reward. Nothing was taken.");}
  renderPack();
  return {ok:true,message:groveSwag[i].name+" · "+groveSwag[i].points+" points is in your swap pocket."};
+}
+function takeStarterSwag(index,owner){
+ const good=starterSwag[index],before=latestGroveSwaps(owner);
+ if(!good||owner!==playerKey(state.player))return {ok:false,message:"Your explorer changed. Open the hiding place again."};
+ if(before.starterClaims?.includes(good.key))return {ok:false,message:"You already collected this swap."};
+ if(before.puzzleStash.length>=15)return {ok:false,message:"Your swap pocket is full. The item is still here."};
+ const next=readSwaps(before);
+ next.starterClaims.push(good.key);next.puzzleStash.push(starterFirstId+index);
+ next.stamp=Math.max(Date.now(),before.stamp+1);
+ state.swaps=next;
+ if(!save()){state.swaps=before;save();return {ok:false,message:"The browser couldn’t save the find. You can try again."};}
+ renderPack();
+ return {ok:true,message:good.name+" · "+good.points+" points. It’s in your swap pocket."};
 }
 function useTrailSwag(index){
  const g=state.swaps,prize=g.puzzleStash[index];
@@ -2560,6 +2594,36 @@ const painted=(()=>{
    onTravel:key=>{if(canFastTravel(key))painted.visit(key);}
   });
  }
+ function addStarterStash(key){
+  const index=starterSwag.findIndex(x=>x.key===key),item=starterSwag[index];
+  if(!item||latestGroveSwaps(playerKey(state.player)).starterClaims?.includes(key))return;
+  const pin=element("button","");pin.type="button";pin.className="starter-stash-pin";pin.dataset.type=key;
+  pin.style.left=item.x+"%";pin.style.top=item.y+"%";pin.setAttribute("aria-label",item.spot);
+  const glint=element("span","");glint.setAttribute("aria-hidden","true");pin.append(glint);
+  const clues=element("details","");clues.className="starter-stash-hint";
+  clues.append(element("summary","A tiny trail hint"),element("p",item.hint));
+  const look=button(item.spot,()=>open(look));look.className="quiet";clues.append(look);
+  function open(opener){
+   if(at!==key)return;
+   const owner=playerKey(state.player);
+   if(latestGroveSwaps(owner).starterClaims?.includes(key)){pin.remove();clues.remove();note.textContent="You already collected this swap.";return;}
+   const box=element("dialog","");box.className="starter-stash-dialog";box.setAttribute("aria-labelledby","starter-stash-title");
+   const h=element("header",""),title=element("h2",item.opened);title.id="starter-stash-title";
+   const close=button("Back to the trail",()=>box.close());close.className="quiet";h.append(title,close);
+   const art=element("img","");art.src=item.hide;art.alt=item.alt;
+   const value=element("p",item.name+" · "+item.points+" points. "+item.text);
+   const status=element("p","This little trail swap is yours to take. You don’t need to trade anything here.");status.setAttribute("role","status");
+   const take=button("Put in swap pocket",()=>{
+    if(at!==key){box.close();return;}
+    const result=takeStarterSwag(index,owner);status.textContent=result.message;
+    if(result.ok){take.hidden=true;note.textContent=result.message;pin.remove();clues.remove();close.focus({preventScroll:true});}
+   });take.className="cache-action";
+   box.append(h,art,value,take,status);document.body.append(box);
+   box.addEventListener("close",()=>{box.remove();if(opener.isConnected)opener.focus({preventScroll:true});else stage.focus({preventScroll:true});},{once:true});
+   box.showModal();close.focus({preventScroll:true});
+  }
+  pin.addEventListener("click",()=>open(pin));markers.append(pin);foot.append(clues);
+ }
  function playHeadlandWatch(mount,status,done,onPeak){
   const timers=[];
   const cleanup=()=>{timers.forEach(clearTimeout);layer.remove();};
@@ -2755,6 +2819,7 @@ const painted=(()=>{
   window.TrailTravellingTags?.scene({region:"au",area:0,stop:key,spots:markers,controls:foot});
   window.MoonlightLantern?.mount({site:at,stage,controls:foot,observe:()=>openSighting("nature",29,()=>{note.textContent="Lanternwood night moth added to your nature journal.";}),isLogged:()=>state.nature.includes(29)});
   trailShop?.renderScene(key,foot,markers);
+  addStarterStash(key);
   if(focus){stage.tabIndex=-1;stage.focus({preventScroll:true});if(stage.getBoundingClientRect().bottom<innerHeight*.22)stage.scrollIntoView({block:"start"});}
  }
  stage.addEventListener("trail-optics-configure",event=>{
