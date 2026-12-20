@@ -31,6 +31,27 @@
 /* Panoramic glade: move the arrow clear of low nature and cache markers on narrow screens. */
 @media(max-width:640px){.scene .hotspot.glade-onward-pin{left:47%;top:37%}}
 @media(max-width:390px){.scene:has(.glade-onward-pin) .falls-place{left:auto;right:.45rem;top:.45rem;padding:.24rem .5rem;font-size:.73rem}}
+/* Match the facade to the foreground cypress and azalea edge in the opening Savannah painting. */
+#scene #spots .regional-shop-facade{
+ left:69.2%!important;top:58.3%!important;width:28.7%;min-width:44px;max-width:none;
+ transform:translate(-50%,-100%);display:block;line-height:0;border:0;pointer-events:none;
+}
+#scene #spots .regional-shop-facade::before{
+ content:"";position:absolute;left:40%;right:0;bottom:-2%;height:10%;pointer-events:none;
+ background:radial-gradient(ellipse,#1a251d85 0%,#20241d38 52%,transparent 74%);
+}
+#scene #spots .regional-shop-facade img{
+ position:relative;width:100%;height:auto;pointer-events:auto;
+ clip-path:polygon(5% 0,100% 0,100% 100%,40% 100%,38% 95%,41% 91%,36% 87%,40% 83%,36% 80%,37% 77%,32% 75%,31% 71%,34% 68%,28% 66%,27% 62%,24% 60%,25% 57%,18% 54%,15% 46%,11% 35%,7% 24%,5% 12%);
+ filter:brightness(.92) saturate(.94);
+}
+#scene #spots .regional-shop-facade span{
+ position:absolute;top:calc(100% + 3px);left:59%;transform:translateX(-50%);
+ pointer-events:auto;width:max-content;max-width:min(31vw,12rem);white-space:normal;text-align:center
+}
+@media(max-width:540px){#scene #spots .regional-shop-facade span{top:auto;bottom:1px;left:62%}}
+#scene #spots .regional-shop-facade:hover img{filter:brightness(1.04)}
+#scene #spots .regional-shop-facade:hover:not(:focus-visible){outline:none;filter:none}
 </style>
 <style>
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
