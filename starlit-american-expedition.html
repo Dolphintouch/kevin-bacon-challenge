@@ -35,7 +35,7 @@
 <style>
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
 </style>
-<link rel="stylesheet" href="moonlight-field-kit.css"><link rel="stylesheet" href="trail-nature-journal.css?v=9"><script src="regional-cache-kit.js?v=worn-1"></script><script src="regional-handheld.js?v=2"></script><script src="us-lost-postcard.js?v=2"></script><script src="us-side-caches.js?v=3"></script><link rel="stylesheet" href="us-lost-postcard.css?v=3"><script src="regional-trail-moments.js?v=1"></script><link rel="stylesheet" href="us-pineglade.css?v=1"><script src="us-pineglade.js?v=1"></script><link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="trail-nature-journal.js?v=5"></script><link rel="stylesheet" href="regional-hidden-matches.css?v=stump-2"><script src="regional-hidden-matches.js?v=stump-2"></script>
+<link rel="stylesheet" href="moonlight-field-kit.css"><link rel="stylesheet" href="trail-nature-journal.css?v=9"><script src="regional-cache-kit.js?v=book-pocket-1"></script><script src="regional-handheld.js?v=2"></script><script src="us-lost-postcard.js?v=2"></script><script src="us-side-caches.js?v=3"></script><link rel="stylesheet" href="us-lost-postcard.css?v=3"><script src="regional-trail-moments.js?v=1"></script><link rel="stylesheet" href="us-pineglade.css?v=1"><script src="us-pineglade.js?v=1"></script><link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="trail-nature-journal.js?v=5"></script><link rel="stylesheet" href="regional-hidden-matches.css?v=stump-2"><script src="regional-hidden-matches.js?v=stump-2"></script>
 <script src="wildlife-cues.js?v=3" defer></script><script src="wildlife-departure.js?v=1"></script>
 <script src="kevin-six.js?v=6"></script>
 <link rel="stylesheet" href="trail-toolbar-art.css?v=colour-buttons-3"><link rel="stylesheet" href="trail-binoculars.css?v=1"><script src="trail-binoculars.js?v=2" defer></script>
@@ -43,10 +43,20 @@
 <link rel="stylesheet" href="trail-seasonal-travellers.css?v=bridge-ribbon-1"><script src="trail-seasonal-travellers.js?v=bridge-ribbon-1"></script>
 <link rel="stylesheet" href="trail-discovery-recap.css?v=1"><script src="trail-discovery-recap.js?v=1"></script>
 <link rel="stylesheet" href="trail-travelling-tags.css?v=painted-tidekeeper-1"><script src="trail-travelling-tags.js?v=painted-tidekeeper-1"></script>
-<link rel="stylesheet" href="trail-camera.css?v=moonrise-post-1"><link rel="stylesheet" href="trail-scrapbook-tumble.css?v=book-lanes-4"><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-camera.js?v=moonrise-post-1" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
+<link rel="stylesheet" href="trail-camera.css?v=moonrise-post-1"><link rel="stylesheet" href="trail-book-pocket.css?v=1"><script src="trail-book-pocket.js?v=1" defer></script><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-camera.js?v=book-pocket-1" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
 <link rel="stylesheet" href="trail-backpack-style.css?v=backpack-view-1"><script src="trail-backpack-style.js?v=backpack-view-1" defer></script><link rel="stylesheet" href="trail-backpack-charms.css?v=dangle-1"><script src="trail-backpack-charms.js?v=sleigh-presents-1"></script>
 <link rel="stylesheet" href="trail-cache-shop.css?v=hidden-stars-1"><link rel="stylesheet" href="trail-regional-shops.css?v=painted-1"><script src="trail-shopkeeper-motion.js?v=storybook-wardrobe-1"></script><script src="trail-cache-shop.js?v=hidden-stars-1"></script><script src="trail-regional-shops.js?v=hidden-stars-1"></script>
 <link rel="stylesheet" href="trail-reset.css?v=1"><script src="trail-reset.js?v=1"></script>
+<style id="regional-directions">
+#spots .hotspot[data-direction="back"]{color:#f1e0ff;background:#292646ed;border-color:#c4b2ef;box-shadow:0 0 .7rem #b396e595}
+#spots .hotspot[data-direction="back"]:hover{background:#504375}
+#markers>button[data-direction="back"],#regionalReturn[data-direction="back"]{color:#f3e9ff;border-color:#b399e1;background:linear-gradient(150deg,#393251,#242346)}
+.regional-direction-icon{display:inline-block;margin-inline-end:.35em;font-size:1.12em;color:#c5f4dd;line-height:.9}
+[data-direction="back"]>.regional-direction-icon{color:#e9d3ff}
+.regional-direction-key{display:flex;flex-wrap:wrap;gap:.25rem 1rem;margin:.3rem 0 .25rem;font-size:.78rem;color:#ded4ec}
+.regional-direction-key strong{color:#c7f3df;margin-inline-end:.2rem}
+.regional-direction-key span:last-child strong{color:#e8d4ff}
+</style>
 <body class="regional"><header><div class="shell"><a href="mistwood-expedition.html?v=55-trail-finds">← The Mistwood Expedition</a><span class="badge">✧ Map III · An American adventure</span></div></header>
 <main class="shell">
 <div class="row"><div><span class="eyebrow">Beyond the Mistwood cache</span><h1>Kevin’s Starlit American Trail</h1></div><span id="count" class="badge" hidden></span></div>
@@ -66,7 +76,7 @@
 <section id="atlasView" aria-label="Expedition map"><div class="atlas"><img src="us-atlas.webp" alt="An imagined map of Georgia’s river valley, the Carolina Sandhills and a Virginia river bluff."><div id="pins"></div></div></section>
 <section id="locked" class="panel" hidden><span class="eyebrow">The American trail is locked</span><h2>Open the final Mistwood cache first</h2><p>You can look over the map and read the diary now. Finish Map II and come back in the same browser with the same explorer name to start playing.</p><a class="button strong" href="mistwood-expedition.html?v=55-trail-finds">Return to the Mistwood Expedition</a></section>
 <section id="done" class="panel unlock" hidden><span class="cache-seal" aria-hidden="true">✦</span><h2>Your American trail is complete</h2><p>Three postcards sit safely in your fieldbook. The last light along the James River is shining again.</p><button id="viewSeals" type="button">View my fieldbook</button></section>
-<section id="level" aria-labelledby="location" hidden><div class="row"><div><span id="stageNo" class="eyebrow"></span><h2 id="location" tabindex="-1"></h2></div><span id="gps" class="badge" hidden></span></div><p id="intro"></p><div class="trail-goal-block"><p id="trailNatureGoal" class="trail-nature-goal" role="status"></p><details id="targetHints"><summary>Hints for the two required finds</summary><ul id="targetHintList"></ul></details></div><div id="scene" class="scene"><img id="picture" alt=""><span id="fallsPlace" class="falls-place" hidden></span><div id="spots"></div></div><div id="markers" class="toolbar" aria-label="Walk or search this spot"></div><p id="fallsCaption" class="walk-caption" aria-live="polite" hidden></p><p id="fallsClue" class="clue walk-copy" role="status" hidden></p>
+<section id="level" aria-labelledby="location" hidden><div class="row"><div><span id="stageNo" class="eyebrow"></span><h2 id="location" tabindex="-1"></h2></div><span id="gps" class="badge" hidden></span></div><p id="intro"></p><div class="trail-goal-block"><p id="trailNatureGoal" class="trail-nature-goal" role="status"></p><details id="targetHints"><summary>Hints for the two required finds</summary><ul id="targetHintList"></ul></details></div><div id="scene" class="scene"><img id="picture" alt=""><span id="fallsPlace" class="falls-place" hidden></span><div id="spots"></div></div><div id="markers" class="toolbar" aria-label="Walk or search this spot"></div><p class="regional-direction-key"><span><strong aria-hidden="true">↑</strong> Onward</span><span><strong aria-hidden="true">↶</strong> Back to an earlier spot</span></p><p id="fallsCaption" class="walk-caption" aria-live="polite" hidden></p><p id="fallsClue" class="clue walk-copy" role="status" hidden></p>
 <details class="trail-nature-hints" id="natureHints" hidden><summary>Nature clues</summary><div id="natureOptions" class="toolbar" aria-label="Optional hints for this spot"></div></details>
 <div class="regional-foot"><button id="regionalSceneGps" type="button">GPS</button><button id="regionalReturn" type="button">Back to trail start</button><button id="regionalExpand" type="button" aria-pressed="false">Fill screen</button></div><div class="panel"><h3>Field clue</h3><p id="readout" class="clue" role="status">Inspect the marked places.</p></div>
 <section id="cachePanel" class="panel" aria-labelledby="lockTitle"><h3 id="lockTitle">Cache lock</h3><p id="rule"></p><p id="cacheNatureGoal" class="cache-nature-goal" role="status"></p><div id="challenge" hidden><p id="lockHow" class="lock-how"></p><details id="lockRecap" class="lock-recap"><summary>Read the three clues again</summary><ul id="lockClues"></ul></details><p class="compact"><strong>Your sequence</strong> <span id="lockPickCount" class="muted" role="status"></span></p><ol id="sequence" class="order" aria-label="Your symbols in the order you picked them"></ol><p class="lock-label">Tap a symbol below to add it:</p><div id="keys" class="choices" aria-label="Symbols to choose from"></div><div class="toolbar"><button id="undo" type="button">Undo</button><button id="clear" type="button">Clear</button><button id="try" type="button" class="strong">Try the lock</button><button id="hint" type="button">Hint</button></div></div><p id="status" class="status" role="status"></p><div id="regionalCacheInside" class="cache-inside" hidden></div><div id="six-kevin-reward" hidden></div><button id="next" type="button" class="strong" hidden></button></section></section>
@@ -80,11 +90,22 @@
  <div class="stump-scene" id="regionalStump">
   <img id="regionalStumpPhoto" alt="A canvas backpack on a mossy stump in moonlit woods." data-src="moonlight-backpack-stump.webp">
   <svg class="stump-lid" aria-hidden="true" viewBox="0 0 720 480" preserveAspectRatio="xMinYMid slice"><defs><clipPath id="stump-background-clip"><path d="M52 32Q63 5 124 1Q186 -7 216 10Q238 32 238 68L248 122L247 181Q226 211 163 222L45 234L14 230L5 198L13 140Z"/></clipPath><clipPath id="stump-body-clip"><path d="M61 51Q79 39 124 43L187 40Q208 49 211 74L227 118L241 162Q248 189 228 199Q102 231 37 211Q16 198 18 174Q22 147 41 119L57 88Z"/></clipPath><clipPath id="stump-flap-clip"><path d="M49 43Q48 19 75 16L158 9Q186 10 199 18Q214 31 214 52L204 63Q169 54 135 63L108 80Q80 77 67 64Z"/></clipPath><linearGradient id="stump-patch-tone" x2="0" y2="1"><stop stop-color="#1a2435" stop-opacity=".17"/><stop offset="1" stop-color="#25172e" stop-opacity="0"/></linearGradient><radialGradient id="stump-contact"><stop stop-color="#27162a" stop-opacity=".75"/><stop offset="1" stop-color="#1b172c" stop-opacity="0"/></radialGradient></defs><g clip-path="url(#stump-background-clip)"><image href="moonlight-backpack-stump.webp" x="-302" y="-8" width="720" height="480"/><rect x="0" y="0" width="258" height="243" fill="url(#stump-patch-tone)"/></g><ellipse class="stump-lid-shadow" cx="134" cy="198" rx="103" ry="38" fill="url(#stump-contact)"/><g class="stump-tipping"><image href="moonlight-backpack-stump.webp" width="720" height="480" clip-path="url(#stump-body-clip)"/><g class="stump-lid-flap"><image href="moonlight-backpack-stump.webp" width="720" height="480" clip-path="url(#stump-flap-clip)"/></g></g></svg>
-  <button class="stump-journal" id="regionalPackJournal" type="button" aria-label="Open the nature journal from the stump"><img src="moonlight-leather-journal.webp" alt="" width="56" height="74" decoding="async"><span>Field journal</span></button>
+  
   <div class="stump-items" id="regionalStumpItems" role="group" aria-label="Items laid out on the stump"></div>
  </div>
- <div class="stump-tip-row"><p class="stump-hint">Tap a piece of gear or open the field journal.</p><button type="button" id="regionalPackSkip" hidden>Skip opening</button></div>
- <section id="regionalPackContents" aria-label="Selected item"></section>
+ <div class="stump-tip-row"><p class="stump-hint">Tap a piece of gear, or choose a book from the inside pocket.</p><button type="button" id="regionalPackSkip" hidden>Skip opening</button></div>
+ <section class="book-pocket" aria-labelledby="book-pocket-title">
+ <h3 id="book-pocket-title">Inside pocket · Books</h3>
+ <div class="book-pocket-art">
+  <button id="regionalPackJournal" type="button" class="book-pocket-choice book-pocket-journal" data-pocket-dialog="trailJournal" aria-pressed="false" aria-controls="trailJournal" aria-describedby="book-pocket-help">
+   <span class="book-pocket-cover" aria-hidden="true"><img src="moonlight-leather-journal.webp" alt="" decoding="async"></span><span class="book-pocket-label">Field journal</span>
+  </button>
+  <button id="pack-scrapbook" type="button" class="book-pocket-choice book-pocket-scrapbook" data-pocket-dialog="trail-photo-scrapbook" aria-pressed="false" aria-controls="trail-photo-scrapbook" aria-describedby="book-pocket-help">
+   <span class="book-pocket-cover" aria-hidden="true"><img src="moonlight-trail-scrapbook-cover.webp" alt="" decoding="async"></span><span class="book-pocket-label">Scrapbook</span>
+  </button>
+ </div>
+ <p id="book-pocket-help" role="status" aria-atomic="true">Tap a book to lift it, then tap again to open it on the stump.</p>
+</section><section id="regionalPackContents" aria-label="Selected item"></section>
 </dialog>
 <dialog id="trailJournal" class="trail-journal" aria-labelledby="trailJournalTitle">
  <div class="tj-bar"><h2 id="trailJournalTitle">Nature journal</h2><button id="tj-close" type="button" autofocus>Close journal</button></div>
@@ -168,7 +189,7 @@ function renderAtlas(){
 
 }
 function enter(i,focus=true){
- if(!unlocked(i))return;if(by("regionalMap").open)by("regionalMap").close();scouting++;pending=-1;current=i;sequence=[];attempts=0;by("atlasView").hidden=true;by("done").hidden=true;by("level").hidden=false;const a=levels[i];set("gps","Fictional grid · "+coords[i]);announce(i);set("stageNo","Level "+(i+1)+" of 3");by("targetHints").open=false;set("location",a.name);set("intro",a.intro);set("rule",a.rule);by("lockRecap").open=false;set("readout","Inspect each marked place to collect its clue.");set("status","");set("count",saves.seals.length+" / 3 postcards · "+observedCount()+" / "+natureTotal+" nature finds");
+ if(!unlocked(i))return;routeTrail.length=0;if(by("regionalMap").open)by("regionalMap").close();scouting++;pending=-1;current=i;sequence=[];attempts=0;by("atlasView").hidden=true;by("done").hidden=true;by("level").hidden=false;const a=levels[i];set("gps","Fictional grid · "+coords[i]);announce(i);set("stageNo","Level "+(i+1)+" of 3");by("targetHints").open=false;set("location",a.name);set("intro",a.intro);set("rule",a.rule);by("lockRecap").open=false;set("readout","Inspect each marked place to collect its clue.");set("status","");set("count",saves.seals.length+" / 3 postcards · "+observedCount()+" / "+natureTotal+" nature finds");
  closeOverlays();set("intro",fieldRoutes[i].intro);set("fallsCacheTitle",fieldRoutes[i].cache);set("cacheNote",fieldRoutes[i].cacheNote);
  walkTo(0,false);if(focus)by("location").focus({preventScroll:true});refreshRegionalControls();
 }
@@ -283,13 +304,31 @@ const fieldRoutes=[
 ];
 
 let trailStop=0,pineGateOpen=false;
+const routeTrail=[];
+function rememberRegionalStep(destination){
+ const prior=routeTrail.lastIndexOf(destination);
+ if(prior<0)routeTrail.push(destination);
+ else routeTrail.length=prior+1; // A retraced branch can be walked onward again.
+}
+function regionalDirection(destination,label){
+ return routeTrail.includes(destination)||/(?:^return\b|\bback\b)/i.test(label)?"back":"onward";
+}
+function markRegionalDirection(button,direction,glyph,paintedPin=false){
+ button.dataset.direction=direction;
+ button.setAttribute("aria-description",direction==="back"?"Returns to an earlier spot":"Continues along the trail");
+ if(!paintedPin){
+  const sign=document.createElement("span");sign.textContent=glyph;sign.className="regional-direction-icon";
+  sign.setAttribute("aria-hidden","true");button.prepend(sign);
+ }
+}
+
 const gatePic="us-walk-sandhills-gate-open.webp";
 const trailFile=(level,stop)=>"us-walk-"+["savannah","sandhills","james"][level]+"-"+stop+".webp";
 function closeOverlays(){
  trailJournal?.close();sideCaches?.close();if(by("fallsCache").open)by("fallsCache").close();if(by("lostPostcard").open)by("lostPostcard").close();
 }
 function walkTo(stop,focus=true){
- scouting++;pending=-1;watch=-1;window.TrailWildlifeDeparture?.cancel(by("scene"));trailStop=stop;by("natureHints").open=false;const f=fieldRoutes[current].spots[stop], img=by("picture");
+ scouting++;pending=-1;watch=-1;window.TrailWildlifeDeparture?.cancel(by("scene"));rememberRegionalStep(stop);trailStop=stop;by("natureHints").open=false;const f=fieldRoutes[current].spots[stop], img=by("picture");
  const gate=current===1&&stop===3;
  img.src=gate&&pineGateOpen?gatePic:trailFile(current,stop);
  img.alt=gate&&pineGateOpen?"The wooden gate is open to a moonlit trail between lantern-lit posts.":f.alt;
@@ -310,14 +349,15 @@ function walkTo(stop,focus=true){
   spots.append(pear);
  }
 
- function action(label,icon,fn,x,y,clueNo){
-  const b=btn(label,fn);if(icon==="↑")b.dataset.trailTone="map";else if(icon==="⌕")b.dataset.trailTone="find";else if(icon)b.dataset.trailTone="read";markers.append(b);
-  if(x!=null){const pin=btn(icon,fn);pin.className="hotspot";if(icon==="↑")pin.dataset.wayfinderRoute="true";pin.setAttribute("aria-label",label);pin.title=label;pin.style.setProperty("--x",x+"%");pin.style.setProperty("--y",y+"%");if(clueNo!=null)pin.dataset.marker=clueNo;spots.append(pin)}
+ function action(label,icon,fn,x,y,clueNo,direction){
+  if(direction==="back")icon="↶";
+  const b=btn(label,fn);if(icon==="↑")b.dataset.trailTone="map";else if(icon==="⌕")b.dataset.trailTone="find";else if(icon&&!direction)b.dataset.trailTone="read";if(direction)markRegionalDirection(b,direction,icon);markers.append(b);
+  if(x!=null){const pin=btn(icon,fn);pin.className="hotspot";if(icon==="↑"||direction)pin.dataset.wayfinderRoute="true";pin.setAttribute("aria-label",label);pin.title=label;if(direction)markRegionalDirection(pin,direction,icon,true);pin.style.setProperty("--x",x+"%");pin.style.setProperty("--y",y+"%");if(clueNo!=null)pin.dataset.marker=clueNo;spots.append(pin)}
   return b;
  }
  f.routes.forEach(([label,k,x,y])=>{
   if(current!==2||k!==6||lostPostcard?.hasClue()){
-   action(label,"↑",()=>walkTo(k),x,y);
+   action(label,"↑",()=>walkTo(k),x,y,undefined,regionalDirection(k,label));
    if(current===1&&stop===4&&k===3)spots.lastElementChild?.classList.add("glade-onward-pin");
   }
  });
@@ -332,7 +372,7 @@ function walkTo(stop,focus=true){
   },pineGateOpen?70:34,pineGateOpen?46:39);
   toggle.dataset.pineToggle="";
   if(pineGateOpen){
-   action("Walk through the gate","↑",()=>walkTo(6),54,66).dataset.pineWalk="";
+   action("Walk through the gate","↑",()=>walkTo(6),54,66,undefined,regionalDirection(6,"Walk through the gate")).dataset.pineWalk="";
    spots.lastElementChild.dataset.pineWalk="";
   }
  }

@@ -173,7 +173,7 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
     ...portable,...(fieldGear?.()||[]).map(t=>({...t,kind:"gear"})),
     ...(carriedRewards?.()||[]).map(i=>({key:"reward:"+i,kind:"card",name:rewards[i],img:"regional-cache-"+chapter+"-"+i+".webp",area:i}))];
   function image(src,cl){const n=el("img",null,cl);n.alt="";n.src=src;n.decoding="async";return n}
-  const loose=pieces.filter(t=>!shared?.worn(player,owned,t.charmId));
+  const loose=pieces.filter(t=>!t.charmId||!shared?.worn(player,owned,t.charmId));
   shared?.inUseList(panel,player,owned,id=>{selected="charm:"+id;displayPack("",true)});
   const pageSize=6,pages=Math.max(1,Math.ceil(loose.length/pageSize));packPage=Math.min(packPage,pages-1);
   const displayed=loose.slice(packPage*pageSize,(packPage+1)*pageSize);
@@ -218,7 +218,7 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
    else items.querySelector('[data-piece="'+selected+'"]')?.focus({preventScroll:true});
   }
  }
- function enableItems(on){for(const n of [items,panel,journal])n.inert=!on;if(panel.previousElementSibling?.classList.contains("trail-in-use"))panel.previousElementSibling.inert=!on}
+ function enableItems(on){for(const n of [items,panel])n.inert=!on;if(panel.previousElementSibling?.classList.contains("trail-in-use"))panel.previousElementSibling.inert=!on}
  function finishOpening(focus=false){const onSkip=document.activeElement===skip;clearTimeout(timer);timer=0;dlg.classList.remove("opening");enableItems(true);skip.hidden=true;if(focus&&onSkip)items.querySelector("button")?.focus({preventScroll:true})}
  function closePack(){
   if(!dlg.open||closing)return;
@@ -246,10 +246,9 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
  dlg.addEventListener("animationend",e=>{
    if(!dlg.open)return;
    if(e.animationName==="stump-spill"&&dlg.classList.contains("opening"))cue(e.target.dataset.kind==="card"?"pack-card":"pack-swap");
-   if(e.animationName==="stump-journal-land"&&dlg.classList.contains("opening"))cue("pack-book");
    if(e.animationName==="stump-flap-down"&&dlg.classList.contains("closing"))cue("pack-buckle");
  });
- journal.onclick=()=>{if(journal.inert)return;
+ journal.onclick=()=>{if(dlg.classList.contains("closing"))return;
   const next=q("trailJournal");q("natureJournalOpen").click();
   if(next?.open)next.addEventListener("close",()=>{if(dlg.open)journal.focus({preventScroll:true})},{once:true});
  };

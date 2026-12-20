@@ -310,21 +310,9 @@ function mount(){
  const packArt=el("img");packArt.alt="";packArt.src="trail-camera-brass.webp";packArt.loading="lazy";
  const packHint=el("span");
  const packCamera=button("Use trail camera",()=>snap(packCamera));
- const packBook=button("Open scrapbook",()=>showBook(packBook));
- const onStump=button("",()=>showBook(onStump),"trail-camera-stump-book");
- onStump.setAttribute("aria-label","Open the scrapbook from the stump");
- const bookArt=el("span",null,"trail-camera-stump-cover");
- bookArt.setAttribute("aria-hidden","true");
- bookArt.append(el("span","✦","trail-camera-stump-medallion"));
- onStump.append(bookArt,el("span","Scrapbook"));
- const stump=pack?.querySelector(".stump-scene");
- if(stump){
-  stump.append(onStump);
-  const watchPack=new MutationObserver(()=>{onStump.inert=pack.classList.contains("opening")||pack.classList.contains("closing");});
-  watchPack.observe(pack,{attributes:true,attributeFilter:["class"]});
- }
-
- if(packHead){packGear.append(packArt,packHint,packCamera,packBook);packHead.after(packGear);}
+ const pocketBook=q("pack-scrapbook");
+ if(pocketBook)pocketBook.addEventListener("click",()=>showBook(pocketBook));
+ if(packHead){packGear.append(packArt,packHint,packCamera);packHead.after(packGear);}
  function showBook(opener){
   focusReturn=opener===viewBook?book:opener;pageIndex=0;render();
   if(!dialog.open)dialog.showModal();
@@ -344,8 +332,7 @@ function mount(){
   toolbar.hidden=take.hidden&&capture.hidden&&book.hidden;
   book.textContent="Scrapbook · "+v.photos.length;
   packCamera.hidden=!v.camera||!visible;
-  packBook.textContent=v.photos.length?"Open scrapbook · "+v.photos.length:"Open scrapbook";
-  packHint.textContent=v.camera?(visible?"Brass trail camera":"Brass trail camera · Open a painted trail scene to take a photo."):"Trail camera · Look at Where the Paths Meet on Map I.";
+   packHint.textContent=v.camera?(visible?"Brass trail camera":"Brass trail camera · Open a painted trail scene to take a photo."):"Trail camera · Look at Where the Paths Meet on Map I.";
   packArt.hidden=!v.camera;
   const key=file()+":"+slot();
   if(key!==lastLocation){lastLocation=key;stateText.textContent=cameraSpot()&&!v.camera?"A little brass camera is waiting beside the path.":"";}
