@@ -128,6 +128,10 @@
 #regionalMap .regional-map-stump{margin-top:.7rem;padding:clamp(.6rem,3vw,2.2rem)}
 .regional-map-stump .atlas{border:1px solid #96724e;border-radius:.36rem}
 .regional-map-stump .map-paper-roll{z-index:5}
+
+#mistwoodCertificate{width:min(61rem,calc(100% - 1rem));max-width:none;max-height:calc(100dvh - 1rem);overflow:auto}
+#mistwoodCertificateArt{display:block;width:100%;height:auto;border:1px solid #b28b57;border-radius:.7rem;margin:.7rem 0}
+#mistwoodCertificateSave{background:#31564b;color:#fff4df;font-weight:700;min-height:44px}
 </style>
 <style>
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
@@ -176,7 +180,7 @@
  </div></nav>
 <section id="atlasView" aria-label="Expedition map"><div class="regional-map-stump"><div class="map-parchment"><div class="map-paper-sheet"><div class="atlas"><img src="mistwood-atlas.webp" alt="A silver waterfall, tangled forest roots and a mountaintop observatory connected by trails."><div id="pins"></div></div></div><span class="map-paper-roll map-paper-roll-start" aria-hidden="true"></span><span class="map-paper-roll map-paper-roll-leading" aria-hidden="true"></span></div></div></section>
 <section id="locked" class="panel" hidden><span class="eyebrow">The mist gate is closed</span><h2>Open the Moonlight Chest first</h2><p>Return to the first expedition and open its final chest. Come back in the same browser and named save to continue here.</p><a class="button strong" href="trail-of-little-wonders.html">Return to the Moonlight Expedition</a></section>
-<section id="done" class="panel unlock" hidden><span class="cache-seal" aria-hidden="true">✦</span><h2>Mistwood cache opened</h2><p>Three seals sit safely in your fieldbook. The observatory’s lantern is shining again.</p><button id="viewSeals" type="button">View my fieldbook</button> <a class="button strong" href="starlit-american-expedition.html?v=55-trail-finds">Continue to Map III: USA →</a></section>
+<section id="done" class="panel unlock" hidden><span class="cache-seal" aria-hidden="true">✦</span><h2>Mistwood cache opened</h2><p>Three seals sit safely in your fieldbook. The observatory’s lantern is shining again.</p><button id="viewSeals" type="button">View my fieldbook</button> <button id="mistwoodCertificateOpen" type="button">View Mistwood certificate</button> <a class="button strong" href="starlit-american-expedition.html?v=55-trail-finds">Continue to Map III: USA →</a></section>
 <section id="level" aria-labelledby="location" hidden><div class="row"><div><span id="stageNo" class="eyebrow"></span><h2 id="location" tabindex="-1"></h2></div><span id="gps" class="badge" hidden></span></div><p id="intro"></p><div class="trail-goal-block"><p id="trailNatureGoal" class="trail-nature-goal" role="status"></p><details id="targetHints"><summary>Hints for the two required finds</summary><ul id="targetHintList"></ul></details></div><div id="scene" class="scene"><img id="picture" alt=""><span id="fallsPlace" class="falls-place" hidden></span><div id="spots"></div></div><div id="markers" class="toolbar" aria-label="Clues in this scene"></div><p class="regional-direction-key"><span><strong aria-hidden="true">↑</strong> Onward</span><span><strong aria-hidden="true">↶</strong> Back to an earlier spot</span></p><p id="fallsCaption" class="walk-caption" aria-live="polite" hidden></p><p id="fallsClue" class="clue walk-copy" role="status" hidden></p>
 <details class="trail-nature-hints" id="natureHints" hidden><summary>Nature clues</summary><div id="natureOptions" class="toolbar" aria-label="Optional hints for this spot"></div></details>
 <div class="regional-foot"><button id="regionalSceneGps" type="button">GPS</button><button id="regionalClueCompass" type="button">Clue compass</button><button id="regionalReturn" type="button">Back to trail start</button><button id="regionalExpand" type="button" aria-pressed="false">Fill screen</button></div><div class="panel"><h3>Field clue</h3><p id="readout" class="clue" role="status">Inspect the marked places.</p></div>
@@ -239,7 +243,12 @@
  <nav id="tj-controls" class="tj-controls" aria-label="Journal pages"><button id="tj-prev" type="button">‹ Back</button><button id="tj-index-button" type="button">Contents</button><output id="tj-count" aria-live="polite"></output><button id="tj-next" type="button">Next ›</button></nav>
  <div id="tj-stage" class="tj-stage"></div>
 </dialog>
-<dialog id="diary" aria-labelledby="diaryTitle"><div class="row"><h2 id="diaryTitle">Mistwood fieldbook</h2><button id="bookClose" type="button" autofocus>Close</button></div><p id="fieldCount" class="muted"></p><div id="notes"></div><button class="trail-reset-trigger" type="button" id="trail-reset-map">Reset United Kingdom (Map II)…</button></dialog>
+<dialog id="mistwoodCertificate" class="tool-dialog mistwood-certificate" aria-labelledby="mistwoodCertificateHeading">
+ <div class="row"><h2 id="mistwoodCertificateHeading">Mistwood completion certificate</h2><button id="mistwoodCertificateClose" type="button" autofocus>Close certificate</button></div>
+ <canvas id="mistwoodCertificateArt" width="1600" height="1130" role="img" aria-label="Mistwood Expedition certificate with three trail seals"></canvas>
+ <div class="row"><button id="mistwoodCertificateSave" type="button">Download certificate PNG</button><span id="mistwoodCertificateStatus" role="status"></span></div>
+ </dialog>
+ <dialog id="diary" aria-labelledby="diaryTitle"><div class="row"><h2 id="diaryTitle">Mistwood fieldbook</h2><button id="bookClose" type="button" autofocus>Close</button></div><p id="fieldCount" class="muted"></p><div id="notes"></div><button class="trail-reset-trigger" type="button" id="trail-reset-map">Reset United Kingdom (Map II)…</button></dialog>
 <footer><div class="shell">Dolphintouch · Fictional trails and virtual coordinates. No GPS or account is needed. Nature inspiration: <a href="https://www.nationaltrust.org.uk/visit/lake-district/borrowdale-and-derwent-water/wildlife-in-borrowdale-and-derwent-water">Borrowdale wildlife</a> · <a href="https://lakedistrict.gov.uk/learning/learning-resources/geography-resources/wildlife/">Lake District wildlife</a>.</div></footer>
 <script>
 "use strict";
@@ -434,7 +443,63 @@ function sightingCopy(host,scene,j){
  if(url){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=source+" ↗";a.setAttribute("aria-label","Read more from "+source+" (opens in a new tab)");detail.append(document.createTextNode(" "),a);}
 }
 
-function book(){const notes=by("notes");notes.replaceChildren();set("fieldCount","Your cache clues and seals. Nature finds live in the Nature journal.");levels.forEach((l,i)=>{const h=document.createElement("h3");h.textContent=l.name;notes.append(h);const ul=document.createElement("ul");const item=t=>{const e=document.createElement("li");e.textContent=t;ul.append(e)};for(const j of saves.clues[i])item(l.clues[j][0]+": "+l.clues[j][3]);if(saves.seals.includes(i))item(l.seal+" · "+l.mark);if(!ul.childElementCount)item("No clues collected here yet.");notes.append(ul);});if(!by("diary").open)by("diary").showModal()}
+function mistwoodCertificateEarned(){
+ return allowed&&([0,1,2].every(i=>saves.seals.includes(i))||window.TrailReset?.access(player,first,data)?.us===true);
+}
+function drawMistwoodCertificate(art){
+ const canvas=by("mistwoodCertificateArt"),ctx=canvas.getContext("2d"),W=1600,H=1130;
+ const name=player||"Trail Explorer";
+ canvas.setAttribute("aria-label","Mistwood Expedition certificate of completion for "+name+", with Water, Root and Star Seals.");
+ const bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,"#f8ebcc");bg.addColorStop(.47,"#f3e1ba");bg.addColorStop(1,"#e3c797");ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ for(const [pad,col,line] of [[35,"#416351",4],[47,"#a77c43",2],[63,"#704e32",1]]){ctx.strokeStyle=col;ctx.lineWidth=line;ctx.strokeRect(pad,pad,W-2*pad,H-2*pad);}
+ const band={x:88,y:88,w:1424,h:286};
+ ctx.save();
+ ctx.beginPath();ctx.rect(band.x,band.y,band.w,band.h);ctx.clip();
+ const fallback=ctx.createLinearGradient(0,band.y,W,band.y+band.h);fallback.addColorStop(0,"#2c514e");fallback.addColorStop(1,"#3e3958");
+ ctx.fillStyle=fallback;ctx.fillRect(band.x,band.y,band.w,band.h);
+ if(art?.naturalWidth){
+  const sw=art.naturalWidth,sh=Math.min(art.naturalHeight,sw*band.h/band.w);
+  ctx.drawImage(art,0,(art.naturalHeight-sh)*.39,sw,sh,band.x,band.y,band.w,band.h);
+ }
+ const shade=ctx.createLinearGradient(0,band.y,0,band.y+band.h);shade.addColorStop(0,"#17152612");shade.addColorStop(1,"#14182ab0");ctx.fillStyle=shade;ctx.fillRect(band.x,band.y,band.w,band.h);
+ ctx.restore();
+ function center(text,y,font,color="#29473a",max=W-220){
+  ctx.font=font;ctx.fillStyle=color;ctx.textAlign="center";ctx.textBaseline="alphabetic";ctx.fillText(text,W/2,y,max);
+ }
+ center("THE TRAIL OF LITTLE WONDERS  /  MAP II",332,"700 28px system-ui","#fff1c4");
+ center("Certificate of Completion",473,"normal 82px Georgia");
+ center("THE MISTWOOD EXPEDITION",531,"700 28px system-ui","#695130");
+ center("Presented to",611,"italic 34px Georgia","#61452e");
+ center(name,707,"italic 83px Georgia","#283d43",1320);
+ ctx.beginPath();ctx.moveTo(294,742);ctx.lineTo(W-294,742);ctx.lineWidth=2;ctx.strokeStyle="#ac8455";ctx.stroke();
+ center("For opening all three caches and earning the Water, Root and Star Seals.",799,"normal 30px Georgia","#49392b");
+ const stamps=[["Water Seal","#416b73","water"],["Root Seal","#566749","root"],["Star Seal","#575581","star"]];
+ stamps.forEach(([label,color,glyph],index)=>{
+  const x=W/2+(index-1)*300,y=908;
+  ctx.save();ctx.translate(x,y);
+  ctx.fillStyle=color;ctx.strokeStyle="#c5a36b";ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,0,52,0,2*Math.PI);ctx.fill();ctx.stroke();
+  ctx.strokeStyle="#f6dfae";ctx.fillStyle="#f6dfae";ctx.lineWidth=3.5;ctx.lineJoin="round";ctx.lineCap="round";ctx.beginPath();
+  if(glyph==="water"){ctx.moveTo(0,-26);ctx.bezierCurveTo(-30,8,-12,26,0,26);ctx.bezierCurveTo(14,26,28,7,0,-26);ctx.stroke();}
+  if(glyph==="root"){ctx.moveTo(0,-26);ctx.lineTo(0,13);ctx.moveTo(0,-7);ctx.quadraticCurveTo(-11,4,-23,9);ctx.moveTo(0,-5);ctx.quadraticCurveTo(13,1,24,12);ctx.moveTo(0,9);ctx.lineTo(-11,27);ctx.moveTo(0,9);ctx.lineTo(11,27);ctx.stroke();}
+  if(glyph==="star"){for(let j=0;j<16;j++){const a=j*Math.PI/8-Math.PI/2,r=j%2===0?(j%4===0?28:17):6;const px=Math.cos(a)*r,py=Math.sin(a)*r;if(j===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);}ctx.closePath();ctx.fill();}
+  ctx.restore();
+  ctx.font="600 25px Georgia";ctx.fillStyle="#3f4937";ctx.textAlign="center";ctx.fillText(label,x,991);
+ });
+ center("DOLPHINTOUCH  ·  SIX DEGREES OF KEVIN BACON CHALLENGE",1053,"600 20px system-ui","#695130");
+}
+function showMistwoodCertificate(){
+ if(!mistwoodCertificateEarned())return;
+ const d=by("mistwoodCertificate"),save=by("mistwoodCertificateSave");
+ if(d.open)return;
+ by("mistwoodCertificateStatus").textContent="";
+ drawMistwoodCertificate();
+ d.showModal();
+ save.disabled=true;const atlas=new Image();
+ const ready=()=>{drawMistwoodCertificate(atlas);save.disabled=false};
+ atlas.addEventListener("load",ready,{once:true});atlas.addEventListener("error",()=>{save.disabled=false},{once:true});
+ atlas.src="mistwood-atlas.webp";
+}
+function book(){const notes=by("notes");notes.replaceChildren();if(mistwoodCertificateEarned()){const cert=btn("View Mistwood certificate",showMistwoodCertificate);cert.className="strong";notes.append(cert);}set("fieldCount","Your cache clues and seals. Nature finds live in the Nature journal.");levels.forEach((l,i)=>{const h=document.createElement("h3");h.textContent=l.name;notes.append(h);const ul=document.createElement("ul");const item=t=>{const e=document.createElement("li");e.textContent=t;ul.append(e)};for(const j of saves.clues[i])item(l.clues[j][0]+": "+l.clues[j][3]);if(saves.seals.includes(i))item(l.seal+" · "+l.mark);if(!ul.childElementCount)item("No clues collected here yet.");notes.append(ul);});if(!by("diary").open)by("diary").showModal()}
 window.TrailReset?.mount("uk",by("trail-reset-map"),()=>player);
 by("map").onclick=regionalMapOpen;by("book").onclick=by("viewSeals").onclick=book;by("bookClose").onclick=()=>by("diary").close();by("undo").onclick=()=>{sequence.pop();set("status","");draw();if(by("undo").disabled)by("keys").querySelector("button:not(:disabled)")?.focus()};by("clear").onclick=()=>{sequence=[];set("status","");draw();by("keys").querySelector("button:not(:disabled)")?.focus()};by("try").onclick=attempt;by("hint").onclick=()=>{if(current>=0)set("status",levels[current].hint)};by("next").onclick=()=>{if(current===2)mapView(true);else enter(current+1)};
 
@@ -912,6 +977,17 @@ const refreshTrailRecap=window.TrailDiscoveryRecap?.watch(
   });
  });
 setRegionalSound();
+by("mistwoodCertificateOpen").onclick=showMistwoodCertificate;
+by("mistwoodCertificateClose").onclick=()=>by("mistwoodCertificate").close();
+by("mistwoodCertificateSave").onclick=()=>{
+ const status=by("mistwoodCertificateStatus");
+ by("mistwoodCertificateArt").toBlob(blob=>{
+  if(!blob){status.textContent="The certificate couldn't download. Try again.";return;}
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="Mistwood-Expedition-Certificate.png";document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+ },"image/png");
+};
 mapView();refreshRegionalControls();
 if(allowed){
  by("regionalMap").append(by("atlasView"));
