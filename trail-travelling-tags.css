@@ -30,3 +30,9 @@
 .trail-traveller-log{margin:.05rem 0 .55rem;padding:.3rem .4rem!important;box-shadow:none!important;background:transparent!important;font-size:.84rem}
 .trail-traveller-log ul{padding-left:1.5rem;margin:.3rem 0 .4rem}
 .trail-traveller-live{position:absolute;width:1px;height:1px;clip-path:inset(50%);padding:0;border:0;white-space:nowrap;overflow:hidden}
+
+/* The bronze Tidekeeper is a painted prop, not a recoloured badge icon. */
+.trail-traveller-portrait.tidekeeper-painted{object-fit:contain;flex:none;filter:drop-shadow(0 5px 8px #090f1eb5)}
+.trail-traveller-feature .tidekeeper-painted{width:clamp(100px,32vw,168px);height:auto}
+.trail-traveller-pin .tidekeeper-painted{width:clamp(28px,4vw,48px);transform:rotate(0)}
+.trail-traveller-pin:hover .tidekeeper-painted,.trail-traveller-pin:focus-visible .tidekeeper-painted{transform:rotate(-6deg)}

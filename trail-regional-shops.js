@@ -46,7 +46,18 @@ function transaction(player,expected,run){
 }
 let ownerKit=null,ownerConfig=null;
 function render({region,area,stop,spots,controls,player}={}){
- const cfg=configs[region];
+ const cfg=configs[region],kit=window.TrailCacheShop;
+ if(cfg&&kit?.renderTrailStar)kit.renderTrailStar({
+  region,area,stop,spots,readShop:()=>active(player)?.shop,
+  change:id=>{
+   if(!active(player))return fail("Start an explorer on Map I to save stars and share a geocoin pouch.");
+   return transaction(player,nameKey(player),(raw)=>{
+    const shop=kit.read(raw),result=kit.addTrailStar(shop,id);
+    return result.ok?{shop,message:result.message}:result;
+   });
+  },
+  onCollect:()=>document.querySelector("#regionalBackpack .trail-pack-shop-pouch")?.dispatchEvent(new Event("trail-pouch-refresh"))
+ });
  if(!cfg||area!==0||stop!==cfg.stop||!spots||!controls)return;
  for(const host of [spots,controls])host.querySelectorAll("[data-trail-regional-shop]").forEach(e=>e.remove());
  const open=e=>{

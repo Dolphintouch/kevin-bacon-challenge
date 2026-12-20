@@ -64,15 +64,69 @@ function rewardIds(progress,owner){
  return ids;
 }
 const gladeStars=["a-glade-star-0","a-glade-star-1"];
-const validCredit=/^(?:[aus]-cache-[0-2]|[aus]-nature-(?:[abc]-)?\d{1,2}|a-wild-[0-3]|a-spark-[0-2]|a-last-0|a-glade-star-[01])$/;
-const validEarned=k=>(validCredit.test(k)||k.startsWith("loose-")&&own(foundCoins,k.slice(6)));
-const weigh=k=>gladeStars.includes(k)?0:k.startsWith("loose-")||k.includes("-spark-")?2:k==="a-last-0"?7:k.includes("-cache-")?4:1;
+// Every key is unique and permanent; pairs can span countries or levels.
+const trailStarLocations={
+ au:{
+  coast:[1,"a",89,81],"coast-shelf":[1,"b",71,73],
+  "wood-bank":[2,"a",64,87],"wood-hollow":[2,"b",86,73],
+  "ridge-track":[3,"a",79,74],"ridge-ledge":[3,"b",81,88]
+ },
+ uk:{
+  "0:bank":[1,"a",31,80],"0:ledge":[1,"b",76,81],
+  "1:root":[2,"a",56,81],"1:shelf":[2,"b",84,60],
+  "2:crag":[3,"a",19,42],"2:ring":[3,"b",69,85]
+ },
+ us:{
+  "0:1":[1,"a",62,85],"0:3":[1,"b",58,83],
+  "1:1":[2,"a",40,80],"1:2":[2,"b",14,74],
+  "2:1":[3,"a",73,81],"2:2":[3,"b",89,56]
+ }
+};
+const isTrailStar=id=>gladeStars.includes(id)||/^trail-star-(?:au|uk|us)-[1-3]-[ab]$/.test(id);
+const starTotal=data=>data.earned.filter(isTrailStar).length;
+const starCatalogCount=gladeStars.length+Object.values(trailStarLocations).reduce((n,locs)=>n+Object.keys(locs).length,0);
+const validCredit=/^(?:[aus]-cache-[0-2]|[aus]-nature-(?:[abc]-)?\d{1,2}|a-wild-[0-3]|a-spark-[0-2]|a-last-0)$/;
+const validEarned=k=>(isTrailStar(k)||validCredit.test(k)||k.startsWith("loose-")&&own(foundCoins,k.slice(6)));
+const weigh=k=>isTrailStar(k)?0:k.startsWith("loose-")||k.includes("-spark-")?2:k==="a-last-0"?7:k.includes("-cache-")?4:1;
 function stockBalance(data,progress,owner){
  data.earned=[...new Set([...data.earned,...rewardIds(progress,owner)])].filter(validEarned);
- return Math.max(0,data.earned.reduce((total,tag)=>total+weigh(tag),0)+Number(gladeStars.every(id=>data.earned.includes(id)))-data.spent);
+ return Math.max(0,data.earned.reduce((total,tag)=>total+weigh(tag),0)+Math.floor(starTotal(data)/2)-data.spent);
 }
 const words=(tag,t,cls)=>{const n=document.createElement(tag);if(t)n.textContent=t;if(cls)n.className=cls;return n};
 const btn=(t,run,cls="")=>{const b=words("button",t,cls);b.type="button";b.addEventListener("click",run);return b;};
+function addTrailStar(ledger,id){
+ if(!isTrailStar(id))return {ok:false,message:"That trail star isn’t here."};
+ if(ledger.earned.includes(id))return {ok:false,message:"You’ve already collected that trail star."};
+ ledger.earned.push(id);
+ return {ok:true,message:starTotal(ledger)%2===0
+  ?"Trail star collected! 1 geocoin added to your backpack’s Shop pouch."
+  :"Trail star collected! One more earns a geocoin."};
+}
+function renderTrailStar({region,area,stop,spots,readShop,change,onCollect}){
+ const sceneKey=region==="au"?stop:area+":"+stop;
+ const loc=trailStarLocations[region]?.[sceneKey];
+ if(!loc||!spots)return;
+ const [level,key,x,y]=loc,id="trail-star-"+region+"-"+level+"-"+key;
+ if(read(readShop()).earned.includes(id))return;
+ spots.querySelectorAll("[data-trail-star]").forEach(n=>n.remove());
+ const notice=words("span",null,"trail-star-notice");
+ notice.dataset.trailStar="notice";notice.setAttribute("role","status");notice.tabIndex=-1;
+ const pin=btn(null,e=>{
+  if(!pin.isConnected)return;
+  const result=change(id);
+  notice.textContent=result?.message||"That star couldn’t be saved. Try again.";
+  if(!result?.ok)return;
+  if(e.detail===0)notice.focus({preventScroll:true});
+  pin.remove();
+  onCollect?.();
+ },"trail-hidden-star");
+ pin.dataset.trailStar=id;
+ pin.style.left=x+"%";pin.style.top=y+"%";
+ pin.setAttribute("aria-label","Collect the hidden trail star");
+ pin.title="Collect trail star";
+ spots.append(notice,pin);
+}
+
 let artSerial=0;
 const lin=(id,colors,vector='x2="0" y2="1"')=>'<linearGradient id="'+id+'" '+vector+'>'+colors.map(([o,c])=>'<stop offset="'+o+'" stop-color="'+c+'"/>').join("")+'</linearGradient>';
 const rad=(id,colors)=>'<radialGradient id="'+id+'" cx=".32" cy=".24" r=".75">'+colors.map(([o,c])=>'<stop offset="'+o+'" stop-color="'+c+'"/>').join("")+'</radialGradient>';
@@ -414,12 +468,7 @@ function mount(ctx) {
    if(i<0){i=found.indexOf(false);}
    if(i<0){ctx.say("Both trail stars are already in your collection.");return;}
    if(found[i]){ctx.say(count()===2?"Both trail stars are already in your collection.":"You’ve collected that one. Look for the other gold star.");return;}
-   const result=transaction(m=>{
-    if(m.earned.includes(gladeStars[i]))return {ok:false,message:"You’ve already collected that trail star."};
-    m.earned.push(gladeStars[i]);
-    const complete=gladeStars.every(id=>m.earned.includes(id));
-    return {ok:true,message:complete?"2 of 2 trail stars collected. 1 geocoin added to your backpack’s shop pouch.":"Trail star collected! Find the other one to earn a geocoin."};
-   },keyFor(ctx.name()));
+   const result=transaction(m=>addTrailStar(m,gladeStars[i]),keyFor(ctx.name()));
    refresh();
    ctx.say(result.message||"The trail star couldn’t be saved.");
    if(result.ok){
@@ -437,7 +486,7 @@ function mount(ctx) {
  }
  function renderScene(key,actions,pins){
   at=key;foot=actions;markers=pins;
-  for(const box of [foot,markers])box.querySelectorAll("[data-shop-hook]").forEach(n=>n.remove());
+  for(const box of [foot,markers])box.querySelectorAll("[data-shop-hook],[data-trail-star]").forEach(n=>n.remove());
   if(key==="crossing"){
    const hut=btn(null,openShop,"trail-shop-hut");
    hut.dataset.shopHook="1";hut.setAttribute("aria-label","Visit the Crossroads Cache Shop");
@@ -458,6 +507,8 @@ function mount(ctx) {
    sceneAction("Open your hide: "+hideName(here),see);
   }
   if(key==="glade")renderGladeStars(foot,markers);
+  else renderTrailStar({region:"au",stop:key,spots:markers,readShop:()=>ctx.shop(),
+   change:id=>transaction(m=>addTrailStar(m,id),keyFor(ctx.name())),onCollect:updatePurse});
   sharedHides?.scene(key,foot,markers);
  }
  let purseLine,goBtn;
@@ -477,7 +528,8 @@ function packPouch(anchor,load,action){
  if(!anchor||anchor.parentElement.querySelector(":scope > .trail-pack-shop-pouch"))return;
  const details=words("details",null,"trail-pack-shop-pouch"),summary=words("summary");
  const status=words("small"), title=words("strong","Shop pouch"), grid=words("ul",null,"trail-pouch-grid");
- summary.append(picture("chest"),title,status);details.append(summary,grid);
+ const starLine=words("p",null,"trail-star-pouch");
+ summary.append(picture("chest"),title,status);details.append(summary,starLine,grid);
  const go=typeof action==="string"?words("a","Open the Map I cache workshop","quiet trail-pouch-go"):btn("Open the cache workshop",action,"quiet trail-pouch-go");
  if(typeof action==="string")go.href=action;
  details.append(go);anchor.after(details);
@@ -486,6 +538,8 @@ function packPouch(anchor,load,action){
   const swag=Object.entries(data.stock).filter(([,count])=>count>0);
   const n=loose.length+swag.reduce((sum,[,count])=>sum+count,0);
   status.textContent=n+" in pouch"+(Number.isFinite(info.coins)?" · "+money(info.coins):"");
+  const count=starTotal(data);
+  starLine.textContent="Trail stars: "+count+"/"+starCatalogCount+" · "+(count===starCatalogCount?"all found":count%2?"one more earns a geocoin":"every pair earns a geocoin");
   const row=(art,name,note)=>{const li=words("li"),copy=words("div");copy.append(words("strong",name),words("small",note));li.append(picture(art),copy);grid.append(li);};
   grid.replaceChildren();
   for(const h of loose)row(shopItems[h.kind].art,hideName(h),h.stuff.length?h.stuff.length+" packed inside":"Empty container");
@@ -511,6 +565,6 @@ function regionalPouch(anchor,player){
  },"trail-of-little-wonders.html#cache-workshop");
 }
 function preserveCoinsForReset(progress){const data=read(progress?.shop);stockBalance(data,progress,keyFor(progress?.player));return data;}
-window.TrailCacheShop={read,mount,regionalPouch,preserveCoinsForReset};
+window.TrailCacheShop={read,mount,regionalPouch,preserveCoinsForReset,renderTrailStar,addTrailStar};
 })();
 

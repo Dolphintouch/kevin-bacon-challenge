@@ -196,3 +196,15 @@
 }
 
 @media(max-width:560px){#painted-beacons .trail-shop-hut{left:68%}}
+
+/* Tiny amber glints, with a substantially larger invisible touch target. */
+#painted-beacons .trail-hidden-star,#spots .trail-hidden-star{position:absolute;z-index:3;transform:translate(-50%,-50%);width:44px;height:44px;min-height:0;min-width:0;margin:0;padding:0;display:grid;place-items:center;pointer-events:auto;background:transparent;border:0;border-radius:50%;box-shadow:none;cursor:pointer;touch-action:manipulation}
+.trail-hidden-star::before,.trail-hidden-star::after{content:"";position:absolute;pointer-events:none}
+.trail-hidden-star::before{width:20px;height:20px;background:radial-gradient(circle,#ffd47cb0,transparent 68%);opacity:.56}
+.trail-hidden-star::after{width:12px;height:12px;background:linear-gradient(150deg,#fff5c0,#f8c26a 60%,#ae6133);clip-path:polygon(50% 0,58% 40%,88% 21%,65% 44%,100% 50%,65% 57%,89% 82%,58% 64%,50% 100%,42% 64%,12% 82%,35% 57%,0 50%,35% 44%,12% 21%,42% 40%);opacity:.87}
+.trail-hidden-star:hover::before,.trail-hidden-star:focus-visible::before{opacity:1}
+.trail-hidden-star:hover::after,.trail-hidden-star:focus-visible::after{opacity:1}
+#painted-beacons .trail-hidden-star:focus-visible,#spots .trail-hidden-star:focus-visible{outline:2px solid #fff0bf;outline-offset:-3px}
+.trail-star-notice{position:absolute;z-index:4;pointer-events:none;bottom:8px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);padding:.4rem .65rem;color:#fff3d5;background:#191b30f5;border:1px solid #d3ab67;border-radius:.6rem;font-size:.8rem;line-height:1.35;text-align:center}
+.trail-star-notice:empty{padding:0;border:0}
+.trail-star-pouch{margin:.45rem .15rem;font-size:.85em;color:#ffdda3}

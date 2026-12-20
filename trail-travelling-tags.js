@@ -75,6 +75,14 @@
   say(message);return null;
  }
  function portrait(tag){
+  if(tag.id!=="tide")return flatPortrait(tag);
+  const image=node("img","trail-traveller-portrait tidekeeper-painted");
+  image.alt="";image.draggable=false;image.decoding="async";
+  image.addEventListener("error",()=>image.replaceWith(flatPortrait(tag)),{once:true});
+  image.src="trail-tidekeeper-painted.webp";
+  return image;
+ }
+ function flatPortrait(tag){
   const g=vector("svg",{viewBox:"0 0 80 79","aria-hidden":true,class:"trail-traveller-portrait",focusable:false});
   g.append(vector("path",{d:"M34 18q-8-5-6-11 3-5 11-4 10 0 11 7 1 5-6 8",stroke:tag.metal,"stroke-width":3.4,fill:"none","stroke-linecap":"round"}),
    vector("path",{d:"M23 14q13-5 29-1l15 13 2 27-13 18-24 2-19-12-3-28Z",fill:tag.ink,stroke:tag.metal,"stroke-width":3}),
