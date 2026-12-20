@@ -3,6 +3,26 @@
 <style>
 :root{color-scheme:dark;--ink:#fff1dc;--muted:#ded5dc;--gold:#f7d699;--line:#b09c725b;--panel:#141d33;--light:#b2e8da}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 3%,#302944,transparent 55rem),#10162a;color:var(--ink);font:1rem/1.5 system-ui,sans-serif}a{color:var(--light)}a:focus-visible,button:focus-visible{outline:3px solid #ffdf9e;outline-offset:3px}h1,h2,h3{font-weight:400;font-family:Georgia,serif;color:var(--gold);line-height:1.12}h1{font-size:clamp(2.1rem,7vw,4.3rem);margin:.18em 0}h2{font-size:clamp(1.65rem,4vw,2.55rem);margin:.24em 0}h3{font-size:1.25rem;margin:.4rem 0}p{margin:.5rem 0 1rem}.shell{width:min(100% - 1.4rem,72rem);margin-inline:auto}header{padding:1rem 0;border-bottom:1px solid var(--line)}header .shell,.row{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem .85rem;justify-content:space-between}main{padding:1.5rem 0 2.5rem}.eyebrow{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.18em;color:var(--light);font-weight:700}.intro{max-width:60ch;color:var(--muted)}button,.button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:44px;padding:.45rem .8rem;background:#262943;color:var(--ink);border:1px solid var(--line);border-radius:.55rem;font:inherit;cursor:pointer}button:hover,.button:hover{background:#454264}button:disabled{cursor:default;opacity:.42}button.strong,.button.strong{background:#e5c287;color:#202039;font-weight:700}button.strong:hover,.button.strong:hover{background:#ffe3aa}.atlas,.scene{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:.95rem;box-shadow:0 18px 36px #080a18a0;background:linear-gradient(135deg,#263449,#282745)}.atlas img,.scene img{display:block;width:100%;height:100%;object-fit:cover}.atlas{aspect-ratio:1.9}.atlas img{position:absolute;inset:0}.atlas:after,.scene:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 38px #12162b76;pointer-events:none}.route{position:absolute;left:var(--x);top:var(--y);z-index:1;transform:translate(-50%,-50%);display:grid;text-align:left;place-items:start;background:#17172ae9;padding:.3rem .7rem;border-color:#ffe1aaab;box-shadow:0 0 17px #ffde8c57;white-space:nowrap}.route:disabled{opacity:.85;color:#ece3df;box-shadow:none;background:#161b31dd}.route small{color:var(--light);font-size:.76rem}.toolbar{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0}.panel{border:1px solid var(--line);border-radius:.85rem;padding:clamp(.8rem,3vw,1.3rem);background:linear-gradient(155deg,#22243d,#141d33);margin:.85rem 0}.scene{aspect-ratio:2;min-height:180px}.scene .hotspot{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);z-index:2;min-width:46px;border:1px solid #ffe4b7;border-radius:50%;background:#201d37e8;box-shadow:0 0 16px #ffde8c92}.scene .hotspot[data-reading="true"]{border-color:#98e8ce;box-shadow:0 0 7px #9be2bc72;color:#a5e9db}.notice,.status{color:#bbeddc}.clue{border-left:3px solid #d4b180;padding:.3rem .7rem;background:#131c31;color:#fff1de}.choices{display:flex;flex-wrap:wrap;gap:.45rem}.stack{display:grid;gap:.5rem}ol.order{display:flex;min-height:2.6em;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;counter-reset:steps}ol.order li{background:#121c30;border:1px solid var(--line);border-radius:.45rem;padding:.4rem .55rem;counter-increment:steps}ol.order li:before{content:counter(steps) " · ";color:#dcbf92}.badge{display:inline-flex;gap:.35em;border:1px solid var(--line);border-radius:20px;padding:.25em .7em;font-size:.85rem}.good{color:#adf3ca}.muted{color:var(--muted)}[hidden]{display:none!important}dialog{width:min(41rem,calc(100% - 1rem));max-height:calc(100dvh - 1rem);border-radius:1rem;color:#352e32;border:1px solid #d9b582;padding:1rem;background:#f1dfbb;box-shadow:0 1.4rem 4rem #070912d9}dialog::backdrop{background:#060a19db;backdrop-filter:blur(6px)}dialog h2,dialog h3{color:#40333d}dialog ul,dialog ol{padding-left:1.4rem}dialog li{margin:.46rem 0}.unlock{background:radial-gradient(ellipse at 20% 30%,#374b4b,#1d2740);border-color:#dec689}.save-note{margin-top:1rem;color:#ddd2d2;font-size:.87rem}footer{border-top:1px solid var(--line);padding:.85rem 0 1.25rem}.compact{margin:.35rem 0}.cache-seal{font-size:2.1rem;color:#ffe2a2;text-shadow:0 0 20px #ffdc8a;line-height:1}@media(max-width:580px){.atlas{aspect-ratio:1.37}.atlas img{object-fit:cover}.route{padding:.2rem .32rem;font-size:.72rem;white-space:normal;max-width:30%}.toolbar button{flex:1 1 7rem}.scene{aspect-ratio:1.55}.row{gap:.45rem}.shell{width:calc(100% - .85rem)}}
 .nature-panel summary{cursor:pointer;min-height:44px;align-content:center}.hotspot.nature{color:#d2f5ce;border-color:#b3e5ac;background:#16342eea;min-width:44px;min-height:44px}.hotspot.nature[data-logged=true]{box-shadow:0 0 18px #b3e5ac66}.nature-panel a{color:#d2f5ce}
+.walking-falls .scene button.whisper-wildlife{
+ display:grid;place-items:center;overflow:visible;width:clamp(46px,var(--wild-width,8%),96px);height:auto;aspect-ratio:1.25;
+ padding:0;border:0;background:none;box-shadow:none;z-index:3;
+}
+.whisper-wildlife img{
+ display:block;width:100%;height:auto;max-height:none;object-fit:contain;pointer-events:none;
+ filter:drop-shadow(0 2px 1px #111c19a6);
+}
+.whisper-wildlife .whisper-glint{
+ position:absolute;top:74%;left:79%;display:grid;place-items:center;width:1.12rem;height:1.12rem;
+ border:1px solid #cde5bda6;border-radius:50%;background:#112a26e8;color:#eaf8d2;
+ font:normal .74rem/1 system-ui;text-shadow:0 0 7px #b5eca6;pointer-events:none;
+}
+.whisper-wildlife[data-walk-nature="15"] .whisper-glint{left:10%}
+.whisper-wildlife[data-walk-nature="15"] img{filter:brightness(1.17) drop-shadow(0 2px 1px #111c19a6)}
+.whisper-field-portrait{display:block;width:clamp(5.5rem,23vw,8rem);height:auto;max-height:7rem;object-fit:contain;margin:.25rem auto .55rem;filter:drop-shadow(0 3px 3px #30271855)}
+@media(prefers-reduced-motion:no-preference){
+ .whisper-wildlife[data-walk-nature="10"] img{animation:whisper-hover 3.4s ease-in-out infinite}
+ @keyframes whisper-hover{50%{transform:translate(2px,-4px) rotate(-3deg)}}
+}
 .field-sighting-note{margin:.6rem 0;padding:.5rem .62rem;border:1px solid #a9ccaa60;border-radius:.55rem;background:#182c32}.field-sighting-note p{margin:.22rem 0;font-size:.91rem}.field-sighting-note a{color:#c7edc4;text-decoration:underline}
 
 .walking-falls .scene{aspect-ratio:1.51;min-height:0;isolation:isolate}
@@ -203,6 +223,16 @@ function enter(i,focus=true){
  if(!unlocked(i))return;routeTrail.length=0;if(by("regionalMap").open)by("regionalMap").close();resetFalls();scouting++;pending=-1;current=i;sequence=[];attempts=0;by("atlasView").hidden=true;by("done").hidden=true;by("level").hidden=false;const a=levels[i];set("gps","Virtual GPS · "+coords[i]);announce(i);set("stageNo","Level "+(i+1)+" of 3");by("targetHints").open=false;set("location",a.name);set("intro",a.intro);set("rule",a.rule);by("lockRecap").open=false;set("readout","Inspect each marked place to collect its clue.");set("status","");set("count",saves.seals.length+" / 3 seals · "+observedCount()+" / "+natureTotal+" nature finds");
  startFalls(i);if(focus)by("location").focus({preventScroll:true});refreshRegionalControls();
 }
+// The dipper is already in the painting: leave its bib uncovered.
+const whisperWildlife={
+ 0:{art:"dipper",painted:true,width:8},
+ 6:{art:"wagtail",width:9,exit:[87,-53],cue:"chirp"},
+ 8:{art:"frog",width:8,exit:[-41,17],cue:"splash"},
+ 10:{art:"demoiselle",width:8,exit:[47,-53],cue:"flutter"},
+ 15:{art:"vole",width:9,exit:[-51,9],cue:"rustle"},
+ 18:{art:"woodlice",width:7,exit:[-22,12],cue:"scurry"}
+};
+const whisperArt=name=>"mistwood-wild-"+name+".webp";
 function drawNature(){
  if(current<0)return;
  const options=by("natureOptions"),hints=by("natureHints"),spots=by("spots");options.replaceChildren();
@@ -217,6 +247,15 @@ function drawNature(){
   const pin=btn("✦",()=>peekNature(j));pin.className="hotspot nature";
   if(current===2&&j===0){pin.classList.add("falcon-spot");pin.title="Look at the falcon out over the valley";}pin.dataset.logged=found;pin.dataset.walkNature=j;pin.dataset.required=String(requiredFinds[current].includes(j));pin.dataset.grade=String(current+1);
   const markerLabel=found?"Revisit "+name:"Look closely: "+spot;
+  const wildlife=current===0?whisperWildlife[j]:null;
+  if(wildlife){
+   pin.classList.add("whisper-wildlife");
+   pin.style.setProperty("--wild-width",wildlife.width+"%");
+   const glint=document.createElement("span");glint.className="whisper-glint";glint.setAttribute("aria-hidden","true");glint.textContent=found?"✓":"✦";
+   pin.replaceChildren();
+   if(!wildlife.painted){const animal=document.createElement("img");animal.src=whisperArt(wildlife.art);animal.alt="";animal.draggable=false;pin.append(animal);}
+   pin.append(glint);
+  }
   pin.setAttribute("aria-label",markerLabel);
   if(!pin.title)pin.title=markerLabel;
   pin.style.setProperty("--x",x+"%");pin.style.setProperty("--y",y+"%");spots.append(pin);
@@ -230,6 +269,16 @@ function peekNature(j){
  let [,x,y,name,,kind]=nature[current][j];if(walkScenes[current][fallsStop].nature[j])[x,y]=walkScenes[current][fallsStop].nature[j];
  if(kind!=="Wildlife"||(current===1&&j===16)){scouting++;pending=-1;showNatureReadout(j);return;}
  if(pending===j)return;const area=current,t=++scouting;pending=j;
+ const artwork=area===0?whisperWildlife[j]:null;
+ const sprite=artwork&&!artwork.painted?by("spots").querySelector('[data-walk-nature="'+j+'"] img'):null;
+ if(sprite&&artwork.exit){
+  if(regionSound&&artwork.cue)window.WildlifeCue?.play(artwork.cue);
+  const open=()=>{if(t!==scouting||area!==current)return;pending=-1;showNatureReadout(j)};
+  if(!sprite.animate||matchMedia("(prefers-reduced-motion: reduce)").matches){open();return}
+  const [dx,dy]=artwork.exit;
+  const motion=sprite.animate([{transform:"translate(0,0)",opacity:1,offset:0},{transform:"translate("+(dx*.16)+"px,"+(dy*.2)+"px) rotate(-4deg)",opacity:1,offset:.28},{transform:"translate("+dx+"px,"+dy+"px) scale(.72)",opacity:0,offset:1}],{duration:920,easing:"ease-in"});
+  motion.finished.then(open,open);return;
+ }
  const extra=extraEncounters[area][j-6];
  const moving=extra?.[1]||(/frog|turtle|tadpole/i.test(name)?"swim":/squirrel|mouse|woodlouse|hare/i.test(name)?"run":"fly");
  const cue=extra?.[0]||(j===0?["dipper","red-squirrel","peregrine"][area]:null);
@@ -291,6 +340,8 @@ const sightingRegions=[["Fast, rocky rivers and streams, especially in western a
 
 function sightingCopy(host,scene,j){
  const [description,fact,url,source,kind]=fieldFacts[scene][j];
+ const animal=scene===0?whisperWildlife[j]:null;
+ if(animal){const portrait=document.createElement("img");portrait.className="whisper-field-portrait";portrait.src=whisperArt(animal.art);portrait.alt="Illustration of "+nature[scene][j][3];host.append(portrait);}
  const add=(name,text)=>{const p=document.createElement("p"),b=document.createElement("strong");b.textContent=name+": ";p.append(b,document.createTextNode(text));host.append(p);return p;};
  add("What you saw",description);
  add("Usually found",sightingRegions[scene][j]);
@@ -304,7 +355,7 @@ by("map").onclick=regionalMapOpen;by("book").onclick=by("viewSeals").onclick=boo
 
 const fallsWalk={
  arrival:{title:"Stepping-stone crossing",caption:"The beck divides around the stepping stones. A path winds upstream through the ferns; another follows the pool.",alt:"Slate stepping stones cross a clear beck below distant waterfalls.",routes:[["Follow the fern bank","bank",36,68],["Walk down to the quiet pool","pool",79,73]],nature:{}},
- bank:{title:"Fern bank",caption:"The sound of the falls swells. Look between the ferns and the fast water before taking the slippery path onwards.",alt:"A dipper stands midstream beside a wet trail and wood sorrel.",routes:[["Take the ledge behind the falls","ledge",65,45],["Back to the stepping stones","arrival"]],clue:[0,53,66,"Read the carving at the spring"],nature:{0:[14,57],1:[88,74]}},
+ bank:{title:"Fern bank",caption:"The sound of the falls swells. Look between the ferns and the fast water before taking the slippery path onwards.",alt:"A dipper stands midstream beside a wet trail and wood sorrel.",routes:[["Take the ledge behind the falls","ledge",65,45],["Back to the stepping stones","arrival"]],clue:[0,53,66,"Read the carving at the spring"],nature:{0:[12,61],1:[88,74]}},
  ledge:{title:"Behind the waterfall",caption:"Mist beads on the rock. Behind the curtain of water, something has been fitted into the old slate wall.",alt:"A curtain of falling water hides a slate alcove beside a narrow footpath.",routes:[["Follow the water down to the pool","pool",40,74],["Back to the fern bank","bank"]],clue:[1,46,42,"Read the carving by the spray"],nature:{2:[61,62]},cache:[88,42]},
  pool:{title:"Quiet pool",caption:"Here the water slows to a whisper. A leaf turns in the eddy between the rocks.",alt:"A moonlit pool reflects the falls and the oaks, with golden ripples on the right.",routes:[["Climb back to the waterfall ledge","ledge",24,48],["Back to the stepping stones","arrival"]],clue:[2,42,78,"Read the carving beside the pool"],nature:{3:[81,66]}}
 };
@@ -319,19 +370,19 @@ walkScenes[0]["beck-spring"]={"title":"Beck spring","caption":"A trickle from de
 walkScenes[0]["beck-bank"]={"title":"Sheltered beck bank","caption":"Here the stream slackens among the alder and reeds. Pause to watch the water and check the edge for signs of life.","alt":"A shallow stream sheltered by alder and grass, with warm light over the water.","routes":[["Back around the bend to the quiet pool","pool",48,90]],"nature":{}};
 walkScenes[0].bank.routes.push(["Follow the trickle up to the spring","beck-spring",41,34]);
 walkScenes[0].pool.routes.push(["Explore the sheltered beck bank","beck-bank",73,33]);
-walkScenes[0]["pool"].nature[6]=[15,72];
+walkScenes[0]["pool"].nature[6]=[15,88];
 walkScenes[0]["bank"].nature[7]=[41,84];
-walkScenes[0]["beck-bank"].nature[8]=[17,63];
+walkScenes[0]["beck-bank"].nature[8]=[57,74];
 walkScenes[0]["beck-spring"].nature[9]=[51,68];
-walkScenes[0]["beck-bank"].nature[10]=[60,37];
+walkScenes[0]["beck-bank"].nature[10]=[57,56];
 walkScenes[0]["beck-spring"].nature[11]=[79,54];
 walkScenes[0]["beck-bank"].nature[12]=[77,68];
 walkScenes[0]["arrival"].nature[13]=[59,29];
 walkScenes[0]["beck-bank"].nature[14]=[27,26];
-walkScenes[0]["beck-bank"].nature[15]=[92,50];
+walkScenes[0]["beck-bank"].nature[15]=[30,78];
 walkScenes[0]["beck-spring"].nature[16]=[18,49];
 walkScenes[0]["ledge"].nature[17]=[76,78];
-walkScenes[0]["beck-spring"].nature[18]=[25,82];
+walkScenes[0]["beck-spring"].nature[18]=[30,83];
 walkScenes[1]["root"].nature[6]=[17,73];
 walkScenes[1]["hollow"].nature[7]=[29,27];
 walkScenes[2]["arrival"].nature[6]=[40,80];
