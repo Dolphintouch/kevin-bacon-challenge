@@ -18,3 +18,5 @@
 #pam-count{font-size:.82rem;color:#e1cbab}
 #trail-welcome [hidden]{display:none!important}
 @media(max-width:375px){.pam-guide-copy .pam-speech{width:94%}}
+
+.pam-exit-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 51%;z-index:2;pointer-events:none}
