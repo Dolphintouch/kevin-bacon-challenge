@@ -213,10 +213,97 @@ inspectHead.append(inspectTitle,inspectClose);
 const inspectArt=node("div",null,"trail-pack-inspect-art");
 inspectArt.setAttribute("role","img");
 const inspectHint=node("p",null,"trail-pack-inspect-hint");
-inspect.append(inspectHead,inspectArt,inspectHint);
+
+const inspectViews = [
+ ["front","Front","Clipped charms and sewn patches"],
+ ["left","Left side","Canvas side and leather straps"],
+ ["back","Back","Two shoulder straps and stitched canvas"],
+ ["right","Right side","Side pocket and strap hardware"],
+ ["top","Top","Top flap, fastenings and carry handle"],
+ ["bottom","Bottom","Reinforced base and stitching"]
+];
+const viewControls=node("div",null,"trail-pack-orient");
+viewControls.setAttribute("role","group");
+viewControls.setAttribute("aria-label","Turn the backpack");
+const viewStatus=node("p","Front view","trail-pack-orient-status");
+viewStatus.setAttribute("role","status");
+const orbitStyle=node("style");
+orbitStyle.textContent=`
+.trail-pack-inspect .trail-pack-orient{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.4rem;margin:0 0 .75rem}
+.trail-pack-inspect .trail-pack-orient button{min-height:44px;min-width:44px;border:1px solid #626779;border-radius:.55rem;background:#242c46;color:#fff0d8;padding:.35rem .1rem;font:inherit;font-size:.9rem;white-space:normal;cursor:pointer;touch-action:manipulation}
+.trail-pack-inspect .trail-pack-orient button[aria-pressed="true"]{background:#f5dfad;color:#241b1c;border-color:#f5dfad;font-weight:700}
+.trail-pack-inspect .trail-pack-orient button:focus-visible{outline:2px solid #c9f4e5;outline-offset:2px}
+.trail-pack-inspect .trail-pack-orient-status{margin:0 0 .35rem;font:.85rem system-ui;color:#f5dfad}
+.trail-pack-inspect .trail-pack-orient-art{width:min(90%,29rem);height:auto;aspect-ratio:1;max-height:48vh;display:grid;place-items:center;transform-origin:center}
+.trail-pack-inspect .trail-pack-orient-art img{display:block;max-width:100%;max-height:100%;height:100%;width:100%;object-fit:contain;user-select:none;pointer-events:none;filter:drop-shadow(0 8px 9px #090e1699)}
+@media(max-width:520px){.trail-pack-inspect .trail-pack-orient{grid-template-columns:repeat(3,minmax(0,1fr))}}
+`;
+document.head.append(orbitStyle);
+let inspectSide="front";
+let pendingView=0;
+const viewButtons=new Map();
+for(const [key,label] of inspectViews){
+ const button=node("button",label);
+ button.type="button";
+ button.setAttribute("aria-pressed",String(key==="front"));
+ button.addEventListener("click",()=>{
+  if(!inspect.open||inspectSide===key)return;
+  inspectSide=key;
+  drawInspect(styleFor(),true);
+ });
+ viewButtons.set(key,button);
+ viewControls.append(button);
+}
+function revealInspect(view, animate) {
+ inspectArt.replaceChildren(view);
+ if(animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const tilt = ["top","bottom"].includes(inspectSide);
+  view.animate?.([
+   {transform:tilt?"perspective(650px) rotateX(22deg)":"perspective(650px) rotateY(-30deg)",opacity:.4},
+   {transform:"perspective(650px) rotateX(0) rotateY(0)",opacity:1}
+  ],{duration:230,easing:"ease-out"});
+ }
+}
+function drawAngle(style,key,label,description,animate,turn) {
+ const shell=node("div",null,"trail-pack-orient-art");
+ const art=node("img");
+ art.alt="";
+ art.draggable=false;
+ art.decoding="async";
+ const pigmentLayer=style.key==="canvas"?"":" url(#trail-pack-pigment-"+style.key+")";
+ if(pigmentLayer)art.style.filter=pigmentLayer.trim()+" drop-shadow(0 8px 9px #090e1699)";
+ art.addEventListener("load",()=>{
+  if(turn!==pendingView)return;
+  inspectArt.setAttribute("aria-label",style.name+" backpack, "+label.toLowerCase()+" view. "+description+".");
+  viewStatus.textContent=label+" view";
+  shell.replaceChildren(art);
+  revealInspect(shell,animate);
+ });
+ art.addEventListener("error",()=>{
+  if(turn!==pendingView)return;
+  inspectArt.setAttribute("aria-label",label+" view unavailable");
+  viewStatus.textContent=label+" view unavailable";
+  shell.replaceChildren(node("span","That view couldn’t load. Choose another angle or return to Front."));
+  revealInspect(shell,false);
+ });
+ viewStatus.textContent="Loading "+label.toLowerCase()+" view…";
+ inspectArt.setAttribute("aria-label","Loading "+label.toLowerCase()+" view");
+ inspectArt.replaceChildren(shell);
+ art.src="assets/backpack-views/"+key+".webp";
+}
+inspect.append(inspectHead,viewControls,viewStatus,inspectArt,inspectHint);
 document.body.append(inspect);
-function drawInspect(style) {
+function drawInspect(style,animate=false) {
  inspectTitle.textContent=style.name;
+ const turn=++pendingView;
+ const [key,label,description]=inspectViews.find(view=>view[0]===inspectSide);
+ for(const [name,button] of viewButtons)button.setAttribute("aria-pressed",String(key===name));
+ if(key!=="front"){
+  inspectHint.textContent=description+". Equipped charms and patches are shown on the front.";
+  drawAngle(style,key,label,description,animate,turn);
+  return;
+ }
+ viewStatus.textContent="Front view";
  inspectArt.setAttribute("aria-label",style.name+" backpack. "+style.note+".");
  const drawing=packThumbnail(style.key,"trail-pack-inspect-drawing");
  // Reuse the gear view’s current artwork and anchors. Style thumbnails
@@ -229,14 +316,14 @@ function drawInspect(style) {
  if(patches.length)drawing.append(patchArt.cloneNode(true));
  const worn=[names.length?"Clipped on: "+names.join(", ")+".":"",patches.length?"Sewn on: "+patches.join(", ")+".":""].filter(Boolean);
  inspectHint.textContent=worn.length?worn.join(" "):"No charms or patches are on this backpack yet.";
- inspectArt.replaceChildren(drawing);
+ revealInspect(drawing,animate);
 }
 viewButton.addEventListener("click",()=>{
  if(!pack.open||inspect.open)return;
- drawInspect(styleFor());inspect.showModal();inspectClose.focus({preventScroll:true});
+ inspectSide="front";drawInspect(styleFor());inspect.showModal();inspectClose.focus({preventScroll:true});
 });
 inspectClose.addEventListener("click",()=>inspect.close());
-inspect.addEventListener("close",()=>{if(pack.open)viewButton.focus({preventScroll:true});});
+inspect.addEventListener("close",()=>{++pendingView;if(pack.open)viewButton.focus({preventScroll:true});});
 const bar = node("div",null,"trail-pack-style-bar");
 bar.append(toggle,viewButton,summary);
 head.after(bar);
