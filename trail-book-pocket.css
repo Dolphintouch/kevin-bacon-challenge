@@ -1,11 +1,11 @@
 .book-pocket{
- max-width:41rem;margin:.7rem auto 1rem;padding:.65rem;
+ max-width:44rem;margin:.7rem auto 1rem;padding:.65rem;
  border:1px solid #b58b62;border-radius:1rem;background:#211b29;
  color:#fae0b9;box-shadow:0 .4rem 1.15rem #130e1970;
 }
 .book-pocket h3{margin:0 0 .4rem;font:700 clamp(1.05rem,3.5vw,1.33rem) Georgia,serif;color:#ffe5ba}
 .book-pocket-art{
- --lip:66.5%;position:relative;isolation:isolate;aspect-ratio:2;min-height:145px;overflow:hidden;
+ --lip:66.5%;position:relative;isolation:isolate;aspect-ratio:2;min-height:154px;overflow:hidden;
  border:1px solid #976d4e;border-radius:.65rem;
  background:#483026 url("moonlight-backpack-books-pocket.webp") center/100% 100% no-repeat;
 }
@@ -14,30 +14,29 @@
  background:inherit;clip-path:inset(var(--lip) 0 0);
 }
 .book-pocket .book-pocket-choice{
- position:absolute;top:16%;bottom:4%;width:28%;padding:0;min-height:44px;min-width:44px;
+ position:absolute;inset-block:0;width:28%;padding:0;min-height:44px;min-width:44px;
  border:0;border-radius:.5rem;background:none;box-shadow:none;color:#fff0d3;
  touch-action:manipulation;
 }
-.book-pocket-journal{left:7%;--turn:-7deg}
-.book-pocket-scrapbook{left:36%;--turn:3deg}
-.book-pocket-mythical{left:65%;--turn:8deg}
-.book-pocket-mythical .book-pocket-cover{width:49%;top:20%}
+.book-pocket-journal{left:7%;--turn:-6deg;--cover-size:57%}
+.book-pocket-scrapbook{left:36%;--turn:2deg;--cover-size:60%}
+.book-pocket-mythical{left:65%;--turn:6deg;--cover-size:55%}
 .book-pocket-choice:focus-visible{outline:0}
 .book-pocket-choice:focus-visible .book-pocket-label{outline:2px solid #ffdf9c;outline-offset:2px}
 .book-pocket-cover{
- position:absolute;left:50%;top:23%;width:54%;height:auto;
+ /* Size each book against the bag, keeping its lower edge under the cloth lip. */
+ position:absolute;left:50%;bottom:24%;width:89%;height:var(--cover-size,57%);
  transform:translate(-50%,0) rotate(var(--turn));transform-origin:50% 78%;
  filter:drop-shadow(.16rem .35rem .3rem #130b098c);
  transition:transform .33s cubic-bezier(.18,.75,.32,1.1);
 }
-.book-pocket-journal .book-pocket-cover{width:46%}
-.book-pocket-cover img{display:block;width:100%;height:auto;object-fit:contain}
+.book-pocket-cover img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom}
 .book-pocket-choice[aria-pressed="true"] .book-pocket-cover{
- transform:translate(-50%,-21%) rotate(calc(var(--turn) * .5)) scale(1.035);
+ transform:translate(-50%,-23%) rotate(calc(var(--turn) * .5)) scale(1.015);
 }
 
 .book-pocket-label{
- position:absolute;z-index:2;display:block;left:50%;bottom:3%;transform:translateX(-50%);
+ position:absolute;z-index:2;display:block;left:50%;bottom:6%;transform:translateX(-50%);
  width:max-content;max-width:112%;background:#291a19f2;border:1px solid #d1a378;
  border-radius:.32rem;padding:.1rem .27rem;color:#fff0d3;
  font:700 clamp(.7rem,2.7vw,.95rem)/1.19 system-ui,sans-serif;text-align:center;
