@@ -35,9 +35,10 @@ const introduction=(r,path)=>path===0?lore.intros?.[r]||regions[r].intro:lore[le
 const fallbackXY=[[23,55],[51,55],[78,55],[31,55],[70,55],[35,56],[68,51]];
 const coordinate=(row,i)=>Array.isArray(row?.[5])&&row[5].length>=2&&row[5].slice(0,2).every(Number.isFinite)?row[5]:fallbackXY[i];
 function fromStore(){
- const s=read(key), finds={};
+ const s=read(key), finds={},painted={};
  for(const r of Object.keys(regions))finds[r]=[...new Set(Array.isArray(s?.finds?.[r])?s.finds[r].filter(j=>Number.isInteger(j)&&j>=0&&j<totalPerCountry):[])];
- return {glasses:s?.glasses===true,finds};
+ for(const r of Object.keys(regions))painted[r]=[...new Set((Array.isArray(s?.painted?.[r])?s.painted[r]:[]).filter(i=>finds[r].includes(i)))];
+ return {glasses:s?.glasses===true,finds,painted};
 }
 const requested=Number(params.get("scene"))-1;
 let state=fromStore(),lens=false,page=current,focusBack=null,encounter=-1,currentGlimpses=null,path=Number.isInteger(requested)&&scenePlan[requested]?requested:0;
@@ -208,6 +209,27 @@ q("wear").onclick=()=>{
  str("rose-status",lens?"Take your time. A shadow might pass through the scene.":"You’re looking at the ordinary trail again.");
 };
 const journal=q("mythical-journal"), detail=q("mythical-sighting");
+const paintingArt=(r,i)=>"mythical-"+r+"-watercolor-"+i+".webp";
+const paintLabel=(r,i)=>state.painted[r].includes(i)?"View watercolor":"Paint this sighting";
+function openPainting(r,i,opener){
+ state=fromStore();
+ const row=entry(r,i);if(!row||!state.finds[r].includes(i))return;
+ window.MythicalWatercolor?.open({name:row[0],src:paintingArt(r,i),saved:state.painted[r].includes(i),save:()=>{
+  if(!fromStore().finds[r].includes(i))return "This sighting is no longer in the active journal.";
+  return persist(s=>{if(s.finds[r].includes(i)&&!s.painted[r].includes(i))s.painted[r].push(i);});
+ },back:()=>{
+  state=fromStore();
+  if(journal.open)journalPage(page);
+  if(detail.open)updateSightingPaint();
+  const target=opener.isConnected?opener:journal.querySelector('[data-myth-paint="'+r+':'+i+'"]');
+  target?.focus({preventScroll:true});
+ }});
+}
+function updateSightingPaint(){
+ const b=q("sighting-paint"),known=state.finds[current].includes(encounter);
+ b.hidden=!known;b.textContent=known?paintLabel(current,encounter):"Paint this sighting";
+}
+q("sighting-paint").onclick=e=>{if(detail.open)openPainting(current,encounter,e.currentTarget);};
 function portrait(r,row,i){
  const frame=make("figure",null,"mythical-portrait"),pic=make("img");
  const [x,y]=coordinate(row,i);
@@ -218,7 +240,7 @@ function portrait(r,row,i){
   pic.alt="Illustrated detail: "+row[0];
   pic.src=idFor(r,"revealed",sceneFor(r,i));
  },{once:true});
- pic.src="mythical-"+r+"-watercolor-"+i+".webp";
+ pic.src=paintingArt(r,i);
  frame.style.setProperty("--crop-x",Math.max(10,Math.min(90,x))+"%");
  frame.style.setProperty("--crop-y",Math.max(10,Math.min(90,y))+"%");
  frame.append(pic);return frame;
@@ -230,7 +252,7 @@ function openSighting(i,opener){
  encounter=i;focusBack=opener;q("sighting-portrait").replaceChildren(portrait(current,row,i));str("sighting-title",row[0]);str("sighting-description",row[1]);str("sighting-lore",row[2]);link(q("sighting-source"),row[3],row[4]);
  const saved=state.finds[current].includes(i);
  q("sighting-save").disabled=saved;str("sighting-save",saved?"✓ Logged in the Mythical Journal":"Log in the Mythical Journal");str("sighting-feedback","");
- detail.showModal();
+ updateSightingPaint();detail.showModal();
 }
 detail.addEventListener("close",()=>{if(focusBack?.isConnected)focusBack.focus({preventScroll:true});encounter=-1;});
 q("sighting-save").onclick=()=>{
@@ -242,7 +264,7 @@ q("sighting-save").onclick=()=>{
  const pin=q("rose-markers").querySelector('[data-creature="'+i+'"]'), row=q("sighting-controls").querySelector('[data-creature="'+i+'"]');
  syncSpot(pin,i);syncSpot(row,i);
  focusBack=wasPin?pin:row;
- str("sighting-feedback","Added to your separate Mythical Journal.");q("sighting-save").disabled=true;str("sighting-save","✓ Logged in the Mythical Journal");
+ str("sighting-feedback","Added to your separate Mythical Journal.");q("sighting-save").disabled=true;str("sighting-save","✓ Logged in the Mythical Journal");updateSightingPaint();
  detail.querySelector('form button').focus({preventScroll:true});
 };
 function storytellers(r){
@@ -274,7 +296,10 @@ function journalPage(r){
   card.append(make("h4",saved?row[0]:"Undiscovered encounter"));
   if(saved){
    card.append(portrait(r,row,i),make("p",row[1]),make("p",row[2],"lore"));
-   const a=make("a");link(a,row[3],row[4]);card.append(a);
+   const actions=make("div",null,"actions myth-paint-card");
+   const brush=button(paintLabel(r,i),e=>openPainting(r,i,e.currentTarget));brush.dataset.mythPaint=r+":"+i;
+   brush.setAttribute("aria-label",paintLabel(r,i)+" · "+row[0]);actions.append(brush);
+   const a=make("a");link(a,row[3],row[4]);actions.append(a);card.append(actions);
   }else card.append(make("p","Look through the rose glasses and log this encounter to fill in the page."));
   list.append(card);
   }

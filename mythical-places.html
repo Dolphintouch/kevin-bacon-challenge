@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Roseglass Trails · Dolphintouch</title><link rel="stylesheet" href="mythical-places.css?v=4"><script src="trail-reset.js?v=1" defer></script><script src="mythical-lore.js?v=3" defer></script><script src="mythical-places.js?v=canopy-journal-1" defer></script></head><body>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Roseglass Trails · Dolphintouch</title><link rel="stylesheet" href="mythical-places.css?v=brush-1"><script src="trail-reset.js?v=1" defer></script><script src="mythical-lore.js?v=3" defer></script><script src="mythical-watercolor.js?v=1" defer></script><script src="mythical-places.js?v=brush-1" defer></script></head><body>
 <header class="site"><a id="trail-back" href="trail-of-little-wonders.html">← Back to the trail</a><span>Dolphintouch · Roseglass Trails</span></header>
 <main>
  <div class="eyebrow" id="region-label">An optional folklore walk</div>
@@ -29,5 +29,12 @@
 <dialog id="mythical-sighting" aria-labelledby="sighting-title">
  <div class="journal-head"><h2 id="sighting-title"></h2><form method="dialog"><button type="submit" autofocus>Back to the trail</button></form></div>
  <div id="sighting-portrait"></div><p id="sighting-description"></p><p class="lore" id="sighting-lore"></p><p><a id="sighting-source" hidden></a></p>
- <button type="button" id="sighting-save">Log in the Mythical Journal</button><p id="sighting-feedback" role="status"></p>
+ <button type="button" id="sighting-save">Log in the Mythical Journal</button> <button type="button" id="sighting-paint" class="quiet" hidden>Paint this sighting</button><p id="sighting-feedback" role="status"></p>
+</dialog>
+<dialog id="mythical-studio" aria-labelledby="myth-paint-title">
+ <header class="journal-head"><div><p class="eyebrow">Mythical Journal · Watercolors</p><h2 id="myth-paint-title">Watercolor studio</h2></div><button type="button" id="myth-paint-close">Back to the journal</button></header>
+ <p class="note myth-paint-instruction">Brush over the paper to bring out the colour, or use <strong>Paint a section</strong>.</p>
+ <canvas id="myth-paint-paper" hidden></canvas>
+ <p class="status" id="myth-paint-status" role="status"></p>
+ <div class="actions"><button type="button" id="myth-paint-next">Paint a section</button><button type="button" id="myth-paint-save" hidden>Save to my journal</button><button type="button" id="myth-paint-again" class="quiet" hidden>Paint again</button></div>
 </dialog></body></html>

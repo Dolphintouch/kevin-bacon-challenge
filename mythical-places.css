@@ -60,3 +60,11 @@ dialog{width:min(43rem,calc(100% - 1.35rem));max-height:calc(100dvh - 1.3rem);ov
 .journal-storytellers li{padding:.4rem 0;overflow-wrap:anywhere}
 .journal-storytellers li+li{border-top:1px solid var(--line)}
 .journal-storytellers small{display:block;color:var(--muted)}
+
+#mythical-studio{width:min(49rem,calc(100% - 1.25rem))}
+#mythical-studio .journal-head{flex-wrap:wrap}
+.myth-paint-instruction{margin:.3rem 0 .7rem}
+#myth-paint-paper{display:block;width:min(100%,35rem,calc(52dvh * var(--paper-ratio,1.5)));height:auto;object-fit:contain;margin:.5rem auto;border:1px solid #a68270;border-radius:.55rem;background:#f3e8d1;box-shadow:0 6px 20px #120a25a8;touch-action:none;cursor:crosshair}
+#myth-paint-paper[data-finished]{cursor:default;touch-action:auto}
+#myth-paint-status{margin:.55rem 0}
+.myth-paint-card{margin:.65rem 0 .1rem;gap:.6rem 1rem}
