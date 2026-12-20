@@ -2,6 +2,7 @@
 (() => {
 "use strict";
 const keepers={
+ "pam-trail-guide.webp":{head:[735,306,166,120],greet:[-1,.2],eyes:[[692,327,18,18,"#725947","#33291f"],[795,310,16,17,"#715744","#33271f"]]},
  "crossroads-possum-shop.webp":{head:[735,306,166,120],paw:[844,567,54,49],greet:[-1,1],eyes:[[692,328,17,18,"#6f5848","#33291f"],[795,311,16,17,"#6c5548","#33271f"]]},
  "crossroads-pam-shop.webp":{head:[735,306,166,120],paw:[844,567,54,49],greet:[-1,1],eyes:[[692,328,17,18,"#6f5848","#33291f"],[795,311,16,17,"#6c5548","#33271f"]]},
  "mistwood-squirrel-shop.webp":{head:[800,357,122,119],paw:[848,502,46,38],greet:[1,.83],eyes:[[764,364,15,16,"#9b6137","#453021"],[843,351,14,16,"#a46b3c","#422a1d"]]},
@@ -12,6 +13,7 @@ const keepers={
 function mount(dialog,img){
  const key=img?.getAttribute("src")?.split("/").pop()?.split("?")[0], cfg=keepers[key];if(!cfg)return;
  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+ const guide=img.hasAttribute("data-pam-portrait");
  const [cx,cy,rx,ry]=cfg.head;
  const x0=cx-rx,y0=cy-ry,w=rx*2,h=ry*2;
  let timer=0,raf=0,canvas,ctx,brush,basePixels,result;
@@ -38,7 +40,7 @@ function mount(dialog,img){
   if(!out||!input)return false;
   canvas=overlay;ctx=out;brush=input;
   brush.drawImage(img,x0,y0,w,h,0,0,w,h);
-  basePixels=brush.getImageData(0,0,w,h);result=ctx.createImageData(w,h);paw=makePatch(cfg.paw);
+  basePixels=brush.getImageData(0,0,w,h);result=ctx.createImageData(w,h);paw=cfg.paw?makePatch(cfg.paw):null;
   canvas.hidden=true;canvas.setAttribute("aria-hidden","true");
   Object.assign(canvas.style,{position:"absolute",inset:"0 auto auto 0",width:"100%",pointerEvents:"none"});
   img.after(canvas);
@@ -116,7 +118,7 @@ function mount(dialog,img){
   const dx=2.95*Math.sin(time*1.95+offset)+1.05*Math.sin(time*.96+offset)+4.5*tilt;
   const dy=1.85*Math.sin(time*2.01+offset)+.74*Math.cos(time*3.18+offset)-1.9*tilt;
   const pawLift=pulse(time,.36,.92);
-  if(paw&&pawLift>.005){
+  if(!guide&&paw&&pawLift>.005){
    // Lift the visible paw a little without pulling it off the counter.
    warp(paw.base,3.5*pawLift+2.3*Math.sin(time*13)*pawLift,-8*pawLift,paw);
    pawWasMoving=true;
