@@ -122,7 +122,7 @@ function mount({parent,isAvailable,onBack}){
   status.textContent=(score===1?"You caught 1 present.":"You caught "+score+" presents.")+(saved?" New personal best!":"");
   const count=window.TrailSleighLoot?.pending();
   prizes.hidden=!count;
-  status.textContent+=(count?" There "+(count===1?"is 1 wrapped present":"are "+count+" wrapped presents")+" waiting in your Christmas pocket.":"")+(prizeFailed?" Some parcels couldn’t be saved. Your score still counts.":"");
+  status.textContent+=(count?" There "+(count===1?"is 1 wrapped present":"are "+count+" wrapped presents")+" waiting in your Christmas pocket.":"")+(window.TrailSleighLoot?.complete()?" Your Christmas collection is complete. Extra catches count towards your sleigh score.":"")+(prizeFailed?" Some parcels couldn’t be saved. Your score still counts.":"");
   if(panel.contains(document.activeElement))(prizes.hidden?start:prizes).focus({preventScroll:true});
  }
  function spawn(){
