@@ -1,0 +1,16 @@
+/* A private replay of saved scrapbook photos. */
+.trail-scrapbook-film{width:min(48rem,calc(100% - 1rem));max-width:none;max-height:calc(100dvh - 1rem);padding:clamp(.75rem,2vw,1.25rem);box-sizing:border-box;overflow:auto;background:#211d26;color:#ffedd0;border:1px solid #b79259;border-radius:.85rem;box-shadow:0 1rem 3rem #100b15ab}
+.trail-scrapbook-film::backdrop{background:#100e17db;backdrop-filter:blur(4px)}
+.trail-film-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin-bottom:.65rem}
+.trail-film-head h2{margin:0;color:#ffe0aa;font:700 clamp(1.25rem,4vw,1.75rem)/1.2 Georgia,serif}
+.trail-film-shown{background:radial-gradient(ellipse at 45% 45%,#7c5143,#302730 88%);padding:clamp(.6rem,2vw,1rem);border-radius:.55rem}
+.trail-film-print{margin:0 auto;width:min(100%,39rem);padding:clamp(.35rem,1vw,.66rem);box-sizing:border-box;background:#fcf0cc;color:#352b24;box-shadow:0 .45rem .8rem #0f0c13c7;border-radius:.15rem}
+.trail-film-print .trail-camera-framing{width:100%;overflow:hidden;aspect-ratio:16/9;max-height:48dvh;background:#41353a}
+.trail-film-print .trail-camera-caption{color:#50372c;padding:.38rem .2rem 0}
+.trail-film-print .trail-camera-caption strong{display:block;color:#392820;font:italic 700 clamp(1.05rem,3.4vw,1.45rem)/1.2 "Segoe Print","Bradley Hand",cursive;letter-spacing:.015em}
+.trail-film-print .trail-camera-caption-place,.trail-film-print .trail-camera-caption-animal{color:#5b4436}
+.trail-film-progress,.trail-film-note{color:#dbc9ae;text-align:center;font-size:.84rem;margin:.55rem 0}
+.trail-film-controls{display:flex;justify-content:center;flex-wrap:wrap;gap:.45rem}
+.trail-scrapbook-film button{min-height:44px;border:1px solid #b79765;border-radius:.45rem;background:#394040;color:#fff0d2;padding:.35rem .62rem;font:inherit}
+.trail-scrapbook-film button:disabled{opacity:.5}
+.trail-scrapbook-film button:focus-visible{outline:2px solid #ffdc90;outline-offset:2px}

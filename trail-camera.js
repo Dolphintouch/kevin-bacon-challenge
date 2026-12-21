@@ -38,7 +38,21 @@ function previewPhotos(chapter){
  return photos.slice(-20).reverse().flatMap(p=>{
   const scene=Number.isInteger(p?.at)?cfg.scenes[p.at]:null;
   if(!scene||!/^assets\/[a-z0-9-]+\.(?:webp|png|jpe?g)$/i.test(scene.art))return [];
-  return [{file:scene.art,caption:clean(scene.name,100),alt:clean(scene.alt,165),region:chapterNames.get(chapter),zoom:1,x:50,y:50,preview:true}];
+  return [{file:scene.art,caption:clean(scene.name,100),alt:clean(scene.alt,165),region:chapterNames.get(chapter),zoom:1,x:50,y:50,preview:true,...(chapter==="sc"&&p.moment==="otter"?{moment:"otter"}:{})}];
+ });
+}
+function photosForChapter(chapter){
+ return previewChapters.has(chapter)?previewPhotos(chapter):get().photos.filter(p=>originalPhotoChapter(p)===chapter);
+}
+function chapterPostcards(chapter){
+ const entries=window.TrailTravellingTags?.postcards?.(chapter);
+ if(!Array.isArray(entries))return [];
+ const seen=new Set();
+ return entries.flatMap(raw=>{
+  const kevin=raw?.kevin,place=clean(raw?.place,100),art=typeof raw?.art==="string"?raw.art:"",date=new Date(raw?.date||0);
+  if(!Number.isInteger(kevin)||kevin<1||kevin>6||!place||seen.has(kevin+":"+place))return [];
+  seen.add(kevin+":"+place);
+  return [{kevin,place,region:chapterNames.get(chapter),art:/^(?:assets\/)?[a-z0-9-]+\.(?:webp|png|jpe?g)$/i.test(art)?art:"",date:raw?.date>0&&Number.isFinite(date.valueOf())?date:null}];
  });
 }
 function photoAsset(raw){
@@ -130,7 +144,7 @@ function animalNames(p){
 function photoCaption(p){
  const box=el("figcaption",null,"trail-camera-caption");
  box.append(el("strong",cameraTitle(p)||"Along the trail"),el("span",gamePlace(p),"trail-camera-caption-place"));
- const animals=animalNames(p);
+ const animals=p.moment==="otter"?["Eurasian otter"]:animalNames(p);
  if(animals.length)box.append(el("span","In the photo: "+animals.join(", "),"trail-camera-caption-animal"));
  return box;
 }
@@ -232,10 +246,111 @@ function airMailCard(post){
  const time=el("time",post.date.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}),"trail-airmail-date");time.dateTime=post.date.toISOString();
  back.append(stamp,head,greeting,message,time);card.append(illustration,back);return card;
 }
+function kevinPostcard(post){
+ const card=el("article",null,"trail-airmail-card trail-kevin-postcard");
+ card.setAttribute("aria-label","Kevin #"+post.kevin+" postcard from "+post.place);
+ const illustration=post.art?el("img",null,"trail-airmail-print"):el("div","✦","trail-airmail-print");
+ if(post.art){illustration.src=post.art;illustration.alt="Illustrated view of "+post.place;illustration.decoding="async";}
+ else illustration.setAttribute("aria-hidden","true");
+ const back=el("div",null,"trail-airmail-back"),stamp=el("span","✦","trail-airmail-stamp");
+ stamp.setAttribute("aria-hidden","true");
+ back.append(stamp,el("h3","Kevin #"+post.kevin+" checked in"),el("p",post.place,"trail-airmail-recipient"),el("p","Left at a signed hide · "+post.region,"trail-airmail-message"));
+ if(post.date){const time=el("time",post.date.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}),"trail-airmail-date");time.dateTime=post.date.toISOString();back.append(time);}
+ card.append(illustration,back);return card;
+}
 function put(v){
  const id=slot();try{localStorage.setItem(id,JSON.stringify(v));memory.delete(id);return true;}catch{memory.set(id,v);return false;}
 }
 function button(label,fn,cls="quiet"){const b=el("button",label,cls);b.type="button";b.addEventListener("click",fn);return b;}
+function filmChapter(requested){
+ if(requested!=null)return chapterNames.has(requested)?requested:null;
+ const p=new URLSearchParams(location.search);
+ if(p.get("book-chapter")==="scrapbook"&&chapterNames.has(p.get("reading-region")))return p.get("reading-region");
+ if(location.pathname.endsWith("/mistwood-expedition.html"))return "uk";
+ if(location.pathname.endsWith("/starlit-american-expedition.html"))return "us";
+ if(location.pathname.endsWith("/little-wonders-expansion.html")&&previewChapters.has(p.get("trail")))return p.get("trail");
+ return "au";
+}
+function mapCompleted(chapter){
+ const original=read(AU,{});
+ if(chapter==="au")return original?.won===true;
+ const name=typeof original?.player==="string"?original.player.trim().slice(0,40):"";
+ if(chapter==="uk"||chapter==="us"){
+  const slot=(chapter==="uk"?"dolphintouch-mistwood-v1:":"dolphintouch-american-v1:")+encodeURIComponent(name.toLowerCase());
+  const seals=read(slot,{})?.seals;
+  return Array.isArray(seals)&&[0,1,2].every(i=>seals.includes(i));
+ }
+ if(!previewChapters.has(chapter))return false;
+ const alternate=read("dolphintouch-europe-preview-player-v1","");
+ const owner=name||(typeof alternate==="string"?alternate.slice(0,40):"");
+ return !!read("dolphintouch-europe-preview-v1:"+chapter+":"+encodeURIComponent(owner.trim().toLowerCase()),{})?.signature;
+}
+function hasFilm(requested){
+ const chapter=filmChapter(requested);
+ return !!chapter&&mapCompleted(chapter)&&photosForChapter(chapter).length>0;
+}
+function filmPaperSound(){
+ if(reduced()||document.hidden)return;
+ const field=q("field-sound-open"),regional=q("regionalSound");
+ const choice=field||regional;
+ if(choice&&choice.getAttribute("aria-pressed")!=="true")return;
+ if(field&&q("field-effects-enabled")?.getAttribute("aria-pressed")==="false")return;
+ window.WildlifeCue?.playGear?.("book-paper",choice?true:undefined,true)?.catch?.(()=>{});
+}
+function openFilm(requested,opener){
+ const chapter=filmChapter(requested);
+ if(!chapter||!mapCompleted(chapter))return false;
+ const photos=photosForChapter(chapter).slice().reverse();
+ if(!photos.length)return false;
+ if(q("trail-scrapbook-film")?.open)return true;
+ const wrapper=el("dialog",null,"trail-scrapbook-film");
+ wrapper.id="trail-scrapbook-film";wrapper.setAttribute("aria-labelledby","trail-film-title");
+ const title=el("h2",chapterNames.get(chapter)+" trail film");title.id="trail-film-title";
+ const shown=el("div",null,"trail-film-shown"),count=el("p",null,"trail-film-progress");count.setAttribute("aria-live","polite");
+ const heading=el("header",null,"trail-film-head");
+ const close=button("Close film",()=>wrapper.close());close.autofocus=true;heading.append(title,close);
+ const controls=el("nav",null,"trail-film-controls");controls.setAttribute("aria-label","Trail film controls");
+ let playing=!reduced(),finished=false,at=0,timer=0;
+ const previous=button("‹ Previous",()=>manual(-1)),next=button("Next ›",()=>manual(1)),toggle=button("",()=>{if(playing){stop();status();return;}if(finished){at=0;finished=false;draw(false);}playing=true;status();schedule();});
+ controls.append(previous,toggle,next);
+ function stop(){clearTimeout(timer);timer=0;playing=false;}
+ function status(){
+  toggle.textContent=playing?"Pause":finished?"Play again":"Play";
+  previous.disabled=at===0;next.disabled=at===photos.length-1;
+  count.textContent=(at+1)+" of "+photos.length+(finished?" · End of film":!playing?" · Paused":"");
+ }
+ function schedule(){
+  clearTimeout(timer);if(!playing||!wrapper.open||document.hidden)return;
+  timer=setTimeout(()=>{
+   if(at===photos.length-1){finished=true;stop();status();return;}
+   at++;draw(true);schedule();
+  },4600);
+ }
+ function manual(by){
+  const side=at+by;if(side<0||side>=photos.length)return;
+  stop();finished=false;at=side;draw(true);
+ }
+ function draw(paper){
+  const p=photos[at],figure=el("figure",null,"trail-film-print"),pic=el("img");
+  pic.src=p.file;pic.alt=p.alt||p.caption||"A saved trail photo";pic.decoding="async";
+  const frame=framedImage(pic,p);
+  if(p.moment==="otter")window.TrailLochOtter?.decoratePrint?.(frame,p);
+  figure.append(frame,photoCaption(p));shown.replaceChildren(figure);
+  if(paper){filmPaperSound();if(!reduced())figure.animate?.([{opacity:.46,transform:"translateY(.45rem) rotate(-.65deg)"},{opacity:1,transform:"translateY(0) rotate(0deg)"}],{duration:430,easing:"ease-out"});}
+  status();
+ }
+ function background(){if(document.hidden&&playing){stop();status();}}
+ wrapper.addEventListener("keydown",e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||e.target.closest?.("select,input,textarea,[contenteditable]"))return;
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();manual(e.key==="ArrowRight"?1:-1);}
+ });
+ wrapper.append(heading,shown,count,controls,el("p","From your saved scrapbook photos. It plays here only.","trail-film-note"));
+ const returnTo=opener?.isConnected?opener:document.activeElement;
+ wrapper.addEventListener("close",()=>{stop();document.removeEventListener("visibilitychange",background);wrapper.remove();if(returnTo?.isConnected&&!returnTo.hidden)returnTo.focus({preventScroll:true});},{once:true});
+ document.body.append(wrapper);draw(false);wrapper.showModal();
+ document.addEventListener("visibilitychange",background);schedule();return true;
+}
+window.TrailScrapbook={hasFilm,openFilm};
 function mount(){
  const au=!!q("painted-img"),img=q(au?"painted-img":"picture"),stage=q(au?"painted-stage":"scene"),caption=q(au?"painted-badge":"fallsPlace");
  const where=au?"Australia":location.pathname.endsWith("/mistwood-expedition.html")?"United Kingdom":"USA";
@@ -256,13 +371,14 @@ function mount(){
  let chapter=requested;
  function chapterContent(){
   const post=chapter==="uk"?airMail():null;
-  const photos=previewChapters.has(chapter)?previewPhotos(chapter):get().photos.filter(p=>originalPhotoChapter(p)===chapter);
-  return {photos,post,total:photos.length+Number(!!post)};
+  const photos=photosForChapter(chapter),cards=chapterPostcards(chapter);
+  return {photos,post,cards,total:photos.length+Number(!!post)+cards.length};
  }
  chapterSelect.onchange=()=>{if(!chapterNames.has(chapterSelect.value))return;chapter=chapterSelect.value;pageIndex=0;render();};
  const smallBook=matchMedia("(max-width: 570px)");
  const spreadStatus=el("output",null,"trail-camera-spread-count");
  spreadStatus.setAttribute("aria-live","polite");
+ const watchFilm=button("Watch trail film",()=>openFilm(chapter,watchFilm));
  const previous=button("‹ Previous page",()=>turn(-1));
  const next=button("Next page ›",()=>turn(1));
  const bookNav=el("nav",null,"trail-camera-book-nav");bookNav.setAttribute("aria-label","Turn scrapbook pages");
@@ -271,7 +387,7 @@ function mount(){
  const credit=el("a","Shutter sound credit","trail-camera-credit");
  credit.href="https://freesound.org/people/phatcorns/sounds/250105/";credit.target="_blank";credit.rel="noopener noreferrer";
  credit.title="Camera Shutter by phatcorns (Freesound, CC0 1.0; excerpt)";
- dialog.append(top,chapterControl,note,gallery,bookNav,credit);document.body.append(dialog);
+ dialog.append(top,chapterControl,watchFilm,note,gallery,bookNav,credit);document.body.append(dialog);
  const shutter=new Audio("trail-camera-shutter.mp3?v=1");
  shutter.preload="auto";shutter.loop=false;shutter.volume=.6;
  let cameraMuted=read(soundKey,false)===true;
@@ -595,11 +711,11 @@ function mount(){
  }
  function render(returnIndex=-1){
   leafMotion?.cancel();
-  const name=explorer(),{photos,post,total}=chapterContent(),step=widthInPages(),photoCount=photos.length,offset=Number(!!post);
-  chapterSelect.value=chapter;
+  const name=explorer(),{photos,post,cards,total}=chapterContent(),step=widthInPages(),photoCount=photos.length,offset=Number(!!post),postCount=offset+cards.length;
+  chapterSelect.value=chapter;watchFilm.hidden=!hasFilm(chapter);
   pageIndex=Math.max(0,Math.min(Math.floor(pageIndex/step)*step,Math.floor((total-1)/step)*step));
   title.textContent=name?name+"’s trail scrapbook":"Trail scrapbook";
-  note.textContent=chapterNames.get(chapter)+" · "+(photoCount?photoCount+(photoCount===1?" photo":" photos"):(post?"No photos in this chapter yet":"No photos here yet. Use Take a photo on that trail."))+(post?" · 1 postcard":"");
+  note.textContent=chapterNames.get(chapter)+" · "+(photoCount?photoCount+(photoCount===1?" photo":" photos"):(postCount?"No photos in this chapter yet":"No photos here yet. Use Take a photo on that trail."))+(postCount?" · "+postCount+(postCount===1?" postcard":" postcards"):"");
   const end=Math.min(total,pageIndex+step);
   const range=end>pageIndex+1?(pageIndex+1)+"–"+end:String(end);
   const label=total?(end>pageIndex+1?"Pages ":"Page ")+range+" / "+total:"No pages yet";
@@ -610,6 +726,8 @@ function mount(){
    const leaf=el("div",null,"trail-camera-leaf"),p=photos[i-offset];
    gallery.append(leaf);
    if(post&&i===0){leaf.classList.add("trail-airmail-leaf");leaf.append(airMailCard(post),el("span",String(i+1),"trail-camera-folio"));continue;}
+   const card=cards[i-offset-photos.length];
+   if(card){leaf.classList.add("trail-airmail-leaf");leaf.append(kevinPostcard(card),el("span",String(i+1),"trail-camera-folio"));continue;}
    if(!p){leaf.append(el("p",total?"Room for another adventure.":"Memories from the trail","trail-camera-leaf-note"));continue;}
    const frame=el("figure",null,"trail-camera-frame"),photo=el("img"),words=photoCaption(p),remove=p.preview?null:button("Remove photo",()=>{
     if(remove.dataset.confirm!=="yes"){remove.dataset.confirm="yes";remove.textContent="Confirm remove";remove.setAttribute("aria-label","Confirm removal: "+cameraTitle(p)+", page "+(i+1));return;}
@@ -617,7 +735,9 @@ function mount(){
    });
    photo.src=p.file;photo.alt=p.alt;photo.decoding="async";
    if(remove)remove.setAttribute("aria-label","Remove photo: "+cameraTitle(p)+", page "+(i+1));
-   frame.append(framedImage(photo,p),words);tapeCorners(frame.firstElementChild);
+   frame.append(framedImage(photo,p),words);
+   if(p.moment==="otter")window.TrailLochOtter?.decoratePrint?.(frame.firstElementChild,p);
+   tapeCorners(frame.firstElementChild);
    leaf.append(frame);if(remove)leaf.append(remove);leaf.append(el("span",String(i+1),"trail-camera-folio"));
    window.MoonwaterPhotoMemory?.decorate({photo:p,frame,album:dialog,au});
   }
@@ -638,6 +758,7 @@ function mount(){
  const level=q("level");if(level)watch.observe(level,{attributes:true,attributeFilter:["hidden"]});
  window.addEventListener("storage",()=>{update();if(dialog.open)render();});
  document.addEventListener("moonrise-airmail-earned",()=>{update();if(dialog.open)render();});
+ document.addEventListener("trail-kevin-postcard-earned",()=>{if(dialog.open)render();});
  document.addEventListener("click",()=>queueMicrotask(update),true);
  update();
 }

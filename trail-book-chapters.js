@@ -7,7 +7,7 @@
  const frameMode=window.parent!==window&&["field","scrapbook"].includes(params.get("book-chapter"));
  const q=id=>document.getElementById(id);
  function el(tag,txt,cls){const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e}
- const titles={field:"Field Journal",scrapbook:"Scrapbook",mythical:"Mythical Journal"};
+ const titles={field:"Field Journal",scrapbook:"Scrapbook",film:"Scrapbook",mythical:"Mythical Journal"};
  function selectChapter(current,onChange){
   const label=el("label",null,"trail-chapter-label"),caption=el("span","Chapter"),select=el("select");
   for(const [key,country] of chapters){const option=el("option",String(chapters.findIndex(a=>a[0]===key)+1)+". "+country);option.value=key;select.append(option);}
@@ -19,7 +19,7 @@
    const original=["au","uk","us"].includes(key);
    return "mythical-places.html?region="+(original?key:"au")+"&chapter="+key+"&from=book-pocket&journal=open&v=shared-chapters-1";
   }
-  if(book==="scrapbook")return "trail-of-little-wonders.html?book-chapter=scrapbook&reading-region="+key+"&v=shared-chapters-1";
+  if(book==="scrapbook"||book==="film")return "trail-of-little-wonders.html?book-chapter=scrapbook&reading-region="+key+(book==="film"?"&reading-mode=film":"")+"&v=trail-film-1";
   return page+"?book-chapter=field"+(page==="little-wonders-expansion.html"?"&trail="+key:"")+"&v=shared-chapters-1";
  }
  let reader,screen,loading,chapterBar,focusBack,timer,bookKind;
@@ -91,7 +91,10 @@
    document.body.append(msg);msg.showModal();keepOnly(msg);return;
   }
   open.click();
-  if(dialog.open)keepOnly(dialog);
+  if(dialog.open){
+   keepOnly(dialog);
+   if(isScrap&&params.get("reading-mode")==="film")window.TrailScrapbook?.openFilm(params.get("reading-region"),open);
+  }
  }
  function boot(){
   if(frameMode){enableFrame();return;}

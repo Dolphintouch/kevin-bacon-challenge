@@ -10,6 +10,12 @@
   us:["Lanterns on the Savannah","Longleaf Lanterns","Starlight on the James"],
   de:["The Mill at Hazelbrook"],nl:["Where the Tide Leaves Silver"],sc:["The Hush of Heatherloch"]
  };
+ const postcardArt={
+  au:["moonlight-painted-coast.webp","moonlight-painted-wood.webp","moonlight-painted-ridge.webp","moonlight-painted-moonheart.webp"],
+  uk:["mistwood-falls.webp","mistwood-hollow.webp","mistwood-observatory.webp"],
+  us:["us-savannah.webp","us-sandhills.webp","us-james.webp"],
+  de:["assets/trail-exp-de-1.webp"],nl:["assets/trail-exp-nl-1.webp"],sc:["assets/trail-exp-sc-1.webp"]
+ };
  const travellers=[
   {id:"tide",region:"au",area:0,stop:"coast-shore",x:68,y:69,look:"Inspect the little bundle by the dunes",where:"Moonwater Shoreline",name:"The Tidekeeper",ink:"#234f5c",light:"#a4ded8",metal:"#bfdedb",symbol:"whale",note:"A wee bronze whale is tied to the tag with blue thread.",wish:"Take me inland to a woodland cache. I want to hear water running over stones instead of waves."},
   {id:"rowan",region:"uk",area:1,stop:"log",x:43,y:70,look:"Look for the ribbon along the fallen oak",where:"Fallen Oak",name:"The Rowan Post",ink:"#5b403c",light:"#efb77e",metal:"#dbb989",symbol:"letter",note:"A rowan sprig is stamped into a tiny copper envelope.",wish:"Carry my letter as far as you like. I’d love to spend a night beside a big river."},
@@ -39,8 +45,17 @@
   const valid=code=>typeof code==="string"&&(
    code==="pack"||code===homeOf(tag)||travellerCaches.has(code));
   const loc=valid(record?.loc)?record.loc:homeOf(tag);
-  return {loc,homeFrom:valid(record?.homeFrom)&&record.homeFrom!=="pack"?record.homeFrom:homeOf(tag),
-   trail:Array.isArray(record?.trail)?record.trail.filter(e=>Array.isArray(e)&&valid(e[0])&&e[0]!=="pack"&&["pick","drop"].includes(e[1])).slice(-30):[]};
+  const trail=Array.isArray(record?.trail)?record.trail.filter(e=>Array.isArray(e)&&valid(e[0])&&e[0]!=="pack"&&["pick","drop"].includes(e[1])).slice(-30):[];
+  const notes=Object.create(null);
+  if(tag.kevin){
+   for(const at of travellerCaches){
+    const stamp=record?.notes?.[at];
+    if(Number.isFinite(stamp)&&stamp>=0&&stamp<=8640000000000000)notes[at]=stamp;
+   }
+   // Old drops keep their destination even if no date was originally recorded.
+   for(const [at,action] of trail)if(action==="drop"&&travellerCaches.has(at)&&!Object.hasOwn(notes,at))notes[at]=0;
+  }
+  return {loc,homeFrom:valid(record?.homeFrom)&&record.homeFrom!=="pack"?record.homeFrom:homeOf(tag),trail,notes};
  };
  const travellerCaches=new Set(Object.keys(homes).flatMap(r=>homes[r].map((_,i)=>cacheId(r,i))));
  function load(owner=stateKey()){
@@ -53,10 +68,24 @@
     const log=Array.isArray(old.log)?old.log.filter(e=>e&&cacheId("au",e.at)&&["pick","drop"].includes(e.action)).map(e=>[cacheId("au",e.at),e.action]):[];
     // Older backups may have recorded goal stops even when their journey log was pruned.
     if(Array.isArray(old.visits))old.visits.forEach(i=>{const place=cacheId("au",i);if(place&&!log.some(([p,a])=>p===place&&a==="drop"))log.unshift([place,"drop"]);});
-    if(loc)legacy={loc,homeFrom:cacheId("au",old.from),trail:log};
+    if(loc){
+     const notes=Object.create(null);
+     for(const entry of (Array.isArray(old.log)?old.log:[])){
+      const at=cacheId("au",entry?.at);if(at&&entry.action==="drop"&&Number.isFinite(entry.stamp)&&entry.stamp>0&&!Object.hasOwn(notes,at))notes[at]=entry.stamp;
+     }
+     legacy={loc,homeFrom:cacheId("au",old.from),trail:log,notes};
+    }
    }
   }catch{}
   return Object.fromEntries(travellers.map(t=>[t.id,clean(t,state?.[t.id]??(t.kevin===1?legacy:null))]));
+ }
+ function postcards(region){
+  if(!Object.hasOwn(postcardArt,region))return [];
+  const state=load();
+  return kevinTags.flatMap(tag=>Object.entries(state[tag.id].notes).flatMap(([at,date])=>{
+   const [,from,i]=at.split(":");const art=postcardArt[from]?.[Number(i)];
+   return from===region&&art?[{kevin:tag.kevin,place:locationName(at),region:from,art,date}]:[];
+  })).sort((a,b)=>b.date-a.date||a.kevin-b.kevin||a.place.localeCompare(b.place));
  }
  const views=new Map(), nsAttrs=(e,attrs)=>{for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);return e;};
  const node=(tag,cls,copy)=>{
@@ -87,9 +116,12 @@
   if(dest!=="pack"&&!travellerCaches.has(dest))return "This hide cannot receive travellers.";
   if(dest==="pack")tag.homeFrom=source;
   tag.loc=dest;tag.trail.push([dest==="pack"?source:dest,dest==="pack"?"pick":"drop"]);tag.trail=tag.trail.slice(-30);
+  const freshPostcard=!!spec.kevin&&dest!=="pack"&&!Object.hasOwn(tag.notes,dest);
+  if(freshPostcard)tag.notes[dest]=Date.now();
   try{localStorage.setItem(owner,JSON.stringify(all));}catch{return "This browser couldn’t save the move. The traveller hasn’t been moved.";}
   drawAll();
-  const message=dest==="pack"?spec.name+" is in your backpack. Leave it at a different signed trail cache.":spec.name+" is now in the cache at "+locationName(dest)+".";
+  const message=dest==="pack"?spec.name+" is in your backpack. Leave it at a different signed trail cache.":spec.name+" is now in the cache at "+locationName(dest)+"."+(freshPostcard?" A postcard was added to your scrapbook.":"");
+  if(freshPostcard)document.dispatchEvent(new CustomEvent("trail-kevin-postcard-earned",{detail:{region:dest.split(":")[1]}}));
   say(message);return null;
  }
  function portrait(tag){
@@ -222,7 +254,7 @@
   const panel=node("section","trail-traveller-pack");anchor.after(panel);const fill=renderBackpack(panel);
   new MutationObserver(()=>{if(pack.open)fill();}).observe(pack,{attributes:true,attributeFilter:["open"]});
  }
- window.TrailTravellingTags={scene,cache,renderBackpack,kevinJourney:true};
+ window.TrailTravellingTags={scene,cache,renderBackpack,postcards,kevinJourney:true};
  window.addEventListener("storage",e=>{if(e.key?.startsWith(key)||e.key==="dolphintouch-little-wonders-expedition")drawAll();});
  window.addEventListener("pageshow",drawAll);
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",backpack,{once:true});else backpack();

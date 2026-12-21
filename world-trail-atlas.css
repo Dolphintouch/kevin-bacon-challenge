@@ -9,3 +9,8 @@
 @keyframes atlas-whale-wake{0%,3%,29%,100%{opacity:0;transform:scale(.2)}8%{opacity:.52;transform:scale(.75)}14%{opacity:.3;transform:scale(.92)}18%{opacity:.9;transform:scale(.8)}27%{opacity:.18;transform:scale(1.35)}}
 @keyframes atlas-whale-spray{0%,15%,27%,100%{opacity:0;transform:scale(.35)}18%{opacity:.92;transform:translateY(-20%) scale(.85)}24%{opacity:.32;transform:translateY(-46%) scale(1.15)}}
 @media(prefers-reduced-motion:reduce){.map img.atlas-humpback{animation:none;opacity:.83;transform:translateY(28%) scale(.75)}.atlas-spray,.atlas-wake{animation:none}}
+
+/* Illustrative scenery only: neither vehicle is a clickable pin or a real travel route. */
+.atlas-voyager{position:absolute;z-index:0;display:block;width:clamp(22px,5.7%,48px);pointer-events:none;transform:translate(-50%,-50%);filter:drop-shadow(0 2px 1px #35423966);opacity:.84}.atlas-voyager svg{display:block;width:100%;height:auto}.atlas-prop-plane{left:34%;top:18%;animation:atlas-plane-drift 46s ease-in-out infinite}.atlas-sailboat{left:41%;top:66%;width:clamp(21px,5.2%,46px);animation:atlas-boat-drift 42s ease-in-out infinite}.atlas-sailboat svg{animation:atlas-boat-rock 6s ease-in-out infinite;transform-origin:50% 83%}
+@keyframes atlas-plane-drift{0%,100%{left:33%;top:22%;opacity:.62;transform:translate(-50%,-50%) rotate(-9deg)}50%{left:45%;top:14%;opacity:.83;transform:translate(-50%,-50%) rotate(-2deg)}}@keyframes atlas-boat-drift{0%,100%{left:40%;top:66%}50%{left:46%;top:71%}}@keyframes atlas-boat-rock{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){.atlas-voyager,.atlas-sailboat svg{animation:none}}

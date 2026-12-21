@@ -1,0 +1,24 @@
+/* A visual clue even when the game sound is off. */
+.hidden-bell-ripple{position:absolute;z-index:1;left:75%;top:64%;width:clamp(36px,9%,110px);height:clamp(13px,4%,43px);transform:translate(-50%,-50%) rotate(-3deg);pointer-events:none;filter:drop-shadow(0 1px 2px #0b2024)}
+.hidden-bell-ripple i{position:absolute;inset:0;border:1px solid #ecfff6ba;border-bottom-color:#9fd6ca56;border-radius:50%;opacity:.46;transform:scale(.75);box-shadow:0 0 .25rem #b8ddd26b}
+.hidden-bell-ripple i:nth-child(2){transform:scale(1.04);opacity:.29}
+.hidden-bell-ripple i:nth-child(3){transform:scale(1.34);opacity:.2}
+.hidden-bell-ripple.bell-reveal i{animation:bell-ring-spread 1.55s ease-out both}
+.hidden-bell-ripple.bell-reveal i:nth-child(2){animation-delay:.19s}
+.hidden-bell-ripple.bell-reveal i:nth-child(3){animation-delay:.36s}
+@keyframes bell-ring-spread{0%{transform:scale(.24);opacity:.95}70%{transform:scale(1.45);opacity:.55}100%{transform:scale(1.7);opacity:.26}}
+.hidden-bell-note{flex-basis:100%;padding:.3rem .65rem .34rem;border-left:2px solid #beead4;margin:.15rem 0;color:#e1f3e8}
+.hidden-bell-note[hidden],.hidden-bell-dialog [hidden]{display:none!important}
+.hidden-bell-dialog{box-sizing:border-box;width:min(94vw,42rem);max-height:90dvh;overflow:auto;padding:clamp(.8rem,3vw,1.45rem);border:1px solid #b59d6c;border-radius:.9rem;background:#17232edf;color:#ffefd3;box-shadow:0 1rem 2.6rem #090d12bd}
+.hidden-bell-dialog::backdrop{background:#080d14bb}
+.hidden-bell-dialog button{min-height:44px}
+.hidden-bell-header{display:flex;flex-wrap:wrap;gap:.45rem 1rem;justify-content:space-between;align-items:center;margin-bottom:.5rem}
+.hidden-bell-header h2{margin:0;flex:1 0 12rem}
+.hidden-bell-alcove{position:relative;isolation:isolate;overflow:hidden;border-radius:.6rem;border:1px solid #c4ab7b67;aspect-ratio:2.2;background:#17222b}
+.hidden-bell-alcove img{display:block;width:100%;height:100%;object-fit:cover;object-position:58% 58%}
+.hidden-bell-alcove:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 2rem #0b111ae0;pointer-events:none}
+.hidden-bell-brass{position:absolute;left:64%;top:37%;width:6%;height:22%;border-radius:45% 46% 12% 16%;transform:rotate(-9deg);background:repeating-linear-gradient(90deg,#ffffff00 0 4%,#412b3219 5% 7%),linear-gradient(105deg,#392d2a,#6c5532 28%,#c6a770 44%,#7c6744 72%,#352724);border-bottom:2px solid #dbaf73;box-shadow:.22em .26em .32em #151412cc,inset .08em -.06em .1em #c28a59a8}
+.hidden-bell-brass:before{content:"";position:absolute;left:42%;top:-26%;width:24%;height:30%;border:1px solid #b89858;border-radius:50%;box-shadow:1px 1px 1px #292824}
+.hidden-bell-brass:after{content:"";position:absolute;left:10%;bottom:-7%;width:82%;height:15%;border-radius:45%;background:radial-gradient(ellipse at 61% 55%,#b78c58 0 14%,#241b17 19% 64%,#967253 67%)}
+.hidden-bell-log{color:#bfdca3}
+@media(prefers-reduced-motion:reduce){.hidden-bell-ripple i{animation:none!important}.hidden-bell-ripple.bell-reveal i{opacity:.6}}

@@ -14,7 +14,7 @@ const btn=(label,fn,cls)=>{const b=el("button",label,cls);b.type="button";b.oncl
 const picture=(src,alt)=>{const n=el("img");n.src=src;n.alt=alt||"";n.loading="lazy";return n};
 const unique=list=>Array.from(new Set(list));
 const catalog=()=>cfg.scenes.flatMap((s,i)=>s.finds.map(f=>({...f,at:i})));
-const validMoment=k=>["tide","river","mist"].includes(k);
+const validMoment=k=>["tide","river","mist","otter"].includes(k);
 function normalize(raw){
  const ids=new Set(catalog().map(f=>f.id)), max=cfg.scenes.length-1;
  const a=Array.isArray(raw?.seen)?raw.seen.filter(x=>ids.has(x)):[];
@@ -99,6 +99,7 @@ function draw(move=false){
  }
  if(cfg.moment?.enhanced&&window.TrailExpansionMoments)window.TrailExpansionMoments.draw({key,slot,cfg,scene,action,stat,sheet,source:q("scene"),body:dialogBody,redraw:()=>draw(false)});
  else if(scene===cfg.scenes.length-1&&cfg.moment)action(cfg.moment.label,"✦",()=>moment());
+ window.TrailLochOtter?.draw({key,cfg,scene,action,stat,source:q("scene"),art:q("art"),photo:q("photo")});
  stats();
  if(move){q("sceneName").focus({preventScroll:true});q("sceneName").scrollIntoView({block:"nearest"});}
 }
@@ -174,6 +175,8 @@ function cache(source,keep=false){
  const card=el("section",null,"riddle"), complete=cfg.required.every(id=>data.seen.includes(id)), clues=cfg.scenes.every((s,i)=>!s.clue||data.clues.includes(i));
  if(data.signature){
   card.append(el("p","✓ Found it · Log signed by "+data.signature),el("h3",cfg.reward),el("p","Kept in this trail’s collection."));
+  if(data.photos.length)card.append(btn("Replay this trail’s photos",e=>window.TrailBookChapters?.open("film",key,e.currentTarget)));
+  else card.append(el("p","Take a few photos along the trail to make your scrapbook replay."));
   const back=btn("Back to the trail",close);dialogBody.append(card,back);window.TrailTravellingTags?.cache(back,key,0,true);return;
  }
  card.append(el("p","A little hide sits where the trail clues lead. "+cfg.lockPrompt));
@@ -238,7 +241,7 @@ q("journal").onclick=e=>journal(e.currentTarget);
 q("pack").onclick=e=>pack(e.currentTarget);
 q("scrapbook").onclick=e=>album(e.currentTarget);
 q("photo").onclick=()=>{
- data.photos.push({at:scene,when:Date.now(),moment:activeMoment});data.photos=data.photos.slice(-20);store();stats();
+ data.photos.push({at:scene,when:Date.now(),moment:window.TrailLochOtter?.photoMoment()||activeMoment});data.photos=data.photos.slice(-20);store();stats();
  const art=q("art");art.classList.remove("capture");void art.offsetWidth;art.classList.add("capture");
  stat("Photo added to the scrapbook.");
 };
