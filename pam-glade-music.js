@@ -1,20 +1,36 @@
-/* A soft, original instrumental for Pam's welcome only. */
+/* A soft, original instrumental for the start screen and Pam's welcome. */
 (()=>{
  "use strict";
  function mount(){
   const welcome=document.getElementById("trail-welcome");
+  const help=document.getElementById("pam-help");
+  const entrance=document.getElementById("trail-entrance");
   const nav=welcome?.querySelector(".pam-welcome-nav");
-  if(!nav||welcome.querySelector("#pam-glade-music"))return;
-  const row=document.createElement("div");
-  row.className="pam-welcome-music";
-  const button=document.createElement("button");
-  button.type="button";button.className="quiet";button.id="pam-glade-music";
-  button.setAttribute("aria-pressed","false");
-  const musicMark=document.createElement("span");musicMark.setAttribute("aria-hidden","true");musicMark.textContent="♫ ";
-  button.append(musicMark,document.createTextNode("Soothing music"));
-  const status=document.createElement("span");
-  status.className="pam-music-status";status.setAttribute("role","status");
-  row.append(button,status);nav.after(row);
+  const startNav=entrance?.querySelector(".trail-entrance-tools");
+  const tips=help?.querySelector(".pam-topics");
+  if(!nav||!startNav||document.querySelector(".pam-glade-music-toggle"))return;
+  if(window.parent!==window&&new URLSearchParams(location.search).has("book-chapter"))return;
+  const controls=[];
+  function addControl(mount,id,extra=""){
+   const row=document.createElement("div");
+   row.className="pam-welcome-music "+extra;
+   const button=document.createElement("button");
+   button.type="button";button.className="quiet pam-glade-music-toggle";button.id=id;
+   button.setAttribute("aria-pressed","false");
+   const mark=document.createElement("span");mark.setAttribute("aria-hidden","true");mark.textContent="♫ ";
+   button.append(mark,document.createTextNode("Soothing music"));
+   const status=document.createElement("span");
+   status.className="pam-music-status";status.setAttribute("role","status");
+   row.append(button,status);mount(row);
+   button.onclick=playToggle;
+   controls.push({button,status});
+  }
+  addControl(row=>nav.after(row),"pam-glade-music");
+  addControl(row=>startNav.append(row),"entrance-glade-music","pam-entrance-music");
+  if(tips)addControl(row=>tips.after(row),"pam-help-music");
+  const onStart=()=>document.documentElement.dataset.trailEntrance==="welcome";
+  const inIntro=()=>onStart()||welcome.open;
+  const stopIfLeft=()=>{if(wanted&&!inIntro())stop(false,true);};
   let player,context,gain,wanted=false,restart=0,fadeTimer=0;
   const sound=()=>document.getElementById("field-sound-open");
   const volume=()=>Number(document.getElementById("field-volume")?.value??25);
@@ -43,8 +59,11 @@
    }else if(player){try{player.volume=level}catch{}}
   }
   function toggle(active){
-   wanted=active;button.setAttribute("aria-pressed",String(active));
-   status.textContent=active?"Playing softly":"";
+   wanted=active;
+   for(const {button,status} of controls){
+    button.setAttribute("aria-pressed",String(active));
+    status.textContent=active?"Playing softly":"";
+   }
   }
   function stop(immediate=false,rewind=false){
    ++restart;clearTimeout(fadeTimer);toggle(false);
@@ -54,25 +73,28 @@
    if(immediate||!gain){finish();return;}
    fadeTimer=setTimeout(finish,235);
   }
-  button.onclick=()=>{
+  function playToggle(event){
    if(wanted){stop();return;}
-   if(!welcome.open||document.hidden)return;
+   if(!inIntro()||document.hidden)return;
    clearTimeout(fadeTimer);const run=++restart;
+   const selected=controls.find(c=>c.button===event.currentTarget);
    const bed=audio();toggle(true);
    context?.resume().catch(()=>{});
    ramp(level(),.34);
    bed.play().then(()=>{if(run!==restart&&!wanted)bed.pause();}).catch(()=>{
     if(run!==restart)return;
-    stop(true);status.textContent="Music couldn’t play. Tap to try again.";
+    stop(true);
+    selected?.status.replaceChildren("Music couldn’t play. Tap to try again.");
    });
-  };
-  welcome.addEventListener("close",()=>stop(true,true));
-  welcome.addEventListener("cancel",()=>stop(true,true),true);
-  welcome.addEventListener("click",e=>{if(e.target.closest("#trail-welcome-guest"))stop();},true);
-  // A successful name submission invokes the existing exit immediately, then closes after Pam waves.
+  }
+  const stage=new MutationObserver(stopIfLeft);
+  stage.observe(document.documentElement,{attributes:true,attributeFilter:["data-trail-entrance"]});
+  stage.observe(welcome,{attributes:true,attributeFilter:["open"]});
+  welcome.addEventListener("cancel",()=>{if(!onStart())stop();},true);
+  welcome.addEventListener("click",e=>{if(!onStart()&&e.target.closest("#trail-welcome-guest"))stop();},true);
+  // Watch Pam's existing exit flourish, but keep playing if she sends us back to the start.
   welcome.addEventListener("submit",()=>{
-   const wasOpen=welcome.open;
-   if(wasOpen)queueMicrotask(()=>{if(!welcome.open||welcome.querySelector(".pam-exit-art"))stop();});
+   queueMicrotask(()=>{if(!onStart()&&(!welcome.open||welcome.querySelector(".pam-exit-art")))stop();});
   });
   document.addEventListener("visibilitychange",()=>{if(document.hidden)stop(true);});
   window.addEventListener("pagehide",()=>stop(true,true));
