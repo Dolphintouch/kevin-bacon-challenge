@@ -189,3 +189,5 @@ button.trail-camera-stump-book:is(:focus-visible,:hover){outline:2px solid #ffe9
  transform:rotate(5deg);border:2px dotted #e3caa4;outline:1px solid #476877;
  background:#396477;color:#ffedc8;text-shadow:1px 1px #213740;
 }
+
+.trail-kevin-postcard .trail-airmail-back{position:relative}.trail-kevin-postcard .trail-atlas-punch{position:absolute;top:.48rem;right:.55rem;font-size:1.28rem;color:#1e3442;text-shadow:0 1px 0 #fff4d8,0 -1px 0 #44322b;pointer-events:none}.trail-kevin-postcard .trail-postcard-atlas{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;max-width:100%;margin:.5rem 0 .12rem;padding:.4rem .52rem;border:1px solid #866b46;border-radius:.4rem;background:#304449;color:#fff4d9;font:700 .8rem/1.28 system-ui,sans-serif;text-decoration:none;text-align:center}.trail-kevin-postcard .trail-postcard-atlas:hover{background:#415c61}.trail-kevin-postcard .trail-postcard-atlas:focus-visible{outline:3px solid #26766c;outline-offset:2px}

@@ -52,7 +52,7 @@ function chapterPostcards(chapter){
   const kevin=raw?.kevin,place=clean(raw?.place,100),art=typeof raw?.art==="string"?raw.art:"",date=new Date(raw?.date||0);
   if(!Number.isInteger(kevin)||kevin<1||kevin>6||!place||seen.has(kevin+":"+place))return [];
   seen.add(kevin+":"+place);
-  return [{kevin,place,region:chapterNames.get(chapter),art:/^(?:assets\/)?[a-z0-9-]+\.(?:webp|png|jpe?g)$/i.test(art)?art:"",date:raw?.date>0&&Number.isFinite(date.valueOf())?date:null}];
+  return [{kevin,place,region:chapterNames.get(chapter),mapKey:chapter,art:/^(?:assets\/)?[a-z0-9-]+\.(?:webp|png|jpe?g)$/i.test(art)?art:"",date:raw?.date>0&&Number.isFinite(date.valueOf())?date:null}];
  });
 }
 function photoAsset(raw){
@@ -256,6 +256,12 @@ function kevinPostcard(post){
  stamp.setAttribute("aria-hidden","true");
  back.append(stamp,el("h3","Kevin #"+post.kevin+" checked in"),el("p",post.place,"trail-airmail-recipient"),el("p","Left at a signed hide · "+post.region,"trail-airmail-message"));
  if(post.date){const time=el("time",post.date.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}),"trail-airmail-date");time.dateTime=post.date.toISOString();back.append(time);}
+ const punch=el("span","✦","trail-atlas-punch");punch.setAttribute("aria-hidden","true");
+ const link=el("a","Take this postcard to the World Atlas","trail-postcard-atlas");
+ const url=new URL("world-trail-atlas.html",location.href);
+ url.search=new URLSearchParams({v:"moon-post-1","card-region":post.mapKey,"card-kevin":String(post.kevin),"card-place":post.place});
+ url.hash="between-maps";link.href=url.href;link.target="_top";
+ back.append(punch,link);
  card.append(illustration,back);return card;
 }
 function put(v){
