@@ -739,9 +739,18 @@ body:has(dialog[open]){overflow:hidden}
 .painted-direction-key strong{color:#c7f3df;margin-inline-end:.2rem}
 .painted-direction-key span:last-child strong{color:#e8d4ff}
 </style>
-</head>
+<link rel="stylesheet" href="trail-entrance.css?v=1"><script>
+(() => {const url = new URL(location.href);document.documentElement.dataset.trailEntrance = url.hash || url.searchParams.has("book-chapter") || url.searchParams.get("local-map")==="1" ? "entered" : "welcome";})();
+</script></head>
 <body><header><a href="./">Dolphintouch · Kevin Bacon Challenge</a><span class="badge">Moonlight expedition</span></header>
-<main><div class="hero"><span class="eyebrow">An enchanted geocaching role-play game</span><h1>The Trail of Little Wonders</h1><p>Choose a role, pick a waypoint and search for a hide. Answer the question inside, sign the logbook, and keep the card you uncover.</p><nav class="hero-tools" aria-label="Ways to play"><a class="cache-action" href="#painted-trail" style="display:inline-flex;align-items:center;text-decoration:none">Play solo</a><a class="quiet" href="https://lanternwood-trail-lobby.gleamingknoll128.chatgpt.site/" style="display:inline-flex;align-items:center;text-decoration:none">Play together · Trail Lobby</a></nav></div><nav class="trail-toolbar" aria-label="Expedition tools"><button type="button" class="quiet" id="map-jump" aria-label="Map: World Trail Atlas"><span class="tool-sigil" aria-hidden="true">◇</span> Map</button><button type="button" class="quiet" id="pack-jump"><span class="tool-sigil" aria-hidden="true">▣</span> Backpack</button><button type="button" class="quiet" id="journal-jump"><span class="tool-sigil" aria-hidden="true">✧</span> Nature journal</button><button type="button" class="quiet" id="album-jump"><span class="tool-sigil" aria-hidden="true">♧</span> Album &amp; saves</button><a class="quiet chapter-gate" href="starlit-american-expedition.html?v=55-trail-finds"><span class="tool-sigil" aria-hidden="true">✦</span> Map III</a><button type="button" class="quiet" data-kevin-passport><span aria-hidden="true">✦</span> Six Kevins passport</button><button type="button" class="quiet" id="ask-pam"><span class="tool-sigil" aria-hidden="true">✦</span> Ask Pam</button><button type="button" class="quiet" id="last-cache" hidden><span class="tool-sigil" aria-hidden="true">⌕</span> Last cache</button></nav>
+<main><section class="hero trail-entrance" id="trail-entrance" aria-labelledby="entrance-title">
+ <img class="trail-entrance-picture" src="moonlight-painted-glade-owl.webp" width="1440" height="960" fetchpriority="high" alt="A glowing path through moonlit ghost gums, with a barn owl above the ferns.">
+ <div class="trail-entrance-light" aria-hidden="true"></div><div class="trail-entrance-fireflies" aria-hidden="true"><i style="--x:33%;--y:51%;--d:-1s;--dx:22px"></i><i style="--x:39%;--y:61%;--d:-4s;--dx:-20px"></i><i style="--x:47%;--y:67%;--d:-7s;--dx:22px"></i><i style="--x:54%;--y:59%;--d:-2s;--dx:-20px"></i><i style="--x:58%;--y:72%;--d:-9s;--dx:22px"></i><i style="--x:64%;--y:66%;--d:-5s;--dx:-20px"></i><i style="--x:42%;--y:81%;--d:-10s;--dx:22px"></i><i style="--x:68%;--y:55%;--d:-3s;--dx:-20px"></i><i style="--x:71%;--y:40%;--d:-13s;--dx:22px"></i><i style="--x:48%;--y:39%;--d:-8s;--dx:-20px"></i></div>
+ <div class="trail-entrance-copy"><span class="trail-entrance-kicker">Firefly Glade · Lanternwood</span><h1 id="entrance-title">The Trail of<br>Little Wonders</h1><p>Follow the fireflies, spot wildlife and find hidden geocaches.</p>
+ <nav class="hero-tools trail-entrance-tools" aria-label="Ways to play"><a id="trail-enter" class="cache-action trail-entrance-enter" href="#painted-trail"><span id="trail-enter-label">Start exploring</span><span aria-hidden="true">→</span></a>
+ <div class="trail-entrance-links"><a href="world-trail-atlas.html">World Atlas</a><span aria-hidden="true">·</span><a href="https://lanternwood-trail-lobby.gleamingknoll128.chatgpt.site/">Play together</a></div></nav></div>
+ <div class="trail-entrance-guide"><button type="button" id="entrance-ask-pam"><span id="entrance-pam-portrait" class="entrance-pam-portrait"><img id="entrance-pam-img" src="pam-trail-guide.webp" width="1200" height="800" data-pam-portrait alt=""></span><span>Ask Pam<small>A word before you go</small></span></button></div>
+ </section><nav class="trail-toolbar" aria-label="Expedition tools"><button type="button" class="quiet" id="map-jump" aria-label="Map: World Trail Atlas"><span class="tool-sigil" aria-hidden="true">◇</span> Map</button><button type="button" class="quiet" id="pack-jump"><span class="tool-sigil" aria-hidden="true">▣</span> Backpack</button><button type="button" class="quiet" id="journal-jump"><span class="tool-sigil" aria-hidden="true">✧</span> Nature journal</button><button type="button" class="quiet" id="album-jump"><span class="tool-sigil" aria-hidden="true">♧</span> Album &amp; saves</button><button type="button" class="quiet" data-kevin-passport><span aria-hidden="true">✦</span> Six Kevins passport</button><button type="button" class="quiet" id="ask-pam"><span class="tool-sigil" aria-hidden="true">✦</span> Ask Pam</button><button type="button" class="quiet" id="last-cache" hidden><span class="tool-sigil" aria-hidden="true">⌕</span> Last cache</button></nav>
 <section class="panel pad painted-trail" id="painted-trail" aria-labelledby="painted-title"><span class="eyebrow">An illustrated first-person adventure</span><h2 id="painted-title" tabindex="-1">Step into the moonlit woods</h2><p class="painted-intro">Follow the paths through the paintings. Tap a trail marker to walk closer, look for wildlife, then search for the hide when you arrive.</p><div id="painted-home"><div id="painted-inner">
 <div id="painted-stage" class="painted-stage"><img id="painted-img" alt="Moonlit ghost gums and a path of mossy stepping stones" src="moonlight-painted-glade-owl.webp" fetchpriority="high"><span class="painted-badge" id="painted-badge">Firefly Glade</span><div class="painted-beacons" id="painted-beacons"></div></div>
 <div id="painted-foot" class="painted-foot" aria-label="Trail directions"></div><p class="painted-direction-key"><span><strong aria-hidden="true">↑</strong> Onward</span><span><strong aria-hidden="true">↶</strong> Back to an earlier spot</span></p><p class="painted-help" id="painted-help"></p><p class="painted-note" id="painted-note" role="status"></p><div class="wild-route-check" id="wild-route-check" hidden><span id="wild-route-count"></span><button class="quiet" type="button" id="wild-from-scene">Wildlife checklist</button></div><details class="nature-hints" id="nature-hints"><summary id="nature-summary">Nature clues</summary><div class="nature-hint-row" id="nature-clues"></div></details>
@@ -2198,9 +2207,9 @@ function openPamWelcome(replay=false){
  welcome.oncancel=e=>{e.preventDefault();proceed(false);};
  status.textContent="";turnTo(0,false);preparePam(welcome);welcome.showModal();el("trail-welcome-title").focus({preventScroll:true});
 }
-function firstTrailWelcome(){
+function firstTrailWelcome(fromEntrance=false){
  if(window.parent!==window&&new URLSearchParams(location.search).has("book-chapter"))return;
- if(skipWelcome||state.player||location.hash!==""||typeof el("trail-welcome").showModal!=="function")return;
+ if(skipWelcome||state.player||(!fromEntrance&&location.hash!=="")||typeof el("trail-welcome").showModal!=="function")return;
  openPamWelcome(false);
 }
 function render(focus=false){
@@ -2852,6 +2861,10 @@ const painted=(()=>{
   later(6900,()=>{cleanup();done();});
   return cleanup;
  }
+ const lastPathKey=()=>"dolphintouch-trail-entrance-stop-v1:"+encodeURIComponent(playerKey(state.player));
+ function lastPath(){try{return JSON.parse(localStorage.getItem(lastPathKey())||"null");}catch{return null;}}
+ function rememberPath(key){try{localStorage.setItem(lastPathKey(),JSON.stringify({stop:key,route:routeTrail.slice(-34)}));}catch{}}
+ function resumePath(){const old=lastPath();if(!old||typeof old.stop!=="string"||!canVisit(old.stop))return false;routeTrail.splice(0,routeTrail.length,"glade",...(Array.isArray(old.route)?old.route.slice(-34).filter(k=>typeof k==="string"&&k!=="glade"&&canVisit(k)):[]));go(old.stop,false);return true;}
  function go(key,focus=true){
   if(!canVisit(key))return;
   stopHeadlandWatch?.();stopHeadlandWatch=null;stopRiverWatch?.();stopRiverWatch=null;
@@ -2860,7 +2873,7 @@ const painted=(()=>{
   encounterTurn++;encounterPending=false;window.TrailWildlifeDeparture?.cancel(stage);
   tideCancel?.();tideCancel=null;
   stage.querySelector(".moonheart-map")?.remove();stage.querySelector(".gum-fireflies")?.remove();
-  if(key!==at){const from=gpsPos[at],to=gpsPos[key];oldBearing=Math.atan2(to[0]-from[0],to[1]-from[1]);markTrailStep(key);}at=key;
+  if(key!==at){const from=gpsPos[at],to=gpsPos[key];oldBearing=Math.atan2(to[0]-from[0],to[1]-from[1]);markTrailStep(key);if(document.documentElement.dataset.trailEntrance==="entered")rememberPath(key);}at=key;
   window.setTrailSoundScene?.(key.startsWith("coast")?"coast":key==="moonheart"?"moonheart":"wood");const n=nodes[key];lastTrailMode="painted";if(walking.active())walking.pause();
   if(key==="glade")owlLeft=false;
   img.src="moonlight-painted-"+n.art+".webp";img.alt=n.alt;el("painted-badge").textContent=n.title;el("painted-help").textContent=n.text;note.textContent="";
@@ -3053,7 +3066,7 @@ const painted=(()=>{
  });
  trailShop?.pack(el("stump-dialog")?.querySelector(".stump-head"));
  go("glade",false);
- return {travelMap,openShopWorkshop:()=>{go("crossing",false);trailShop?.openWorkshop({currentTarget:markers.querySelector(".trail-shop-hut")});},beforeShopReset:()=>trailShop?.beforeReset?.(),refresh:()=>go(at,false),reset:()=>go("glade",false),closeView:()=>close(false),gpsFix:()=>({x:gpsPos[at][0],z:gpsPos[at][1],h:oldBearing,site:at}),
+ return {travelMap,resumePath,lastPath,openShopWorkshop:()=>{go("crossing",false);trailShop?.openWorkshop({currentTarget:markers.querySelector(".trail-shop-hut")});},beforeShopReset:()=>trailShop?.beforeReset?.(),refresh:()=>go(at,false),reset:()=>go("glade",false),closeView:()=>close(false),gpsFix:()=>({x:gpsPos[at][0],z:gpsPos[at][1],h:oldBearing,site:at}),
  gpsMove:i=>{const end=gpsKeys[i];if(!end||at===end)return "here";
   if(nodes[at].parent){go(nodes[at].parent,false);return "step";}
   if(at!=="crossing"){go("crossing",false);return "step";}
@@ -3103,7 +3116,35 @@ if(location.hash==="#moonwater-photo-memory"){
  painted.visit("crossing");el("painted-title").scrollIntoView({block:"start"});
 }else if(new URLSearchParams(location.search).get("local-map")==="1"){
  openMap();el("map-dialog").addEventListener("close",firstTrailWelcome,{once:true});
-}else if(location.hash==="#album")openAlbum();else firstTrailWelcome();
+}else if(location.hash==="#album")openAlbum();
+else if(location.hash==="#painted-trail")painted.resumePath();
+
+const trailEntrance=el("trail-entrance"),entryButton=el("trail-enter"),welcomeView=document.documentElement.dataset.trailEntrance==="welcome";
+const entrancePortrait=el("entrance-pam-portrait"),entrancePam=el("entrance-ask-pam");
+const syncEntranceLabel=()=>{
+ const seen=!!painted.lastPath()||state.found.length>0||state.nature.length>0||state.wild.length>0||state.won;
+ el("trail-enter-label").textContent=seen?"Continue my trail":"Start exploring";
+};
+syncEntranceLabel();
+entryButton.addEventListener("click",event=>{
+ if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+ event.preventDefault();
+ document.documentElement.dataset.trailEntrance="entered";
+ entrancePortrait.removeAttribute("open");entrancePortrait.dispatchEvent(new Event("close"));
+ painted.resumePath();
+ history.replaceState(null,"",location.pathname+location.search+"#painted-trail");
+ el("painted-title").focus({preventScroll:true});
+ el("painted-trail").scrollIntoView({block:"start",behavior:"auto"});
+ firstTrailWelcome(true);
+});
+entrancePam.addEventListener("click",()=>el("ask-pam").click());
+el("pam-help").addEventListener("close",()=>{if(document.documentElement.dataset.trailEntrance==="welcome"&&!el("trail-welcome").open)entrancePam.focus({preventScroll:true});});
+el("trail-welcome").addEventListener("close",()=>{if(document.documentElement.dataset.trailEntrance==="welcome")entrancePam.focus({preventScroll:true});});
+if(welcomeView&&window.TrailShopkeeperMotion){
+ Object.defineProperty(entrancePortrait,"open",{get:()=>entrancePortrait.hasAttribute("open")});
+ entrancePortrait.setAttribute("open","");
+ window.TrailShopkeeperMotion.mount(entrancePortrait,el("entrance-pam-img"));
+}
 </script>
 <script src="trail-playtest.js?v=shared-chapters-1" data-map="au" defer></script>
 </body></html>
