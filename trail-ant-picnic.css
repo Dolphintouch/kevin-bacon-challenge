@@ -33,3 +33,15 @@
 @keyframes trail-ant-picnic-legs{from{transform:skewY(-12deg)}to{transform:skewY(12deg)}}
 @media(prefers-reduced-motion:reduce){.trail-ant-picnic .picnic-ant,.trail-ant-picnic .picnic-ant::before{animation:none}.trail-ant-picnic .picnic-ant{transform:translate(calc(-95% + var(--ant)*36%),calc(112% - var(--ant)*44%)) rotate(calc(-34deg + var(--ant)*24deg))}.trail-ant-picnic .picnic-close-crumb{transition:none}}
 
+
+.trail-sunset-picnic{max-width:min(calc(100vw - 1.2rem),830px);max-height:calc(100dvh - 1.2rem);background:linear-gradient(145deg,#332b3b,#212535)}
+.trail-sunset-picnic .picnic-top{justify-content:space-between}
+.sunset-picnic-view{margin:0;position:relative;isolation:isolate;overflow:hidden;border:1px solid #b3835e;border-radius:.75rem;background:#513d52}
+.sunset-picnic-art{display:block;width:100%;height:auto;max-height:59dvh;object-fit:cover;object-position:center 60%}
+.sunset-water-glint{position:absolute;inset:36% 14% 25% 61%;pointer-events:none;background:radial-gradient(ellipse,#ffcc7899,transparent 72%);mix-blend-mode:screen;opacity:.15;animation:sunset-picnic-glint 7s ease-in-out infinite alternate}
+@keyframes sunset-picnic-glint{from{opacity:.09;transform:translateY(-3%) scaleX(.97)}to{opacity:.24;transform:translateY(5%) scaleX(1.02)}}
+.sunset-picnic-copy{margin:.65rem 0 .2rem;line-height:1.55}
+.sunset-picnic-supplies{display:flex;gap:.5rem 1rem;flex-wrap:wrap;padding:0;margin:.35rem 0 0;list-style:none}
+.sunset-picnic-supplies li{display:flex;align-items:center;gap:.35rem;color:#f7dfba;font-size:.88rem}
+.sunset-picnic-supplies img{width:2.4rem;height:2.2rem;object-fit:contain}
+@media(prefers-reduced-motion:reduce){.sunset-water-glint{animation:none}}

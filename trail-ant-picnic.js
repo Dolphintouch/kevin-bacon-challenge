@@ -92,6 +92,37 @@ function open({opener,getPlayer=()=>"",getProvisions=()=>({}),takeMagnifier,onCl
  },{once:true});
  dialog.showModal();
 }
-window.TrailAntPicnic=Object.freeze({open,hasCharm,auItem});
+function openSunset({opener,getProvisions=()=>({})}={}){
+ if(document.getElementById("trail-sunset-picnic")?.open)return;
+ const provisions=getProvisions()||{};
+ const dialog=node("dialog","trail-ant-picnic trail-sunset-picnic");
+ dialog.id="trail-sunset-picnic";dialog.setAttribute("aria-labelledby","trail-sunset-title");
+ const title=node("h2",null,"A sunset picnic at Moonwater Headland");title.id="trail-sunset-title";
+ const exit=button("Back to the headland","quiet",()=>dialog.close());exit.autofocus=true;
+ const top=node("div","picnic-top");top.append(title,exit);
+ const picture=node("figure","sunset-picnic-view"),painting=node("img","sunset-picnic-art");
+ painting.src="moonwater-sunset-picnic.webp";
+ painting.alt="From a grassy lookout, sunset paints a gold path across the open sea.";
+ painting.width=1200;painting.height=800;
+ const glint=node("span","sunset-water-glint");glint.setAttribute("aria-hidden","true");
+ picture.append(painting,glint);
+ const prose=node("p","sunset-picnic-copy","The last light turns the water gold. There’s nowhere you have to be for a moment.");
+ dialog.append(top,picture,prose);
+ if(provisions.sandwich||provisions.water){
+  const supplies=node("ul","sunset-picnic-supplies");
+  supplies.setAttribute("aria-label","Your picnic supplies");
+  for(const [key,name] of [["sandwich","Packed sandwich"],["water","Bottle of water"]]){
+   if(!provisions[key])continue;
+   const item=node("li"),img=node("img");
+   img.alt="";img.src=key==="sandwich"?"trail-picnic-sandwich.svg":"trail-picnic-water.svg";
+   item.append(img,node("span",null,name));supplies.append(item);
+  }
+  dialog.append(supplies);
+ }else dialog.append(node("p","picnic-note","You’re welcome to just sit and watch. There’s nothing you need to bring."));
+ document.body.append(dialog);
+ dialog.addEventListener("close",()=>{dialog.remove();if(opener?.isConnected)opener.focus({preventScroll:true});},{once:true});
+ dialog.showModal();
+}
+window.TrailAntPicnic=Object.freeze({open,openSunset,hasCharm,auItem});
 })();
 
