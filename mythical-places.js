@@ -290,7 +290,7 @@ function storytellers(r){
  if(box.dataset.region!==r||box.hidden)box.open=false;
  box.dataset.region=r;
 }
-const folio=q("myth-folio"),pages=q("journal-entries"),oneLeaf=matchMedia("(max-width:650px)");
+const folio=q("myth-folio"),pages=q("journal-entries"),oneLeaf=matchMedia("(max-width:650px), (max-height:400px)");
 const leafCount=()=>oneLeaf.matches?1:2;
 let folioIndex=0,flip=null,unfoldTimer=0,storedSound=false,audio=null;
 try{storedSound=sessionStorage.getItem("dolphintouch-mythical-page-sound")==="on";}catch{}

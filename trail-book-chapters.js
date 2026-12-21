@@ -33,9 +33,9 @@
 
  function chapterHref(book,key,edge="start"){
   const page=chapters.find(c=>c[0]===key)[2];
-  if(book==="mythical")return "mythical-places.html?region=au&chapter=au&from=book-pocket&journal=open&v=folio-turn-1";
-  if(book==="scrapbook"||book==="film")return "trail-of-little-wonders.html?book-chapter=scrapbook&reading-region="+(book==="film"?key:"au")+(book==="film"?"&reading-mode=film":"")+"&v=folio-turn-1";
-  return page+"?book-chapter=field&reading-region="+key+"&book-edge="+edge+(page==="little-wonders-expansion.html"?"&trail="+key:"")+"&v=folio-turn-1";
+  if(book==="mythical")return "mythical-places.html?region=au&chapter=au&from=book-pocket&journal=open&v=fit-leaves-1";
+  if(book==="scrapbook"||book==="film")return "trail-of-little-wonders.html?book-chapter=scrapbook&reading-region="+(book==="film"?key:"au")+(book==="film"?"&reading-mode=film":"")+"&v=fit-leaves-1";
+  return page+"?book-chapter=field&reading-region="+key+"&book-edge="+edge+(page==="little-wonders-expansion.html"?"&trail="+key:"")+"&v=fit-leaves-1";
  }
  let reader,screen,loading,dividerArea,headTitle,focusBack,timer,bookKind,keyAt,dividerOpen,loadToken;
  function initReader(){

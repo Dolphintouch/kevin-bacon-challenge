@@ -1,0 +1,88 @@
+/* Reader leaves are paginated at their actual size, not reduced to unreadable type. */
+[data-folio-fit-away]{display:none!important}
+dialog[data-folio-fit][open]{box-sizing:border-box;padding-block:.55rem}
+html[data-trail-reading-frame] .trail-reading-content[data-folio-fit]{overflow:hidden}
+html[data-trail-reading-frame] #journal-dialog.trail-reading-content[data-folio-fit]{block-size:100dvh}
+dialog[data-folio-fit] :is(#book-pages>.book-page,.tj-spread>.tj-page,.trail-camera-leaf,.myth-folio-leaf,.trail-chapter-divider,#body>.paper){
+ box-sizing:border-box;min-height:0;height:auto;max-height:none;overflow:visible;
+ overflow-wrap:anywhere;
+}
+dialog[data-folio-fit] :is(#book-pages>.book-page,.tj-spread>.tj-page){overflow:hidden}
+dialog[data-folio-fit] .trail-camera-leaf{justify-content:start;padding-block:.85rem 1.6rem}
+dialog[data-folio-fit] :is(.trail-camera-frame,.trail-airmail-card){max-width:min(100%,35rem)}
+dialog[data-folio-fit] .trail-camera-gallery .trail-camera-framing{max-height:var(--folio-photo,14rem)}
+dialog[data-folio-fit] .trail-airmail-print{max-height:var(--folio-photo,14rem);object-fit:cover}
+dialog[data-folio-fit] .mythical-portrait{max-height:var(--folio-photo,14rem)}
+dialog[data-folio-fit] .trail-chapter-divider>img{min-height:0;height:var(--folio-photo,24dvh)}
+dialog[data-folio-fit] .trail-chapter-divider{padding-block:.65rem;margin-block:0}
+dialog[data-folio-fit] .myth-stump{padding:.45rem .55rem .65rem}
+dialog[data-folio-fit] .myth-folio-empty .myth-empty-mark{margin:.55rem auto}
+dialog[data-folio-fit] #journal-count{margin-block:.18rem}
+dialog[data-folio-fit] :is(.trail-camera-book-note,.trail-camera-book-nav){margin-block:.25rem}
+dialog[data-folio-fit] .trail-camera-credit{font-size:.72rem;margin-block:.18rem}
+.folio-fit-furniture{font:600 .74rem/1.2 system-ui,sans-serif;text-align:center;color:#ffe8ba;white-space:nowrap}
+.folio-fit-controls{display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin:.2rem 0 .4rem}
+.folio-fit-controls button{min-height:44px}
+@media(max-height:470px){
+ dialog[data-folio-fit] :is(.book-title,.tj-controls,.myth-folio-nav){margin-block:.15rem}
+ dialog[data-folio-fit] :is(.trail-camera-leaf,.myth-folio-leaf){padding-inline:.65rem}
+ dialog[data-folio-fit] .trail-chapter-divider>h3{font-size:1.35rem}
+}
+@media(max-width:720px){
+ #journal-dialog[data-folio-fit] #book-pages>.book-page:not([data-folio-fit-away]){display:block!important}
+ #journal-dialog[data-folio-fit] #book-pages>.book-page[data-folio-fit-away]{display:none!important}
+}
+@media(min-width:721px) and (max-width:849px){
+ #journal-dialog[data-folio-fit] .book-pages{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.trail-journal[data-folio-fit] .tj-spread{height:auto;min-height:0;align-items:start}
+html[data-trail-reading-frame] #trail-photo-scrapbook[data-folio-fit] .trail-camera-book-head{display:none}
+html[data-trail-reading-frame] #overlay[data-folio-fit] .dialogHead{display:none}
+dialog[data-folio-fit] :is(.trail-camera-book-nav,.myth-folio-nav) output{white-space:normal}
+dialog[data-folio-fit] .tj-sighting .tj-place-photo{max-height:var(--folio-photo,14rem)}
+#trail-chapter-reader[open]{overflow:hidden}
+.trail-chapter-transition>.trail-chapter-divider>img{height:clamp(3.25rem,25dvh,17rem)}
+@media(max-height:420px){
+ .trail-chapter-transition>.trail-chapter-divider .trail-chapter-mark{display:none}
+ .trail-chapter-transition>.trail-chapter-divider>img{margin:.32rem auto}
+}
+dialog[data-folio-measured] :is(#book-pages>.book-page,.tj-spread>.tj-page){min-height:var(--folio-height)}
+#journal-dialog[data-folio-measured] #book-pages>.book-page{min-height:var(--folio-height)}
+html[data-trail-reading-frame] #trail-photo-scrapbook[data-folio-fit]{display:flex;flex-direction:column}
+#trail-photo-scrapbook[data-folio-fit] .trail-camera-book-nav{order:-1}
+#trail-photo-scrapbook[data-folio-fit] .trail-camera-credit{align-self:start}
+@media(max-height:490px){
+ html[data-trail-reading-frame] #journal-dialog[data-folio-fit] .book-title{display:none}
+ html[data-trail-reading-frame] #journal-dialog[data-folio-fit]{grid-template-rows:auto minmax(0,1fr)}
+ .mythical-pocket-mode #mythical-journal[data-folio-fit] #journal-count{font-size:.78rem}
+ dialog[data-folio-fit] .trail-chapter-divider{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:.16rem .55rem;
+ }
+ dialog[data-folio-fit] .trail-chapter-divider>img{grid-row:1 / span 4;grid-column:2;height:var(--folio-photo);margin:.18rem auto}
+ dialog[data-folio-fit] .trail-chapter-divider>.trail-chapter-mark{display:none}
+ dialog[data-folio-fit] .trail-chapter-divider>p{margin:.12rem 0;font-size:.8rem}
+ dialog[data-folio-fit] .trail-chapter-divider>h3{margin:.1rem 0}
+}
+html.mythical-pocket-mode #mythical-journal[data-folio-fit][open]{max-height:100dvh;overflow:hidden}
+html.mythical-pocket-mode #mythical-journal[data-folio-fit]:has(#journal-storytellers[open]){overflow:auto}
+@media(max-height:400px){
+ html[data-trail-reading-frame] #trail-photo-scrapbook[data-folio-fit][open]{padding-bottom:2.7rem}
+ #trail-photo-scrapbook[data-folio-fit]>button{position:absolute;right:.65rem;bottom:.35rem;z-index:1;font-size:.78rem;padding:.2rem .55rem;min-height:38px}
+ #trail-photo-scrapbook[data-folio-fit] .trail-camera-credit{position:absolute;left:.65rem;bottom:.8rem}
+ #trail-photo-scrapbook[data-folio-fit] .trail-camera-book-note{font-size:.74rem;margin:.12rem 0}
+ #trail-photo-scrapbook[data-folio-fit] .trail-camera-leaf{padding-block:.5rem 1.25rem}
+ #trail-photo-scrapbook[data-folio-fit] .trail-camera-caption{padding-block:.14rem;font-size:.78rem}
+ #trail-photo-scrapbook[data-folio-fit] .trail-camera-folio{bottom:.25rem}
+}
+@media(min-width:570px) and (max-height:400px){
+ #trail-photo-scrapbook[data-folio-fit] .trail-camera-frame{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.35rem}
+}
+@media(max-height:400px){
+ .mythical-pocket-mode #mythical-journal[data-folio-fit]{padding:.25rem .45rem}
+ #mythical-journal[data-folio-fit] .myth-folio-leaf{padding:.4rem .68rem 1.45rem}
+ #mythical-journal[data-folio-fit] .myth-folio-leaf>h3{margin:.1rem 0 .3rem}
+ #mythical-journal[data-folio-fit] .myth-folio-leaf>p{margin:.33rem 0;line-height:1.38}
+ #mythical-journal[data-folio-fit] .myth-folio-nav{margin:.15rem auto .25rem}
+ #mythical-journal[data-folio-fit] #myth-page-sound{min-height:34px;font-size:.75rem;padding:.22rem .5rem;margin-top:.22rem}
+ #mythical-journal[data-folio-fit] .journal-storytellers:not([open]){position:absolute;right:.6rem;margin-top:-2.25rem}
+}

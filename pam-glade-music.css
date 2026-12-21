@@ -1,0 +1,6 @@
+.pam-welcome-music{display:flex;align-items:center;flex-wrap:wrap;gap:.2rem .7rem;margin:.35rem 0 .1rem}
+#pam-glade-music{min-height:44px;padding:.35rem .65rem;color:#f5e0c2;border:1px solid #ad8a5f80;background:#2a273895;font-size:.83rem;font-weight:600}
+#pam-glade-music[aria-pressed="true"]{color:#ffefd5;background:#384b43;border-color:#9eb098}
+#pam-glade-music span{color:#f5cd8c}
+.pam-music-status{font-size:.75rem;color:#e7d4b1}
+.pam-music-status:empty{display:none}
