@@ -361,7 +361,9 @@ function mount(){
  const close=button("Back to the trail",()=>dialog.close());close.autofocus=true;top.append(title,close);
  const note=el("p",null,"trail-camera-book-note"),gallery=el("div",null,"trail-camera-gallery");
  const chapterControl=el("label",null,"trail-camera-chapter"),chapterSelect=el("select");
- chapterControl.append(el("span","Chapter"),chapterSelect);
+ chapterControl.append(el("span","All 6 map chapters"),chapterSelect);
+ chapterSelect.setAttribute("aria-label","Choose one of the six map chapters");
+ const chapterBlock=el("div",null,"trail-camera-chapter-block");chapterBlock.append(chapterControl,el("p","Your photos and postcards stay in this book. Choose a map to see its chapter.","trail-chapter-help"));
  chapterControl.style.cssText="display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;margin:.2rem 0 .65rem";
  chapterSelect.style.cssText="height:auto;min-height:44px;max-width:100%;padding:.35rem .6rem;border:1px solid #b4925b;border-radius:.4rem;background:#2c3438;color:#fff0d2";
  chapters.forEach(([id,label],i)=>{const option=el("option",(i+1)+". "+label);option.value=id;chapterSelect.append(option);});
@@ -387,7 +389,7 @@ function mount(){
  const credit=el("a","Shutter sound credit","trail-camera-credit");
  credit.href="https://freesound.org/people/phatcorns/sounds/250105/";credit.target="_blank";credit.rel="noopener noreferrer";
  credit.title="Camera Shutter by phatcorns (Freesound, CC0 1.0; excerpt)";
- dialog.append(top,chapterControl,watchFilm,note,gallery,bookNav,credit);document.body.append(dialog);
+ dialog.append(top,chapterBlock,watchFilm,note,gallery,bookNav,credit);document.body.append(dialog);
  const shutter=new Audio("trail-camera-shutter.mp3?v=1");
  shutter.preload="auto";shutter.loop=false;shutter.volume=.6;
  let cameraMuted=read(soundKey,false)===true;

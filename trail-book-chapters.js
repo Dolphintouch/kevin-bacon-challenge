@@ -9,18 +9,18 @@
  function el(tag,txt,cls){const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e}
  const titles={field:"Field Journal",scrapbook:"Scrapbook",film:"Scrapbook",mythical:"Mythical Journal"};
  function selectChapter(current,onChange){
-  const label=el("label",null,"trail-chapter-label"),caption=el("span","Chapter"),select=el("select");
+  const label=el("label",null,"trail-chapter-label"),caption=el("span","All 6 map chapters"),select=el("select");
   for(const [key,country] of chapters){const option=el("option",String(chapters.findIndex(a=>a[0]===key)+1)+". "+country);option.value=key;select.append(option);}
-  select.value=current;select.addEventListener("change",()=>onChange(select.value));label.append(caption,select);return label;
+  select.value=current;select.setAttribute("aria-label","Choose one of the six map chapters");select.addEventListener("change",()=>onChange(select.value));label.append(caption,select);return label;
  }
  function monthlessHref(book,k){
   const [key,,page]=chapters.find(c=>c[0]===k);
   if(book==="mythical"){
    const original=["au","uk","us"].includes(key);
-   return "mythical-places.html?region="+(original?key:"au")+"&chapter="+key+"&from=book-pocket&journal=open&v=shared-chapters-1";
+   return "mythical-places.html?region="+(original?key:"au")+"&chapter="+key+"&from=book-pocket&journal=open&v=all-chapters-1";
   }
-  if(book==="scrapbook"||book==="film")return "trail-of-little-wonders.html?book-chapter=scrapbook&reading-region="+key+(book==="film"?"&reading-mode=film":"")+"&v=trail-film-1";
-  return page+"?book-chapter=field"+(page==="little-wonders-expansion.html"?"&trail="+key:"")+"&v=shared-chapters-1";
+  if(book==="scrapbook"||book==="film")return "trail-of-little-wonders.html?book-chapter=scrapbook&reading-region="+key+(book==="film"?"&reading-mode=film":"")+"&v=all-chapters-1";
+  return page+"?book-chapter=field"+(page==="little-wonders-expansion.html"?"&trail="+key:"")+"&v=all-chapters-1";
  }
  let reader,screen,loading,chapterBar,focusBack,timer,bookKind;
  function initReader(){
@@ -48,7 +48,7 @@
   if(!reader.open)focusBack=source||document.activeElement;
   q("trail-reader-title").textContent=titles[book];screen.title=titles[book]+" chapter";
   chapterBar.replaceChildren();chapterBar.hidden=book!=="field";
-  if(book==="field")chapterBar.append(selectChapter(key,k=>load(book,k)));
+  if(book==="field")chapterBar.append(selectChapter(key,k=>load(book,k)),el("p","You’re reading another chapter without leaving your trail.","trail-chapter-help"));
   screen.hidden=true;loading.hidden=false;loading.textContent="Opening this chapter…";
   clearTimeout(timer);
   screen.src=monthlessHref(book,key);
@@ -64,7 +64,7 @@
   const target=book.querySelector(".trail-native-chapters");
   if(target?.dataset.chapter===key){target.hidden=false;return;}
   const nav=el("div",null,"trail-native-chapters");nav.dataset.chapter=key;
-  nav.append(selectChapter(key,k=>load("field",k,nav.querySelector("select"))));
+  nav.append(selectChapter(key,k=>load("field",k,nav.querySelector("select"))),el("p","Your earlier field notes stay in this book. Choose a map to read its chapter.","trail-chapter-help"));
   nav.querySelector("select").addEventListener("change",e=>{e.target.value=key;});
   if(target)target.replaceWith(nav);else head.after(nav);
  }
