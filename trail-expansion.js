@@ -33,7 +33,7 @@ function stats(){
  q("scrapbook").textContent="▧ Scrapbook · "+data.photos.length;
 }
 function sheet(title,source){
- q("overlayTitle").textContent=title;dialogBody.replaceChildren();
+ q("overlayTitle").textContent=title;dialogBody.replaceChildren();window.TrailBookChapters?.hideNativeTabs(details);
  if(!details.open){opener=source||document.activeElement;details.showModal();}
  details.scrollTop=0;
 }
@@ -95,9 +95,10 @@ function draw(move=false){
   point((logged?"Recorded: ":"Look closely: ")+found.name,logged?"✓":"✦",found.xy,logged?"found":"nature",source=>sighting(found,source));
  }
  if(scene===cfg.scenes.length-1){
-  if(cfg.moment)action(cfg.moment.label,"✦",()=>moment());
   action(data.signature?"Revisit "+cfg.cacheName:"Search for "+cfg.cacheName,"⌕",source=>cache(source),f.hideXY,"visit");
  }
+ if(cfg.moment?.enhanced&&window.TrailExpansionMoments)window.TrailExpansionMoments.draw({key,slot,cfg,scene,action,stat,sheet,source:q("scene"),body:dialogBody,redraw:()=>draw(false)});
+ else if(scene===cfg.scenes.length-1&&cfg.moment)action(cfg.moment.label,"✦",()=>moment());
  stats();
  if(move){q("sceneName").focus({preventScroll:true});q("sceneName").scrollIntoView({block:"nearest"});}
 }
@@ -129,7 +130,7 @@ function sighting(f,source){
  dialogBody.append(paper,btn("Back to the trail",close));
 }
 function journal(source,missing=false){
- sheet(missing?"What I’m missing":"Nature journal",source);
+ sheet(missing?"What I’m missing":"Field Journal",source);window.TrailBookChapters?.fieldTabs(details,details.querySelector(".dialogHead"),key);
  const paper=el("section",null,"paper"), list=el("ul",null,"cozy-list");
  const labels=cfg.required.map(id=>catalog().find(x=>x.id===id)).filter(Boolean);
  paper.append(el("h3","Required nature finds"));
@@ -203,6 +204,7 @@ function cache(source,keep=false){
  dialogBody.append(card);
 }
 function album(source){
+ if(window.TrailBookChapters){window.TrailBookChapters.open("scrapbook",key,source);return;}
  sheet("Scrapbook",source);
  const paper=el("div",null,"paper album");
  if(!data.photos.length)paper.append(el("p","No trail photos yet."));
@@ -219,7 +221,7 @@ function pack(source){
  sheet("Your trail backpack",source);
  dialogBody.append(el("div",null,"pack-paper"));
  const options=el("div",null,"actions");
- options.append(btn("Open nature journal",()=>journal(source)),btn("Open scrapbook",()=>album(source)));
+ options.append(btn("Open Field Journal",()=>journal(source)),btn("Open Scrapbook",e=>album(e.currentTarget)),btn("Open Mythical Journal",e=>window.TrailBookChapters?.open("mythical",key,e.currentTarget)));
  const travellers=el("section",null,"trail-traveller-pack");dialogBody.append(travellers);window.TrailTravellingTags?.renderBackpack(travellers);
  dialogBody.append(options,el("p",data.signature?"In your backpack: "+cfg.reward+".":"No cache keepsake from this trail yet."));
  if(!initialPlayer&&!player){

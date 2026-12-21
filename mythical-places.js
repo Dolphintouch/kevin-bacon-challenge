@@ -7,6 +7,8 @@ const regions={
  us:{country:"United States",title:"Rosewater Crossing",back:"starlit-american-expedition.html#roseglass-return",intro:"An old crossing in the low country lies beyond the lantern path, where the reeds are still and the shadows run deep."}
 };
 const params=new URLSearchParams(location.search),region=params.get("region");
+const journalChapters={au:"Australia",uk:"England",de:"Germany",us:"United States",nl:"Netherlands",sc:"Scotland"};
+const requestedChapter=params.get("chapter");
 const current=Object.hasOwn(regions,region)?region:"au", config=regions[current];
 const crownEntry=current==="au"&&params.get("from")==="moonlit-crown";
 const fromPocket=params.get("from")==="book-pocket"&&window.parent!==window;
@@ -43,7 +45,7 @@ function fromStore(){
  return {glasses:s?.glasses===true,finds,painted};
 }
 const requested=Number(params.get("scene"))-1;
-let state=fromStore(),lens=false,page=current,focusBack=null,encounter=-1,currentGlimpses=null,path=Number.isInteger(requested)&&scenePlan[requested]?requested:0;
+let state=fromStore(),lens=false,page=Object.hasOwn(journalChapters,requestedChapter)?requestedChapter:current,focusBack=null,encounter=-1,currentGlimpses=null,path=Number.isInteger(requested)&&scenePlan[requested]?requested:0;
 const str=(id,value)=>q(id).textContent=value;
 function persist(mutate){
  if(person(read(auKey)?.player)!==owner)return "The active explorer changed. Return to the trail and reopen this area.";
@@ -334,7 +336,13 @@ function journalPage(r){
  if(page!==r)folioIndex=0;
  page=r;
  for(const b of q("journal-pages").querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.region===r));
- const country=regions[r].country,n=state.finds[r].length;
+ const country=journalChapters[r];
+ if(!Object.hasOwn(regions,r)){
+  const blank=make("article",null,"myth-folio-leaf myth-folio-empty");blank.append(make("span","✧","myth-empty-mark"),make("h3",country),make("p","No mythical sightings are recorded for this trail yet."));
+  pages.dataset.spread="1";pages.replaceChildren(blank);str("journal-count",country+" · A new chapter");
+  str("myth-page-count","First page");q("myth-page-prev").disabled=true;q("myth-page-next").disabled=true;storytellers(r);return;
+ }
+ const n=state.finds[r].length;
  str("journal-count",country+" · "+n+" of "+totalPerCountry+" logged · "+Object.values(state.finds).reduce((s,a)=>s+a.length,0)+" of "+(totalPerCountry*Object.keys(regions).length)+" worldwide");
  const ids=plans[r].flat(),count=leafCount();
  folioIndex=Math.min(Math.floor(folioIndex/count)*count,Math.floor((ids.length-1)/count)*count);
@@ -348,6 +356,7 @@ function journalPage(r){
 }
 function clearFlip(){if(!flip)return;const f=flip;flip=null;f.animation?.cancel();f.leaf.remove();}
 function turnPage(dir){
+ if(!Object.hasOwn(regions,page))return;
  const next=folioIndex+dir*leafCount();
  if(next<0||next>=totalPerCountry)return;
  clearFlip();
@@ -370,8 +379,8 @@ journal.addEventListener("keydown",e=>{
  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();turnPage(e.key==="ArrowLeft"?-1:1);}
 });
 oneLeaf.addEventListener("change",()=>{clearFlip();if(journal.open)journalPage(page);});
-for(const [r,area] of Object.entries(regions)){
- const b=button(area.country,()=>{if(page!==r){clearFlip();journalPage(r);paperSound();}});b.dataset.region=r;q("journal-pages").append(b);
+for(const [r,country] of Object.entries(journalChapters)){
+ const b=button(country,()=>{if(page!==r){clearFlip();journalPage(r);paperSound();}});b.dataset.region=r;b.title="Chapter "+(Object.keys(journalChapters).indexOf(r)+1)+" · "+country;q("journal-pages").append(b);
 }
 function openBook(){
  state=fromStore();folioIndex=0;clearFlip();journalPage(page);

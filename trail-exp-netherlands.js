@@ -116,8 +116,28 @@ window.TrailExpansionData ||= {}; window.TrailExpansionData.nl={
   "cacheName": "The Silver Tide Cache",
   "reward": "Silver Tide Postcard",
   "moment": {
-    "label": "Watch the tide slip in",
-    "text": "A thin thread of water slips up the nearest runnel. It forks around a sandbar, joins the next thread and turns the flats to one wavering sheet of silver.",
-    "kind": "tide"
+    "enhanced": true,
+    "label": "Watch the tide draw back",
+    "replay": "Watch the tide draw back again",
+    "text": "Water slides out of the runnel, leaving a glistening sandbar and a trail of oystercatcher prints. You can cross whenever you’re ready.",
+    "kind": "tide",
+    "walk": "Follow the oystercatcher footprints across the sandbar",
+    "walkXY": [
+      68,
+      53
+    ],
+    "arrived": "At the far end of the sandbar, the footprints pass a piece of driftwood with a dry hollow underneath.",
+    "inspect": "Search the sandbar driftwood",
+    "inspectXY": [
+      80,
+      47
+    ],
+    "revisit": "Revisit the Oystercatcher Hide",
+    "hide": "The Oystercatcher Hide",
+    "object": "A little tin above the tide line",
+    "discovery": "Wedged in dry driftwood, a weathered tin holds a paper strip stamped with three toes. Leave the bird’s trail undisturbed and log the little hide.",
+    "logged": "Optional hide logged: The Oystercatcher Hide.",
+    "waypoint": "The Oystercatcher Sandbar",
+    "back": "Return to the Silver Tide Lookout"
   }
 };

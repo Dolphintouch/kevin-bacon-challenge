@@ -12,6 +12,35 @@ const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k)||"null")??f;}ca
 const explorer=()=>clean(read(AU,{})?.player,40).replace(/\s+/g," ");
 const slot=()=>prefix+encodeURIComponent(explorer().toLowerCase());
 const memory=new Map();
+const chapters=[
+ ["au","Australia"],["uk","England"],["de","Germany"],
+ ["us","United States"],["nl","Netherlands"],["sc","Scotland"]
+];
+const previewChapters=new Set(["de","nl","sc"]);
+const chapterNames=new Map(chapters);
+function originalPhotoChapter(photo){
+ if(/^mistwood-/i.test(photo.file))return "uk";
+ if(/^us-/i.test(photo.file))return "us";
+ return "au";
+}
+function previewPhotos(chapter){
+ if(!previewChapters.has(chapter))return [];
+ const cfg=window.TrailExpansionData?.[chapter];
+ if(!Array.isArray(cfg?.scenes))return [];
+ // Match the preview game's explorer rule exactly; don't search other named saves.
+ const original=read(AU,{})?.player;
+ const main=typeof original==="string"?original.trim().slice(0,40):"";
+ const saved=read("dolphintouch-europe-preview-player-v1","");
+ const name=main||(typeof saved==="string"?saved.slice(0,40):"");
+ const slot="dolphintouch-europe-preview-v1:"+chapter+":"+encodeURIComponent(name.trim().toLowerCase());
+ const photos=read(slot,{})?.photos;
+ if(!Array.isArray(photos))return [];
+ return photos.slice(-20).reverse().flatMap(p=>{
+  const scene=Number.isInteger(p?.at)?cfg.scenes[p.at]:null;
+  if(!scene||!/^assets\/[a-z0-9-]+\.(?:webp|png|jpe?g)$/i.test(scene.art))return [];
+  return [{file:scene.art,caption:clean(scene.name,100),alt:clean(scene.alt,165),region:chapterNames.get(chapter),zoom:1,x:50,y:50,preview:true}];
+ });
+}
 function photoAsset(raw){
  try{
   const base=new URL(".",location.href),u=new URL(raw,base);
@@ -216,6 +245,21 @@ function mount(){
  const top=el("header",null,"trail-camera-book-head"),title=el("h2","Trail scrapbook");title.id="trail-photo-book-title";
  const close=button("Back to the trail",()=>dialog.close());close.autofocus=true;top.append(title,close);
  const note=el("p",null,"trail-camera-book-note"),gallery=el("div",null,"trail-camera-gallery");
+ const chapterControl=el("label",null,"trail-camera-chapter"),chapterSelect=el("select");
+ chapterControl.append(el("span","Chapter"),chapterSelect);
+ chapterControl.style.cssText="display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;margin:.2rem 0 .65rem";
+ chapterSelect.style.cssText="height:auto;min-height:44px;max-width:100%;padding:.35rem .6rem;border:1px solid #b4925b;border-radius:.4rem;background:#2c3438;color:#fff0d2";
+ chapters.forEach(([id,label],i)=>{const option=el("option",(i+1)+". "+label);option.value=id;chapterSelect.append(option);});
+ const params=new URLSearchParams(location.search),path=location.pathname;
+ const localChapter=au?"au":path.endsWith("/mistwood-expedition.html")?"uk":"us";
+ const requested=params.get("book-chapter")==="scrapbook"&&chapterNames.has(params.get("reading-region"))?params.get("reading-region"):localChapter;
+ let chapter=requested;
+ function chapterContent(){
+  const post=chapter==="uk"?airMail():null;
+  const photos=previewChapters.has(chapter)?previewPhotos(chapter):get().photos.filter(p=>originalPhotoChapter(p)===chapter);
+  return {photos,post,total:photos.length+Number(!!post)};
+ }
+ chapterSelect.onchange=()=>{if(!chapterNames.has(chapterSelect.value))return;chapter=chapterSelect.value;pageIndex=0;render();};
  const smallBook=matchMedia("(max-width: 570px)");
  const spreadStatus=el("output",null,"trail-camera-spread-count");
  spreadStatus.setAttribute("aria-live","polite");
@@ -227,7 +271,7 @@ function mount(){
  const credit=el("a","Shutter sound credit","trail-camera-credit");
  credit.href="https://freesound.org/people/phatcorns/sounds/250105/";credit.target="_blank";credit.rel="noopener noreferrer";
  credit.title="Camera Shutter by phatcorns (Freesound, CC0 1.0; excerpt)";
- dialog.append(top,note,gallery,bookNav,credit);document.body.append(dialog);
+ dialog.append(top,chapterControl,note,gallery,bookNav,credit);document.body.append(dialog);
  const shutter=new Audio("trail-camera-shutter.mp3?v=1");
  shutter.preload="auto";shutter.loop=false;shutter.volume=.6;
  let cameraMuted=read(soundKey,false)===true;
@@ -343,7 +387,7 @@ function mount(){
  if(pocketBook)pocketBook.addEventListener("click",()=>showBook(pocketBook));
  if(packHead){packGear.append(packArt,packHint,packCamera);packHead.after(packGear);}
  function showBook(opener){
-  focusReturn=opener===viewBook?book:opener;pageIndex=0;render();
+  focusReturn=opener===viewBook?book:opener;chapter=requested;pageIndex=0;render();
   if(!dialog.open)dialog.showModal();
  }
  const pin=button("",pickup,"trail-camera-pin");pin.setAttribute("aria-label","Pick up the brass camera");
@@ -530,7 +574,7 @@ function mount(){
  function widthInPages(){return smallBook.matches?1:2;}
  function turn(direction){
   const step=widthInPages(),target=pageIndex+direction*step;
-  if(target<0||target>=get().photos.length+Number(!!airMail()))return;
+  if(target<0||target>=chapterContent().total)return;
   const sound=q("regionalSound");
   if(!sound||sound.getAttribute("aria-pressed")==="true"){
    window.WildlifeCue?.playGear?.("book-paper",sound?true:undefined,true);
@@ -551,10 +595,11 @@ function mount(){
  }
  function render(returnIndex=-1){
   leafMotion?.cancel();
-  const name=explorer(),v=get(),post=airMail(),step=widthInPages(),photoCount=v.photos.length,offset=Number(!!post),total=photoCount+offset;
+  const name=explorer(),{photos,post,total}=chapterContent(),step=widthInPages(),photoCount=photos.length,offset=Number(!!post);
+  chapterSelect.value=chapter;
   pageIndex=Math.max(0,Math.min(Math.floor(pageIndex/step)*step,Math.floor((total-1)/step)*step));
   title.textContent=name?name+"’s trail scrapbook":"Trail scrapbook";
-  note.textContent=(photoCount?photoCount+" of "+max+" photos · Saved on this device for this explorer.":"No photos yet. Use Take a photo on any painted trail scene.")+(post?" · 1 postcard":"");
+  note.textContent=chapterNames.get(chapter)+" · "+(photoCount?photoCount+(photoCount===1?" photo":" photos"):(post?"No photos in this chapter yet":"No photos here yet. Use Take a photo on that trail."))+(post?" · 1 postcard":"");
   const end=Math.min(total,pageIndex+step);
   const range=end>pageIndex+1?(pageIndex+1)+"–"+end:String(end);
   const label=total?(end>pageIndex+1?"Pages ":"Page ")+range+" / "+total:"No pages yet";
@@ -562,18 +607,18 @@ function mount(){
   previous.disabled=pageIndex===0;next.disabled=end>=total;
   gallery.replaceChildren();
   for(let i=pageIndex;i<pageIndex+step;i++){
-   const leaf=el("div",null,"trail-camera-leaf"),p=v.photos[i-offset];
+   const leaf=el("div",null,"trail-camera-leaf"),p=photos[i-offset];
    gallery.append(leaf);
    if(post&&i===0){leaf.classList.add("trail-airmail-leaf");leaf.append(airMailCard(post),el("span",String(i+1),"trail-camera-folio"));continue;}
    if(!p){leaf.append(el("p",total?"Room for another adventure.":"Memories from the trail","trail-camera-leaf-note"));continue;}
-   const frame=el("figure",null,"trail-camera-frame"),photo=el("img"),words=photoCaption(p),remove=button("Remove photo",()=>{
+   const frame=el("figure",null,"trail-camera-frame"),photo=el("img"),words=photoCaption(p),remove=p.preview?null:button("Remove photo",()=>{
     if(remove.dataset.confirm!=="yes"){remove.dataset.confirm="yes";remove.textContent="Confirm remove";remove.setAttribute("aria-label","Confirm removal: "+cameraTitle(p)+", page "+(i+1));return;}
     const now=get();const at=now.photos.findIndex(q=>q.id===p.id);if(at>=0){now.photos.splice(at,1);put(now);render(i);update();}
    });
    photo.src=p.file;photo.alt=p.alt;photo.decoding="async";
-   remove.setAttribute("aria-label","Remove photo: "+cameraTitle(p)+", page "+(i+1));
+   if(remove)remove.setAttribute("aria-label","Remove photo: "+cameraTitle(p)+", page "+(i+1));
    frame.append(framedImage(photo,p),words);tapeCorners(frame.firstElementChild);
-   leaf.append(frame,remove,el("span",String(i+1),"trail-camera-folio"));
+   leaf.append(frame);if(remove)leaf.append(remove);leaf.append(el("span",String(i+1),"trail-camera-folio"));
    window.MoonwaterPhotoMemory?.decorate({photo:p,frame,album:dialog,au});
   }
   if(returnIndex>=0){
@@ -583,7 +628,7 @@ function mount(){
  }
  smallBook.addEventListener("change",()=>{if(dialog.open)render();});
  dialog.addEventListener("keydown",e=>{
-  if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
+  if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||e.target.closest?.("select,input,textarea,[contenteditable]"))return;
   if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();turn(e.key==="ArrowLeft"?-1:1);}
  });
  dialog.addEventListener("close",()=>{leafMotion?.cancel();if(!focusReturn?.hidden)focusReturn?.focus({preventScroll:true});focusReturn=null;});

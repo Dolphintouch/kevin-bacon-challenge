@@ -1,5 +1,6 @@
 (() => {
   "use strict";
+  if(window.parent!==window&&new URLSearchParams(location.search).has("book-chapter"))return;
   const map = document.currentScript?.dataset.map;
   if (!["au","uk","us"].includes(map)) return;
   const au = map === "au";

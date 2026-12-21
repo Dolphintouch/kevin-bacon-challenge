@@ -105,8 +105,28 @@ window.TrailExpansionData ||= {}; window.TrailExpansionData.sc={
   "cacheName": "The Stonewake Tin",
   "reward": "Heatherloch Postcard",
   "moment": {
-    "label": "Wait for the mist to lift",
-    "text": "The mist pulls away from the water. For a moment a ruined arch and its reflection make one whole circle.",
-    "kind": "mist"
+    "enhanced": true,
+    "label": "Raise your lantern over the loch",
+    "replay": "Raise your lantern again",
+    "text": "Gold reaches into the mist. As it parts, you see a line of flat stones running from the bank into the ruined arch.",
+    "kind": "mist",
+    "walk": "Take the stepping stones beneath the arch",
+    "walkXY": [
+      64,
+      56
+    ],
+    "arrived": "Under the arch the loch goes still. A small dry recess shows in the upper stonework.",
+    "inspect": "Search the dry recess in the arch",
+    "inspectXY": [
+      73,
+      38
+    ],
+    "revisit": "Revisit the Lantern Arch Hide",
+    "hide": "The Lantern Arch Hide",
+    "object": "A hidden tin in the old arch",
+    "discovery": "Behind a palm-sized flat stone is a tin with a tiny lantern drawn inside the lid. The paper log is still dry.",
+    "logged": "Optional hide logged: The Lantern Arch Hide.",
+    "waypoint": "Under the Stonewake Arch",
+    "back": "Return to the loch bank"
   }
 };

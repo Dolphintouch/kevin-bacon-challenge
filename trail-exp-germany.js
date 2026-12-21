@@ -107,8 +107,18 @@ window.TrailExpansionData ||= {}; window.TrailExpansionData.de={
   "cacheName": "The Millstone Hide",
   "reward": "Hazelbrook Mill Postcard",
   "moment": {
-    "label": "Let the millrace catch the light",
-    "text": "Water spills down the old wheel. A ribbon of reflected gold follows the current under the trees.",
-    "kind": "river"
+    "enhanced": true,
+    "label": "Lift the sluice gate",
+    "replay": "Lift the sluice gate again",
+    "text": "The wooden wheel begins to turn. As the water settles into its new rhythm, lanternlight singles out a mark beneath the bridge.",
+    "kind": "river",
+    "inspect": "Read the lantern-reflection clue",
+    "inspectXY": [
+      56,
+      65
+    ],
+    "hide": "The lantern’s reflection",
+    "object": "A wheel stamped below the arch",
+    "discovery": "A ribbon of lanternlight reaches the underside of the old stone bridge. There’s a little wheel cut into the stone. Its mark is last: Alder → Bridge → Wheel."
   }
 };
