@@ -678,7 +678,7 @@ body:has(dialog[open]){overflow:hidden}
 <style>
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
 </style>
-<link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="wildlife-cues.js?v=8" defer></script><script src="wildlife-departure.js?v=1"></script><link rel="stylesheet" href="moonwater-snorkel.css?v=reef-life-1"><script src="moonwater-snorkel.js?v=reef-life-1"></script><script src="moonwater-tide.js?v=2"></script><link rel="stylesheet" href="moonwater-jigsaw.css?v=onsite-3"><script src="moonwater-jigsaw.js?v=replay-4"></script><script src="moonheart-treasure.js?v=3"></script><link rel="stylesheet" href="moonheart-certificate.css?v=2"><script src="moonheart-certificate.js?v=1"></script><link rel="preload" as="image" href="moonlight-leather-journal.webp"><link rel="stylesheet" href="moonlight-field-kit.css"><script src="moonlight-field-kit.js?v=6" defer></script><script src="kevin-six.js?v=6"></script><script src="moonlight-scope.js?v=1" defer></script><script src="moonlight-lantern.js?v=2" defer></script>
+<link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="wildlife-cues.js?v=8" defer></script><script src="wildlife-departure.js?v=1"></script><link rel="stylesheet" href="moonwater-snorkel.css?v=reef-life-1"><script src="moonwater-snorkel.js?v=reef-life-1"></script><script src="moonwater-tide.js?v=2"></script><link rel="stylesheet" href="moonwater-jigsaw.css?v=onsite-3"><script src="moonwater-jigsaw.js?v=replay-4"></script><script src="moonheart-treasure.js?v=3"></script><link rel="stylesheet" href="moonheart-certificate.css?v=2"><script src="moonheart-certificate.js?v=1"></script><link rel="preload" as="image" href="moonlight-leather-journal.webp"><link rel="stylesheet" href="moonlight-field-kit.css"><script src="moonlight-field-kit.js?v=6" defer></script><script src="kevin-six.js?v=7"></script><script src="moonlight-scope.js?v=1" defer></script><script src="moonlight-lantern.js?v=2" defer></script>
 <style>
 /* A fixed-format field journal; only the parchment leaves scroll. */
 #journal-dialog[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr);box-sizing:border-box;block-size:min(48rem,calc(100vh - 1rem));block-size:min(48rem,calc(100dvh - 1rem));overflow:hidden;overscroll-behavior:contain}
@@ -711,7 +711,7 @@ body:has(dialog[open]){overflow:hidden}
 <link rel="stylesheet" href="trail-christmas-scenes.css?v=painted-caches-1"><link rel="stylesheet" href="trail-santa-sleigh.css?v=painted-sleigh-1"><link rel="stylesheet" href="trail-sleigh-loot.css?v=1"><script src="trail-sleigh-loot.js?v=1"></script><script src="trail-santa-sleigh.js?v=sleigh-presents-1"></script><script src="trail-christmas-scenes.js?v=sleigh-presents-caches-1"></script>
 <link rel="stylesheet" href="trail-seasonal-travellers.css?v=bridge-ribbon-1"><script src="trail-seasonal-travellers.js?v=bridge-ribbon-1"></script>
 <link rel="stylesheet" href="trail-discovery-recap.css?v=1"><script src="trail-discovery-recap.js?v=1"></script>
-<link rel="stylesheet" href="trail-travelling-tags.css?v=painted-rowan-1"><script src="trail-travelling-tags.js?v=painted-rowan-1"></script>
+<link rel="stylesheet" href="trail-travelling-tags.css?v=painted-rowan-1"><script src="trail-travelling-tags.js?v=six-kevins-1"></script>
 <link rel="stylesheet" href="trail-cache-shop.css?v=creek-lights-1"><link rel="stylesheet" href="trail-shared-hides.css?v=1"><script src="trail-shared-hides.js?v=regional-keepsakes-1"></script><link rel="stylesheet" href="trail-hide-scroll.css?v=1"><script src="trail-hide-scroll.js?v=1"></script><script src="trail-shopkeeper-motion.js?v=pam-guide-1"></script><link rel="stylesheet" href="pam-trail-guide.css?v=2"><link rel="stylesheet" href="trail-water-motion.css?v=1"><link rel="stylesheet" href="trail-woodland-motion.css?v=1"><script src="trail-water-motion.js?v=1" defer></script><script src="trail-woodland-motion.js?v=1" defer></script><script src="trail-hide-workshop.js?v=1"></script>
 <link rel="stylesheet" href="trail-camera.css?v=moonrise-post-1"><link rel="stylesheet" href="trail-book-pocket.css?v=full-size-books-1"><script src="trail-book-pocket.js?v=mythical-folio-1" defer></script><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-camera.js?v=glass-shelf-stump-1" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
 <link rel="stylesheet" href="trail-backpack-style.css?v=backpack-view-1"><link rel="stylesheet" href="trail-earned-patches.css?v=handmade-1"><script src="trail-earned-patches.js?v=handmade-1" defer></script><script src="trail-backpack-style-patches.js?v=angle-1" defer></script><link rel="stylesheet" href="trail-backpack-charms.css?v=dangle-1"><script src="trail-backpack-charm-pins.js?v=1"></script>
@@ -1880,7 +1880,7 @@ function useTrailSwag(index){
 }
 function renderStump(message="",focusControls=false){
  const slots=el("stump-items"),panel=el("stump-use"),cache=stumpCache,here=cache!==null&&availablePack(cache);
- const carried=state.tags.flatMap((t,i)=>t.loc===-1?[{k:"tag:"+i,kind:"tag",i,name:tbSpecs[i].name,image:tagImage(i)}]:[]);
+ const carried=state.tags.flatMap((t,i)=>t.loc===-1&&(i!==0||!window.TrailTravellingTags?.kevinJourney)?[{k:"tag:"+i,kind:"tag",i,name:tbSpecs[i].name,image:tagImage(i)}]:[]);
  const item=state.swaps.items[0];carried.push({k:"swap",kind:"swap",i:item,name:slotItems[item],image:swapImage(item)});
  for(const i of state.found)carried.push({k:"card:"+i,kind:"card",i,name:trails[i].name,image:"moonlight-keepsake-"+keepsakeFiles[i]+".webp"});
  state.swaps.puzzleStash.forEach((i,j)=>carried.push({k:"prize:"+j,kind:"prize",i,j,name:slotItems[i],image:swapImage(i)}));
@@ -1987,7 +1987,7 @@ el("stump-cache-back").addEventListener("click",()=>{closeStump();el("pack-from-
 el("stump-status").tabIndex=-1;
 
 function renderPack(){
- const carried=state.tags.filter(t=>t.loc===-1).length;
+ const carried=state.tags.filter((t,i)=>t.loc===-1&&(i!==0||!window.TrailTravellingTags?.kevinJourney)).length;
  el("pack-count").textContent=carried+" travelling with you · 1 swap · "+state.found.length+(state.found.length===1?" card":" cards")+((state.keptKangaroo===true||state.nature.includes(kangarooIndex))?" · 1 charm":"")+(state.swaps.puzzleStash.length?" · "+state.swaps.puzzleStash.length+" in swap pocket":"");
  const items=el("pack-items"),ledger=el("pack-ledger");items.replaceChildren();ledger.replaceChildren();
  tbSpecs.forEach((spec,i)=>{
@@ -2042,6 +2042,7 @@ function showCacheContents(i,opts){
  const refresh=(message="")=>{
   items.replaceChildren();
   state.tags.forEach((t,j)=>{
+   if(j===0&&window.TrailTravellingTags?.kevinJourney)return;
    if(t.loc!==i&&t.loc!==-1)return;
    const row=element("div",""),copy=element("div",""),spec=tbSpecs[j];row.className="cache-track";copy.className="track-copy";
    const held=t.loc===-1,p=element("p",held?(t.from===i?"You picked this up here. Take it somewhere new before dropping it.":"In your backpack. You can drop it at this cache."):"Waiting in this cache. "+spec.wish);

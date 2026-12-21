@@ -7,13 +7,18 @@
  const homes={
   au:["Moonwater Coast","Lanternwood","Starlight Ridge","Moonlight Chest"],
   uk:["Whispering Falls","Glassroot Hollow","Star Observatory"],
-  us:["Lanterns on the Savannah","Longleaf Lanterns","Starlight on the James"]
+  us:["Lanterns on the Savannah","Longleaf Lanterns","Starlight on the James"],
+  de:["The Mill at Hazelbrook"],nl:["Where the Tide Leaves Silver"],sc:["The Hush of Heatherloch"]
  };
  const travellers=[
   {id:"tide",region:"au",area:0,stop:"coast-shore",x:68,y:69,look:"Inspect the little bundle by the dunes",where:"Moonwater Shoreline",name:"The Tidekeeper",ink:"#234f5c",light:"#a4ded8",metal:"#bfdedb",symbol:"whale",note:"A wee bronze whale is tied to the tag with blue thread.",wish:"Take me inland to a woodland cache. I want to hear water running over stones instead of waves."},
   {id:"rowan",region:"uk",area:1,stop:"log",x:43,y:70,look:"Look for the ribbon along the fallen oak",where:"Fallen Oak",name:"The Rowan Post",ink:"#5b403c",light:"#efb77e",metal:"#dbb989",symbol:"letter",note:"A rowan sprig is stamped into a tiny copper envelope.",wish:"Carry my letter as far as you like. I’d love to spend a night beside a big river."},
   {id:"lantern",region:"us",area:2,stop:4,x:45,y:68,look:"Look closely at the bundle of river reeds",where:"Moonpool Inlet",name:"The Firefly Courier",ink:"#48435e",light:"#efe8a2",metal:"#b7a8d4",symbol:"lantern",note:"Something gold glows in the window of a tiny lantern charm.",wish:"Bring me to a hilltop cache where I can see the stars. Please leave me for another journey when you reach it."}
  ];
+ // The six passport finds also have a carryable, virtual tag at their original cache.
+ const kevinHomes=[["au",1],["au",3],["uk",0],["uk",2],["us",0],["us",2]];
+ const kevinTags=kevinHomes.map(([region,area],i)=>({id:"kevin"+(i+1),kevin:i+1,start:"cache:"+region+":"+area,name:"Kevin #"+(i+1),ink:"#58442a",metal:"#dcbb81",light:"#f5dca8",symbol:"letter",note:"A virtual traveller inspired by Dolphintouch’s real Kevin #"+(i+1)+". Moving it here only affects your game.",wish:i===0?"My original goal is to visit Moonwater Coast and Starlight Ridge. I can still travel to other signed hides.":"Carry me to a different hide, sign its logbook, then leave me there to record our journey."}));
+ travellers.push(...kevinTags);
  const stateKey=()=>{
   let player="";
   try{
@@ -22,7 +27,7 @@
   }catch{}
   return key+encodeURIComponent(player.trim().replace(/\s+/g," ").slice(0,40).toLowerCase());
  };
- const homeOf=tag=>"home:"+tag.id;
+ const homeOf=tag=>tag.start||"home:"+tag.id;
  const cacheId=(region,area)=>Object.hasOwn(homes,region)&&Number.isInteger(area)&&homes[region][area]?"cache:"+region+":"+area:null;
  const locationName=code=>{
   if(!code)return "Somewhere on the trail";
@@ -40,7 +45,18 @@
  const travellerCaches=new Set(Object.keys(homes).flatMap(r=>homes[r].map((_,i)=>cacheId(r,i))));
  function load(owner=stateKey()){
   let state;try{state=JSON.parse(localStorage.getItem(owner)||"null")}catch{}
-  return Object.fromEntries(travellers.map(t=>[t.id,clean(t,state?.[t.id])]));
+  let legacy;
+  if(!state?.kevin1)try{
+   const old=JSON.parse(localStorage.getItem("dolphintouch-little-wonders-expedition")||"null")?.tags?.[0];
+   if(old&&Number.isInteger(old.loc)){
+    const loc=old.loc===-1?"pack":cacheId("au",old.loc);
+    const log=Array.isArray(old.log)?old.log.filter(e=>e&&cacheId("au",e.at)&&["pick","drop"].includes(e.action)).map(e=>[cacheId("au",e.at),e.action]):[];
+    // Older backups may have recorded goal stops even when their journey log was pruned.
+    if(Array.isArray(old.visits))old.visits.forEach(i=>{const place=cacheId("au",i);if(place&&!log.some(([p,a])=>p===place&&a==="drop"))log.unshift([place,"drop"]);});
+    if(loc)legacy={loc,homeFrom:cacheId("au",old.from),trail:log};
+   }
+  }catch{}
+  return Object.fromEntries(travellers.map(t=>[t.id,clean(t,state?.[t.id]??(t.kevin===1?legacy:null))]));
  }
  const views=new Map(), nsAttrs=(e,attrs)=>{for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);return e;};
  const node=(tag,cls,copy)=>{
@@ -67,6 +83,8 @@
   if(owner!==stateKey())return "Your explorer changed. Open the tag again to continue.";
   const all=load(owner),tag=all[spec.id];
   if(tag.loc!==source)return "This traveller has already moved.";
+  if(dest!=="pack"&&dest===tag.homeFrom)return "Pick a different signed hide for the next stop.";
+  if(dest!=="pack"&&!travellerCaches.has(dest))return "This hide cannot receive travellers.";
   if(dest==="pack")tag.homeFrom=source;
   tag.loc=dest;tag.trail.push([dest==="pack"?source:dest,dest==="pack"?"pick":"drop"]);tag.trail=tag.trail.slice(-30);
   try{localStorage.setItem(owner,JSON.stringify(all));}catch{return "This browser couldn’t save the move. The traveller hasn’t been moved.";}
@@ -75,6 +93,10 @@
   say(message);return null;
  }
  function portrait(tag){
+  if(tag.kevin){
+   const image=node("img","trail-traveller-portrait");image.alt="";image.draggable=false;image.decoding="async";
+   image.addEventListener("error",()=>image.replaceWith(flatPortrait(tag)),{once:true});image.src="kevin-passport-"+tag.kevin+".webp";return image;
+  }
   const painted=tag.id==="tide"?"tidekeeper":tag.id==="rowan"?"rowan":null;
   if(!painted)return flatPortrait(tag);
   const image=node("img","trail-traveller-portrait "+painted+"-painted");
@@ -110,11 +132,11 @@
   const title=node("h2",null,spec.name);title.id="trail-traveller-title";
   box.setAttribute("aria-labelledby",title.id);
   const close=btn("Back to the trail",()=>box.close());close.autofocus=true;head.append(title,close);
-  const intro=node("p","trail-traveller-eyebrow","Permanent trail traveller");
+  const intro=node("p","trail-traveller-eyebrow",spec.kevin?"Virtual Kevin Travel Bug":"Permanent trail traveller");
   const feature=node("div","trail-traveller-feature");feature.append(portrait(spec),node("p",null,spec.note));
   const wish=node("p","trail-traveller-wish",spec.wish),status=node("p","trail-traveller-note");
   status.setAttribute("role","status");box.append(head,intro,feature,wish,status);
-  box.append(btn("Carry this traveller",()=>{
+  box.append(btn(spec.kevin?"Carry "+spec.name:"Carry this traveller",()=>{
    const error=move(explorer,spec,source,"pack");
    if(error){status.textContent=error;return;}
    box.close();
@@ -164,7 +186,7 @@
    for(const tag of choices){
     const tagHere=state[tag.id].loc===place;
     const row=node("div","trail-traveller-line");row.append(portrait(tag),node("strong",null,tag.name));
-    row.append(tagHere?btn("Look at tag",e=>detail(tag,place,e.currentTarget)):btn("Leave here",()=>{
+    row.append(tagHere?btn(tag.kevin?"Look at "+tag.name:"Look at tag",e=>detail(tag,place,e.currentTarget)):btn(tag.kevin?"Leave "+tag.name+" here":"Leave here",()=>{
      const error=move(owner,tag,"pack",place);
      if(error)status.textContent=error;else if(!anchor.hidden)anchor.focus({preventScroll:true});else panel.closest("dialog")?.querySelector("button")?.focus({preventScroll:true});
     }));
@@ -174,11 +196,8 @@
   };
   views.set(anchor,fill);fill();
  }
- function backpack(){
-  const pack=document.querySelector("#stump-dialog,#regionalBackpack");
-  if(!pack)return;
-  const panel=node("section","trail-traveller-pack");panel.setAttribute("aria-label","Travelling tags");
-  pack.querySelector(".stump-scene").after(panel);
+ function renderBackpack(panel){
+  panel.setAttribute("aria-label","Travelling tags");
   const fill=()=>{
    const state=load(),seen=travellers.filter(tag=>state[tag.id].trail.length);
    panel.hidden=!seen.length;panel.replaceChildren();
@@ -187,6 +206,7 @@
    for(const tag of seen){
     const data=state[tag.id],item=node("div","trail-traveller-line"),caption=node("div");
     caption.append(node("strong",null,tag.name),node("p",null,locationName(data.loc)));
+    if(tag.kevin===1){const count=[0,2].filter(i=>data.trail.some(([at,action])=>at===cacheId("au",i)&&action==="drop")).length;caption.append(node("p",null,count===2?"Original travel goal complete.":count+" of 2 original Australia goal stops"));}
     item.append(portrait(tag),caption);panel.append(item);
     const history=node("details","trail-traveller-log"),log=node("ul");
     history.append(node("summary",null,"Journey notes"),node("p",null,tag.wish));
@@ -194,10 +214,15 @@
     history.append(log);panel.append(history);
    }
   };
-  views.set(panel,fill);fill();
+  views.set(panel,fill);fill();return fill;
+ }
+ function backpack(){
+  const pack=document.querySelector("#stump-dialog,#regionalBackpack"),anchor=pack?.querySelector(".stump-scene");
+  if(!anchor)return;
+  const panel=node("section","trail-traveller-pack");anchor.after(panel);const fill=renderBackpack(panel);
   new MutationObserver(()=>{if(pack.open)fill();}).observe(pack,{attributes:true,attributeFilter:["open"]});
  }
- window.TrailTravellingTags={scene,cache};
+ window.TrailTravellingTags={scene,cache,renderBackpack,kevinJourney:true};
  window.addEventListener("storage",e=>{if(e.key?.startsWith(key)||e.key==="dolphintouch-little-wonders-expedition")drawAll();});
  window.addEventListener("pageshow",drawAll);
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",backpack,{once:true});else backpack();

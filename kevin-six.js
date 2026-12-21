@@ -45,7 +45,7 @@ function reward(i,host){
  const spec=stamps[i],row=make("div",null,"kevin-reward");row.style.setProperty("--kevin-foil",spec.color);
  const words=make("div",null,"kevin-reward-copy");
  words.append(make("small","Travel Bug stamp · added to your passport"),make("strong","Kevin #"+(i+1)+" · "+spec.title));
- if(i===0)words.append(make("span","You can still carry this Kevin onward from Cache contents."));
+ words.append(make("span","Look under Travellers at this cache to carry or leave a Kevin."));
  row.append(tagPortrait(i,true),words);host.append(row);
 }
 
@@ -150,7 +150,7 @@ function mount(){
  const header=make("div",null,"kevin-passport-head"),title=make("h2","Six Kevins passport"),close=make("button","Close","quiet");
  title.id="kevin-passport-title";close.type="button";close.onclick=()=>dialog.close();close.autofocus=true;header.append(title,close);
  const progress=make("p",null,"kevin-constellation");progress.setAttribute("role","status");
- const hint=make("p","Two Kevins are tucked into each map’s caches. Log a cache to earn its stamp, or tap any Kevin to read the real Travel Bug’s story in a new tab.","kevin-passport-note");
+ const hint=make("p","Two Kevins start in the caches on each of the three original maps. Sign a logbook to earn its stamp. You can also carry the virtual tag and leave it in another signed hide. Tap a portrait for the real Travel Bug’s story.","kevin-passport-note");
  const award=make("div"),gallery=make("div");const note=make("p","These are in-game collectibles. All six portraits show the real Travel Bug fronts. Kevin #6 photo by Helmut (gerd9999). Finds stay in this browser and don’t change real Travel Bug logs.","kevin-passport-note");
  dialog.append(header,progress,award,hint,gallery,note);document.body.append(dialog);
  let cueFinale=null;

@@ -173,7 +173,7 @@ function cache(source,keep=false){
  const card=el("section",null,"riddle"), complete=cfg.required.every(id=>data.seen.includes(id)), clues=cfg.scenes.every((s,i)=>!s.clue||data.clues.includes(i));
  if(data.signature){
   card.append(el("p","✓ Found it · Log signed by "+data.signature),el("h3",cfg.reward),el("p","Kept in this trail’s collection."));
-  dialogBody.append(card,btn("Back to the trail",close));return;
+  const back=btn("Back to the trail",close);dialogBody.append(card,back);window.TrailTravellingTags?.cache(back,key,0,true);return;
  }
  card.append(el("p","A little hide sits where the trail clues lead. "+cfg.lockPrompt));
  if(!complete||!clues){
@@ -220,6 +220,7 @@ function pack(source){
  dialogBody.append(el("div",null,"pack-paper"));
  const options=el("div",null,"actions");
  options.append(btn("Open nature journal",()=>journal(source)),btn("Open scrapbook",()=>album(source)));
+ const travellers=el("section",null,"trail-traveller-pack");dialogBody.append(travellers);window.TrailTravellingTags?.renderBackpack(travellers);
  dialogBody.append(options,el("p",data.signature?"In your backpack: "+cfg.reward+".":"No cache keepsake from this trail yet."));
  if(!initialPlayer&&!player){
   const f=el("form"),i=el("input");i.id="newName";i.maxLength=40;i.required=true;
