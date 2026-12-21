@@ -656,14 +656,16 @@ function mount(){
   const rendered=photoAsset(img.currentSrc||img.src);
   if(!img.complete||!img.naturalWidth||rendered!==path){stateText.textContent="Wait for the painting to finish loading, then try again.";return;}
   if(v.photos.length>=max){stateText.textContent="Your scrapbook is full. Remove a photo to make room.";return;}
-  aiming={owner:slot(),photo:{file:path,caption:clean(caption.textContent,100)||"Along the trail",alt:clean(img.alt,165),region:where,zoom:1,x:50,y:50}};
-  const subject=au?sampleSubject(stage,img,path):null;
+  const dawn=where==="us"?window.TrailHeronDawn?.photo?.():null;
+  const dawnFile=photoAsset(dawn?.file||"");
+  aiming={owner:slot(),photo:{file:dawnFile||path,caption:clean(dawnFile?dawn.caption:caption.textContent,100)||"Along the trail",alt:clean(dawnFile?dawn.alt:img.alt,165),region:where,zoom:1,x:50,y:50}};
+  const subject=au&&!dawnFile?sampleSubject(stage,img,path):null;
   if(subject)aiming.photo.subject=subject;
-  const land=sampleLand(stage,img,path);if(land.length)aiming.photo.land=land;
+  const land=dawnFile?[]:sampleLand(stage,img,path);if(land.length)aiming.photo.land=land;
   showSubject(sceneFrame,aiming.photo);
   wildlifeHint.textContent=!subject&&path===marineSubjects.whale.scene?"The humpback has passed. For a whale photo, lower the camera and return to Humpback Passage from Dolphin Run.":"";
   wildlifeHint.hidden=!wildlifeHint.textContent;
-  finderPhoto.alt=aiming.photo.alt;finderPhoto.src=path;zoom.value="1";refreshFinder();
+  finderPhoto.alt=aiming.photo.alt;finderPhoto.src=aiming.photo.file;zoom.value="1";refreshFinder();
   backView.hidden=false;eyeView.hidden=true;finderOpener=opener;
   finder.showModal();look.focus({preventScroll:true});
  }

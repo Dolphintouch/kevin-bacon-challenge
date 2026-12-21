@@ -1,0 +1,25 @@
+/* The original painted scene swaps to a carefully recoloured dawn plate. */
+.trail-heron-dawn{position:absolute;z-index:0;inset:0;overflow:hidden;pointer-events:none;opacity:0}
+.trail-heron-dawn.dawn-awake{opacity:1;animation:heron-dawn-fade 4.2s cubic-bezier(.24,.56,.48,.99) both}
+.trail-heron-dawn .trail-dawn-painted{position:absolute;display:block;inset:0;width:100%;height:100%;object-fit:fill}
+.trail-heron-dawn .trail-dawn-bird{position:absolute;display:block;left:28.75%;top:46.23%;width:14.2%;height:27.78%;object-fit:contain;transform-origin:68% 92%;opacity:1;filter:drop-shadow(0 .4px .15px #27253a79)}
+.dawn-awake .trail-dawn-bird{animation:heron-reed-steps 4.2s ease-out both}
+.trail-dawn-ripples{position:absolute;left:34%;top:67%;width:19%;height:9%;opacity:0;background:repeating-radial-gradient(ellipse at center,#ffe0e800 0 16%,#f6cbd58f 18% 20%,#df9ab300 22% 29%);mask-image:radial-gradient(ellipse,#000 0,transparent 66%);transform:rotate(-4deg);mix-blend-mode:screen}
+.dawn-awake .trail-dawn-ripples{animation:heron-foot-ripple 4.2s ease-out both}
+@keyframes heron-dawn-fade{0%{opacity:0}26%{opacity:.52}67%,100%{opacity:1}}
+@keyframes heron-reed-steps{
+ 0%,20%{opacity:0;transform:translate(76%,0) rotate(-2deg)}
+ 29%{opacity:.35;transform:translate(63%,-1%) rotate(-1deg)}
+ 40%{opacity:.95;transform:translate(50%,-2%) rotate(2deg)}
+ 49%{opacity:1;transform:translate(43%,0) rotate(0)}
+ 56%{transform:translate(32%,-2.3%) rotate(2.4deg)}
+ 67%{transform:translate(24%,0) rotate(0)}
+ 76%{transform:translate(14%,-2.1%) rotate(1.8deg)}
+ 87%{transform:translate(8%,0) rotate(0)}
+ 94%{transform:translate(2.4%,-.9%) rotate(1deg)}
+ 100%{transform:none;opacity:1}
+}
+@keyframes heron-foot-ripple{0%,29%{opacity:0;transform:translateX(28%) scale(.63)}43%{opacity:.55}58%{opacity:.12}70%{opacity:.62}90%{opacity:.38}100%{opacity:0;transform:translateX(-12%) scale(1.32)}}
+.trail-dawn-status{color:#ffe0dc;border-inline-start:2px solid #dcaba8;padding:.25rem .65rem;margin:.1rem 0 .4rem;flex-basis:100%}
+.trail-dawn-status[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.trail-heron-dawn.dawn-awake,.dawn-awake .trail-dawn-bird,.dawn-awake .trail-dawn-ripples{animation:none!important}}
