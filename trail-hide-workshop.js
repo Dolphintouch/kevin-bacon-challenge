@@ -16,6 +16,11 @@ const shopItems={
  acorn:{name:"Hazel’s Brass Acorn",price:4,detail:"A pocket-sized brass acorn with a knobbly cap and a tiny oak leaf, inspired by Mistwood’s old oaks.",kind:"swag",art:"acorn",region:"uk"},
  "cedar-compass":{name:"Clover’s Cedar Compass",price:4,detail:"A brass compass set into warm cedar, a souvenir of the American forest trails.",kind:"swag",art:"cedar-compass",region:"us"},
 };
+const picnicWares=Object.freeze({
+ sandwich:Object.freeze({name:"Packed sandwich",price:1,image:"trail-picnic-sandwich.svg",description:"Wrapped in paper for a quiet stop by Lanternwood Creek. It’s optional, not something you have to eat."}),
+ water:Object.freeze({name:"Bottle of water",price:1,image:"trail-picnic-water.svg",description:"A cool bottle of water for a picnic by Lanternwood Creek. It stays with your gear."}),
+});
+const provisionFlags=data=>({sandwich:data?.provisions?.sandwich===true,water:data?.provisions?.water===true});
 const spaces={
  ...{"au-spot-glade-1":{"region":"au","stop":"glade","place":"Firefly Glade","name":"Ghost gum foot","x":63,"y":76},"au-spot-glade-2":{"region":"au","stop":"glade","place":"Firefly Glade","name":"Fern-ring hollow","x":14,"y":78},"au-spot-wood-bank-1":{"region":"au","stop":"wood-bank","place":"Lanternwood Creek Bank","name":"Under the dry bark shelf","x":45,"y":89},"au-spot-coast-shore-1":{"region":"au","stop":"coast-shore","place":"Moonwater Shoreline","name":"At the dry dune edge","x":28,"y":85},"au-spot-ridge-track-1":{"region":"au","stop":"ridge-track","place":"Starlight Wildflower Track","name":"Behind a low ridge stone","x":27,"y":74},"uk-spot-arrival-1":{"region":"uk","stop":"arrival","place":"Stepping-stone crossing","name":"Under a slate lip","x":52,"y":85},"uk-spot-arrival-2":{"region":"uk","stop":"arrival","place":"Stepping-stone crossing","name":"By the path edge","x":13,"y":90},"uk-spot-bank-1":{"region":"uk","stop":"bank","place":"Fern bank","name":"Behind a loose bark flap","x":78,"y":89},"uk-spot-pool-1":{"region":"uk","stop":"pool","place":"Quiet pool","name":"In the grassy bank","x":20,"y":86},"uk-spot-ledge-1":{"region":"uk","stop":"ledge","place":"Behind the waterfall","name":"At the dry alcove edge","x":18,"y":86},"uk-spot-ledge-2":{"region":"uk","stop":"ledge","place":"Behind the waterfall","name":"Below the old rock shelf","x":67,"y":85},"us-spot-0-1":{"region":"us","stop":0,"place":"Where the cypresses meet","name":"By a cypress knee","x":48,"y":88},"us-spot-0-2":{"region":"us","stop":0,"place":"Where the cypresses meet","name":"Under the path-side root","x":12,"y":58},"us-spot-1-1":{"region":"us","stop":1,"place":"Cypress bend","name":"Beneath a bark flake","x":16,"y":86},"us-spot-2-1":{"region":"us","stop":2,"place":"Sandy island","name":"Above the flood line","x":46,"y":91},"us-spot-3-1":{"region":"us","stop":3,"place":"Lowest landing","name":"At the base of the boardwalk","x":63,"y":89},"us-spot-3-2":{"region":"us","stop":3,"place":"Lowest landing","name":"Behind the rail support","x":28,"y":56},"de-spot-0-1":{"region":"de","stop":0,"place":"The Mossback Bridge","name":"Behind the bridge stone","x":22,"y":55},"de-spot-0-2":{"region":"de","stop":0,"place":"The Mossback Bridge","name":"Under the bank-side root","x":43,"y":72},"de-spot-0-3":{"region":"de","stop":0,"place":"The Mossback Bridge","name":"Beneath the path-side fern","x":63,"y":88},"de-spot-0-4":{"region":"de","stop":0,"place":"The Mossback Bridge","name":"By the dry bridge footing","x":84,"y":78},"de-spot-1-1":{"region":"de","stop":1,"place":"The Old Sluice Mill","name":"Below the stone sill","x":22,"y":47},"de-spot-1-2":{"region":"de","stop":1,"place":"The Old Sluice Mill","name":"Behind a loose timber","x":58,"y":78},"de-spot-1-3":{"region":"de","stop":1,"place":"The Old Sluice Mill","name":"By the high coping stone","x":83,"y":58},"de-spot-1-4":{"region":"de","stop":1,"place":"The Old Sluice Mill","name":"At the dry end of the wall","x":88,"y":90},"nl-spot-0-1":{"region":"nl","stop":0,"place":"Marram Pass","name":"Under a dune-side twig","x":17,"y":50},"nl-spot-0-2":{"region":"nl","stop":0,"place":"Marram Pass","name":"In the dry grass nook","x":36,"y":83},"nl-spot-0-3":{"region":"nl","stop":0,"place":"Marram Pass","name":"Beside the weathered post","x":59,"y":70},"nl-spot-0-4":{"region":"nl","stop":0,"place":"Marram Pass","name":"Behind a driftwood sliver","x":77,"y":88},"nl-spot-1-1":{"region":"nl","stop":1,"place":"The Silver Tide Lookout","name":"At the dry path margin","x":29,"y":72},"nl-spot-1-2":{"region":"nl","stop":1,"place":"The Silver Tide Lookout","name":"Under a pale board","x":55,"y":83},"nl-spot-1-3":{"region":"nl","stop":1,"place":"The Silver Tide Lookout","name":"Behind the lookout rail","x":76,"y":60},"nl-spot-1-4":{"region":"nl","stop":1,"place":"The Silver Tide Lookout","name":"Above the wrack line","x":92,"y":80},"sc-spot-0-1":{"region":"sc","stop":0,"place":"Heather Brae","name":"Under the low granite lip","x":15,"y":56},"sc-spot-0-2":{"region":"sc","stop":0,"place":"Heather Brae","name":"In a quiet heather nook","x":36,"y":91},"sc-spot-0-3":{"region":"sc","stop":0,"place":"Heather Brae","name":"Below a bent grass tuft","x":54,"y":79},"sc-spot-0-4":{"region":"sc","stop":0,"place":"Heather Brae","name":"Behind a bank-side stone","x":92,"y":68},"sc-spot-1-1":{"region":"sc","stop":1,"place":"Stonewake Crossing","name":"By the dry stepping stone","x":14,"y":76},"sc-spot-1-2":{"region":"sc","stop":1,"place":"Stonewake Crossing","name":"In the tucked-away bank","x":46,"y":83},"sc-spot-1-3":{"region":"sc","stop":1,"place":"Stonewake Crossing","name":"Under a slab above the loch","x":62,"y":55},"sc-spot-1-4":{"region":"sc","stop":1,"place":"Stonewake Crossing","name":"Behind the high moss edge","x":63,"y":91}},
  "wood-bank":{name:"Creekside root",place:"Lanternwood Creek Bank",x:77,y:74},
@@ -33,7 +38,7 @@ const foundCoins={
  "ridge-ledge":{name:"Starlight Viewfinder Ledge",x:73,y:79},
 };
 const read=x=>{
- const n={earned:[],spent:round(x?.spent,9999),stock:{},hides:[]};
+ const n={earned:[],spent:round(x?.spent,9999),stock:{},hides:[],provisions:provisionFlags(x)};
  n.earned=[...new Set(objects(x?.earned).filter(k=>typeof k==="string"&&validEarned(k)))].slice(0,300);
  for(const [k,i] of Object.entries(shopItems))if(i.kind==="swag")n.stock[k]=round(x?.stock?.[k],8);
  const seen=new Set(),spots=new Set();
@@ -302,7 +307,27 @@ function mount(ctx) {
    return {ok:true,message:item.name+(item.kind==="hide"?" is ready to stock in your workshop.":" is in your Hide supplies pocket.")};
   });
  }
+ function renderPicnicShelf(data,credit){
+  if(storeRegion!=="au"||ctx.retailOnly)return;
+  body.append(words("h3","Picnic supplies"),words("p","Optional supplies for a creekside break. They don’t affect your energy or your progress."));
+  const shelf=words("div",null,"trail-shop-shelf");
+  for(const [key,item] of Object.entries(picnicWares)){
+   const owned=data.provisions[key],card=words("article",null,"trail-shop-wares"),art=words("span",null,"shop-art"),img=words("img",null,"trail-ware-render");
+   img.src=item.image;img.alt="";art.append(img);
+   const add=btn(owned?"In your backpack":"Buy for "+money(item.price),()=>run((next,swaps,availableCoins)=>{
+    if(next.provisions[key])return {ok:false,message:"That’s already in your backpack."};
+    if(availableCoins<item.price)return {ok:false,message:"You need "+money(item.price-availableCoins)+" more."};
+    next.provisions[key]=true;next.spent+=item.price;
+    return {ok:true,message:item.name+" packed in your backpack. Find the picnic break at Lanternwood Creek Bank."};
+   }),"trail-shop-buy");
+   add.disabled=owned||credit<item.price;
+   add.setAttribute("aria-label",owned?item.name+" in your backpack":"Buy "+item.name.toLowerCase()+" for "+money(item.price));
+   card.append(art,words("h4",item.name),words("p",item.description),add);shelf.append(card);
+  }
+  body.append(shelf);
+ }
  function renderStore(data,credit){
+  renderPicnicShelf(data,credit);
   const groups=[
    ["Shop exclusive",item=>Boolean(item.region)],
    ["Cache hides",item=>item.kind==="hide"],
@@ -660,6 +685,6 @@ function regionalPouch(anchor,player,openWorkshop){
  },openWorkshop||"trail-of-little-wonders.html?v=hide-workshop-1#cache-workshop");
 }
 function preserveCoinsForReset(progress){const data=read(progress?.shop);stockBalance(data,progress,keyFor(progress?.player));return data;}
-window.TrailCacheShop={read,mount,regionalPouch,preserveCoinsForReset,renderTrailStar,addTrailStar,regionalHideArrival};
+window.TrailCacheShop={read,mount,regionalPouch,preserveCoinsForReset,renderTrailStar,addTrailStar,regionalHideArrival,picnicWares,provisions:progress=>provisionFlags(progress?.shop)};
 })();
 

@@ -1,0 +1,3 @@
+/* Show Pam's wattle even when the landscape portrait is cropped into a short banner.
+   The entrance thumbnail already uses a square crop that includes her whole face. */
+.pam-guide-portrait :is(img[data-pam-portrait],.pam-exit-art){object-position:center 28%}

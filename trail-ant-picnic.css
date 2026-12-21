@@ -1,0 +1,35 @@
+.trail-ant-picnic{max-width:min(calc(100vw - 1.5rem),730px);width:100%;max-height:calc(100dvh - 1.5rem);margin:auto;padding:clamp(.7rem,3vw,1.25rem);overflow:auto;background:#222435;color:#ffefd3;border:1px solid #b58f66;border-radius:1rem;box-shadow:0 1rem 4rem #000b}
+.trail-ant-picnic::backdrop{background:#0b1020bf}
+.trail-ant-picnic [hidden]{display:none!important}
+.trail-ant-picnic .picnic-top{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap;margin-bottom:.65rem}
+.trail-ant-picnic .picnic-top h2{margin:0;font-family:Georgia,serif;font-size:clamp(1.3rem,4vw,2rem);line-height:1.12;color:#ffe3aa}
+.trail-ant-picnic button{min-height:44px}
+.trail-ant-picnic .picnic-scene{position:relative;isolation:isolate;aspect-ratio:1.9;min-height:225px;overflow:hidden;border:1px solid #926f50;border-radius:.75rem;background:linear-gradient(0deg,#091124bb,#19234410 65%),url(moonlight-painted-wood-bank.webp) center 52%/cover,#2d4e3c}
+.trail-ant-picnic .picnic-stump{position:absolute;inset:30% 3% -29%;border-radius:50% 46% 49% 51%;border:clamp(.35rem,2vw,1.05rem) solid #604326;box-shadow:0 .9rem 0 #382919,0 1.45rem 2rem #070b0caa,inset 0 .3rem .65rem #eac48ba3;background:repeating-radial-gradient(ellipse at 30% 55%,#5e3d1e30 0 1.5px,transparent 2.5px 9px),radial-gradient(ellipse at 45% 20%,#e5b975,#aa7543 53%,#6c472c 85%);transform:rotate(-3deg)}
+.trail-ant-picnic .picnic-cloth{position:absolute;left:11%;top:21%;width:46%;height:47%;border-radius:18% 9% 15% 22%;transform:rotate(-7deg) skewX(-10deg);box-shadow:.2rem .4rem .55rem #3a241a9c,inset 0 0 1.1rem #59213266;background:repeating-linear-gradient(90deg,#8d294f55 0 11px,transparent 12px 24px),repeating-linear-gradient(0deg,#9a335455 0 11px,transparent 12px 24px),#dcc3b5}
+.trail-ant-picnic .picnic-bread,.trail-ant-picnic .picnic-water{position:absolute;display:block;box-shadow:.18rem .33rem .4rem #2a15269a}
+.trail-ant-picnic .picnic-bread{left:12%;top:14%;width:49%;height:63%;border:3px solid #aa6b36;border-radius:25% 38% 20% 26%;transform:rotate(8deg);background:radial-gradient(circle at 28% 32%,#cfaa77 0 1.5%,transparent 2.5%),radial-gradient(circle at 63% 66%,#ddbb8b 0 2%,transparent 3%),radial-gradient(ellipse at 35% 20%,#ffdfab,#dfb270 77%);box-shadow:0 .24rem 0 #406846,0 .43rem 0 #8f4b28,.17rem .66rem .55rem #492918b9}
+
+
+
+.trail-ant-picnic .picnic-water{left:68%;top:11%;width:14%;height:69%;transform:rotate(18deg);border:1px solid #93c9c790;border-radius:34% 35% 20% 20%;background:linear-gradient(90deg,#365d79c2,#a8dfded9 39%,#e6ffffba 50%,#538eb1e3 79%);box-shadow:inset 0 1px 3px #efffffad,.2rem .34rem .37rem #2e2c25a3}
+.trail-ant-picnic .picnic-water::before{content:"";position:absolute;inset:-16% 18% 95%;background:repeating-linear-gradient(90deg,#274f5d,#274f5d 2px,#497985 3px,#497985 5px);border-radius:25% 27% 9% 9%;border:1px solid #bddacd82}
+.trail-ant-picnic .picnic-water::after{content:"";position:absolute;inset:45% -2% 31%;background:linear-gradient(90deg,#c6c396,#e6eace 46%,#789184);box-shadow:0 1px 1px #34545670}
+.trail-ant-picnic .picnic-crumb,.trail-ant-picnic .picnic-close-crumb{display:none;position:absolute;background:radial-gradient(ellipse at 33% 24%,#fff0af,#b67132);border-radius:35% 43% 47% 58%;box-shadow:.09rem .17rem .18rem #3f2c1c9c}
+.trail-ant-picnic [data-crumb] .picnic-crumb,.trail-ant-picnic .picnic-close-crumb{display:block}
+.trail-ant-picnic .picnic-crumb{left:71%;top:38%;width:3%;height:5%}
+.trail-ant-picnic .picnic-lens{position:absolute;isolation:isolate;left:58%;top:-13%;width:clamp(105px,33%,191px);aspect-ratio:1;border-radius:50%;border:clamp(5px,1.7vw,10px) solid #b88945;background:#815834;box-shadow:0 0 0 1px #4d301a,0 0 0 3px #e9c681,inset 0 0 0 3px #f0d398,.45rem .85rem 1rem #291a22ab;transform:rotate(3deg)}
+.trail-ant-picnic .picnic-lens::after{content:"";position:absolute;z-index:-1;left:43%;top:98%;width:14%;height:51%;border-radius:.2rem .2rem .5rem .5rem;background:linear-gradient(90deg,#3d2418,#8e5b35 36%,#b3824d 55%,#4c2e21);border-block-start:.32rem solid #d5aa67;box-shadow:.2rem .2rem .3rem #20151780;transform:rotate(-20deg);transform-origin:50% 0}
+.trail-ant-picnic .picnic-glass{position:absolute;inset:3%;border-radius:50%;overflow:hidden;background:linear-gradient(128deg,#fffbd63b 11%,transparent 24% 69%,#a0d7d837 73%),repeating-linear-gradient(21deg,#8b5d3420 0 2px,transparent 3px 8px),radial-gradient(ellipse at 44% 40%,#e4b875,#c18b54 70%,#543922);box-shadow:inset 0 0 .5rem #633f289e}
+.trail-ant-picnic .picnic-close-crumb{left:56%;top:46%;width:13%;height:9%;transition:transform .44s ease}
+.trail-ant-picnic [data-found] .picnic-close-crumb{transform:translate(70%,120%)}
+.trail-ant-picnic .picnic-ant{position:absolute;z-index:2;inset:55% auto auto 43%;width:17%;height:8%;background:radial-gradient(ellipse at 85% 50%,#311d18 0 20%,transparent 23%),radial-gradient(ellipse at 51% 51%,#312019 0 17%,transparent 20%),radial-gradient(ellipse at 21% 51%,#3f2317 0 23%,transparent 26%);animation:trail-ant-picnic-walk 2.15s calc(-.39s * var(--ant)) linear infinite}
+.trail-ant-picnic .picnic-ant::before{content:"";position:absolute;left:25%;top:-24%;width:50%;height:150%;background:repeating-linear-gradient(74deg,transparent 0 16%,#3b251c 19% 24%,transparent 27% 38%);clip-path:polygon(0 0,100% 0,79% 49%,100% 100%,0 100%,26% 49%);animation:trail-ant-picnic-legs .13s linear infinite alternate}
+.trail-ant-picnic .picnic-discovered{position:absolute;z-index:1;left:51%;top:34%;width:29%;height:29%;object-fit:contain;filter:drop-shadow(0 0 5px #ffe8a1)}
+.trail-ant-picnic .picnic-status{margin:.8rem 0 .55rem;color:#fff2dd;min-height:2.35em}
+.trail-ant-picnic .picnic-actions{display:flex;justify-content:flex-start;gap:.5rem;flex-wrap:wrap}
+.trail-ant-picnic .picnic-note{margin:.7rem 0 0;font-size:.8rem;color:#e5d8c2}
+@keyframes trail-ant-picnic-walk{0%{transform:translate(-280%,144%) rotate(-17deg)}20%{transform:translate(-116%,2%) rotate(-32deg)}42%{transform:translate(52%,-104%) rotate(-35deg)}57%{transform:translate(109%,-65%) rotate(40deg)}72%{transform:translate(76%,70%) rotate(122deg)}100%{transform:translate(-255%,380%) rotate(149deg)}}
+@keyframes trail-ant-picnic-legs{from{transform:skewY(-12deg)}to{transform:skewY(12deg)}}
+@media(prefers-reduced-motion:reduce){.trail-ant-picnic .picnic-ant,.trail-ant-picnic .picnic-ant::before{animation:none}.trail-ant-picnic .picnic-ant{transform:translate(calc(-95% + var(--ant)*36%),calc(112% - var(--ant)*44%)) rotate(calc(-34deg + var(--ant)*24deg))}.trail-ant-picnic .picnic-close-crumb{transition:none}}
+

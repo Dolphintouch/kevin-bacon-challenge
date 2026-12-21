@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="A tiny brass seed with a green enamel shoot">
+<defs>
+<linearGradient id="b" x2=".86" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff0b5"/><stop offset=".24" stop-color="#d7a456"/><stop offset=".55" stop-color="#8c562c"/><stop offset=".7" stop-color="#ffda8f"/><stop offset="1" stop-color="#734628"/></linearGradient>
+<linearGradient id="l" x2=".8" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#e2e1a2"/><stop offset=".33" stop-color="#82a05c"/><stop offset="1" stop-color="#2b563d"/></linearGradient>
+</defs>
+<path d="M54 28c-11-4-15-21-3-23 11-2 19 10 13 21" fill="none" stroke="#73542f" stroke-width="6"/><path d="M54 27C45 22 42 8 52 7c10-1 16 10 10 18" fill="none" stroke="url(#b)" stroke-width="3.7"/>
+<path d="M59 23C76 38 86 58 68 77 57 88 38 95 18 91c1-17-3-38 11-56 8-10 19-14 30-12Z" fill="url(#b)" stroke="#6d4327" stroke-width="3"/>
+<path d="M56 29C70 42 80 58 63 72 52 84 36 88 24 87c1-16 0-34 10-48 6-7 14-11 22-10Z" fill="url(#l)" stroke="#f6ce85" stroke-width="1.6"/>
+<path d="M30 81Q50 67 52 43m-6 21Q33 58 37 48q5 3 10 11m3-3q6-14 13-15-1 11-12 15" fill="none" stroke="#ffe7ad" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M28 42q7-9 17-11m16 43q10-10 11-20" fill="none" stroke="#ffefb6" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
+</svg>
+
