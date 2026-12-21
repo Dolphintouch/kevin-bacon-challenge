@@ -182,7 +182,7 @@ window.RegionalCacheKit=function({chapter,slot,player,records,onSign,carriedRewa
   function image(src,cl){const n=el("img",null,cl);n.alt="";n.src=src;n.decoding="async";return n}
   const loose=pieces.filter(t=>!t.charmId||!shared?.worn(player,owned,t.charmId));
   shared?.inUseList(panel,player,owned,id=>{selected=id===localPin?"swap:"+packItems.findIndex(isLocalPin):"charm:"+id;displayPack("",true)});
-  const pageSize=6,pages=Math.max(1,Math.ceil(loose.length/pageSize));packPage=Math.min(packPage,pages-1);
+  const pageSize=dlg.dataset.pockets?Math.max(1,loose.length):6,pages=Math.max(1,Math.ceil(loose.length/pageSize));packPage=Math.min(packPage,pages-1);
   const displayed=loose.slice(packPage*pageSize,(packPage+1)*pageSize);
   scene.dataset.rows=String(Math.ceil(displayed.length/3));
   items.style.setProperty("--stump-cols",Math.min(displayed.length,4));items.style.setProperty("--stump-cols-phone",Math.min(displayed.length,3));
