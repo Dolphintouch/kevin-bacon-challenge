@@ -5,13 +5,13 @@
  const key="dolphintouch-permanent-travellers-v1:";
  const ns="http://www.w3.org/2000/svg";
  const homes={
-  au:["Moonwater Coast","Lanternwood","Starlight Ridge","Moonlight Chest"],
+  au:["Moonwater Coast","Lanternwood","Starlight Ridge","Moonlight Chest","Firefly Hollow","Creek Bank Letterbox"],
   uk:["Whispering Falls","Glassroot Hollow","Star Observatory"],
   us:["Lanterns on the Savannah","Longleaf Lanterns","Starlight on the James"],
   de:["The Mill at Hazelbrook"],nl:["Where the Tide Leaves Silver"],sc:["The Hush of Heatherloch"]
  };
  const postcardArt={
-  au:["moonlight-painted-coast.webp","moonlight-painted-wood.webp","moonlight-painted-ridge.webp","moonlight-painted-moonheart.webp"],
+  au:["moonlight-painted-coast.webp","moonlight-painted-wood.webp","moonlight-painted-ridge.webp","moonlight-painted-moonheart.webp","moonlight-painted-crossing.webp","moonlight-painted-wood-bank.webp"],
   uk:["mistwood-falls.webp","mistwood-hollow.webp","mistwood-observatory.webp"],
   us:["us-savannah.webp","us-sandhills.webp","us-james.webp"],
   de:["assets/trail-exp-de-1.webp"],nl:["assets/trail-exp-nl-1.webp"],sc:["assets/trail-exp-sc-1.webp"]
@@ -108,10 +108,27 @@
    if(!where.isConnected)views.delete(where);else render();
   }
  }
- function move(owner,spec,source,dest){
+ const earlyOrigin=cacheId("au",4), earlyStop=cacheId("au",5);
+ const untouchedKevin=tag=>tag.loc===homeOf(kevinTags[0])&&tag.homeFrom===homeOf(kevinTags[0])&&!tag.trail.length&&!Object.keys(tag.notes).length;
+ function earlyKevinState(){
+  const tag=load().kevin1;
+  return {
+   available:untouchedKevin(tag),
+   carrying:tag.loc==="pack"&&tag.homeFrom===earlyOrigin,
+   atCreek:tag.loc===earlyStop,
+   leftPostcard:Object.hasOwn(tag.notes,earlyStop)
+  };
+ }
+ function offerEarlyKevin(player,opener){
+  if(!window.TrailFirstCache?.signed(player)||!earlyKevinState().available)return false;
+  detail(kevinTags[0],earlyOrigin,opener,{earlyPickup:()=>!!window.TrailFirstCache?.signed(player)});
+  return true;
+ }
+ function move(owner,spec,source,dest,earlyPickup){
   if(owner!==stateKey())return "Your explorer changed. Open the tag again to continue.";
   const all=load(owner),tag=all[spec.id];
-  if(tag.loc!==source)return "This traveller has already moved.";
+  const isEarly=spec.kevin===1&&source===earlyOrigin&&dest==="pack"&&untouchedKevin(tag)&&earlyPickup?.();
+  if(tag.loc!==source&&!isEarly)return "This traveller has already moved.";
   if(dest!=="pack"&&dest===tag.homeFrom)return "Pick a different signed hide for the next stop.";
   if(dest!=="pack"&&!travellerCaches.has(dest))return "This hide cannot receive travellers.";
   if(dest==="pack")tag.homeFrom=source;
@@ -122,7 +139,9 @@
   drawAll();
   const message=dest==="pack"?spec.name+" is in your backpack. Leave it at a different signed trail cache.":spec.name+" is now in the cache at "+locationName(dest)+"."+(freshPostcard?" A postcard was added to your scrapbook.":"");
   if(freshPostcard)document.dispatchEvent(new CustomEvent("trail-kevin-postcard-earned",{detail:{region:dest.split(":")[1]}}));
-  say(message);return null;
+  say(message);
+  document.dispatchEvent(new CustomEvent("trail-traveller-moved",{detail:{kevin:spec.kevin||null,source,dest,freshPostcard}}));
+  return null;
  }
  function portrait(tag){
   if(tag.kevin){
@@ -157,7 +176,7 @@
    vector("path",{d:"M41 45v8m-4-4h8m-19-4h-5m34 2h5m-7 11 4 3m-28-3-4 3",stroke:tag.light,"stroke-width":1.45,"stroke-linecap":"round"}));
   return g;
  }
- function detail(spec,source,opener){
+ function detail(spec,source,opener,{earlyPickup}={}){
   const explorer=stateKey();
   const box=node("dialog","trail-traveller-dialog");
   const head=node("div","trail-traveller-head");
@@ -166,10 +185,10 @@
   const close=btn("Back to the trail",()=>box.close());close.autofocus=true;head.append(title,close);
   const intro=node("p","trail-traveller-eyebrow",spec.kevin?"Virtual Kevin Travel Bug":"Permanent trail traveller");
   const feature=node("div","trail-traveller-feature");feature.append(portrait(spec),node("p",null,spec.note));
-  const wish=node("p","trail-traveller-wish",spec.wish),status=node("p","trail-traveller-note");
+  const wish=node("p","trail-traveller-wish",earlyPickup?"If you’re heading into Lanternwood, follow the creek bank. There’s another little hide there where you can sign in and leave me.":spec.wish),status=node("p","trail-traveller-note");
   status.setAttribute("role","status");box.append(head,intro,feature,wish,status);
   box.append(btn(spec.kevin?"Carry "+spec.name:"Carry this traveller",()=>{
-   const error=move(explorer,spec,source,"pack");
+   const error=move(explorer,spec,source,"pack",earlyPickup);
    if(error){status.textContent=error;return;}
    box.close();
   },"trail-traveller-primary"));
@@ -200,7 +219,7 @@
   views.set(spots,refresh);refresh();
  }
  const panels=new WeakMap();
- function cache(anchor,region,area,signed){
+ function cache(anchor,region,area,signed,{only}={}){
   if(!anchor)return;
   const place=cacheId(region,area);let panel=panels.get(anchor);
   if(!signed||!place){if(panel)panel.hidden=true;views.delete(anchor);return;}
@@ -210,7 +229,7 @@
   }
   const fill=()=>{
    const owner=stateKey(),state=load(owner);
-   const choices=travellers.filter(tag=>state[tag.id].loc===place||state[tag.id].loc==="pack"&&state[tag.id].homeFrom!==place);
+   const choices=travellers.filter(tag=>(!only||tag.id===only)&&(state[tag.id].loc===place||state[tag.id].loc==="pack"&&state[tag.id].homeFrom!==place));
    panel.hidden=!choices.length;panel.replaceChildren();
    if(!choices.length)return;
    panel.append(node("h4",null,"Travellers at this cache"),node("p",null,"A traveller isn’t a swap. Carry it along or leave it here for the next leg of its journey."));
@@ -254,7 +273,7 @@
   const panel=node("section","trail-traveller-pack");anchor.after(panel);const fill=renderBackpack(panel);
   new MutationObserver(()=>{if(pack.open)fill();}).observe(pack,{attributes:true,attributeFilter:["open"]});
  }
- window.TrailTravellingTags={scene,cache,renderBackpack,postcards,kevinJourney:true};
+ window.TrailTravellingTags={scene,cache,renderBackpack,postcards,earlyKevinState,offerEarlyKevin,kevinJourney:true};
  window.addEventListener("storage",e=>{if(e.key?.startsWith(key)||e.key==="dolphintouch-little-wonders-expedition")drawAll();});
  window.addEventListener("pageshow",drawAll);
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",backpack,{once:true});else backpack();

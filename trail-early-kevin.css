@@ -1,0 +1,5 @@
+.early-kevin-hint{flex:1 0 100%;margin:.25rem 0 0;padding:.5rem .75rem;border-inline-start:2px solid #e6bf7d;color:#f2dfbb;font-size:.94rem}
+.early-kevin-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+.early-kevin-actions button,[data-early-kevin-scene]:is(button),button[data-early-kevin-offer]{min-height:44px}
+.early-kevin-creek .trail-traveller-cache{margin-block:.75rem}
+.early-kevin-creek .trail-traveller-head{margin-bottom:.75rem}

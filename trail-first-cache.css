@@ -1,0 +1,23 @@
+.trail-first-pam-nudge{width:min(100%,70ch);margin:.4rem auto .7rem;padding:.6rem .75rem;display:flex;gap:.55rem .85rem;flex-wrap:wrap;align-items:center;justify-content:space-between;border:1px solid #b79c656b;border-radius:.75rem;background:#26263f;color:#fff0cf}
+.trail-first-pam-nudge p{margin:0;flex:1 1 15rem;font-size:.91rem;line-height:1.4}
+.trail-first-pam-nudge strong{color:#ffe7a1}
+.trail-first-pam-nudge button,.trail-first-cache-dialog button,#trail-first-cache-action{min-height:44px}
+#trail-first-cache-marker{min-width:44px;min-height:44px;touch-action:manipulation}
+#trail-first-cache-marker:focus-visible,.trail-first-cache-dialog button:focus-visible,.trail-first-pam-nudge button:focus-visible{outline:2px solid #fff0a4;outline-offset:3px}
+.trail-first-cache-dialog{max-width:min(92vw,34rem);width:100%;max-height:90dvh;padding:clamp(.75rem,3vw,1.15rem);background:#1c2631;color:#fff2d7;border:1px solid #d0b37d;border-radius:1rem;box-shadow:0 .8rem 2.8rem #070b1db8}
+.trail-first-cache-dialog::backdrop{background:#091221ac}
+.trail-first-cache-dialog header{display:flex;justify-content:space-between;align-items:center;gap:.65rem;flex-wrap:wrap;margin:0 0 .6rem;padding:0;border:0;max-width:none}
+.trail-first-cache-dialog :is(h2,h3){margin:0;color:#ffe7a6}
+.trail-first-cache-figure{margin:0;position:relative;overflow:hidden;border-radius:.8rem;background:#12252d}
+.trail-first-cache-figure img{display:block;width:100%;height:auto;max-height:36dvh;object-fit:cover}
+.trail-first-cache-moonlight{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 46% 65%,#f8db8729 0%,transparent 40%);animation:first-cache-moonlight 4.6s ease-in-out infinite alternate}
+@keyframes first-cache-moonlight{from{opacity:.22}to{opacity:.78}}
+.trail-first-cache-panel{margin-top:.75rem}
+.trail-first-cache-panel p{margin:.4rem 0 .75rem;line-height:1.47}
+.trail-first-signature{padding:.45rem .7rem;border-left:2px solid #cfaa68;color:#ffe1a1;font-family:Georgia,serif}
+.trail-first-cache-status{color:#c6f4dd;margin:0}
+.trail-first-cache-status:not(:empty),.trail-first-cache-side-actions:not(:empty){margin-top:.6rem}
+.trail-first-cache-side-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.trail-first-cache-album{margin:.65rem 0}
+.trail-first-cache-album summary{cursor:pointer}
+@media(prefers-reduced-motion:reduce){.trail-first-cache-moonlight{animation:none}}

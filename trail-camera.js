@@ -502,10 +502,22 @@ function mount(){
  const pocketBook=q("pack-scrapbook");
  if(pocketBook)pocketBook.addEventListener("click",()=>showBook(pocketBook));
  if(packHead){packGear.append(packArt,packHint,packCamera);packHead.after(packGear);}
- function showBook(opener){
-  focusReturn=opener===viewBook?book:opener;chapter=requested;chapterDivider=false;pageIndex=0;render();
+ function showBook(opener,postcard=null){
+  focusReturn=opener===viewBook?book:opener;chapter=requested;chapterDivider=false;pageIndex=0;
+  if(postcard&&chapterNames.has(postcard.region)){
+   chapter=postcard.region;
+   const {photos,post,cards}=chapterContent();
+   const at=cards.findIndex(card=>card.kevin===postcard.kevin&&card.place===postcard.place);
+   if(at>=0)pageIndex=photos.length+Number(!!post)+at;
+  }
+  render();
   if(!dialog.open)dialog.showModal();
  }
+ if(au)document.addEventListener("trail-open-kevin-postcard",e=>{
+  const {kevin,place,opener}=e.detail||{};
+  if(!Number.isInteger(kevin)||typeof place!=="string")return;
+  showBook(opener,{region:"au",kevin,place});
+ });
  const pin=button("",pickup,"trail-camera-pin");pin.setAttribute("aria-label","Pick up the brass camera");
  const cameraArt=el("img",null,"trail-camera-art");
  cameraArt.alt="";cameraArt.src="trail-camera-brass.webp";cameraArt.draggable=false;

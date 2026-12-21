@@ -1,0 +1,37 @@
+/* Mark tappable nature symbols without changing decorative light or animal artwork. */
+#painted-beacons .painted-marker[data-kind="nature"]:not(.animal-hit),
+#spots .hotspot.nature {
+  color:#e4ffdc;
+  background:#122d2c;
+  border:1px solid #c5f2cf;
+  border-radius:50%;
+  box-shadow:0 0 0 2px #081a1be0;
+  text-shadow:none;
+}
+#painted-beacons .painted-marker[data-kind="nature"][data-logged="true"]:not(.animal-hit),
+#spots .hotspot.nature[data-logged="true"] {color:#beebde;background:#173831}
+#painted-beacons .painted-marker[data-kind="nature"]:not(.animal-hit):is(:hover,:focus-visible),
+#spots .hotspot.nature:is(:hover,:focus-visible) {background:#27514b;outline:2px solid #fff5d5;outline-offset:2px}
+.trail-scene-controls-label {
+  margin:.45rem 0 .12rem;
+  color:#e5d9ef;
+  font:600 .83rem/1.35 system-ui,sans-serif;
+}
+.trail-scene-controls-label strong {color:#fff1ce}
+#painted-foot > button[data-direction],#markers > button[data-direction] {
+  min-height:44px;
+  text-align:start;
+}
+#painted-foot > button[data-direction="onward"],#markers > button[data-direction="onward"] {
+  border-inline-start:3px solid #a1dcb9;
+}
+#painted-foot > button[data-direction="back"],#markers > button[data-direction="back"] {
+  border-inline-start:3px solid #c7adeb;
+}
+#pam-more {min-height:44px;margin-block:.15rem .55rem}
+#pam-more[hidden] {display:none}
+@media (forced-colors:active) {
+  #painted-beacons .painted-marker[data-kind="nature"]:not(.animal-hit),#spots .hotspot.nature {
+    color:ButtonText;background:ButtonFace;border-color:ButtonText
+  }
+}
