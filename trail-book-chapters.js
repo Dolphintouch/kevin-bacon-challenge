@@ -8,67 +8,108 @@
  const q=id=>document.getElementById(id);
  function el(tag,txt,cls){const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e}
  const titles={field:"Field Journal",scrapbook:"Scrapbook",film:"Scrapbook",mythical:"Mythical Journal"};
- function selectChapter(current,onChange){
-  const label=el("label",null,"trail-chapter-label"),caption=el("span","All 6 map chapters"),select=el("select");
-  for(const [key,country] of chapters){const option=el("option",String(chapters.findIndex(a=>a[0]===key)+1)+". "+country);option.value=key;select.append(option);}
-  select.value=current;select.setAttribute("aria-label","Choose one of the six map chapters");select.addEventListener("change",()=>onChange(select.value));label.append(caption,select);return label;
+
+ const keys=chapters.map(row=>row[0]);
+ const artwork={
+  au:["lanternwood-secret-creek.webp","Lanternwood & Moonwater Coast","Where lantern light meets the sea","✦"],
+  uk:["mistwood-falls.webp","Mistwood Expedition","Through the falls and into the oakwood","❧"],
+  de:["assets/trail-exp-de-0.webp","The Mill at Hazelbrook","Along the millstream","❦"],
+  us:["us-savannah.webp","Starlit American Trail","Where the cypresses meet","✷"],
+  nl:["assets/trail-exp-nl-0.webp","Where the Tide Leaves Silver","Across the silver sandbar","≈"],
+  sc:["assets/trail-exp-sc-0.webp","Hush of Heatherloch","Through the heather and mist","✧"]
+ };
+ function divider(key){
+  const i=keys.indexOf(key),[image,label,line,mark]=artwork[key],leaf=el("article",null,"trail-chapter-divider");
+  const pic=el("img");pic.src=image;pic.alt="";pic.draggable=false;
+  leaf.append(el("span","✧  Chapter "+(i+1)+" of "+keys.length+"  ✧","trail-chapter-kicker"),el("h3",chapters[i][1]),el("p",label,"trail-chapter-subtitle"),pic,el("p",line,"trail-chapter-motto"),el("span",mark,"trail-chapter-mark"));
+  return leaf;
  }
- function monthlessHref(book,k){
-  const [key,,page]=chapters.find(c=>c[0]===k);
-  if(book==="mythical"){
-   const original=["au","uk","us"].includes(key);
-   return "mythical-places.html?region="+(original?key:"au")+"&chapter="+key+"&from=book-pocket&journal=open&v=all-chapters-1";
-  }
-  if(book==="scrapbook"||book==="film")return "trail-of-little-wonders.html?book-chapter=scrapbook&reading-region="+key+(book==="film"?"&reading-mode=film":"")+"&v=all-chapters-1";
-  return page+"?book-chapter=field"+(page==="little-wonders-expansion.html"?"&trail="+key:"")+"&v=all-chapters-1";
+ function animateDivider(leaf,dir=1){
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches)leaf.animate?.([
+   {transform:"perspective(900px) rotateY("+(-dir*24)+"deg)",opacity:.35},
+   {transform:"perspective(900px) rotateY(0)",opacity:1}
+  ],{duration:390,easing:"ease-out"});
  }
- let reader,screen,loading,chapterBar,focusBack,timer,bookKind;
+
+ function chapterHref(book,key,edge="start"){
+  const page=chapters.find(c=>c[0]===key)[2];
+  if(book==="mythical")return "mythical-places.html?region=au&chapter=au&from=book-pocket&journal=open&v=folio-turn-1";
+  if(book==="scrapbook"||book==="film")return "trail-of-little-wonders.html?book-chapter=scrapbook&reading-region="+(book==="film"?key:"au")+(book==="film"?"&reading-mode=film":"")+"&v=folio-turn-1";
+  return page+"?book-chapter=field&reading-region="+key+"&book-edge="+edge+(page==="little-wonders-expansion.html"?"&trail="+key:"")+"&v=folio-turn-1";
+ }
+ let reader,screen,loading,dividerArea,headTitle,focusBack,timer,bookKind,keyAt,dividerOpen,loadToken;
  function initReader(){
   if(reader)return;
   reader=el("dialog",null,"trail-chapter-reader");reader.id="trail-chapter-reader";
-  const head=el("header",null,"trail-chapter-head");const title=el("h2");title.id="trail-reader-title";
-  reader.setAttribute("aria-labelledby",title.id);
-  const close=el("button","Close book");close.type="button";close.onclick=()=>reader.close();
-  head.append(title,close);chapterBar=el("div",null,"trail-chapter-tabs");screen=el("iframe");
-  screen.referrerPolicy="same-origin";screen.hidden=true;
-  loading=el("p","Opening this chapter…","trail-chapter-status");loading.setAttribute("role","status");
-  reader.append(head,chapterBar,loading,screen);document.body.append(reader);
+  const head=el("header",null,"trail-chapter-head");headTitle=el("h2");headTitle.id="trail-reader-title";
+  reader.setAttribute("aria-labelledby",headTitle.id);
+  const close=el("button","Close book");close.type="button";close.onclick=()=>reader.close();head.append(headTitle,close);
+  dividerArea=el("section",null,"trail-chapter-transition");dividerArea.hidden=true;
+  screen=el("iframe");screen.referrerPolicy="same-origin";screen.hidden=true;
+  loading=el("p","Opening this page…","trail-chapter-status");loading.setAttribute("role","status");
+  reader.append(head,dividerArea,loading,screen);document.body.append(reader);
   reader.addEventListener("close",()=>{clearTimeout(timer);screen.removeAttribute("src");screen.hidden=true;focusBack?.focus({preventScroll:true})});
+  reader.addEventListener("keydown",e=>{
+   if(!dividerOpen||e.altKey||e.ctrlKey||e.metaKey)return;
+   if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();throughDivider(e.key==="ArrowRight"?1:-1);}
+  });
   window.addEventListener("message",e=>{
-   if(!reader.open||e.origin!==location.origin||e.source!==screen.contentWindow)return;
-   const validReady=(bookKind==="mythical"&&e.data==="roseglass-pocket-ready")||(bookKind!=="mythical"&&e.data==="trail-book-chapter-ready");
-   const validClose=(bookKind==="mythical"&&e.data==="roseglass-pocket-close")||(bookKind!=="mythical"&&e.data==="trail-book-chapter-close");
-   if(validReady){clearTimeout(timer);loading.hidden=true;screen.hidden=false;}
-   if(validClose)reader.close();
+   if(!reader.open||e.origin!==location.origin||e.source!==screen.contentWindow||dividerOpen)return;
+   if(e.data==="roseglass-pocket-ready"||e.data==="trail-book-chapter-ready"){clearTimeout(timer);loading.hidden=true;screen.hidden=false;}
+   if(e.data==="roseglass-pocket-close"||e.data==="trail-book-chapter-close")reader.close();
+   if(bookKind==="field"&&e.data?.type==="trail-field-turn"&&e.data.key===keyAt&&[-1,1].includes(e.data.dir)){
+    const next=keys[keys.indexOf(keyAt)+1];
+    if(e.data.dir===1&&next)showDivider(next,1);
+    else if(e.data.dir===-1&&keyAt!=="au")showDivider(keyAt,-1);
+   }
   });
  }
- function load(book,key,source){
-  if(frameMode||!chapters.some(c=>c[0]===key))return;
-  initReader();bookKind=book;
-  if(!reader.open)focusBack=source||document.activeElement;
-  q("trail-reader-title").textContent=titles[book];screen.title=titles[book]+" chapter";
-  chapterBar.replaceChildren();chapterBar.hidden=book!=="field";
-  if(book==="field")chapterBar.append(selectChapter(key,k=>load(book,k)),el("p","You’re reading another chapter without leaving your trail.","trail-chapter-help"));
-  screen.hidden=true;loading.hidden=false;loading.textContent="Opening this chapter…";
-  clearTimeout(timer);
-  screen.src=monthlessHref(book,key);
-  if(!reader.open)reader.showModal();
+ function showDivider(key,dir){
+  keyAt=key;dividerOpen=true;clearTimeout(timer);screen.hidden=true;screen.removeAttribute("src");loading.hidden=true;
+  const leaf=divider(key),nav=el("nav",null,"trail-divider-nav"),prev=el("button","‹ Previous page"),next=el("button","Next page ›");
+  prev.type=next.type="button";prev.onclick=()=>throughDivider(-1);next.onclick=()=>throughDivider(1);
+  nav.setAttribute("aria-label","Turn chapter divider");nav.append(prev,next);dividerArea.replaceChildren(leaf,nav);dividerArea.hidden=false;
+  animateDivider(leaf,dir);(dir>0?next:prev).focus({preventScroll:true});
+ }
+ function throughDivider(dir){
+  if(dir>0)showChapter(keyAt,"start");
+  else showChapter(keys[keys.indexOf(keyAt)-1],"end");
+ }
+ function showChapter(key,edge="start"){
+  keyAt=key;dividerOpen=false;dividerArea.hidden=true;
+  screen.title=titles[bookKind]+" · "+chapters.find(c=>c[0]===key)[1];
+  screen.hidden=true;loading.hidden=false;loading.textContent="Opening this page…";clearTimeout(timer);
+  const token=loadToken={};
+  screen.src=chapterHref(bookKind,key,edge);
   timer=setTimeout(()=>{
-   if(!reader.open||loading.hidden)return;
-   loading.replaceChildren(document.createTextNode("This chapter is taking a while. "));
-   const retry=el("button","Try again");retry.type="button";retry.onclick=()=>load(book,key);loading.append(retry);
+   if(!reader.open||loading.hidden||loadToken!==token)return;
+   loading.replaceChildren(document.createTextNode("This page is taking a while. "));
+   const retry=el("button","Try again");retry.type="button";retry.onclick=()=>showChapter(key,edge);loading.append(retry);
   },12000);
  }
- function fieldTabs(book,head,key=mapKey){
-  if(!book||!head||frameMode)return;
-  const target=book.querySelector(".trail-native-chapters");
-  if(target?.dataset.chapter===key){target.hidden=false;return;}
-  const nav=el("div",null,"trail-native-chapters");nav.dataset.chapter=key;
-  nav.append(selectChapter(key,k=>load("field",k,nav.querySelector("select"))),el("p","Your earlier field notes stay in this book. Choose a map to read its chapter.","trail-chapter-help"));
-  nav.querySelector("select").addEventListener("change",e=>{e.target.value=key;});
-  if(target)target.replaceWith(nav);else head.after(nav);
+ function load(book,key,source){
+  if(frameMode||!titles[book])return;
+  initReader();bookKind=book;
+  if(!reader.open)focusBack=source||document.activeElement;
+  headTitle.textContent=titles[book];
+  showChapter(book==="film"&&keys.includes(key)?key:"au");
+  if(!reader.open)reader.showModal();
  }
- function hideNativeTabs(book){const bar=book?.querySelector(".trail-native-chapters");if(bar)bar.hidden=true;}
+ function hasTurn(direction){return frameMode&&params.get("book-chapter")==="field"&&Boolean(keys[keys.indexOf(mapKey)+direction]);}
+ function requestTurn(direction){
+  if(!hasTurn(direction))return false;
+  window.parent.postMessage({type:"trail-field-turn",dir:direction,key:mapKey},location.origin);
+  return true;
+ }
+ function addTurnNav(book,edgeOnly=false){
+  const nav=el("nav",null,"trail-field-chapter-turns");nav.setAttribute("aria-label","Turn field journal pages");
+  const button=(label,dir)=>{const b=el("button",label);b.type="button";b.onclick=()=>requestTurn(dir);return b};
+  if(hasTurn(-1))nav.append(button("‹ Previous page",-1));
+  if(!edgeOnly&&hasTurn(1))nav.append(button("Next page ›",1));
+  if(!nav.childElementCount)return;
+  if(edgeOnly)nav.classList.add("on-field-cover");
+  book.append(nav);
+ }
  function keepOnly(book){
   if(!frameMode||!book)return;
   document.documentElement.dataset.trailReadingFrame=params.get("book-chapter");
@@ -88,20 +129,29 @@
   if(open.disabled){
    const msg=el("dialog",null,"trail-reading-content"),heading=el("h2","Chapter not opened yet");
    msg.append(heading,el("p","This trail’s notes will appear here when you unlock its map."));
-   document.body.append(msg);msg.showModal();keepOnly(msg);return;
+   addTurnNav(msg);document.body.append(msg);msg.showModal();keepOnly(msg);return;
   }
   open.click();
   if(dialog.open){
    keepOnly(dialog);
+   if(!isScrap){
+    if(file==="little-wonders-expansion.html")addTurnNav(dialog);
+    else if(mapKey!=="au")addTurnNav(dialog,true);
+    if(params.get("book-edge")==="end")dialog.dispatchEvent(new Event("trail-last-page"));
+   }
    if(isScrap&&params.get("reading-mode")==="film")window.TrailScrapbook?.openFilm(params.get("reading-region"),open);
   }
  }
  function boot(){
   if(frameMode){enableFrame();return;}
-  const au=q("journal-dialog"),regional=q("trailJournal");
-  if(au)fieldTabs(au,au.querySelector(".book-title"));
-  if(regional)fieldTabs(regional,q("trailJournalTitle")?.parentElement);
+  document.addEventListener("click",e=>{
+   const button=e.target.closest?.("#journal-jump,#journal-sidebar,#natureJournalOpen,#journal");
+   if(!button||button.disabled)return;
+   if(button.id==="journal"&&file!=="little-wonders-expansion.html")return;
+   e.preventDefault();e.stopImmediatePropagation();load("field","au",button);
+  },true);
  }
- window.TrailBookChapters={fieldTabs,hideNativeTabs,open:load,frameMode};
+ const noTabs=()=>{};
+ window.TrailBookChapters={fieldTabs:noTabs,hideNativeTabs:noTabs,open:load,frameMode,divider,animateDivider,hasTurn,requestTurn};
  document.addEventListener("DOMContentLoaded",boot,{once:true});
 })();

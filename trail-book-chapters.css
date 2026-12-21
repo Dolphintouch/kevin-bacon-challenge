@@ -5,3 +5,14 @@ html[data-trail-reading-frame] #trail-scrapbook-film[open]{visibility:visible;in
 .trail-chapter-label,.trail-camera-chapter{gap:.35rem .65rem;text-transform:none}.trail-chapter-label>span,.trail-camera-chapter>span{font-weight:800;color:#ffe9ad}.trail-chapter-label>select,.trail-camera-chapter>select{min-width:9.7rem}
 .trail-chapter-help{font-size:.79rem;color:#e0d9c3;margin:.25rem 0 0;line-height:1.35}
 @media(max-width:390px){.trail-native-chapters,.trail-chapter-tabs,.trail-camera-chapter-block{padding:.38rem .5rem}.trail-chapter-label>select,.trail-camera-chapter>select{min-width:8.6rem}}
+
+.trail-chapter-transition{min-height:0;overflow:auto;flex:1;padding:.25rem;display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.trail-chapter-divider{width:min(100%,42rem);box-sizing:border-box;margin:.12rem auto;padding:clamp(.7rem,2.5vw,1.65rem);border:1px solid #9a7543;outline:1px solid #b39462;outline-offset:-.45rem;border-radius:.4rem;text-align:center;color:#53371f;background:repeating-linear-gradient(0deg,#70452a0b 0 1px,transparent 1px 4px),radial-gradient(ellipse at center,#fff1cf,#ead1a6);box-shadow:inset 0 0 2rem #996c4138,0 .2rem .6rem #100b0755;transform-origin:left center}
+.trail-chapter-divider>h3{font:700 clamp(1.75rem,6vw,3rem)/1.05 Georgia,serif;margin:.28rem 0;color:inherit}
+.trail-chapter-divider>p{margin:.35rem 0;color:inherit}.trail-chapter-kicker{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.trail-chapter-divider>img{width:min(100%,34rem);height:clamp(7rem,31dvh,18rem);object-fit:cover;display:block;margin:.7rem auto;border:1px solid #9e805b;border-radius:.5rem;box-shadow:0 .18rem .45rem #4a2f2855}
+.trail-chapter-subtitle{font:1.03rem Georgia,serif}.trail-chapter-motto{font:italic 1rem Georgia,serif}.trail-chapter-mark{font-size:1.3rem}
+.trail-divider-nav,.trail-field-chapter-turns{display:flex;justify-content:space-between;gap:.6rem;max-width:42rem;width:100%;margin:.25rem auto}
+.trail-divider-nav button,.trail-field-chapter-turns button{min-height:44px;padding:.35rem .75rem;background:#273748;color:#fff0cb;border:1px solid #a88862;border-radius:.4rem;font:inherit;cursor:pointer}
+.trail-field-chapter-turns.on-field-cover{display:none}.trail-reading-content[data-folio-view="cover"] .trail-field-chapter-turns.on-field-cover{display:flex}
+.trail-camera-gallery:has(.trail-chapter-divider){grid-template-columns:1fr}

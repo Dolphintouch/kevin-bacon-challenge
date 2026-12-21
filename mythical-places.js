@@ -45,7 +45,10 @@ function fromStore(){
  return {glasses:s?.glasses===true,finds,painted};
 }
 const requested=Number(params.get("scene"))-1;
-let state=fromStore(),lens=false,page=Object.hasOwn(journalChapters,requestedChapter)?requestedChapter:current,focusBack=null,encounter=-1,currentGlimpses=null,path=Number.isInteger(requested)&&scenePlan[requested]?requested:0;
+const chapterOrder=Object.keys(journalChapters);
+const firstChapter=Object.hasOwn(journalChapters,requestedChapter)?requestedChapter:"au";
+let chapterDivider=false;
+let state=fromStore(),lens=false,page=firstChapter,focusBack=null,encounter=-1,currentGlimpses=null,path=Number.isInteger(requested)&&scenePlan[requested]?requested:0;
 const str=(id,value)=>q(id).textContent=value;
 function persist(mutate){
  if(person(read(auKey)?.player)!==owner)return "The active explorer changed. Return to the trail and reopen this area.";
@@ -335,12 +338,20 @@ function pageCard(r,i,index){
 function journalPage(r){
  if(page!==r)folioIndex=0;
  page=r;
- for(const b of q("journal-pages").querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.region===r));
- const country=journalChapters[r];
+ const country=journalChapters[r],at=chapterOrder.indexOf(r);
+ const previous=q("myth-page-prev"),next=q("myth-page-next");
+ next.textContent="Next page ›";previous.textContent="‹ Previous page";
+ if(chapterDivider){
+  const divider=window.TrailBookChapters?.divider(r)||make("h3",country);
+  pages.dataset.spread="1";pages.replaceChildren(divider);
+  str("journal-count",country+" · Chapter divider");str("myth-page-count","Chapter "+(at+1)+" of "+chapterOrder.length);
+  previous.disabled=next.disabled=false;storytellers(r);return;
+ }
  if(!Object.hasOwn(regions,r)){
   const blank=make("article",null,"myth-folio-leaf myth-folio-empty");blank.append(make("span","✧","myth-empty-mark"),make("h3",country),make("p","No mythical sightings are recorded for this trail yet."));
   pages.dataset.spread="1";pages.replaceChildren(blank);str("journal-count",country+" · A new chapter");
-  str("myth-page-count","First page");q("myth-page-prev").disabled=true;q("myth-page-next").disabled=true;storytellers(r);return;
+  str("myth-page-count","No sightings yet");previous.disabled=at===0;next.disabled=at===chapterOrder.length-1;
+  if(!next.disabled)next.textContent="Next chapter ›";storytellers(r);return;
  }
  const n=state.finds[r].length;
  str("journal-count",country+" · "+n+" of "+totalPerCountry+" logged · "+Object.values(state.finds).reduce((s,a)=>s+a.length,0)+" of "+(totalPerCountry*Object.keys(regions).length)+" worldwide");
@@ -351,14 +362,27 @@ function journalPage(r){
  if(children.length<count){const end=make("article",null,"myth-folio-leaf myth-folio-empty");end.setAttribute("aria-hidden","true");end.append(make("span","✧","myth-empty-mark"));children.push(end);}
  pages.dataset.spread=String(count);pages.replaceChildren(...children);
  str("myth-page-count",stop>folioIndex+1?"Pages "+(folioIndex+1)+"–"+stop+" of "+ids.length:"Page "+stop+" of "+ids.length);
- q("myth-page-prev").disabled=folioIndex===0;q("myth-page-next").disabled=stop===ids.length;
+ previous.disabled=folioIndex===0&&at===0;next.disabled=stop===ids.length&&at===chapterOrder.length-1;
+ if(stop===ids.length&&!next.disabled)next.textContent="Next chapter ›";
  storytellers(r);
 }
 function clearFlip(){if(!flip)return;const f=flip;flip=null;f.animation?.cancel();f.leaf.remove();}
 function turnPage(dir){
- if(!Object.hasOwn(regions,page))return;
+ const at=chapterOrder.indexOf(page),count=Object.hasOwn(regions,page)?plans[page].flat().length:0;
  const next=folioIndex+dir*leafCount();
- if(next<0||next>=totalPerCountry)return;
+ if(chapterDivider||next<0||next>=count){
+  clearFlip();
+  if(chapterDivider){
+   chapterDivider=false;
+   if(dir<0){page=chapterOrder[at-1];folioIndex=Object.hasOwn(regions,page)?plans[page].flat().length-1:0;}
+   else folioIndex=0;
+  }else if(dir<0&&at>0){chapterDivider=true;}
+  else if(dir>0&&at<chapterOrder.length-1){page=chapterOrder[at+1];chapterDivider=true;folioIndex=0;}
+  else return;
+  journalPage(page);paperSound();
+  if(chapterDivider&&pages.firstElementChild)window.TrailBookChapters?.animateDivider(pages.firstElementChild,dir);
+  return;
+ }
  clearFlip();
  const leaf=!motion.matches&&folio.animate?(dir>0?pages.lastElementChild:pages.firstElementChild)?.cloneNode(true):null;
  if(leaf){
@@ -379,11 +403,8 @@ journal.addEventListener("keydown",e=>{
  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();turnPage(e.key==="ArrowLeft"?-1:1);}
 });
 oneLeaf.addEventListener("change",()=>{clearFlip();if(journal.open)journalPage(page);});
-for(const [r,country] of Object.entries(journalChapters)){
- const b=button(country,()=>{if(page!==r){clearFlip();journalPage(r);paperSound();}});b.dataset.region=r;b.title="Chapter "+(Object.keys(journalChapters).indexOf(r)+1)+" · "+country;q("journal-pages").append(b);
-}
 function openBook(){
- state=fromStore();folioIndex=0;clearFlip();journalPage(page);
+ state=fromStore();page=firstChapter;chapterDivider=false;folioIndex=0;clearFlip();journalPage(page);
  if(journal.open)return;
  if(fromPocket)journal.show();else journal.showModal();
  if(!motion.matches){

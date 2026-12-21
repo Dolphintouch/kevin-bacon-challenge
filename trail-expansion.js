@@ -224,7 +224,7 @@ function pack(source){
  sheet("Your trail backpack",source);
  dialogBody.append(el("div",null,"pack-paper"));
  const options=el("div",null,"actions");
- options.append(btn("Open Field Journal",()=>journal(source)),btn("Open Scrapbook",e=>album(e.currentTarget)),btn("Open Mythical Journal",e=>window.TrailBookChapters?.open("mythical",key,e.currentTarget)));
+ options.append(btn("Open Field Journal",e=>window.TrailBookChapters?window.TrailBookChapters.open("field","au",e.currentTarget):journal(source)),btn("Open Scrapbook",e=>album(e.currentTarget)),btn("Open Mythical Journal",e=>window.TrailBookChapters?.open("mythical",key,e.currentTarget)));
  const travellers=el("section",null,"trail-traveller-pack");dialogBody.append(travellers);window.TrailTravellingTags?.renderBackpack(travellers);
  dialogBody.append(options,el("p",data.signature?"In your backpack: "+cfg.reward+".":"No cache keepsake from this trail yet."));
  if(!initialPlayer&&!player){

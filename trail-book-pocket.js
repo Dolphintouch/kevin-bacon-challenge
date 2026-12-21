@@ -20,7 +20,7 @@
   status.setAttribute("role","status");status.className="pocket-mythical-loading";status.textContent="Opening the journal…";
   const file=location.pathname.split("/").pop();
   const region=file==="mistwood-expedition.html"?"uk":file==="starlit-american-expedition.html"?"us":"au";
-  const journalURL="mythical-places.html?region="+region+"&from=book-pocket&journal=open&v=all-chapters-1";
+  const journalURL="mythical-places.html?region="+region+"&from=book-pocket&journal=open&v=folio-turn-1";
   const body=document.createElement("div");body.className="pocket-mythical-page";body.append(frame,status);
   const full=document.createElement("a");full.href="mythical-places.html?region="+region+"&journal=open";full.textContent="Open the full journal in a new tab";full.target="_blank";full.rel="noopener";
   full.hidden=true;full.style.marginBlockStart=".5rem";
@@ -57,6 +57,9 @@
   }
   const book=document.getElementById(button.dataset.pocketDialog);
   if(!book)return;
+  if(["journal-dialog","trailJournal"].includes(book.id)&&window.TrailBookChapters&&!window.TrailBookChapters.frameMode){
+   event.preventDefault();event.stopPropagation();select(null);window.TrailBookChapters.open("field","au",button);return;
+  }
   book.classList.add("from-book-pocket");
   queueMicrotask(()=>{
    select(null);

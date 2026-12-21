@@ -360,23 +360,15 @@ function mount(){
  const top=el("header",null,"trail-camera-book-head"),title=el("h2","Trail scrapbook");title.id="trail-photo-book-title";
  const close=button("Back to the trail",()=>dialog.close());close.autofocus=true;top.append(title,close);
  const note=el("p",null,"trail-camera-book-note"),gallery=el("div",null,"trail-camera-gallery");
- const chapterControl=el("label",null,"trail-camera-chapter"),chapterSelect=el("select");
- chapterControl.append(el("span","All 6 map chapters"),chapterSelect);
- chapterSelect.setAttribute("aria-label","Choose one of the six map chapters");
- const chapterBlock=el("div",null,"trail-camera-chapter-block");chapterBlock.append(chapterControl,el("p","Your photos and postcards stay in this book. Choose a map to see its chapter.","trail-chapter-help"));
- chapterControl.style.cssText="display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;margin:.2rem 0 .65rem";
- chapterSelect.style.cssText="height:auto;min-height:44px;max-width:100%;padding:.35rem .6rem;border:1px solid #b4925b;border-radius:.4rem;background:#2c3438;color:#fff0d2";
- chapters.forEach(([id,label],i)=>{const option=el("option",(i+1)+". "+label);option.value=id;chapterSelect.append(option);});
- const params=new URLSearchParams(location.search),path=location.pathname;
- const localChapter=au?"au":path.endsWith("/mistwood-expedition.html")?"uk":"us";
- const requested=params.get("book-chapter")==="scrapbook"&&chapterNames.has(params.get("reading-region"))?params.get("reading-region"):localChapter;
- let chapter=requested;
+ const params=new URLSearchParams(location.search);
+ const requested=params.get("reading-mode")==="film"&&chapterNames.has(params.get("reading-region"))?params.get("reading-region"):"au";
+ let chapter=requested,chapterDivider=false;
+ const chapterOrder=chapters.map(([key])=>key);
  function chapterContent(){
   const post=chapter==="uk"?airMail():null;
   const photos=photosForChapter(chapter),cards=chapterPostcards(chapter);
   return {photos,post,cards,total:photos.length+Number(!!post)+cards.length};
  }
- chapterSelect.onchange=()=>{if(!chapterNames.has(chapterSelect.value))return;chapter=chapterSelect.value;pageIndex=0;render();};
  const smallBook=matchMedia("(max-width: 570px)");
  const spreadStatus=el("output",null,"trail-camera-spread-count");
  spreadStatus.setAttribute("aria-live","polite");
@@ -389,7 +381,7 @@ function mount(){
  const credit=el("a","Shutter sound credit","trail-camera-credit");
  credit.href="https://freesound.org/people/phatcorns/sounds/250105/";credit.target="_blank";credit.rel="noopener noreferrer";
  credit.title="Camera Shutter by phatcorns (Freesound, CC0 1.0; excerpt)";
- dialog.append(top,chapterBlock,watchFilm,note,gallery,bookNav,credit);document.body.append(dialog);
+ dialog.append(top,watchFilm,note,gallery,bookNav,credit);document.body.append(dialog);
  const shutter=new Audio("trail-camera-shutter.mp3?v=1");
  shutter.preload="auto";shutter.loop=false;shutter.volume=.6;
  let cameraMuted=read(soundKey,false)===true;
@@ -505,7 +497,7 @@ function mount(){
  if(pocketBook)pocketBook.addEventListener("click",()=>showBook(pocketBook));
  if(packHead){packGear.append(packArt,packHint,packCamera);packHead.after(packGear);}
  function showBook(opener){
-  focusReturn=opener===viewBook?book:opener;chapter=requested;pageIndex=0;render();
+  focusReturn=opener===viewBook?book:opener;chapter=requested;chapterDivider=false;pageIndex=0;render();
   if(!dialog.open)dialog.showModal();
  }
  const pin=button("",pickup,"trail-camera-pin");pin.setAttribute("aria-label","Pick up the brass camera");
@@ -693,14 +685,25 @@ function mount(){
  }
  function widthInPages(){return smallBook.matches?1:2;}
  function turn(direction){
-  const step=widthInPages(),target=pageIndex+direction*step;
-  if(target<0||target>=chapterContent().total)return;
+  const step=widthInPages(),target=pageIndex+direction*step,at=chapterOrder.indexOf(chapter);
+  if(chapterDivider){
+   if(direction<0){chapter=chapterOrder[at-1];pageIndex=Math.max(0,chapterContent().total-1);}
+   else pageIndex=0;
+   chapterDivider=false;
+  }else if(target<0){
+   if(at===0)return;
+   chapterDivider=true;
+  }else if(target>=chapterContent().total){
+   if(at===chapterOrder.length-1)return;
+   chapter=chapterOrder[at+1];chapterDivider=true;pageIndex=0;
+  }else pageIndex=target;
   const sound=q("regionalSound");
   if(!sound||sound.getAttribute("aria-pressed")==="true"){
    window.WildlifeCue?.playGear?.("book-paper",sound?true:undefined,true);
   }
-  pageIndex=target;render();
-  if(!reduced()){
+  render();
+  if(chapterDivider){const leaf=gallery.firstElementChild;if(leaf)window.TrailBookChapters?.animateDivider(leaf,direction);}
+  if(!chapterDivider&&!reduced()){
    const leaf=gallery.children[direction>0?0:gallery.children.length-1]; 
    if(leaf?.animate){
     leaf.style.transformOrigin=direction>0?"right center":"left center";
@@ -716,15 +719,24 @@ function mount(){
  function render(returnIndex=-1){
   leafMotion?.cancel();
   const name=explorer(),{photos,post,cards,total}=chapterContent(),step=widthInPages(),photoCount=photos.length,offset=Number(!!post),postCount=offset+cards.length;
-  chapterSelect.value=chapter;watchFilm.hidden=!hasFilm(chapter);
+  const at=chapterOrder.indexOf(chapter);
+  watchFilm.hidden=chapterDivider||!hasFilm(chapter);
   pageIndex=Math.max(0,Math.min(Math.floor(pageIndex/step)*step,Math.floor((total-1)/step)*step));
   title.textContent=name?name+"’s trail scrapbook":"Trail scrapbook";
   note.textContent=chapterNames.get(chapter)+" · "+(photoCount?photoCount+(photoCount===1?" photo":" photos"):(postCount?"No photos in this chapter yet":"No photos here yet. Use Take a photo on that trail."))+(postCount?" · "+postCount+(postCount===1?" postcard":" postcards"):"");
+  if(chapterDivider){
+   const leaf=window.TrailBookChapters?.divider(chapter)||el("p",chapterNames.get(chapter),"trail-camera-leaf");
+   gallery.replaceChildren(leaf);note.textContent=chapterNames.get(chapter)+" · Chapter divider";
+   spreadStatus.textContent="Chapter "+(at+1)+" of "+chapterOrder.length;
+   previous.disabled=next.disabled=false;previous.textContent="‹ Previous page";next.textContent="Next page ›";
+   return;
+  }
   const end=Math.min(total,pageIndex+step);
   const range=end>pageIndex+1?(pageIndex+1)+"–"+end:String(end);
   const label=total?(end>pageIndex+1?"Pages ":"Page ")+range+" / "+total:"No pages yet";
   if(spreadStatus.textContent!==label)spreadStatus.textContent=label;
-  previous.disabled=pageIndex===0;next.disabled=end>=total;
+  previous.disabled=pageIndex===0&&at===0;next.disabled=end>=total&&at===chapterOrder.length-1;
+  previous.textContent="‹ Previous page";next.textContent=end>=total&&at<chapterOrder.length-1?"Next chapter ›":"Next page ›";
   gallery.replaceChildren();
   for(let i=pageIndex;i<pageIndex+step;i++){
    const leaf=el("div",null,"trail-camera-leaf"),p=photos[i-offset];

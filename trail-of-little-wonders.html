@@ -713,7 +713,7 @@ body:has(dialog[open]){overflow:hidden}
 <link rel="stylesheet" href="trail-discovery-recap.css?v=1"><script src="trail-discovery-recap.js?v=1"></script>
 <link rel="stylesheet" href="trail-travelling-tags.css?v=painted-rowan-1"><script src="trail-travelling-tags.js?v=kevin-postcards-1"></script>
 <link rel="stylesheet" href="trail-cache-shop.css?v=creek-lights-1"><link rel="stylesheet" href="trail-shared-hides.css?v=1"><script src="trail-shared-hides.js?v=regional-keepsakes-1"></script><link rel="stylesheet" href="trail-hide-scroll.css?v=1"><script src="trail-hide-scroll.js?v=1"></script><script src="trail-shopkeeper-motion.js?v=pam-guide-1"></script><link rel="stylesheet" href="pam-trail-guide.css?v=2"><link rel="stylesheet" href="trail-water-motion.css?v=1"><link rel="stylesheet" href="trail-woodland-motion.css?v=1"><script src="trail-water-motion.js?v=1" defer></script><script src="trail-woodland-motion.js?v=1" defer></script><script src="trail-hide-workshop.js?v=1"></script>
-<link rel="stylesheet" href="trail-camera.css?v=moonrise-post-1"><link rel="stylesheet" href="trail-book-pocket.css?v=full-size-books-1"><script src="trail-book-pocket.js?v=all-chapters-1" defer></script><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-exp-netherlands.js?v=trail-moments-1" defer></script><script src="trail-exp-germany.js?v=trail-moments-1" defer></script><script src="trail-exp-scotland.js?v=trail-moments-1" defer></script><link rel="stylesheet" href="trail-scrapbook-film.css?v=1"><link rel="stylesheet" href="trail-loch-otter.css?v=1"><script src="trail-loch-otter.js?v=1" defer></script><script src="trail-camera.js?v=all-chapters-1" defer></script><link rel="stylesheet" href="trail-book-chapters.css?v=all-chapters-1"><script src="trail-book-chapters.js?v=all-chapters-1" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
+<link rel="stylesheet" href="trail-camera.css?v=moonrise-post-1"><link rel="stylesheet" href="trail-book-pocket.css?v=full-size-books-1"><script src="trail-book-pocket.js?v=folio-turn-1" defer></script><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-exp-netherlands.js?v=trail-moments-1" defer></script><script src="trail-exp-germany.js?v=trail-moments-1" defer></script><script src="trail-exp-scotland.js?v=trail-moments-1" defer></script><link rel="stylesheet" href="trail-scrapbook-film.css?v=1"><link rel="stylesheet" href="trail-loch-otter.css?v=1"><script src="trail-loch-otter.js?v=1" defer></script><script src="trail-camera.js?v=folio-turn-1" defer></script><link rel="stylesheet" href="trail-book-chapters.css?v=folio-turn-1"><script src="trail-book-chapters.js?v=folio-turn-1" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
 <link rel="stylesheet" href="trail-backpack-style.css?v=backpack-view-1"><link rel="stylesheet" href="trail-earned-patches.css?v=handmade-1"><script src="trail-earned-patches.js?v=handmade-1" defer></script><script src="trail-backpack-style-patches.js?v=angle-1" defer></script><link rel="stylesheet" href="trail-backpack-charms.css?v=dangle-1"><script src="trail-backpack-charm-pins.js?v=1"></script>
 <link rel="stylesheet" href="trail-reset.css?v=1"><script src="trail-reset.js?v=1"></script>
 <style id="glade-stars-ui">
@@ -1095,9 +1095,9 @@ function syncBookPage(){
  dialog.setAttribute("data-cover",front?"front":back?"back":"none");
  dialog.setAttribute("data-page",String(bookPage));
  el("book-pages").hidden=front||back;el("book-jacket").hidden=!front;el("book-back-cover").hidden=!back;
- el("book-prev").disabled=front||Boolean(jacketTimer);el("book-next").disabled=back||Boolean(jacketTimer);
+ el("book-prev").disabled=front||Boolean(jacketTimer);el("book-next").disabled=(back&&!window.TrailBookChapters?.hasTurn(1))||Boolean(jacketTimer);
  el("book-prev").textContent=bookPage===0?"‹ Front cover":"‹ Back";
- el("book-next").textContent=front?"Open ›":bookPage===leaves.length-1?"Back cover ›":"Next ›";
+ el("book-next").textContent=front?"Open ›":back&&window.TrailBookChapters?.hasTurn(1)?"Next chapter ›":bookPage===leaves.length-1?(window.TrailBookChapters?.hasTurn(1)?"Next chapter ›":"Back cover ›"):"Next ›";
  if(front||back){el("book-count").textContent=front?"Front cover":"Back cover";return;}
  const [name,filter,,title]=leaves[bookPage];
  const small=bookSmallLayout.matches,first=bookPage===0,left=bookPage*2+1,right=small?bookPage+1:left+1;
@@ -1181,9 +1181,11 @@ function startJacket(){
 }
 function navigateBook(direction){
  if(jacketTimer)return;
+ if(direction>0&&bookPage>=leaves.length-1&&window.TrailBookChapters?.requestTurn(1))return;
  if(bookPage===-1&&direction>0){startJacket();return;}
  turnBook(bookPage+direction);
 }
+el("journal-dialog").addEventListener("trail-last-page",()=>turnBook(leaves.length-1,false));
 el("book-prev").addEventListener("click",()=>navigateBook(-1));
 el("book-next").addEventListener("click",()=>navigateBook(1));
 el("book-reopen").addEventListener("click",()=>navigateBook(-1));
