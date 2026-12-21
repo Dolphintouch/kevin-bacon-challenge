@@ -3,16 +3,29 @@
 const items=[
  {id:"lantern",name:"Christmas Trail Lantern",use:"Light the next unfound hide in each Christmas bonus trail."},
  {id:"bell",name:"Sleigh Bell Charm",use:"Clip the brass bell to your backpack, just like your other travel charms."},
- {id:"ribbon",name:"Wayfinder Ribbon",use:"Give the walk arrows a gold outline on the regular trails. It won’t reveal a cache or a puzzle answer."}
+ {id:"ribbon",name:"Wayfinder Ribbon",use:"Give the walk arrows a gold outline on the regular trails. It won’t reveal a cache or a puzzle answer."},
+ {id:"seaside",name:"Summer Christmas Sand Dollar",art:"christmas-goodie-sand-dollar.webp",use:"A little keepsake from the sleigh’s summer flight over Moonwater Coast."},
+ {id:"wren",name:"Winter Wren Ornament",art:"mistwood-swag-wren-pin.webp",use:"A tiny woodland bird for your Christmas pocket, inspired by the snowy Mistwood trail."},
+ {id:"pinecone",name:"Christmas Pinecone Keepsake",art:"us-pineglade-pinecone-charm.webp",use:"A pinecone keepsake from the lantern-lit woods on the American trail."},
+ {id:"star",name:"Sleighlight Star",art:"moonlight-keepsake-star.webp",use:"A keepsake to remember the sleigh’s journey under the stars."}
 ];
 const owner=()=>{try{return JSON.parse(localStorage.getItem("dolphintouch-little-wonders-expedition")||"null")?.player||""}catch{return ""}};
 const suffix=name=>encodeURIComponent(String(name??"").trim().replace(/\s+/g," ").slice(0,40).toLowerCase());
 const key=name=>"dolphintouch-sleigh-presents-v1:"+suffix(name);
 const clean=n=>Number.isSafeInteger(n)&&n>=0?n:0;
+const originalPrizeCount=3, wrapCount=3;
 function state(name=owner()){
- try{const s=JSON.parse(localStorage.getItem(key(name))||"null"),caught=clean(s?.caught),opened=Math.min(caught,clean(s?.opened));
-  return {caught,opened,lantern:s?.lantern===true,ribbon:s?.ribbon===true};
- }catch{return {caught:0,opened:0,lantern:false,ribbon:false}}
+ let s;
+ try{s=JSON.parse(localStorage.getItem(key(name))||"null")}catch{}
+ const caught=clean(s?.caught),opened=Math.min(caught,clean(s?.opened));
+ const settings={lantern:s?.lantern===true,ribbon:s?.ribbon===true};
+ if(s?.version===2&&Array.isArray(s.prizes)){
+  return {version:2,caught,opened,...settings,prizes:items.map((_,i)=>Math.min(opened,clean(s.prizes[i]))),recovered:Math.min(caught-opened,items.length-originalPrizeCount,clean(s.recovered))};
+ }
+ // Preserve all original rewards and reissue some earlier repeat parcels once.
+ const recovered=Math.min(items.length-originalPrizeCount,Math.max(0,opened-originalPrizeCount),Number.MAX_SAFE_INTEGER-caught);
+ const prizes=items.map((_,i)=>i<originalPrizeCount?Math.floor(opened/originalPrizeCount)+(i<opened%originalPrizeCount?1:0):0);
+ return {version:2,caught:caught+recovered,opened,...settings,prizes,recovered};
 }
 function change(name,apply){
  if(suffix(name)!==suffix(owner()))return false;
@@ -21,7 +34,8 @@ function change(name,apply){
   localStorage.setItem(key(name),JSON.stringify(s));return true;
  }catch{return false}
 }
-const count=(s,i)=>Math.floor((s.opened+items.length-1-i)/items.length);
+const count=(s,i)=>s.prizes[i]??0;
+const distinct=s=>s.prizes.filter(n=>n>0).length;
 const pending=s=>s.caught-s.opened;
 const unlocked=(id,name=owner())=>{const i=items.findIndex(e=>e.id===id);return i>=0&&count(state(name),i)>0};
 const lanternOn=()=>unlocked("lantern")&&state().lantern;
@@ -30,7 +44,7 @@ const routeGlow=()=>document.documentElement.classList.toggle("sleigh-wayfinder-
 const create=(tag,val,cls)=>{const n=document.createElement(tag);if(val)n.textContent=val;if(cls)n.className=cls;return n};
 const button=(label,run)=>{const n=create("button",label);n.type="button";n.onclick=run;return n};
 const img=(src,cls)=>{const n=create("img",null,cls);n.src=src;n.alt="";n.decoding="async";return n};
-const prize=id=>"christmas-sleigh-prize-"+id+".webp";
+const prize=item=>item.art??("christmas-sleigh-prize-"+item.id+".webp");
 const boxes=new WeakMap();let view,previous;
 function resync(){
  routeGlow();document.querySelectorAll("#stump-dialog,#regionalBackpack").forEach(p=>renderPocket(p));
@@ -55,7 +69,7 @@ function renderPocket(pack){
   const n=count(s,i);if(!n)continue;
   const card=create("article",null,"sleigh-pocket-item"),copy=create("div"),title=create("h3",item.name);
   copy.append(title,create("p",item.use));
-  if(n>1)copy.append(create("small",n+" found · reusable"));
+  if(n>1)copy.append(create("small",n+" found"));
   if(item.id==="bell"){
    const kit=window.TrailBackpackCharms;
    if(kit?.addControl){
@@ -76,14 +90,14 @@ function renderPocket(pack){
    });
    enable.dataset.sleighUse="lantern";enable.setAttribute("aria-pressed",String(s.lantern));copy.append(enable);
    if(s.lantern&&entry)copy.append(button("Take the lantern to the Christmas trail",()=>{pack.close();entry.click()}));
-  }else{
+  }else if(item.id==="ribbon"){
    const use=button(s.ribbon?"Turn off the path glow":"Use the Wayfinder Ribbon",()=>{
     if(!change(name,x=>{x.ribbon=!x.ribbon})){note.textContent="This browser couldn’t save the ribbon setting.";return;}
     resync();note.textContent=s.ribbon?"Walk arrows are back to normal.":"Walk arrows on the regular trail now have a gold outline.";
     body.querySelector('[data-sleigh-use="ribbon"]')?.focus({preventScroll:true});
    });use.dataset.sleighUse="ribbon";use.setAttribute("aria-pressed",String(s.ribbon));copy.append(use);
   }
-  card.append(img(prize(item.id),"sleigh-gift-prize"),copy);body.append(card);
+  card.append(img(prize(item),"sleigh-gift-prize"),copy);body.append(card);
  }
 }
 function build(){
@@ -96,21 +110,29 @@ function build(){
  view={d,queue,art,note,action,close,owner:"",last:null};return view;
 }
 function draw(){
- const {queue,art,note,action,last}=view,s=state(view.owner),left=pending(s),item=last===null?null:items[last];
+ const {queue,art,note,action,last}=view,s=state(view.owner),left=pending(s),item=last===null?null:items[last.index];
  if(!item)art.replaceChildren();
- queue.textContent=left?left+(left===1?" present waiting to open":" presents waiting to open"):"No unopened presents";
+ queue.textContent=(left?left+(left===1?" present waiting to open":" presents waiting to open"):"No unopened presents")+" · "+distinct(s)+"/"+items.length+" different gifts found";
+ action.textContent=distinct(s)===items.length?"Unwrap another (repeat gift)":"Unwrap the next present";
  action.disabled=!left;
- if(item){const prizeArt=img(prize(item.id),"sleigh-gift-prize");art.replaceChildren(prizeArt);art.className="sleigh-unpack-art just-opened";note.textContent="You found the "+item.name+". "+item.use;}
- else if(left){art.className="sleigh-unpack-art";art.replaceChildren(img("christmas-sleigh-gift-"+(s.opened%items.length+1)+".webp"));note.textContent="Open one wrapped present at a time. Your finds go in your Christmas pocket.";}
+ if(item){const prizeArt=img(prize(item),"sleigh-gift-prize");art.replaceChildren(prizeArt);art.className="sleigh-unpack-art just-opened";note.textContent=last.repeat?"Another "+item.name+". You’ve found all "+items.length+" different gifts.":"You found the "+item.name+". "+item.use;}
+ else if(left){art.className="sleigh-unpack-art";art.replaceChildren(img("christmas-sleigh-gift-"+(s.opened%wrapCount+1)+".webp"));note.textContent=s.recovered?"Some earlier repeat parcels are ready to open again for new surprises.":distinct(s)===items.length?"You’ve found all "+items.length+" different gifts. Extra presents are repeats.":"Each parcel reveals a new gift until you complete the collection.";}
  else note.textContent="Catch presents in Santa’s Sleigh Catch. Your opened gifts stay in your backpack.";
 }
 function unwrap(){
  const name=view.owner;view.last=null;
- let i;
- if(!change(name,s=>{if(!pending(s))return false;i=s.opened%items.length;s.opened++;})){
+ let result;
+ if(!change(name,s=>{
+  if(!pending(s))return false;
+  const unseen=s.prizes.indexOf(0),repeat=unseen<0;
+  const index=repeat?s.opened%items.length:unseen;
+  s.opened++;s.prizes[index]++;
+  if(s.recovered)s.recovered--;
+  result={index,repeat};
+ })){
   view.note.textContent="No present was opened. If you still have a parcel, check your explorer and try again.";return;
  }
- view.last=i;draw();resync();
+ view.last=result;draw();resync();
  if(!pending(state(name)))view.close.focus({preventScroll:true});
 }
 function open(opener){
