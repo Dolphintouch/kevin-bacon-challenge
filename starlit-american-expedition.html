@@ -141,18 +141,16 @@
 .regional-direction-key strong{color:#c7f3df;margin-inline-end:.2rem}
 .regional-direction-key span:last-child strong{color:#e8d4ff}
 </style>
-<body class="regional"><header><div class="shell"><a href="mistwood-expedition.html?v=55-trail-finds">← The Mistwood Expedition</a><span class="badge">✧ Map III · An American adventure</span></div></header>
+<body class="regional"><header><div class="shell"><a href="mistwood-expedition.html?v=55-trail-finds">← The Mistwood Expedition</a><span class="badge">✧ Map IV · An American adventure</span></div></header>
 <main class="shell">
 <div class="row"><div><span class="eyebrow">Beyond the Mistwood cache</span><h1>Kevin’s Starlit American Trail</h1></div><span id="count" class="badge" hidden></span></div>
 <p class="intro">Follow three fictional hides from a moonlit Georgia riverbank through the Carolina Sandhills to a Virginia river bluff. Solve the cache locks and collect three postcards and keep a nature journal along the way.</p>
 <nav id="tools" class="toolbar regional-bar" aria-label="Expedition tools">
- <button id="map" type="button" aria-label="Expedition map">Map</button>
+ <button id="map" type="button" aria-label="Map: World Trail Atlas">Map</button>
  <button id="regionalGpsOpen" type="button" disabled>GPS</button>
  <button id="natureJournalOpen" type="button" disabled>Nature journal</button>
  <button id="regionalMoreToggle" class="regional-more-toggle" type="button" aria-expanded="false" aria-controls="regionalMore">More</button><div id="regionalMore" class="regional-more">
  <button id="regionalPackOpen" class="cache-pack-open" type="button">Backpack</button><button id="book" data-tool-art="postcards" type="button" disabled>Postcards & save</button>
- <a class="button" href="trail-of-little-wonders.html">Map I</a>
- <a class="button" href="mistwood-expedition.html?v=55-trail-finds">Map II</a>
  <button type="button" data-kevin-passport>Six Kevins passport</button>
  <button type="button" id="regionalLast" disabled>Last cache</button>
  <button type="button" id="regionalSound" aria-pressed="false" aria-label="Wildlife sound off">Sound off</button><button class="regional-mobile-expand" id="regionalMobileExpand" type="button">Fill screen</button>
@@ -166,7 +164,7 @@
 <section id="cachePanel" class="panel" aria-labelledby="lockTitle"><h3 id="lockTitle">Cache lock</h3><p id="rule"></p><p id="cacheNatureGoal" class="cache-nature-goal" role="status"></p><div id="challenge" hidden><p id="lockHow" class="lock-how"></p><details id="lockRecap" class="lock-recap"><summary>Read the three clues again</summary><ul id="lockClues"></ul></details><p class="compact"><strong>Your sequence</strong> <span id="lockPickCount" class="muted" role="status"></span></p><ol id="sequence" class="order" aria-label="Your symbols in the order you picked them"></ol><p class="lock-label">Tap a symbol below to add it:</p><div id="keys" class="choices" aria-label="Symbols to choose from"></div><div class="toolbar"><button id="undo" type="button">Undo</button><button id="clear" type="button">Clear</button><button id="try" type="button" class="strong">Try the lock</button><button id="hint" type="button">Hint</button></div></div><p id="status" class="status" role="status"></p><div id="regionalCacheInside" class="cache-inside" hidden></div><div id="six-kevin-reward" hidden></div><button id="next" type="button" class="strong" hidden></button></section></section>
 <details class="panel"><summary><strong>The real Kevin #5 journey behind the trail</strong></summary><p>Beastee logged that Kevin #5 had arrived in Augusta, Georgia, on 6 November 2026. The diary records a South Carolina visit on 9 November, followed by later adventures in North Carolina and Virginia. This game is inspired by that route. Its hides and habitats are imaginary, not real stops or directions.</p><p><a href="american-adventure.html">Read the real travel diary and see the photos →</a></p></details><p id="saveNote" class="save-note" hidden></p>
 </main>
- <dialog class="tool-dialog" id="regionalMap" aria-labelledby="regionalMapTitle"><div class="row"><h2 id="regionalMapTitle">Expedition map</h2><button id="regionalMapClose" type="button" autofocus>Close map</button></div></dialog>
+ <dialog class="tool-dialog" id="regionalMap" aria-labelledby="regionalMapTitle"><div class="row"><h2 id="regionalMapTitle">Starlit American Trail</h2><a class="button" href="world-trail-atlas.html">↶ World Atlas</a><button id="regionalMapClose" type="button" autofocus>Close map</button></div></dialog>
  <dialog id="field-gps" class="field-receiver" aria-labelledby="regionalGpsTitle"><h2 class="receiver-sr" id="regionalGpsTitle">Handheld trail GPS</h2><div class="receiver-antenna" aria-hidden="true"></div><div class="gps-casing"><div class="receiver-top"><p class="gps-brand" id="regionalGpsBrand"></p><button id="regionalGpsClose" type="button" class="receiver-power" aria-label="Close GPS" title="Close GPS" autofocus>⏻</button></div><div class="gps-screen"><label for="gps-waypoint">Go to waypoint</label><select id="gps-waypoint"></select><span class="gps-target" id="gps-target"></span><span class="gps-fix-label">Your current fix</span><span class="gps-fix" id="gps-current"></span><div class="gps-compass"><svg class="gps-rose" aria-hidden="true" viewBox="0 0 70 70"><circle cx="35" cy="35" r="30" fill="#c1d69e" stroke="#476049"/><path d="M35 6v7m0 44v7M6 35h7m44 0h7" stroke="#53694d" stroke-width="2"/><g id="gps-arrow" class="gps-arrow"><path d="m35 12 13 38-13-9-13 9z" fill="#27472e" stroke="#173125"/><path d="M35 12v29" stroke="#c6e4a8" opacity=".65"/></g></svg><div><output id="gps-distance" class="gps-distance"></output><span id="gps-bearing" class="gps-bearing"></span><span id="gps-direction" class="gps-bearing"></span></div></div></div><div class="receiver-control-face"><div class="receiver-grille" aria-hidden="true"></div><div class="gps-controls"><button id="gps-walk-next" class="fieldkit-button" type="button"><span aria-hidden="true">▲</span> Walk toward waypoint</button><button id="gps-search-here" class="fieldkit-button" type="button"><span aria-hidden="true">◎</span> Search this waypoint</button></div></div><p class="receiver-virtual">Virtual coordinates · game only</p><p id="gps-message" class="receiver-sr" role="status"></p></div></dialog>
  <dialog id="fallsCache" class="falls-modal" aria-labelledby="fallsCacheTitle"><div class="row"><h2 id="fallsCacheTitle">The trail cache</h2><button id="fallsCacheClose" autofocus type="button">Back to the trail</button></div><button id="walkFieldbook" type="button">Check the fieldbook</button><p id="cacheNote" class="walk-tip"></p></dialog>
 <dialog id="regionalBackpack" aria-labelledby="regionalPackTitle">
@@ -199,7 +197,7 @@
  <nav id="tj-controls" class="tj-controls" aria-label="Journal pages"><button id="tj-prev" type="button">‹ Back</button><button id="tj-index-button" type="button">Contents</button><output id="tj-count" aria-live="polite"></output><button id="tj-next" type="button">Next ›</button></nav>
  <div id="tj-stage" class="tj-stage"></div>
 </dialog>
-<dialog id="diary" aria-labelledby="diaryTitle"><div class="row"><h2 id="diaryTitle">American fieldbook</h2><button id="bookClose" type="button" autofocus>Close</button></div><p id="fieldCount" class="muted"></p><div id="notes"></div><button class="trail-reset-trigger" type="button" id="trail-reset-map">Reset United States (Map III)…</button></dialog>
+<dialog id="diary" aria-labelledby="diaryTitle"><div class="row"><h2 id="diaryTitle">American fieldbook</h2><button id="bookClose" type="button" autofocus>Close</button></div><p id="fieldCount" class="muted"></p><div id="notes"></div><button class="trail-reset-trigger" type="button" id="trail-reset-map">Reset United States (Map IV)…</button></dialog>
 <dialog id="lostPostcard" class="lp-dialog" aria-labelledby="lostPostcardTitle">
  <div class="lp-head"><h2 id="lostPostcardTitle">Kevin’s Lost Postcard</h2><button id="lostPostcardClose" autofocus>Close postcard</button></div>
  <p id="lostPostcardIntro"></p>
@@ -362,7 +360,7 @@ function sightingCopy(host,scene,j){
 
 function book(){const notes=by("notes");notes.replaceChildren();set("fieldCount","Your cache clues and postcards. Nature finds live in the Nature journal.");levels.forEach((l,i)=>{const h=document.createElement("h3");h.textContent=l.name;notes.append(h);const ul=document.createElement("ul");const item=t=>{const e=document.createElement("li");e.textContent=t;ul.append(e)};for(const j of saves.clues[i])item(l.clues[j][0]+": "+l.clues[j][3]);if(saves.seals.includes(i))item(l.seal+" · "+l.mark);if(!ul.childElementCount)item("No clues collected here yet.");notes.append(ul);});lostPostcard?.paintBook(notes);sideCaches?.paintBook(notes);if(!by("diary").open)by("diary").showModal()}
 window.TrailReset?.mount("us",by("trail-reset-map"),()=>player);
-by("map").onclick=regionalMapOpen;by("book").onclick=by("viewSeals").onclick=book;by("bookClose").onclick=()=>by("diary").close();by("undo").onclick=()=>{sequence.pop();set("status","");draw();if(by("undo").disabled)by("keys").querySelector("button:not(:disabled)")?.focus()};by("clear").onclick=()=>{sequence=[];set("status","");draw();by("keys").querySelector("button:not(:disabled)")?.focus()};by("try").onclick=attempt;by("hint").onclick=()=>{if(current>=0)set("status",levels[current].hint)};by("next").onclick=()=>{if(current===2)mapView(true);else enter(current+1)};
+by("map").onclick=()=>location.assign("world-trail-atlas.html");by("book").onclick=by("viewSeals").onclick=book;by("bookClose").onclick=()=>by("diary").close();by("undo").onclick=()=>{sequence.pop();set("status","");draw();if(by("undo").disabled)by("keys").querySelector("button:not(:disabled)")?.focus()};by("clear").onclick=()=>{sequence=[];set("status","");draw();by("keys").querySelector("button:not(:disabled)")?.focus()};by("try").onclick=attempt;by("hint").onclick=()=>{if(current>=0)set("status",levels[current].hint)};by("next").onclick=()=>{if(current===2)mapView(true);else enter(current+1)};
 
 const fieldRoutes=[
  {intro:"Follow the river from the cypresses to the lowest landing. Look for the lanterns, and keep an eye on the water.",cache:"The boardwalk cache",cacheNote:"At the lowest landing, there’s a little chest tucked against a boardwalk post. The lanterns are the key.",
@@ -662,6 +660,7 @@ if(allowed){
  if(fromRoseglass){by("fallsCaption").tabIndex=-1;by("fallsCaption").focus({preventScroll:true});by("scene").scrollIntoView({block:"start"});}
 }
 if(allowed)set("saveNote",player?"Playing as "+player+". Your American trail progress saves in this browser.":"Your American trail progress saves in this browser.");
+if(new URLSearchParams(location.search).get("local-map")==="1")regionalMapOpen();
 </script>
 <script src="trail-playtest.js?v=1" data-map="us" defer></script>
 </html>

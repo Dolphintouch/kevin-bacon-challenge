@@ -147,7 +147,8 @@ function journal(source,missing=false){
 function mapOpen(source){
  sheet(cfg.country+" trail map",source);
  const base=el("div",null,"stump"),roll=el("section",null,"map-roll"),list=el("ul",null,"cozy-list");
- roll.append(el("h3",cfg.title),el("p","Choose a place you’ve reached, or explore onward from the trailhead."));
+ const atlas=el("a","↶ World Atlas");atlas.href="world-trail-atlas.html";
+ roll.append(atlas,el("h3",cfg.title),el("p","Choose a place you’ve reached, or explore onward from the trailhead."));
  cfg.scenes.forEach((s,i)=>{
   const li=el("li",null,"card");
   const b=btn(s.name,()=>nav(i));b.disabled=i>0&&!data.far&&scene===0;
@@ -243,8 +244,8 @@ for(const id of order){
  if(!all[id])continue;
  const d=all[id],b=btn(d.emoji+" "+d.country,()=>setCountry(id,{move:true}));b.dataset.country=id;countries.append(b);
 }
-const entry=new URLSearchParams(location.search).get("trail");
+const params=new URLSearchParams(location.search),entry=params.get("trail"),fromAtlas=params.get("local-map")==="1";
 const start=order.includes(entry)&&all[entry]?entry:order.find(id=>all[id]);
-if(start)setCountry(start,{writeUrl:!!entry});
+if(start){setCountry(start,{writeUrl:!!entry});if(fromAtlas){countries.hidden=true;mapOpen(q("map"));}}
 else q("intro").append(el("p","No preview trails are available yet."));
 })();
