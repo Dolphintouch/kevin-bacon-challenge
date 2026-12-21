@@ -2887,7 +2887,7 @@ const painted=(()=>{
  function lastPath(){try{return JSON.parse(localStorage.getItem(lastPathKey())||"null");}catch{return null;}}
  function rememberPath(key){try{localStorage.setItem(lastPathKey(),JSON.stringify({stop:key,route:routeTrail.slice(-34)}));}catch{}}
  function resumePath(){const old=lastPath();if(!old||typeof old.stop!=="string"||!canVisit(old.stop))return false;routeTrail.splice(0,routeTrail.length,"glade",...(Array.isArray(old.route)?old.route.slice(-34).filter(k=>typeof k==="string"&&k!=="glade"&&canVisit(k)):[]));go(old.stop,false);return true;}
- function go(key,focus=true){
+ function go(key,focus=true,saveResume=true){
   if(!canVisit(key))return;
   stopHeadlandWatch?.();stopHeadlandWatch=null;stopRiverWatch?.();stopRiverWatch=null;
   window.closeMoonwaterJigsaw?.();
@@ -2895,7 +2895,7 @@ const painted=(()=>{
   encounterTurn++;encounterPending=false;window.TrailWildlifeDeparture?.cancel(stage);
   tideCancel?.();tideCancel=null;
   stage.querySelector(".moonheart-map")?.remove();stage.querySelector(".gum-fireflies")?.remove();
-  if(key!==at){const from=gpsPos[at],to=gpsPos[key];oldBearing=Math.atan2(to[0]-from[0],to[1]-from[1]);markTrailStep(key);if(document.documentElement.dataset.trailEntrance==="entered")rememberPath(key);}at=key;
+  if(key!==at){const from=gpsPos[at],to=gpsPos[key];oldBearing=Math.atan2(to[0]-from[0],to[1]-from[1]);markTrailStep(key);if(saveResume&&document.documentElement.dataset.trailEntrance==="entered")rememberPath(key);}at=key;
   window.setTrailSoundScene?.(key.startsWith("coast")?"coast":key==="moonheart"?"moonheart":"wood");const n=nodes[key];lastTrailMode="painted";if(walking.active())walking.pause();
   if(key==="glade")owlLeft=false;
   img.src="moonlight-painted-"+n.art+".webp";img.alt=n.alt;el("painted-badge").textContent=n.title;el("painted-help").textContent=n.text;note.textContent="";
@@ -3106,7 +3106,7 @@ const painted=(()=>{
   if(at!=="crossing"){go("crossing",false);return "step";}
   if(i===3&&!state.won){if(finalReady())return "final";return "locked";}
   go(end,false);return "step";
- },visit:key=>{close(false);closeSearch(false);closeMap(false);closeAlbum();go(key,false);el("painted-title").focus()},moonheart:()=>{if(!state.won)return;closeSearch(false);go("moonheart",false);el("painted-title").focus()}};
+ },visit:(key,{saveResume=true}={})=>{close(false);closeSearch(false);closeMap(false);closeAlbum();go(key,false,saveResume);el("painted-title").focus()},moonheart:()=>{if(!state.won)return;closeSearch(false);go("moonheart",false);el("painted-title").focus()}};
 })();
 
 const refreshTrailRecap=window.TrailDiscoveryRecap?.watch(
@@ -3144,7 +3144,8 @@ if(location.hash==="#moonwater-photo-memory"){
  painted.openShopWorkshop();
 }else if(location.hash==="#sunset-picnic"){
  history.replaceState(null,"",location.pathname+location.search);
- painted.visit("coast-headland");
+ // Opening the picnic shortcut is a preview, not a new saved trail stop.
+ painted.visit("coast-headland",{saveResume:false});
  requestAnimationFrame(()=>{const b=el("moonwater-sunset-picnic-button");b?.scrollIntoView({block:"center",behavior:"auto"});b?.focus({preventScroll:true});});
 }else if(location.hash==="#moonlit-crown"){
  history.replaceState(null,"",location.pathname+location.search);
