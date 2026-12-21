@@ -17,6 +17,7 @@ const shopItems={
  "cedar-compass":{name:"Clover’s Cedar Compass",price:4,detail:"A brass compass set into warm cedar, a souvenir of the American forest trails.",kind:"swag",art:"cedar-compass",region:"us"},
 };
 const spaces={
+ ...{"au-spot-glade-1":{"region":"au","stop":"glade","place":"Firefly Glade","name":"Ghost gum foot","x":63,"y":76},"au-spot-glade-2":{"region":"au","stop":"glade","place":"Firefly Glade","name":"Fern-ring hollow","x":14,"y":78},"au-spot-wood-bank-1":{"region":"au","stop":"wood-bank","place":"Lanternwood Creek Bank","name":"Under the dry bark shelf","x":45,"y":89},"au-spot-coast-shore-1":{"region":"au","stop":"coast-shore","place":"Moonwater Shoreline","name":"At the dry dune edge","x":28,"y":85},"au-spot-ridge-track-1":{"region":"au","stop":"ridge-track","place":"Starlight Wildflower Track","name":"Behind a low ridge stone","x":27,"y":74},"uk-spot-arrival-1":{"region":"uk","stop":"arrival","place":"Stepping-stone crossing","name":"Under a slate lip","x":52,"y":85},"uk-spot-arrival-2":{"region":"uk","stop":"arrival","place":"Stepping-stone crossing","name":"By the path edge","x":13,"y":90},"uk-spot-bank-1":{"region":"uk","stop":"bank","place":"Fern bank","name":"Behind a loose bark flap","x":78,"y":89},"uk-spot-pool-1":{"region":"uk","stop":"pool","place":"Quiet pool","name":"In the grassy bank","x":20,"y":86},"uk-spot-ledge-1":{"region":"uk","stop":"ledge","place":"Behind the waterfall","name":"At the dry alcove edge","x":18,"y":86},"uk-spot-ledge-2":{"region":"uk","stop":"ledge","place":"Behind the waterfall","name":"Below the old rock shelf","x":67,"y":85},"us-spot-0-1":{"region":"us","stop":0,"place":"Where the cypresses meet","name":"By a cypress knee","x":48,"y":88},"us-spot-0-2":{"region":"us","stop":0,"place":"Where the cypresses meet","name":"Under the path-side root","x":12,"y":58},"us-spot-1-1":{"region":"us","stop":1,"place":"Cypress bend","name":"Beneath a bark flake","x":16,"y":86},"us-spot-2-1":{"region":"us","stop":2,"place":"Sandy island","name":"Above the flood line","x":46,"y":91},"us-spot-3-1":{"region":"us","stop":3,"place":"Lowest landing","name":"At the base of the boardwalk","x":63,"y":89},"us-spot-3-2":{"region":"us","stop":3,"place":"Lowest landing","name":"Behind the rail support","x":28,"y":56},"de-spot-0-1":{"region":"de","stop":0,"place":"The Mossback Bridge","name":"Behind the bridge stone","x":22,"y":55},"de-spot-0-2":{"region":"de","stop":0,"place":"The Mossback Bridge","name":"Under the bank-side root","x":43,"y":72},"de-spot-0-3":{"region":"de","stop":0,"place":"The Mossback Bridge","name":"Beneath the path-side fern","x":63,"y":88},"de-spot-0-4":{"region":"de","stop":0,"place":"The Mossback Bridge","name":"By the dry bridge footing","x":84,"y":78},"de-spot-1-1":{"region":"de","stop":1,"place":"The Old Sluice Mill","name":"Below the stone sill","x":22,"y":47},"de-spot-1-2":{"region":"de","stop":1,"place":"The Old Sluice Mill","name":"Behind a loose timber","x":58,"y":78},"de-spot-1-3":{"region":"de","stop":1,"place":"The Old Sluice Mill","name":"By the high coping stone","x":83,"y":58},"de-spot-1-4":{"region":"de","stop":1,"place":"The Old Sluice Mill","name":"At the dry end of the wall","x":88,"y":90},"nl-spot-0-1":{"region":"nl","stop":0,"place":"Marram Pass","name":"Under a dune-side twig","x":17,"y":50},"nl-spot-0-2":{"region":"nl","stop":0,"place":"Marram Pass","name":"In the dry grass nook","x":36,"y":83},"nl-spot-0-3":{"region":"nl","stop":0,"place":"Marram Pass","name":"Beside the weathered post","x":59,"y":70},"nl-spot-0-4":{"region":"nl","stop":0,"place":"Marram Pass","name":"Behind a driftwood sliver","x":77,"y":88},"nl-spot-1-1":{"region":"nl","stop":1,"place":"The Silver Tide Lookout","name":"At the dry path margin","x":29,"y":72},"nl-spot-1-2":{"region":"nl","stop":1,"place":"The Silver Tide Lookout","name":"Under a pale board","x":55,"y":83},"nl-spot-1-3":{"region":"nl","stop":1,"place":"The Silver Tide Lookout","name":"Behind the lookout rail","x":76,"y":60},"nl-spot-1-4":{"region":"nl","stop":1,"place":"The Silver Tide Lookout","name":"Above the wrack line","x":92,"y":80},"sc-spot-0-1":{"region":"sc","stop":0,"place":"Heather Brae","name":"Under the low granite lip","x":15,"y":56},"sc-spot-0-2":{"region":"sc","stop":0,"place":"Heather Brae","name":"In a quiet heather nook","x":36,"y":91},"sc-spot-0-3":{"region":"sc","stop":0,"place":"Heather Brae","name":"Below a bent grass tuft","x":54,"y":79},"sc-spot-0-4":{"region":"sc","stop":0,"place":"Heather Brae","name":"Behind a bank-side stone","x":92,"y":68},"sc-spot-1-1":{"region":"sc","stop":1,"place":"Stonewake Crossing","name":"By the dry stepping stone","x":14,"y":76},"sc-spot-1-2":{"region":"sc","stop":1,"place":"Stonewake Crossing","name":"In the tucked-away bank","x":46,"y":83},"sc-spot-1-3":{"region":"sc","stop":1,"place":"Stonewake Crossing","name":"Under a slab above the loch","x":62,"y":55},"sc-spot-1-4":{"region":"sc","stop":1,"place":"Stonewake Crossing","name":"Behind the high moss edge","x":63,"y":91}},
  "wood-bank":{name:"Creekside root",place:"Lanternwood Creek Bank",x:77,y:74},
  "coast-shore":{name:"Sandstone nook",place:"Moonwater Shoreline",x:71,y:80},
  "ridge-track":{name:"Banksia stone",place:"Starlight Wildflower Track",x:65,y:77},
@@ -212,11 +213,12 @@ const money=value=>value+" geocoin"+(value===1?"":"s");
 const hideName=h=>h.label||shopItems[h.kind].name;
 const whereName=k=>spaces[k]?spaces[k].place:"";
 const sceneLabel=k=>spaces[k]?spaces[k].name+" · "+spaces[k].place:"";
-const regionalMapName={uk:"Map II · Mistwood",us:"Map III · America"};
-const regionalMapFile={uk:"mistwood-expedition.html",us:"starlit-american-expedition.html"};
+const regionalMapName={au:"Map I · Australia",uk:"Map II · Mistwood",de:"Germany · Hazelbrook",us:"Map IV · United States",nl:"Netherlands · Silver Tide",sc:"Scotland · Heatherloch"};
+const regionalMapFile={au:"trail-of-little-wonders.html",uk:"mistwood-expedition.html",us:"starlit-american-expedition.html",de:"little-wonders-expansion.html?trail=de",nl:"little-wonders-expansion.html?trail=nl",sc:"little-wonders-expansion.html?trail=sc"};
 function regionalHideUrl(key){
  const where=own(spaces,key)&&spaces[key];
- return where?(where.region?regionalMapFile[where.region]:"trail-of-little-wonders.html")+"?v=hide-workshop-1#personal-hide="+key:"";
+ const page=where&&regionalMapFile[where.region||"au"];
+ return page?page+(page.includes("?")?"&":"?")+"v=six-map-spots-1#personal-hide="+key:"";
 }
 function regionalHideArrival(region,hash){
  const lead="#personal-hide=";
@@ -227,7 +229,7 @@ function regionalHideArrival(region,hash){
 function hideSpotUnlocked(key,progress){
  const where=own(spaces,key)&&spaces[key];
  if(!where)return false;
- if(!where.region)return true;
+ if(!where.region||["au","de","nl","sc"].includes(where.region))return true;
  const uk=fromLocal("dolphintouch-mistwood-v1:"+encodeURIComponent(keyFor(progress?.player)));
  const access=window.TrailReset?.access(progress?.player,progress,uk);
  return access?.[where.region]??(progress?.won===true&&(where.region==="uk"||[0,1,2].every(i=>uk?.seals?.includes(i))));
@@ -237,12 +239,14 @@ function hideSpotUnlocked(key,progress){
  * Context writes shop/inventory together. A method may refuse a write if the
  * explorer changed or storage is blocked. The game owns all backpack records.
  */
+let workId=0;
 function mount(ctx) {
+ const suffix=workId++ ? "-"+workId : "";
  const storeRegion=ctx.retailOnly?ctx.region:"au";
  const available=item=>!!item&&(!item.region||item.region===storeRegion);
  const sharedHides=ctx.retailOnly?null:window.TrailSharedHides?.mount({name:ctx.name});
- const shop=words("dialog",null,"trail-cache-shop");shop.setAttribute("aria-labelledby","trail-shop-title");shop.id="trail-cache-shop";
- const heading=words("h2",ctx.title||"Crossroads Cache Shop");heading.id="trail-shop-title";
+ const shop=words("dialog",null,"trail-cache-shop");shop.setAttribute("aria-labelledby","trail-shop-title"+suffix);shop.id="trail-cache-shop"+suffix;
+ const heading=words("h2",ctx.title||"Crossroads Cache Shop");heading.id="trail-shop-title"+suffix;
  const header=words("header",null,"trail-shop-head"),closeShop=btn("Back to the trail",()=>shop.close(),"quiet");
  header.append(heading,closeShop);
  const purse=words("p",null,"trail-shop-purse"),lead=words("p",ctx.lead||"Find geocoins along the trail or earn them by recording nature finds, wildlife, and main caches. Your hides stay private unless you share a public copy. Choose “Look for shared explorer hides” at Lanternwood Creek Bank, Moonwater Shoreline or Starlight Wildflower Track.","trail-shop-lead");
@@ -261,11 +265,11 @@ function mount(ctx) {
  body.tabIndex=-1;
  shop.append(header,purse);if(counter.hasChildNodes())shop.append(counter);if(!ctx.retailOnly||ctx.localWorkshop)shop.append(nav);shop.append(lead,body,status);
  document.body.append(shop);
- const visitor=words("dialog",null,"trail-cache-shop trail-personal-hide");visitor.setAttribute("aria-labelledby","trail-personal-hide-title");
+ const visitor=words("dialog",null,"trail-cache-shop trail-personal-hide");visitor.setAttribute("aria-labelledby","trail-personal-hide-title"+suffix);
  document.body.append(visitor);
  let owner="",tab=0,opener,hideOpener,at="",foot,markers;
  const get=()=>read(ctx.shop());
- const update=()=>{if(at&&foot&&markers){if(ctx.retailOnly)renderPersonal(at,foot,markers);else renderScene(at,foot,markers)}updatePurse();};
+ const update=()=>{if((at||at===0)&&foot&&markers){if(ctx.retailOnly)renderPersonal(at,foot,markers);else renderScene(at,foot,markers)}updatePurse();};
  function openShop(e,initialTab=0){
   if(shop.open)return;owner=keyFor(ctx.name());tab=initialTab;opener=e?.currentTarget||document.activeElement;
   status.textContent="";renderShop();shop.showModal();shop.scrollTop=0;closeShop.focus();
@@ -393,10 +397,14 @@ function mount(ctx) {
   select.setAttribute("aria-label","Choose a hiding spot for "+hideName(hide));
   const stub=words("option","Choose an approved hiding spot");stub.value="";
   select.append(stub);
-  for(const key of Object.keys(spaces)){
-   if(data.hides.some(h=>h.at===key)||!hideSpotUnlocked(key,ctx.progress()))continue;
-   const label=spaces[key].region?regionalMapName[spaces[key].region]+" · "+sceneLabel(key):sceneLabel(key);
-   const o=words("option",label);o.value=key;select.append(o);
+  const regionOrder=[ctx.region||"au",...Object.keys(regionalMapName).filter(r=>r!==(ctx.region||"au"))];
+  for(const region of regionOrder){
+   const group=words("optgroup");group.label=regionalMapName[region];
+   for(const [key,where] of Object.entries(spaces)){
+    if((where.region||"au")!==region||data.hides.some(h=>h.at===key)||!hideSpotUnlocked(key,ctx.progress()))continue;
+    const o=words("option",sceneLabel(key));o.value=key;group.append(o);
+   }
+   if(group.children.length)select.append(group);
   }
   const place=btn("Place this hide",()=>{
    const location=select.value,current=keyFor(ctx.name());
@@ -413,9 +421,9 @@ function mount(ctx) {
   return box;
  }
  function visitPlaced(key){
-  if(!spaces[key]?.region&&!ctx.retailOnly){ctx.visit(key);return;}
+  if((!spaces[key]?.region||spaces[key]?.region==="au")&&!ctx.retailOnly){ctx.visit(spaces[key]?.stop??key);return;}
   const url=regionalHideUrl(key);
-  if(url)location.assign(url);
+  if(url){const target=new URL(url,location.href);if(target.pathname===location.pathname&&target.search===location.search){location.hash=target.hash;location.reload();}else location.assign(target.href);}
  }
  function renderWorkshop(data) {
   body.append(words("p","Name a container, tuck something inside it, then choose a spot on any unlocked map."));
@@ -481,7 +489,7 @@ function mount(ctx) {
   const expected=keyFor(ctx.name());
   hideOpener=e?.currentTarget||document.activeElement;
   visitor.replaceChildren();
-  const title=words("h2",hideName(src));title.id="trail-personal-hide-title";
+  const title=words("h2",hideName(src));title.id="trail-personal-hide-title"+suffix;
   const close=btn("Back to the trail",()=>visitor.close(),"quiet");
   const h=words("header",null,"trail-shop-head");h.append(title,close);
   const artBox=words("div",null,"trail-visit-art");artBox.append(picture(shopItems[src.kind].art));
@@ -574,12 +582,7 @@ function mount(ctx) {
    marker(markers,"Pick up two geocoins","coin",coin.x,coin.y,grab);
    sceneAction("Pick up two geocoins",grab);
   }
-  const here=data.hides.find(h=>h.at===key);
-  if(here&&own(spaces,key)){
-   const see=e=>openHide(key,e), where=spaces[key];
-   marker(markers,"Open your hide: "+hideName(here),shopItems[here.kind].art,where.x,where.y,see);
-   sceneAction("Open your hide: "+hideName(here),see);
-  }
+  placedMarkers("au",key,foot,markers,data);
   if(key==="glade")renderGladeStars(foot,markers);
   else renderTrailStar({region:"au",stop:key,spots:markers,readShop:()=>ctx.shop(),
    change:id=>transaction(m=>addTrailStar(m,id),keyFor(ctx.name())),onCollect:updatePurse});
@@ -596,13 +599,17 @@ function mount(ctx) {
   purseLine=setup?.summary;goBtn=setup?.go;
   updatePurse();
  }
- function renderPersonal(key,actions,pins){
-  at=key;foot=actions;markers=pins;
+ function placedMarkers(region,stop,actions,pins,data){
+  for(const hide of data.hides){
+   const where=spaces[hide.at];if(!where||(where.region||"au")!==region||(where.stop??hide.at)!==stop)continue;
+   const label="Open your hide: "+hideName(hide)+" · "+where.name,see=e=>openHide(hide.at,e);
+   marker(pins,label,shopItems[hide.kind].art,where.x,where.y,see);sceneAction(label,see);
+  }
+ }
+ function renderPersonal(stop,actions,pins){
+  at=stop;foot=actions;markers=pins;
   for(const host of [actions,pins])host.querySelectorAll("[data-shop-hook]").forEach(n=>n.remove());
-  if(!own(spaces,key)||spaces[key].region!==ctx.region)return;
-  const here=get().hides.find(h=>h.at===key);if(!here)return;
-  const where=spaces[key],label="Open your hide: "+hideName(here),see=e=>openHide(key,e);
-  marker(pins,label,shopItems[here.kind].art,where.x,where.y,see);sceneAction(label,see);
+  placedMarkers(ctx.region,stop,actions,pins,get());
  }
  return {open:openShop,openWorkshop:e=>openShop(e,1),renderScene,renderPersonal,pack,updatePurse,beforeReset:()=>sharedHides?.beforeReset()};
 }

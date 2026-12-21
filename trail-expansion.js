@@ -84,6 +84,7 @@ function draw(move=false){
  q("hotspots").replaceChildren();q("actions").replaceChildren();
  const glow=q("glow");delete glow.dataset.moment;
  if(activeMoment)glow.dataset.moment=activeMoment;
+ window.TrailRegionalShops?.render({region:key,area:0,stop:scene,spots:q("hotspots"),controls:q("actions"),player});
  if(scene===0)action(f.onward||"Follow the trail","↑",()=>nav(1),f.onwardXY,"on");
  else action("Back to "+cfg.scenes[0].name,"↶",()=>nav(0),f.returnXY,"back");
  if(f.clue){
@@ -226,6 +227,11 @@ function pack(source){
  const options=el("div",null,"actions");
  options.append(btn("Open Field Journal",e=>window.TrailBookChapters?window.TrailBookChapters.open("field","au",e.currentTarget):journal(source)),btn("Open Scrapbook",e=>album(e.currentTarget)),btn("Open Mythical Journal",e=>window.TrailBookChapters?.open("mythical",key,e.currentTarget)));
  const travellers=el("section",null,"trail-traveller-pack");dialogBody.append(travellers);window.TrailTravellingTags?.renderBackpack(travellers);
+ if(window.TrailRegionalShops?.hasWorkshop(player)){
+  options.append(btn("Open the cache workshop",e=>window.TrailRegionalShops.openWorkshop(key,player,e)));
+ }else{
+  const start=el("a","Start a Map I game to use the cache workshop");start.href="trail-of-little-wonders.html";options.append(start);
+ }
  dialogBody.append(options,el("p",data.signature?"In your backpack: "+cfg.reward+".":"No cache keepsake from this trail yet."));
  if(!initialPlayer&&!player){
   const f=el("form"),i=el("input");i.id="newName";i.maxLength=40;i.required=true;
@@ -252,6 +258,12 @@ for(const id of order){
 }
 const params=new URLSearchParams(location.search),entry=params.get("trail"),fromAtlas=params.get("local-map")==="1";
 const start=order.includes(entry)&&all[entry]?entry:order.find(id=>all[id]);
-if(start){setCountry(start,{writeUrl:!!entry});if(fromAtlas){countries.hidden=true;mapOpen(q("map"));}}
+if(start){
+ setCountry(start,{writeUrl:!!entry});
+ const placed=window.TrailCacheShop?.regionalHideArrival(start,location.hash);
+ if(Number.isInteger(placed)&&cfg.scenes[placed]){
+  history.replaceState(null,"",location.pathname+location.search);nav(placed);q("scene").scrollIntoView({block:"start"});
+ }else if(fromAtlas){countries.hidden=true;mapOpen(q("map"));}
+}
 else q("intro").append(el("p","No preview trails are available yet."));
 })();

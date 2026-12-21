@@ -9,6 +9,7 @@ const configs={
  alt:"Clover the raccoon wears a moss-green cap and denim overalls behind his lantern-lit cedar cabin counter.",
  greeting:"Welcome to Clover’s cedar cabin. Bring the same explorer’s geocoins and see what’s on the shelves."}
 };
+for(const [key,label] of Object.entries({de:"Hazelbrook",nl:"Silver Tide",sc:"Heatherloch"}))configs[key]={title:label+" Cache Workshop"};
 const make=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
 const nameKey=v=>typeof v==="string"?v.replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g,"").trim().replace(/\s+/g," ").slice(0,40).toLowerCase():"";
 const fail=message=>({ok:false,message});
@@ -59,22 +60,22 @@ function trailSwaps(player){
  const stash=active(player)?.swaps?.puzzleStash;
  return Array.isArray(stash)?stash.flatMap((id,slot)=>trailNames[id]&&!clipped(player,id)?[{id,slot,name:trailNames[id]}]:[]):[];
 }
-let ownerKit=null,ownerConfig=null;
+const workshopKits=new Map();
 function ensureKit(region,player){
  const cfg=configs[region];if(!cfg)return;
-  if(!ownerKit){
+  const id=region+":"+nameKey(player);
+  if(!workshopKits.has(id)){
    const mount=window.TrailCacheShop?.mount;
    if(typeof mount!=="function")return;
-   ownerConfig=cfg;
-   ownerKit=mount({
+   workshopKits.set(id,mount({
     name:()=>player,shop:()=>active(player)?.shop,progress:()=>active(player),retailOnly:true,localWorkshop:true,region,title:cfg.title,
     lead:"These shelves use your explorer’s shared geocoins and inventory. Use Hide workshop to pack and place a hide on any unlocked map. No real money is used.",
-    art:{src:cfg.interior,alt:cfg.alt,title:cfg.host,greeting:cfg.greeting},
+    art:cfg.interior?{src:cfg.interior,alt:cfg.alt,title:cfg.host,greeting:cfg.greeting}:undefined,
     transact:(expected,run)=>transaction(player,expected,run),listSwaps:()=>trailSwaps(player),isClipped:id=>clipped(player,id),describe:id=>({name:trailNames[id]||"Trail keepsake"}),
     visit:()=>{},say:()=>{},focusStage:()=>{}
-   });
+   }));
   }
-  return ownerConfig===cfg?ownerKit:null;
+  return workshopKits.get(id);
  }
 function render({region,area,stop,spots,controls,player}={}){
  const cfg=configs[region],kit=window.TrailCacheShop;
@@ -91,8 +92,8 @@ function render({region,area,stop,spots,controls,player}={}){
  });
  if(!cfg||!spots||!controls)return;
 
- if(area===0)ensureKit(region,player)?.renderPersonal?.(region+"-"+area+"-"+stop,controls,spots);
- if(area!==0||stop!==cfg.stop)return;
+ if(area===0&&active(player))ensureKit(region,player)?.renderPersonal?.(stop,controls,spots);
+ if(area!==0||stop!==cfg.stop||!cfg.exterior)return;
  for(const host of [spots,controls])host.querySelectorAll("[data-trail-regional-shop]").forEach(e=>e.remove());
  const open=e=>ensureKit(region,player)?.open?.(e);
  const label="Visit "+cfg.title;
@@ -104,5 +105,5 @@ function render({region,area,stop,spots,controls,player}={}){
  const small=make("span",cfg.title);pin.append(small);pin.addEventListener("click",open);spots.append(pin);
  const text=make("button",label,"quiet");text.type="button";text.dataset.trailRegionalShop="1";text.addEventListener("click",open);controls.append(text);
 }
-window.TrailRegionalShops=Object.freeze({render,openWorkshop:(region,player,event)=>ensureKit(region,player)?.openWorkshop(event)});
+window.TrailRegionalShops=Object.freeze({render,hasWorkshop:player=>Boolean(active(player)),openWorkshop:(region,player,event)=>ensureKit(region,player)?.openWorkshop(event)});
 })();

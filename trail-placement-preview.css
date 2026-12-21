@@ -1,0 +1,2 @@
+#hotspots .trail-shop-pin,#spots .trail-shop-pin{position:absolute;transform:translate(-50%,-50%);border-radius:50%;z-index:4;width:44px;height:44px;padding:4px;border:1px solid #dfc688;background:#182638ee;display:grid;place-items:center;pointer-events:auto}
+#hotspots .trail-shop-pin .shop-art,#spots .trail-shop-pin .shop-art{width:2rem}
