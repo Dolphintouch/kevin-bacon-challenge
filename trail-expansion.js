@@ -215,7 +215,7 @@ function draw(move=false){
  if(scene===cacheIndex()){
   action(data.signature?"Revisit "+cfg.cacheName:"Search for "+cfg.cacheName,"⌕",source=>cache(source),f.hideXY,"visit");
  }
- if(cfg.moment?.enhanced&&window.TrailExpansionMoments)window.TrailExpansionMoments.draw({key,slot,cfg:{...cfg,scenes:cfg.scenes.slice(0,cacheIndex()+1)},scene,action,stat,sheet,source:q("scene"),body:dialogBody,redraw:()=>draw(false),extension:f.extension&&cfg.scenes[scene+1]?{...f.extension,go:()=>nav(scene+1)}:null});
+ if(cfg.moment?.enhanced&&window.TrailExpansionMoments)window.TrailExpansionMoments.draw({key,slot,player,cfg:{...cfg,scenes:cfg.scenes.slice(0,cacheIndex()+1)},scene,action,stat,sheet,source:q("scene"),body:dialogBody,redraw:()=>draw(false),extension:f.extension&&cfg.scenes[scene+1]?{...f.extension,go:()=>nav(scene+1)}:null});
  else if(scene===cacheIndex()&&cfg.moment)action(cfg.moment.label,"✦",()=>moment());
  window.TrailLochOtter?.draw({key:q("scene").dataset.archClose?"":key,cfg,scene,action,stat,source:q("scene"),art:q("art"),photo:q("photo")});
  if(window.TrailMagnifier?.isReady())action("Use magnifying glass","⌕",source=>useMagnifier(source),null,"visit");
@@ -252,7 +252,7 @@ function magicCache(m,source,opened=false){
  const signed=!!data.magic.signature,open=opened||signed,art=window.TrailMagicalArt?.[key+":"+(open?"open":"closed")];
  if(art){const image=picture(art,open?"Opened cache with folded logbook and keepsake":"A small concealed cache container");image.className="exp-cache-picture";dialogBody.append(image);}
  const book=el("section",null,"paper");dialogBody.append(book);
- if(signed){book.append(el("h3","✓ Found it"),el("p","Signed by "+data.magic.signature),el("p",m.keepsake+" · A memory of this hidden place."),btn("Back to the trail",close));return;}
+ if(signed){book.append(el("h3","✓ Found it"),el("p","Signed by "+data.magic.signature),el("p",m.keepsake+" · A memory of this hidden place."),btn("Back to the trail",close));window.TrailEuropeSwaps?.render(book,{region:key,id:"magic",player});return;}
  if(!open){book.append(el("p","A little dry container is tucked into a sheltered nook. It feels safe from the weather."),btn("Open the cache",()=>magicCache(m,source,true),"primary"),btn("Back to the trail",close));return;}
  book.append(el("h3","Inside the little hide"),el("p","A tiny logbook and "+m.keepsake.toLowerCase()+" rest inside. Leave a name in the virtual logbook."));const form=el("form"),input=el("input");
  input.id="magic-signature";input.maxLength=40;input.required=true;input.value=player;input.autocomplete="off";
@@ -354,7 +354,7 @@ function cache(source,keep=false){
   card.append(el("p","✓ Found it · Log signed by "+data.signature),el("h3",cfg.reward),el("p","Kept in this trail’s collection."));
   if(data.photos.length)card.append(btn("Replay this trail’s photos",e=>window.TrailBookChapters?.open("film",key,e.currentTarget)));
   else card.append(el("p","Take a few photos along the trail to make your scrapbook replay."));
-  const back=btn("Back to the trail",close);dialogBody.append(card,back);window.TrailTravellingTags?.cache(back,key,0,true);return;
+  window.TrailEuropeSwaps?.render(card,{region:key,id:"first-trail",player});const back=btn("Back to the trail",close);dialogBody.append(card,back);window.TrailTravellingTags?.cache(back,key,0,true);return;
  }
  card.append(el("p","A little hide sits where the trail clues lead. "+cfg.lockPrompt));
  if(!complete||!clues){
@@ -392,6 +392,7 @@ function extendedCache(l,source,chosen=[],unlocked=false){
  const card=el("section",null,"riddle");dialogBody.append(card);
  if(signed){
   card.append(el("h3","✓ Found it"),el("p","Log signed by "+signed),el("p",l.reward+" · In your trail keepsakes."));
+  window.TrailEuropeSwaps?.render(card,{region:key,id:l.id,player});
   if(completedTrail())card.append(btn("View explorer certificate",()=>certificate(source),"primary"));
   const forward=cfg.scenes[l.scene]?.onwardTo??l.scene+1;
   if(cfg.scenes[forward]&&canEnter(forward))card.append(btn("Continue the adventure",()=>nav(forward),"primary"));
