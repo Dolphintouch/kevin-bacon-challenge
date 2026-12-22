@@ -16,6 +16,38 @@ window.MistwoodBalloon=({stage,spots,markers,slot,player,soundAllowed})=>{
  let mounted=[],timer,paperSound,memory,returnTarget,sendOff;
  let flightAnimations=[],flightSound,launchContext,lastBoard;
  let landingTimer, pendingTouchdown=false;
+ let rideMusic,rideGain,rideContext,rideTimer,rideButton,rideScene,musicPref=null,musicPlaying=false,musicRun=0;
+ function volumeRamp(value,seconds){
+  if(rideGain&&rideContext){const p=rideGain.gain,t=rideContext.currentTime;if(p.cancelAndHoldAtTime)p.cancelAndHoldAtTime(t);else{p.cancelScheduledValues(t);p.setValueAtTime(p.value,t);}p.linearRampToValueAtTime(value,t+seconds);}
+  else if(rideMusic){try{rideMusic.volume=value}catch{}}
+ }
+ function musicUI(on){musicPlaying=on;rideButton?.setAttribute("aria-pressed",String(on));}
+ function stopMusic(immediate=false,rewind=false){
+  ++musicRun;clearTimeout(rideTimer);musicUI(false);if(!rideMusic)return;
+  volumeRamp(0,immediate?0:.45);
+  const pause=()=>{rideMusic.pause();if(rewind)try{rideMusic.currentTime=0}catch{}};
+  if(immediate||!rideGain)pause();else rideTimer=setTimeout(pause,465);
+ }
+ function startMusic(boarded=false){
+  if(!rideScene||document.hidden||musicPlaying)return;
+  clearTimeout(rideTimer);const token=++musicRun;
+  if(!rideMusic){
+   rideMusic=new Audio("rising-above-the-enchanted.mp3?v=1");rideMusic.loop=true;rideMusic.preload="none";
+   try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){rideContext=new AC();rideGain=rideContext.createGain();rideGain.gain.value=0;rideContext.createMediaElementSource(rideMusic).connect(rideGain).connect(rideContext.destination);}}catch{rideGain=null}
+  }
+  musicUI(true);rideContext?.resume().catch(()=>{});
+  volumeRamp(.7,boarded?3.3:.65);
+  rideMusic.play().then(()=>{if(token!==musicRun&&!musicPlaying)rideMusic.pause()}).catch(()=>{if(token===musicRun){stopMusic(true);rideButton.title="Music couldn't play. Tap to try again."; }});
+ }
+ function showMusic(scene,boarded){
+  rideScene=scene;
+  rideButton=button("♫ Flight music",()=>{musicPref=!musicPlaying;if(musicPlaying)stopMusic();else startMusic();},"quiet");
+  rideButton.setAttribute("aria-pressed","false");rideButton.title="Rising Above the Enchanted · created by Dolphintouch with Suno";
+  markers.append(rideButton);mounted.push(rideButton);
+  if(boarded&&soundAllowed()&&musicPref!==false)startMusic(true);
+ }
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)stopMusic(true)});
+ window.addEventListener("pagehide",()=>stopMusic(true,true));
  function resumeSound(){
   if(!soundAllowed())return;
   try{
@@ -106,6 +138,7 @@ window.MistwoodBalloon=({stage,spots,markers,slot,player,soundAllowed})=>{
  }
  function land(go){
   if(landingTimer!=null)return;
+  stopMusic();
   resumeSound();
   stopFlightSound();
   const view=stage.querySelector("#picture");
@@ -211,6 +244,7 @@ window.MistwoodBalloon=({stage,spots,markers,slot,player,soundAllowed})=>{
  function reset(){
   clearTimeout(timer);clearTimeout(landingTimer);landingTimer=null;
   stopFlightMotion();stopFlightSound();
+  stopMusic(true,true);rideScene=null;rideButton=null;
   returnTarget=null;sendOff=null;
   for(const n of mounted)n.remove();
   mounted=[];
@@ -226,6 +260,7 @@ window.MistwoodBalloon=({stage,spots,markers,slot,player,soundAllowed})=>{
   const boarded=lastBoard?.destination===scene&&Date.now()-lastBoard.when<5000;
   lastBoard=null;
   if(boarded){animateLiftoff();playLiftoff();}
+  showMusic(scene,boarded);
   if(scene!=="balloon-day")return;
   const pigeon=node("img","mistwood-balloon-pigeon");
   pigeon.src=art;pigeon.alt="A grey carrier pigeon with a little parchment roll on its leg";pigeon.draggable=false;
@@ -254,6 +289,6 @@ window.MistwoodBalloon=({stage,spots,markers,slot,player,soundAllowed})=>{
   };
   if(reduced())reveal();else timer=setTimeout(reveal,2550);
  }
- return {install,reset,armLaunch,land,toggleSound:()=>{if(!soundAllowed()){hush();stopFlightSound()}}};
+ return {install,reset,armLaunch,land,toggleSound:()=>{if(!soundAllowed()){hush();stopFlightSound();stopMusic(true)}else if(rideScene&&musicPref!==false)startMusic()}};
 };
 })();
