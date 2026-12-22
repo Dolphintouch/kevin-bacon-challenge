@@ -1,4 +1,4 @@
-/* A soft, original instrumental for the start screen and Pam's welcome. */
+/* Path of Wonder: original orchestral woodland theme for the start screen and Pam's welcome. */
 (()=>{
  "use strict";
  function mount(){
@@ -34,12 +34,12 @@
   let player,context,gain,wanted=false,restart=0,fadeTimer=0;
   const sound=()=>document.getElementById("field-sound-open");
   const volume=()=>Number(document.getElementById("field-volume")?.value??25);
-  const level=()=>sound()?.getAttribute("aria-pressed")==="true" ? .24+.76*volume()/100 : 1;
+  const level=()=>sound()?.getAttribute("aria-pressed")==="true" ? .24+.76*volume()/100 : .82;
   let lastMaster;
   function audio(){
    if(player)return player;
    player=new Audio();
-   player.preload="none";player.src="pam-glade-music.mp3?v=1";player.loop=true;
+   player.preload="none";player.src="pam-path-of-wonder.mp3?v=2";player.loop=true;
    try{
     const AudioContext=window.AudioContext||window.webkitAudioContext;
     if(AudioContext){
