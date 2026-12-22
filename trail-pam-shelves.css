@@ -1,0 +1,20 @@
+/* A shelf at a time, so a long catalogue doesn't require endless scrolling. */
+.pam-shelf-navigation{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:.45rem;padding:.48rem .55rem;border:1px solid #9c7954;border-radius:.55rem;background:#352a2e;margin:.4rem 0 .55rem}
+.pam-shelf-navigation label{display:grid;gap:.2rem;flex:1 1 13rem;color:#ffe4a3;font-weight:700;font-size:.85rem}
+.pam-shelf-navigation select{width:100%;min-height:44px}
+.pam-shelf-pages{display:flex;gap:.4rem;align-items:center;justify-content:space-between;color:#ffe1ae}
+.pam-shelf-pages button{min-width:44px}
+.trail-cache-shop .pam-paged-shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+.trail-cache-shop .pam-counter-toggle{font-size:.82rem;min-height:44px}
+.trail-cache-shop .trail-shop-counter[hidden],.trail-cache-shop .trail-shop-lead[hidden]{display:none!important}
+.trail-ant-picnic .pam-picnic-extra{position:absolute;object-fit:contain;height:auto;pointer-events:none;filter:drop-shadow(0 2px 2px #28180e99);transform:rotate(4deg)}
+.trail-ant-picnic .pam-picnic-rug{left:38%;top:10%;width:24%;transform:rotate(-8deg)}
+.trail-ant-picnic .pam-picnic-tea{left:52%;top:11%;width:17%}
+.trail-ant-picnic .pam-picnic-biscuits{left:51%;top:39%;width:15%}
+.trail-ant-picnic .picnic-lens{z-index:3}
+@media(max-width:350px){.trail-cache-shop .pam-paged-shelf{grid-template-columns:1fr}.pam-shelf-pages{width:100%}}
+@media(max-height:550px) and (orientation:landscape){.trail-cache-shop .pam-paged-shelf .shop-art{height:4.7rem}.trail-cache-shop .pam-paged-shelf article{padding:.45rem}.trail-cache-shop .pam-paged-shelf p{font-size:.82rem}}
+
+.trail-ant-picnic .pam-picnic-basket{left:2%;top:8%;width:20%;transform:rotate(-5deg)}
+.trail-ant-picnic .pam-picnic-fruit{left:25%;top:46%;width:15%;transform:rotate(4deg)}
+.trail-ant-picnic .pam-picnic-crackers{left:39%;top:51%;width:19%;transform:rotate(-4deg)}

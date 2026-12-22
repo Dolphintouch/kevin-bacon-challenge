@@ -32,6 +32,9 @@ function open({opener,getPlayer=()=>"",getProvisions=()=>({}),takeMagnifier,onCl
  if(supplies.sandwich)cloth.append(node("i","picnic-bread"));
  if(supplies.water)cloth.append(node("i","picnic-water"));
  stump.append(cloth,node("span","picnic-crumb"));
+ for(const key of ["rug","tea","biscuits","basket","fruit","crackers"])if(supplies[key]){
+  const prop=node("img","pam-picnic-extra pam-picnic-"+key);prop.alt="";prop.src="trail-pam-"+key+".svg";prop.draggable=false;stump.append(prop);
+ }
  const lens=node("div","picnic-lens");lens.hidden=true;
  const view=node("div","picnic-glass"), magnified=node("i","picnic-close-crumb"), seed=node("img","picnic-discovered");
  seed.alt="";seed.src=item.image;seed.hidden=true;
@@ -44,7 +47,8 @@ function open({opener,getPlayer=()=>"",getProvisions=()=>({}),takeMagnifier,onCl
   supplies.sandwich?"Your sandwich is resting on the picnic cloth.":
   supplies.water?"Your bottle of water is beside you. There’s a spare crumb on the cloth.":
   "There’s a cloth on the stump and a spare crumb from a pretend sandwich.";
- const status=node("p","picnic-status","The creek goes quiet. "+lunch);status.setAttribute("role","status");
+ const extras=[supplies.rug?"handmade rug":null,supplies.tea?"tea flask":null,supplies.biscuits?"biscuit tin":null,supplies.basket?"picnic basket":null,supplies.fruit?"fresh fruit":null,supplies.crackers?"cheese and cracker board":null].filter(Boolean);
+ const status=node("p","picnic-status","The creek goes quiet. "+lunch+(extras.length?" Your "+extras.join(", ")+" "+(extras.length===1?"rests":"rest")+" beside you.":""));status.setAttribute("role","status");
  const actions=node("div","picnic-actions");
  const note=node("p","picnic-note","Just a pretend picnic. Out on real trails, leave wildlife to find its own food.");
  let stage="rest",timer=0;
@@ -108,13 +112,13 @@ function openSunset({opener,getProvisions=()=>({})}={}){
  picture.append(painting,glint);
  const prose=node("p","sunset-picnic-copy","The last light turns the water gold. There’s nowhere you have to be for a moment.");
  dialog.append(top,picture,prose);
- if(provisions.sandwich||provisions.water){
+ if(Object.keys(provisions).some(k=>provisions[k]===true)){
   const supplies=node("ul","sunset-picnic-supplies");
   supplies.setAttribute("aria-label","Your picnic supplies");
-  for(const [key,name] of [["sandwich","Packed sandwich"],["water","Bottle of water"]]){
+  for(const [key,name] of [["sandwich","Packed sandwich"],["water","Bottle of water"],["tea","Tea flask and enamel cup"],["rug","Handmade picnic rug"],["biscuits","Tin of oat biscuits"],["basket","Woven picnic basket"],["fruit","Fresh picnic fruit"],["crackers","Cheese and cracker board"]]){
    if(!provisions[key])continue;
    const item=node("li"),img=node("img");
-   img.alt="";img.src=key==="sandwich"?"trail-picnic-sandwich.webp":"trail-picnic-water.webp";
+   img.alt="";img.src=key==="sandwich"?"trail-picnic-sandwich.webp":key==="water"?"trail-picnic-water.webp":"trail-pam-"+key+".svg";
    item.append(img,node("span",null,name));supplies.append(item);
   }
   dialog.append(supplies);
