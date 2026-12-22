@@ -288,14 +288,15 @@ const angleSlots={
   charm:{strap:[34,68,.86,.9,9],"upper-strap":[38,34,.87,.85,11]},
   patch:{}
  },
+ // The closed top illustration shows the flap and its two buckles, not
+ // the front pocket, side panel, drawstring or shoulder straps below it.
  top:{
-  charm:{flap:[50,39,1,.78,0],"upper-buckle":[68,69,.9,.66,0],"upper-strap":[33,22,.65,.62,-9],"flap-edge":[45,86,.76,.56,8],side:[83,67,.45,.62,13]},
-  patch:{"flap-cloth":[25,43,.83,.84,-5],"upper-flap":[53,29,1,.95,0],"right-edge":[76,58,.56,.72,11],"front-cloth":[51,75,.83,.38,0]}
+  charm:{flap:[50,54,1,1,0],"upper-buckle":[68,69,1,1,0]},
+  patch:{"flap-cloth":[28,56,.96,.96,-5],"upper-flap":[59,34,1,.98,0]}
  },
- bottom:{
-  charm:{"lower-seam":[34,90,.65,.48,-9],front:[51,83,.7,.46,0],side:[88,59,.55,.63,18],strap:[15,57,.55,.65,-14]},
-  patch:{"side-cloth":[83,70,.45,.43,12],"left-pocket":[32,84,.66,.36,-4]}
- }
+ // All currently available sewing/clip slots are elsewhere on the pack.
+ // A direct bottom view should show only the reinforced leather base.
+ bottom:{charm:{},patch:{}}
 };
 function equipped(){
  const charms=Array.from(illustration.querySelector(".stump-tipping > .trail-charm-layer")?.children||[]).map(g=>{
@@ -328,6 +329,7 @@ function displayWorn(items,key){
  }
  if(!items.length)inspectHint.textContent="No charms or patches are on this backpack yet.";
  else if(key==="front")inspectHint.textContent=items.map(i=>i.name).join(" · ");
+ else if(key==="bottom")inspectHint.textContent="The reinforced leather base is undecorated. All your pins, charms and patches are still attached elsewhere on the backpack.";
  else inspectHint.textContent=(shown.length?"Visible here: "+shown.map(i=>i.name).join(", ")+". ":"No attachments face this angle. ")+(hidden.length?"Still attached around the bag: "+hidden.map(i=>i.name).join(", ")+".":"");
  return shown;
 }
@@ -335,12 +337,15 @@ function angledDecorations(items,key){
  const layer=svg("svg",{viewBox:"0 0 100 100",class:"trail-pack-angle-wear","aria-hidden":"true",focusable:"false"});
  for(const item of items){
   const pose=angleSlots[key]?.[item.type]?.[item.slot];if(!pose)continue;
-  const [x,y,sx,sy,a]=pose;
+  let [x,y,sx,sy,a]=pose;
   // The front drawing is 232 units wide: preserve the actual sewn sizes
   // (32/28/27 units) and the same 33x34 charm and 38x30 brooch sizes
   // in the 100-unit side illustrations. Hanging jewellery hangs freely,
   // so never flatten it into the narrow profile of the bag.
   const dangle=item.type==="charm"&&!item.brooch;
+  // A dangling piece on the flap hangs over the front lip rather than lying
+  // flat across the top. A brooch stays pinned flat at its attachment.
+  if(key==="top"&&dangle){if(item.slot==="flap"){x=50;y=79;}else if(item.slot==="upper-buckle"){x=68;y=73;}}
   const uniform=Math.max(.86,Math.min(1,(sx+sy)/2+.17));
   const px=dangle?uniform:Math.max(.78,sx),py=dangle?uniform:Math.max(.78,sy);
   const g=svg("g",{transform:`translate(${x} ${y}) rotate(${a}) scale(${px} ${py})`,"data-attached-slot":item.slot,"data-attached-name":item.name});
