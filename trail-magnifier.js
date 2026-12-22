@@ -24,12 +24,21 @@ const where=sharedFrame()?"Take it out to explore your current trail painting. D
 function item(after){return {key:"gear:magnifier",name,img:art,where,use:()=>equip(after)}}
 function auItem(after){return {k:"gear:magnifier",kind:"magnifier",name,image:art,description:where,use:()=>equip(after)}}
 const clamp=(n,min=.08,max=.92)=>Math.min(max,Math.max(min,n));
+function showNature(findings){
+ window.TrailNature55?.render(frame,findings);
+ glass.style.zIndex='2';
+ glass.querySelector(':scope > .trail-mag-zoom-nature')?.remove();
+ if(!Array.isArray(findings)||!findings.some(f=>f.sceneArt))return;
+ const zoom=create('div',null,'trail-mag-zoom-nature');zoom.style.cssText='position:absolute;pointer-events:none';
+ glass.append(zoom);window.TrailNature55?.render(zoom,findings);
+}
 function paint(){
  if(!dialog?.open)return;
  const w=frame.clientWidth,h=frame.clientHeight,r=glass.clientWidth/2;
  glass.style.left=x*100+"%";glass.style.top=y*100+"%";
  glass.style.backgroundSize=(w*2.8)+"px "+(h*2.8)+"px";
  glass.style.backgroundPosition=(r-x*w*2.8)+"px "+(r-y*h*2.8)+"px";
+ const extra=glass.querySelector(':scope > .trail-mag-zoom-nature');if(extra){extra.style.width=(w*2.8)+'px';extra.style.height=(h*2.8)+'px';extra.style.left=(r-x*w*2.8)+'px';extra.style.top=(r-y*h*2.8)+'px';}
  if(sceneContext){
   etched.hidden=true;
   const targets=sceneContext.targets||[];
@@ -76,7 +85,7 @@ function open(e){
  if(!ready()){notify("Take the brass magnifying glass out from Backpack → Main gear first.");return}
  if(!current?.image||!current.image.naturalWidth){notify("The trail painting hasn’t loaded yet. Try the glass again when you can see the oak.");return}
  build();if(dialog.open)return;
- sceneContext=null;heading.textContent="A closer look at the fallen oak";instructions.textContent="Move the brass glass around the picture. The closer view may reveal a small trail clue.";
+ sceneContext=null;showNature([]);heading.textContent="A closer look at the fallen oak";instructions.textContent="Move the brass glass around the picture. The closer view may reveal a small trail clue.";
  frame.setAttribute("aria-label","Painted oak. Drag, tap, or use arrow keys to move the glass.");
  source.alt="The fallen oak beside a creek, with acorns on moss and ringed fungi on the bark.";
  const aim=(a,b)=>{x=clamp(a);y=clamp(b);paint()};
@@ -85,11 +94,11 @@ function open(e){
  source.src=url;glass.style.backgroundImage="url("+JSON.stringify(url)+")";dialog._trailOpener=e.currentTarget;
  x=.56;y=.42;lensStatus="";dialog.showModal();frame.focus({preventScroll:true});paint();
 }
-function openScene({image,title,targets=[],opener}={}){
+function openScene({image,title,targets=[],opener,natureFinds=[]}={}){
  if(!image||!image.naturalWidth){notify("The trail painting is still loading. Try your magnifying glass again in a moment.");return false;}
  build();if(dialog.open)return false;
  equip(null,false);
- sceneContext={targets:Array.isArray(targets)?targets:[],found:null};
+ sceneContext={targets:Array.isArray(targets)?targets:[],found:null};showNature(natureFinds);
  heading.textContent="A closer look · "+(title||"The trail");
  instructions.textContent="Sweep the brass glass over the painting. Drag, tap, or move with the arrow keys.";
  frame.setAttribute("aria-label","Trail painting. Drag, tap or use your arrow keys to move the magnifying glass.");

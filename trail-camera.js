@@ -41,7 +41,7 @@ function previewPhotos(chapter){
   const scene=Number.isInteger(p?.at)?cfg.scenes[p.at]:null;
   if(chapter==="sc"&&p?.moment==="stonearch"&&p.at===1&&cfg.moment?.arrivedArt==="assets/trail-exp-sc-arch.svg")return [{file:cfg.moment.arrivedArt,caption:"Under the Stonewake Arch",alt:cfg.moment.arrivedAlt,region:chapterNames.get(chapter),...view,preview:true}];
   if(!scene||!(/^assets\/[a-z0-9-]+\.(?:webp|png|jpe?g)$/i.test(scene.art)||/^assets\/(?:trail-exp-(?:de-[23]|nl-2|sc-2)|trail-full-(?:de|nl|sc)-[a-z0-9-]+)\.svg$/.test(scene.art)))return [];
-  return [{file:scene.art,caption:clean(scene.name+(p.moment==="moonfall"?" · Moonlit falls":p.moment==="silverwater"?" · Silver moon-path":p.moment==="moonbow"?" · Moonbow":""),100),alt:clean(scene.alt,165),region:chapterNames.get(chapter),...view,preview:true,...(chapter==="sc"&&p.moment==="otter"?{moment:"otter"}:{})}];
+  return [{file:scene.art,caption:clean(scene.name+(p.moment==="moonfall"?" · Moonlit falls":p.moment==="silverwater"?" · Silver moon-path":p.moment==="moonbow"?" · Moonbow":""),100),alt:clean(scene.alt,165),region:chapterNames.get(chapter),...view,preview:true,nature55Finds:p.nature55===true?scene.finds:null,...(chapter==="sc"&&p.moment==="otter"?{moment:"otter"}:{})}];
  });
 }
 function photosForChapter(chapter){
@@ -178,7 +178,7 @@ function setFrame(frame,p){
 function framedImage(picture,photo){
  const frame=el("div",null,"trail-camera-framing");
  const composition=el("div",null,"trail-camera-composition");
- composition.append(picture);frame.append(composition);
+ composition.append(picture);if(photo.nature55Finds)window.TrailNature55?.render(composition,photo.nature55Finds);frame.append(composition);
  setFrame(frame,photo);showSubject(frame,photo);return frame;
 }
 function showSubject(frame,photo){

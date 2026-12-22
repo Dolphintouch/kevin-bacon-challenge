@@ -28,7 +28,7 @@ function normalize(raw){
  const ids=new Set(catalog().map(f=>f.id)), max=cfg.scenes.length-1;
  const a=Array.isArray(raw?.seen)?raw.seen.filter(x=>ids.has(x)):[];
  const clues=Array.isArray(raw?.clues)?raw.clues.filter(i=>Number.isInteger(i)&&i>=0&&i<=max&&cfg.scenes[i]?.clue):[];
- const photos=Array.isArray(raw?.photos)?raw.photos.filter(p=>p&&Number.isInteger(p.at)&&p.at>=0&&p.at<=max&&Number.isFinite(p.when)).slice(-36).map(p=>({at:p.at,when:p.when,moment:validMoment(p.moment)?p.moment:"",zoom:crop(p.zoom,1,3,1),x:crop(p.x,0,100,50),y:crop(p.y,0,100,50)})):[];
+ const photos=Array.isArray(raw?.photos)?raw.photos.filter(p=>p&&Number.isInteger(p.at)&&p.at>=0&&p.at<=max&&Number.isFinite(p.when)).slice(-36).map(p=>({at:p.at,when:p.when,moment:validMoment(p.moment)?p.moment:"",nature55:p.nature55===true,zoom:crop(p.zoom,1,3,1),x:crop(p.x,0,100,50),y:crop(p.y,0,100,50)})):[];
  const past=Array.isArray(raw?.visited)?raw.visited.filter(i=>Number.isInteger(i)&&i>=0&&i<=max):[];
  const visited=unique([0,...(raw?.far?[1]:[]),...past,...photos.map(p=>p.at),...(Number.isInteger(raw?.at)&&raw.at>=0&&raw.at<=max?[raw.at]:[])]);
  const magic={revealed:raw?.magic?.revealed===true,signature:typeof raw?.magic?.signature==="string"?raw.magic.signature.trim().slice(0,40):""};
@@ -186,6 +186,7 @@ function draw(move=false){
  q("art").src=f.art;q("art").alt=f.alt;
  q("hotspots").replaceChildren();q("actions").replaceChildren();
  q("scene").querySelector(".exp-visible-hide")?.remove();
+ window.TrailNature55?.render(q("scene"),f.finds);
  if(scene===cacheIndex()&&window.TrailPreviewCacheArt?.[key]){const positions={de:[70,86,5.5],nl:[69,86,6],sc:[69,88,6]},[x,y,w]=positions[key]; const im=picture(window.TrailPreviewCacheArt[key],"");im.className="exp-visible-hide";im.style.cssText="left:"+x+"%;top:"+y+"%;width:"+w+"%";q("scene").append(im);}
  const glow=q("glow");delete glow.dataset.moment;
  if(f.magic){const [x,y,w,h]=f.magic.water;glow.style.setProperty("--mx",x+"%");glow.style.setProperty("--my",y+"%");glow.style.setProperty("--mw",w+"%");glow.style.setProperty("--mh",h+"%");}
@@ -237,10 +238,10 @@ function equipPreviewMagnifier(source){
 function useMagnifier(source){
  const f=cfg.scenes[scene],image=q("art");
  const targets=q("scene").dataset.archClose?[]:f.finds.map(found=>{
-  const xy=magnifierCoordinates[key]?.[found.id]||found.xy;
+  const xy=found.subjectXY||magnifierCoordinates[key]?.[found.id]||found.xy;
   return {x:xy[0]/100,y:xy[1]/100,name:found.name,note:found.detail,open:()=>sighting(found,q("pack"))};
  });
- window.TrailMagnifier?.openScene({image,title:q("sceneName").textContent,targets,opener:source});
+ window.TrailMagnifier?.openScene({image,title:q("sceneName").textContent,targets,opener:source,natureFinds:q("scene").dataset.archClose?[]:f.finds});
 }
 function magicMoment(m){
  activeMoment=m.id;data.magic.revealed=true;store();draw(false);
@@ -470,7 +471,7 @@ function pack(source){
   const cleanup=()=>{window.removeEventListener("message",listener);details.classList.remove("exp-pack-overlay");iframe.remove();};
   details.addEventListener("close",cleanup,{once:true});
   window.addEventListener("message",listener);
-  iframe.hidden=true;iframe.src="trail-of-little-wonders.html?book-chapter=backpack&v=full-trails-1";
+  iframe.hidden=true;iframe.src="trail-of-little-wonders.html?book-chapter=backpack&v=nature55-1";
   setTimeout(()=>{if(iframe.isConnected&&iframe.hidden){note.textContent="The backpack is taking a moment to load.";iframe.hidden=false;}},6500);
   return;
  }
@@ -519,7 +520,7 @@ function openCamera(source){
  function artwork(){
   const f=el("figure",null,"exp-camera-frame");f.style.cssText="position:relative;overflow:hidden;margin:.35rem auto;max-width:100%;width:min(100%,640px);aspect-ratio:3/2;max-height:48dvh;border:9px solid #3a3026;border-radius:1rem;background:#182032";
   const composition=el("div",null,"trail-camera-composition");composition.style.cssText="position:relative;width:100%;height:100%";
-  const im=picture(snapshot.art,snapshot.alt);im.style.cssText="display:block;width:100%;height:100%;object-fit:cover";composition.append(im);f.append(composition);shotImage=composition;shotImage.style.transform="scale("+snapshot.zoom+")";shotImage.style.transformOrigin=snapshot.x+"% "+snapshot.y+"%";
+  const im=picture(snapshot.art,snapshot.alt);im.style.cssText="display:block;width:100%;height:100%;object-fit:cover";composition.append(im);if(snapshot.moment!=="stonearch")window.TrailNature55?.render(composition,cfg.scenes[snapshot.at].finds);f.append(composition);shotImage=composition;shotImage.style.transform="scale("+snapshot.zoom+")";shotImage.style.transformOrigin=snapshot.x+"% "+snapshot.y+"%";
   if(snapshot.moment==="otter")window.TrailLochOtter?.decoratePrint?.(f,{file:snapshot.art,moment:"otter"});return f;
  }
  function finder(){
@@ -546,7 +547,7 @@ function openCamera(source){
  }
  function keep(){
   if(snapshot.country!==key||snapshot.at!==scene||data.photos.length>=36){close();return}
-  data.photos.push({at:snapshot.at,when:Date.now(),moment:snapshot.moment||"",zoom:snapshot.zoom,x:snapshot.x,y:snapshot.y});store();stats();close();
+  data.photos.push({at:snapshot.at,when:Date.now(),moment:snapshot.moment||"",nature55:true,zoom:snapshot.zoom,x:snapshot.x,y:snapshot.y});store();stats();close();
   stat("Photo added to the scrapbook.");
  }
  back();
