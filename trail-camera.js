@@ -38,8 +38,9 @@ function previewPhotos(chapter){
  if(!Array.isArray(photos))return [];
  return photos.slice(-20).reverse().flatMap(p=>{
   const scene=Number.isInteger(p?.at)?cfg.scenes[p.at]:null;
-  if(!scene||!(/^assets\/[a-z0-9-]+\.(?:webp|png|jpe?g)$/i.test(scene.art)||scene.art==="assets/trail-exp-de-2.svg"))return [];
-  return [{file:scene.art,caption:clean(scene.name,100),alt:clean(scene.alt,165),region:chapterNames.get(chapter),zoom:1,x:50,y:50,preview:true,...(chapter==="sc"&&p.moment==="otter"?{moment:"otter"}:{})}];
+  if(chapter==="sc"&&p?.moment==="stonearch"&&p.at===1&&cfg.moment?.arrivedArt==="assets/trail-exp-sc-arch.svg")return [{file:cfg.moment.arrivedArt,caption:"Under the Stonewake Arch",alt:cfg.moment.arrivedAlt,region:chapterNames.get(chapter),zoom:1,x:50,y:50,preview:true}];
+  if(!scene||!(/^assets\/[a-z0-9-]+\.(?:webp|png|jpe?g)$/i.test(scene.art)||/^assets\/trail-exp-(?:de-[23]|nl-2|sc-2)\.svg$/.test(scene.art)))return [];
+  return [{file:scene.art,caption:clean(scene.name+(p.moment==="moonfall"?" · Moonlit falls":p.moment==="silverwater"?" · Silver moon-path":p.moment==="moonbow"?" · Moonbow":""),100),alt:clean(scene.alt,165),region:chapterNames.get(chapter),zoom:1,x:50,y:50,preview:true,...(chapter==="sc"&&p.moment==="otter"?{moment:"otter"}:{})}];
  });
 }
 function photosForChapter(chapter){

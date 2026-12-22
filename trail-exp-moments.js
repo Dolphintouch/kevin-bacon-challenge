@@ -46,10 +46,20 @@ function visual(host,key,state,replay=false){
 function draw(c){
  const {key,slot,cfg,scene,action,stat,sheet,source,body,redraw}=c,m=cfg.moment;
  source.querySelector(":scope > .exp-discovery")?.remove();
+ delete source.dataset.archClose;
  if(!m?.enhanced||scene!==cfg.scenes.length-1)return;
  const state=read(slot), focusAction=label=>[...document.querySelectorAll("#actions button")].find(n=>n.textContent===label)?.focus({preventScroll:true});
  const say=(message,label)=>{save(slot,state);redraw();stat(message);if(label)focusAction(label);};
- visual(source,key,state,state.replay===true);state.replay=false;
+ const closeArch=key==="sc"&&state.walked&&!!m.arrivedArt;
+ if(closeArch){
+   source.dataset.archClose="true";
+   const art=source.querySelector("#art");art.src=m.arrivedArt;art.alt=m.arrivedAlt||"The old stone arch";
+   source.querySelector(":scope > .exp-visible-hide")?.remove();
+   if(m.arrivedTinXY&&window.TrailPreviewCacheArt?.["sc-optional"]){const [x,y,w]=m.arrivedTinXY;const im=el("img","exp-visible-hide");im.src=window.TrailPreviewCacheArt["sc-optional"];im.alt="";im.style.cssText="left:"+x+"%;top:"+y+"%;width:"+w+"%;filter:brightness(.85) drop-shadow(1px 2px 2px #080c0da8)";source.append(im);}
+   source.querySelector("#hotspots")?.replaceChildren();
+   document.getElementById("actions")?.replaceChildren();
+ }else visual(source,key,state,state.replay===true);
+ state.replay=false;
  const spot=(opener)=>{
   sheet(m.hide,opener);
   const box=el("section","exp-discovery-note");
@@ -68,7 +78,7 @@ function draw(c){
   say(m.text,key==="de"?m.inspect:m.walk);
   source.scrollIntoView({block:"nearest"});
  };
- action(state.open?m.replay:m.label,"✦",activate,null,"visit");
+ if(!closeArch)action(state.open?m.replay:m.label,"✦",activate,null,"visit");
  if(!state.open)return;
  if(state.notice)stat(state.notice);
  if(state.walked&&key!=="de"){
@@ -82,8 +92,9 @@ function draw(c){
   source.scrollIntoView({block:"nearest"});
  },m.walkXY,"on");
  else {
-  action(state.found?m.revisit:m.inspect,"⌕",spot,m.inspectXY,"visit");
-  action(m.back,"↶",()=>{state.walked=false;state.notice=m.text;say(m.text,m.walk);},null,"back");
+  action(state.found?m.revisit:m.inspect,"⌕",spot,closeArch?m.arrivedInspectXY:m.inspectXY,"visit");
+  if(c.extension)action(c.extension.label,"↑",c.extension.go,closeArch?m.arrivedPathXY:c.extension.xy,"on");
+  action(m.back,"↶",()=>{state.walked=false;state.notice=m.text;say(m.text,m.walk);},closeArch?m.arrivedReturnXY:null,"back");
  }
 }
 window.TrailExpansionMoments={draw};

@@ -94,7 +94,61 @@ window.TrailExpansionData ||= {}; window.TrailExpansionData.nl={
       "hideXY": [
         74,
         91
-      ]
+      ],
+      "extension": {
+        "label": "Follow the moonlit path into the hidden water garden",
+        "xy": [
+          57,
+          29
+        ]
+      }
+    },
+    {
+      "name": "Silverwater Garden",
+      "caption": "Past the sandbar, a sheltered Dutch water garden opens under the moon. Reeds, flowers and old windmills are mirrored in the quiet channels.",
+      "alt": "Enchanting moonlit Dutch water garden, reeds, flowers, windmill and stepping path beside reflected moonlight.",
+      "art": "assets/trail-exp-nl-2.svg",
+      "returnXY": [
+        47,
+        92
+      ],
+      "backTo": 1,
+      "side": true,
+      "finds": [
+        {
+          "id": "kingfisher",
+          "name": "Common kingfisher",
+          "type": "Wildlife",
+          "xy": [
+            22,
+            59
+          ],
+          "detail": "A blue-green back and orange breast make this small waterside bird unmistakable. It watches for small fish from a low perch before diving.",
+          "hint": "Look on the left near a low branch over the water."
+        }
+      ],
+      "magic": {
+        "id": "silverwater",
+        "label": "Watch the silver moon-path unfold",
+        "replay": "Watch the moon-path again",
+        "text": "A breeze crosses the reeds. The reflected moon breaks into hundreds of glimmering ripples, and a quiet little driftwood hide catches the light.",
+        "xy": [
+          64,
+          29
+        ],
+        "water": [
+          34,
+          57,
+          16,
+          30
+        ],
+        "hideXY": [
+          87,
+          72
+        ],
+        "name": "Silverwater Garden Hide",
+        "keepsake": "Blue sea-glass keepsake"
+      }
     }
   ],
   "required": [

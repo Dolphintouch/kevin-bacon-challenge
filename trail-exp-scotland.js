@@ -83,7 +83,61 @@ window.TrailExpansionData ||= {}; window.TrailExpansionData.sc={
       "hideXY": [
         61,
         91
-      ]
+      ],
+      "extension": {
+        "label": "Follow the shore path beyond the arch",
+        "xy": [
+          56,
+          35
+        ]
+      }
+    },
+    {
+      "name": "The Moonbow Lochan",
+      "caption": "Beyond the ruined arch, a little lochan lies beneath the Highland peaks. A waterfall tumbles into the dark water and the moon waits behind drifting mist.",
+      "alt": "Secluded moonlit Scottish mountain lochan with waterfall, Scots pines, purple heather and a delicate moonbow.",
+      "art": "assets/trail-exp-sc-2.svg",
+      "returnXY": [
+        31,
+        92
+      ],
+      "backTo": 1,
+      "side": true,
+      "finds": [
+        {
+          "id": "red-squirrel",
+          "name": "Eurasian red squirrel",
+          "type": "Wildlife",
+          "xy": [
+            80,
+            31
+          ],
+          "detail": "The red squirrel is a native woodland animal. Its russet coat, bushy tail and seasonal ear tufts help identify it. It feeds on seeds and nuts, including Scots pine seeds.",
+          "hint": "Look quietly at the branches of a nearby Scots pine."
+        }
+      ],
+      "magic": {
+        "id": "moonbow",
+        "label": "Watch a moonbow rise in the mist",
+        "replay": "Watch the moonbow again",
+        "text": "Mist drifts across the waterfall. The pale arc strengthens as moonlight passes through the droplets, a gentle moonbow above the lochan. A small stone nook glints nearby.",
+        "xy": [
+          43,
+          32
+        ],
+        "water": [
+          40,
+          40,
+          16,
+          28
+        ],
+        "hideXY": [
+          76,
+          83
+        ],
+        "name": "Moonbow Lochan Hide",
+        "keepsake": "Heather charm keepsake"
+      }
     }
   ],
   "required": [
@@ -115,7 +169,7 @@ window.TrailExpansionData ||= {}; window.TrailExpansionData.sc={
       64,
       56
     ],
-    "arrived": "Under the arch the loch goes still. A small dry recess shows in the upper stonework.",
+    "arrived": "Beneath the ancient arch, water whispers around the stepping stones. The sheltered right-hand stonework has a dry recess; beyond, the shore path leads further into the glen.",
     "inspect": "Search the dry recess in the arch",
     "inspectXY": [
       78,
@@ -127,6 +181,25 @@ window.TrailExpansionData ||= {}; window.TrailExpansionData.sc={
     "discovery": "Behind a palm-sized flat stone is a tin with a tiny lantern drawn inside the lid. The paper log is still dry.",
     "logged": "Optional hide logged: The Lantern Arch Hide.",
     "waypoint": "Under the Stonewake Arch",
-    "back": "Return to the loch bank"
+    "back": "Return to the loch bank",
+    "arrivedArt": "assets/trail-exp-sc-arch.svg",
+    "arrivedAlt": "From underneath the ruined stone arch, stepping stones lead along the moonlit loch into sheltered woodland.",
+    "arrivedInspectXY": [
+      82,
+      33
+    ],
+    "arrivedReturnXY": [
+      32,
+      92
+    ],
+    "arrivedPathXY": [
+      53,
+      58
+    ],
+    "arrivedTinXY": [
+      89,
+      25.7,
+      5
+    ]
   }
 };

@@ -103,7 +103,59 @@ window.TrailExpansionData ||= {}; window.TrailExpansionData.de={
       ],
       "backTo": 1,
       "side": true,
-      "finds": []
+      "finds": [],
+      "onward": "Follow the lantern-lit path beneath the beeches",
+      "onwardXY": [
+        51,
+        52
+      ]
+    },
+    {
+      "name": "Moonfall Grotto",
+      "caption": "Beyond the arching beeches, a waterfall pours into a secret pool. Moonlight spills through the canopy and turns the mist silver.",
+      "alt": "Ancient mossy beech woodland with a luminous waterfall and shimmering moonlit pool.",
+      "art": "assets/trail-exp-de-3.svg",
+      "returnXY": [
+        35,
+        89
+      ],
+      "backTo": 2,
+      "side": true,
+      "finds": [
+        {
+          "id": "fire-salamander",
+          "name": "Fire salamander",
+          "type": "Wildlife",
+          "xy": [
+            86,
+            80
+          ],
+          "detail": "Its black skin carries vivid yellow markings. Fire salamanders shelter in cool, damp woodland and emerge when conditions are moist. Watch quietly and leave it undisturbed.",
+          "hint": "Look close to the damp, moss-covered stones."
+        }
+      ],
+      "magic": {
+        "id": "moonfall",
+        "label": "Watch moonlight dance on the waterfall",
+        "replay": "Watch the waterfall again",
+        "text": "A ribbon of moonlight travels down the falls, and tiny lights drift in the mist. As your eyes adjust, a hidden nook comes into view.",
+        "xy": [
+          61,
+          46
+        ],
+        "water": [
+          61,
+          51,
+          20,
+          37
+        ],
+        "hideXY": [
+          34,
+          60
+        ],
+        "name": "Moonfall Grotto Letterbox",
+        "keepsake": "Amber beech-leaf keepsake"
+      }
     }
   ],
   "required": [

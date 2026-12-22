@@ -108,3 +108,22 @@ dialog::backdrop{background:#101424da;backdrop-filter:blur(3px)}
 }
 
 @media (min-width:620px) and (min-height:530px) and (orientation:landscape){#play #scene{max-width:var(--preview-fit-width,100%)}#play #art{aspect-ratio:3/2;width:100%;height:auto}}
+/* In the new sanctuaries, the paintings remain the landscape. Motion is confined
+   to the water or mist; the nature finds and paths remain perfectly still. */
+#glow[data-moment=moonfall],#glow[data-moment=silverwater],#glow[data-moment=moonbow]{
+ background:none;opacity:1;filter:none;transform:none;animation:none;mix-blend-mode:screen;
+}
+#glow:is([data-moment=moonfall],[data-moment=silverwater],[data-moment=moonbow])::before,
+#glow:is([data-moment=moonfall],[data-moment=silverwater],[data-moment=moonbow])::after{
+ content:"";position:absolute;inset:0;pointer-events:none;mask-image:radial-gradient(ellipse var(--mw,20%) var(--mh,30%) at var(--mx,50%) var(--my,55%),#000 3%,#0008 49%,transparent 99%);
+}
+#glow[data-moment=moonfall]::before{background:repeating-linear-gradient(173deg,transparent 0 20px,#edfcff10 25px,transparent 39px);background-size:100% 180%;animation:magical-flow 4.8s linear infinite}
+#glow[data-moment=moonfall]::after{background:radial-gradient(ellipse at var(--mx) var(--my),#c3edff46,transparent 46%);animation:magical-breathe 5s ease-in-out infinite}
+#glow[data-moment=silverwater]::before{background:repeating-linear-gradient(3deg,transparent 0 12px,#e2f8ff28 14px,transparent 19px);background-size:145% 110%;animation:magical-shimmer 7s ease-in-out infinite}
+#glow[data-moment=silverwater]::after{background:radial-gradient(ellipse at var(--mx) var(--my),#ffeac636,transparent 34%);animation:magical-breathe 6s ease-in-out infinite}
+#glow[data-moment=moonbow]::before{background:radial-gradient(ellipse at var(--mx) var(--my),#f1e6ff3c,transparent 49%);animation:magical-breathe 6.8s ease-in-out infinite}
+#glow[data-moment=moonbow]::after{background:repeating-linear-gradient(175deg,transparent 0 23px,#d5e9f31a 25px,transparent 37px);background-size:100% 150%;animation:magical-flow 7s linear infinite}
+@keyframes magical-flow{from{background-position:0 0}to{background-position:0 100%}}
+@keyframes magical-shimmer{0%,100%{background-position:0 0;opacity:.45}50%{background-position:100% 6%;opacity:.9}}
+@keyframes magical-breathe{0%,100%{opacity:.25}50%{opacity:.85}}
+@media(prefers-reduced-motion:reduce){#glow:is([data-moment=moonfall],[data-moment=silverwater],[data-moment=moonbow])::before,#glow:is([data-moment=moonfall],[data-moment=silverwater],[data-moment=moonbow])::after{animation:none!important;opacity:.4}}
