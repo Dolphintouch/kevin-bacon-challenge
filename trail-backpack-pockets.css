@@ -70,3 +70,17 @@
  [data-pockets]>.pack-pocket-tabs{gap:.16rem}
  [data-pockets]>.stump-scene>.stump-items{bottom:2%}
 }
+
+/* Music added a third header control; keep Close and View separate at all sizes. */
+:is(#stump-dialog,#regionalBackpack)[data-pockets][open]{
+ grid-template-rows:auto auto auto minmax(0,1fr) auto auto auto;
+}
+[data-pockets]>.stump-head{grid-row:1;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+[data-pockets]>.stump-head h2{margin-right:auto;min-width:0}
+[data-pockets]>.stump-head button{flex:0 0 auto}
+[data-pockets]>.trail-pack-style-bar{grid-row:2;justify-self:start;margin:0;flex-wrap:wrap}
+[data-pockets]>.pack-pocket-tabs{grid-row:3}
+[data-pockets]>:is(.stump-scene,.stump-tip-row,.trail-camera-pack,[data-pack-visible],#stump-use,#regionalPackContents){grid-row:4}
+[data-pockets]>.pack-pocket-pages{grid-row:5}
+[data-pockets]>.stump-context{grid-row:6}
+[data-pockets]>.stump-footer{grid-row:7}
