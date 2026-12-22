@@ -36,11 +36,12 @@ function previewPhotos(chapter){
  const slot="dolphintouch-europe-preview-v1:"+chapter+":"+encodeURIComponent(name.trim().toLowerCase());
  const photos=read(slot,{})?.photos;
  if(!Array.isArray(photos))return [];
- return photos.slice(-20).reverse().flatMap(p=>{
+ return photos.slice(-36).reverse().flatMap(p=>{
+  const view={zoom:bounded(p?.zoom,1,3,1),x:bounded(p?.x,0,100,50),y:bounded(p?.y,0,100,50)};
   const scene=Number.isInteger(p?.at)?cfg.scenes[p.at]:null;
-  if(chapter==="sc"&&p?.moment==="stonearch"&&p.at===1&&cfg.moment?.arrivedArt==="assets/trail-exp-sc-arch.svg")return [{file:cfg.moment.arrivedArt,caption:"Under the Stonewake Arch",alt:cfg.moment.arrivedAlt,region:chapterNames.get(chapter),zoom:1,x:50,y:50,preview:true}];
+  if(chapter==="sc"&&p?.moment==="stonearch"&&p.at===1&&cfg.moment?.arrivedArt==="assets/trail-exp-sc-arch.svg")return [{file:cfg.moment.arrivedArt,caption:"Under the Stonewake Arch",alt:cfg.moment.arrivedAlt,region:chapterNames.get(chapter),...view,preview:true}];
   if(!scene||!(/^assets\/[a-z0-9-]+\.(?:webp|png|jpe?g)$/i.test(scene.art)||/^assets\/trail-exp-(?:de-[23]|nl-2|sc-2)\.svg$/.test(scene.art)))return [];
-  return [{file:scene.art,caption:clean(scene.name+(p.moment==="moonfall"?" · Moonlit falls":p.moment==="silverwater"?" · Silver moon-path":p.moment==="moonbow"?" · Moonbow":""),100),alt:clean(scene.alt,165),region:chapterNames.get(chapter),zoom:1,x:50,y:50,preview:true,...(chapter==="sc"&&p.moment==="otter"?{moment:"otter"}:{})}];
+  return [{file:scene.art,caption:clean(scene.name+(p.moment==="moonfall"?" · Moonlit falls":p.moment==="silverwater"?" · Silver moon-path":p.moment==="moonbow"?" · Moonbow":""),100),alt:clean(scene.alt,165),region:chapterNames.get(chapter),...view,preview:true,...(chapter==="sc"&&p.moment==="otter"?{moment:"otter"}:{})}];
  });
 }
 function photosForChapter(chapter){

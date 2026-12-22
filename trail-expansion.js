@@ -16,12 +16,13 @@ const unique=list=>Array.from(new Set(list));
 const catalog=()=>cfg.scenes.flatMap((s,i)=>s.finds.map(f=>({...f,at:i})));
 const cacheIndex=()=>cfg.scenes.findIndex(s=>Array.isArray(s.hideXY));
 const scenic=()=>scene>=cacheIndex();
+const crop=(n,lo,hi,f)=>typeof n==="number"&&Number.isFinite(n)?Math.max(lo,Math.min(hi,n)):f;
 const validMoment=k=>["tide","river","mist","otter","moonfall","silverwater","moonbow","stonearch"].includes(k);
 function normalize(raw){
  const ids=new Set(catalog().map(f=>f.id)), max=cfg.scenes.length-1;
  const a=Array.isArray(raw?.seen)?raw.seen.filter(x=>ids.has(x)):[];
  const clues=Array.isArray(raw?.clues)?raw.clues.filter(i=>Number.isInteger(i)&&i>=0&&i<=max&&cfg.scenes[i]?.clue):[];
- const photos=Array.isArray(raw?.photos)?raw.photos.filter(p=>p&&Number.isInteger(p.at)&&p.at>=0&&p.at<=max&&Number.isFinite(p.when)).slice(-20).map(p=>({at:p.at,when:p.when,moment:validMoment(p.moment)?p.moment:""})):[];
+ const photos=Array.isArray(raw?.photos)?raw.photos.filter(p=>p&&Number.isInteger(p.at)&&p.at>=0&&p.at<=max&&Number.isFinite(p.when)).slice(-36).map(p=>({at:p.at,when:p.when,moment:validMoment(p.moment)?p.moment:"",zoom:crop(p.zoom,1,3,1),x:crop(p.x,0,100,50),y:crop(p.y,0,100,50)})):[];
  const past=Array.isArray(raw?.visited)?raw.visited.filter(i=>Number.isInteger(i)&&i>=0&&i<=max):[];
  const visited=unique([0,...(raw?.far?[1]:[]),...past,...photos.map(p=>p.at),...(Number.isInteger(raw?.at)&&raw.at>=0&&raw.at<=max?[raw.at]:[])]);
  const magic={revealed:raw?.magic?.revealed===true,signature:typeof raw?.magic?.signature==="string"?raw.magic.signature.trim().slice(0,40):""};
@@ -105,7 +106,7 @@ let themeWanted=false;
 try{themeWanted=sessionStorage.getItem(themePreference)==="yes"}catch{}
 let themeAudio=null,themeKey="",themeButton=null,themeRun=0,themeContext=null,themeGain=null,themePending=false,themeBlocked=false;
 const themeEligible=()=>!!countryThemes[key]&&!(window.parent!==window&&new URLSearchParams(location.search).has("book-chapter"));
-const otherTheme=()=>!!document.querySelector('.trail-map-music-toggle[aria-pressed="true"],.trail-shop-music button[aria-pressed="true"]');
+const otherTheme=()=>!!document.querySelector('.trail-map-music-toggle[aria-pressed="true"],.trail-shop-music button[aria-pressed="true"],.trail-backpack-music-toggle[aria-pressed="true"]');
 function themeLabel(){
  if(!themeButton)return;
  const on=themeWanted&&!themeBlocked;
@@ -423,11 +424,58 @@ q("gps").onclick=e=>gpsOpen(e.currentTarget);
 q("journal").onclick=e=>journal(e.currentTarget);
 q("pack").onclick=e=>pack(e.currentTarget);
 q("scrapbook").onclick=e=>album(e.currentTarget);
-q("photo").onclick=()=>{
- data.photos.push({at:scene,when:Date.now(),moment:q("scene").dataset.archClose?"stonearch":cfg.scenes[scene].magic?activeMoment:window.TrailLochOtter?.photoMoment()||activeMoment});data.photos=data.photos.slice(-20);store();stats();
- const art=q("art");art.classList.remove("capture");void art.offsetWidth;art.classList.add("capture");
- stat("Photo added to the scrapbook.");
-};
+function openCamera(source){
+ if(data.photos.length>=36){stat("This chapter is full. Your existing photos are safe.");return;}
+ const snapshot={country:key,at:scene,name:q("sceneName").textContent,art:q("art").getAttribute("src"),alt:q("art").alt,zoom:1,x:50,y:50};
+ const photoMoment=()=>q("scene").dataset.archClose?"stonearch":cfg.scenes[scene].magic?activeMoment:window.TrailLochOtter?.photoMoment()||activeMoment;
+ snapshot.moment=photoMoment();
+ const cameraTitle=()=>"Brass trail camera";
+ function header(name){sheet(name,source);}
+ function back(){
+  header(cameraTitle());
+  const camera=picture("trail-camera-rear.webp","Back of your brass camera");
+  camera.style.cssText="display:block;width:min(100%,440px);max-height:42dvh;object-fit:contain;margin:auto";
+  const look=btn("Look through viewfinder",finder,"action-next");
+  const eyepiece=btn("",finder);eyepiece.setAttribute("aria-label","Look through the camera eyepiece");eyepiece.style.cssText="display:block;padding:0;background:transparent;border:0;margin:auto";eyepiece.append(camera);
+  dialogBody.append(eyepiece,el("p","Bring your camera to your eye and frame the view."),look,btn("Lower camera",close));
+ }
+ let frame,shotImage;
+ function artwork(){
+  const f=el("figure",null,"exp-camera-frame");f.style.cssText="position:relative;overflow:hidden;margin:.35rem auto;max-width:100%;width:min(100%,640px);aspect-ratio:3/2;max-height:48dvh;border:9px solid #3a3026;border-radius:1rem;background:#182032";
+  const composition=el("div",null,"trail-camera-composition");composition.style.cssText="position:relative;width:100%;height:100%";
+  const im=picture(snapshot.art,snapshot.alt);im.style.cssText="display:block;width:100%;height:100%;object-fit:cover";composition.append(im);f.append(composition);shotImage=composition;shotImage.style.transform="scale("+snapshot.zoom+")";shotImage.style.transformOrigin=snapshot.x+"% "+snapshot.y+"%";
+  if(snapshot.moment==="otter")window.TrailLochOtter?.decoratePrint?.(f,{file:snapshot.art,moment:"otter"});return f;
+ }
+ function finder(){
+  header("Camera viewfinder");
+  frame=artwork();
+  const reticle=el("span","+");reticle.setAttribute("aria-hidden","true");reticle.style.cssText="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff9;font-size:2rem;pointer-events:none";frame.append(reticle);
+  const row=el("div",null,"actions");
+  const zoom=el("input");zoom.type="range";zoom.min="1";zoom.max="3";zoom.step=".25";zoom.value=String(snapshot.zoom);zoom.setAttribute("aria-label","Camera zoom");
+  const label=el("span",snapshot.zoom+"×");
+  const refresh=()=>{shotImage.style.transform="scale("+snapshot.zoom+")";shotImage.style.transformOrigin=snapshot.x+"% "+snapshot.y+"%";label.textContent=snapshot.zoom+"×";};
+  zoom.oninput=()=>{snapshot.zoom=Number(zoom.value);if(snapshot.zoom===1)snapshot.x=snapshot.y=50;refresh()};
+  const aim=(dx,dy)=>{if(snapshot.zoom===1)return;snapshot.x=Math.max(0,Math.min(100,snapshot.x+dx));snapshot.y=Math.max(0,Math.min(100,snapshot.y+dy));refresh()};
+  const arrows=el("div",null,"actions");
+  for(const [icon,name,x,y] of [["←","Aim left",-15,0],["↑","Aim up",0,-15],["↓","Aim down",0,15],["→","Aim right",15,0]]){const b=btn(icon,()=>aim(x,y));b.setAttribute("aria-label",name);arrows.append(b)}
+  row.append(el("span","Zoom"),zoom,label);
+  dialogBody.append(frame,el("p",snapshot.name),row,arrows,btn("Press shutter",shutter,"action-next"),btn("View camera back",back));
+ }
+ function shutter(){
+  if(snapshot.country!==key||snapshot.at!==scene){close();return;}
+  snapshot.moment=snapshot.moment||photoMoment();
+  try{if(get("dolphintouch-camera-shutter-muted-v1")!==true){const click=new Audio("trail-camera-shutter.mp3?v=1");click.volume=.35;click.play().catch(()=>{})}}catch{}
+  header("Your trail photo");
+  dialogBody.append(artwork(),el("p",snapshot.name),el("p","Would you like to keep this print in your scrapbook?"),btn("Place photo in scrapbook",keep,"action-next"),btn("Discard photo",close));
+ }
+ function keep(){
+  if(snapshot.country!==key||snapshot.at!==scene||data.photos.length>=36){close();return}
+  data.photos.push({at:snapshot.at,when:Date.now(),moment:snapshot.moment||"",zoom:snapshot.zoom,x:snapshot.x,y:snapshot.y});store();stats();close();
+  stat("Photo added to the scrapbook.");
+ }
+ back();
+}
+q("photo").onclick=e=>openCamera(e.currentTarget);
 const countries=q("country");
 for(const id of order){
  if(!all[id])continue;
