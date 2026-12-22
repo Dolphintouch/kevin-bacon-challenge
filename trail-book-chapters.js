@@ -33,17 +33,20 @@
 
  function chapterHref(book,key,edge="start"){
   const page=chapters.find(c=>c[0]===key)[2];
-  if(book==="mythical")return "mythical-places.html?region=au&chapter=au&from=book-pocket&journal=open&v=fit-leaves-1";
+  if(book==="mythical")return "mythical-places.html?region=au&chapter=au&from=book-pocket&journal=open&v=auto-paint-1";
   if(book==="scrapbook"||book==="film")return "trail-of-little-wonders.html?book-chapter=scrapbook&reading-region="+(book==="film"?key:"au")+(book==="film"?"&reading-mode=film":"")+"&v=fit-leaves-1";
-  return page+"?book-chapter=field&reading-region="+key+"&book-edge="+edge+(page==="little-wonders-expansion.html"?"&trail="+key:"")+"&v=preview-journals-1";
+  return page+"?book-chapter=field&reading-region="+key+"&book-edge="+edge+(page==="little-wonders-expansion.html"?"&trail="+key:"")+"&v=illustrated-pages-2";
  }
- let reader,screen,loading,dividerArea,headTitle,focusBack,timer,bookKind,keyAt,dividerOpen,loadToken;
+ let reader,screen,loading,dividerArea,headTitle,chapterSelect,focusBack,timer,bookKind,keyAt,dividerOpen,loadToken;
  function initReader(){
   if(reader)return;
   reader=el("dialog",null,"trail-chapter-reader");reader.id="trail-chapter-reader";
   const head=el("header",null,"trail-chapter-head");headTitle=el("h2");headTitle.id="trail-reader-title";
   reader.setAttribute("aria-labelledby",headTitle.id);
-  const close=el("button","Close book");close.type="button";close.onclick=()=>reader.close();head.append(headTitle,close);
+  const close=el("button","Close book");close.type="button";close.onclick=()=>reader.close();chapterSelect=el("select",null,"trail-chapter-page-select");chapterSelect.setAttribute("aria-label","Jump to a chapter in this book");
+  for(const [key,label] of chapters){const option=el("option",label);option.value=key;chapterSelect.append(option);}
+  chapterSelect.onchange=()=>{if(bookKind==="field"&&keys.includes(chapterSelect.value))showChapter(chapterSelect.value,"start");};
+  head.append(headTitle,chapterSelect,close);
   dividerArea=el("section",null,"trail-chapter-transition");dividerArea.hidden=true;
   screen=el("iframe");screen.referrerPolicy="same-origin";screen.hidden=true;
   loading=el("p","Opening this page…","trail-chapter-status");loading.setAttribute("role","status");
@@ -65,7 +68,7 @@
   });
  }
  function showDivider(key,dir){
-  keyAt=key;dividerOpen=true;clearTimeout(timer);screen.hidden=true;screen.removeAttribute("src");loading.hidden=true;
+  keyAt=key;chapterSelect.value=key;dividerOpen=true;clearTimeout(timer);screen.hidden=true;screen.removeAttribute("src");loading.hidden=true;
   const leaf=divider(key),nav=el("nav",null,"trail-divider-nav"),prev=el("button","‹ Previous page"),next=el("button","Next page ›");
   prev.type=next.type="button";prev.onclick=()=>throughDivider(-1);next.onclick=()=>throughDivider(1);
   nav.setAttribute("aria-label","Turn chapter divider");nav.append(prev,next);dividerArea.replaceChildren(leaf,nav);dividerArea.hidden=false;
@@ -76,7 +79,7 @@
   else showChapter(keys[keys.indexOf(keyAt)-1],"end");
  }
  function showChapter(key,edge="start"){
-  keyAt=key;dividerOpen=false;dividerArea.hidden=true;
+  keyAt=key;chapterSelect.value=key;dividerOpen=false;dividerArea.hidden=true;
   screen.title=titles[bookKind]+" · "+chapters.find(c=>c[0]===key)[1];
   screen.hidden=true;loading.hidden=false;loading.textContent="Opening this page…";clearTimeout(timer);
   const token=loadToken={};
@@ -147,7 +150,7 @@
    const button=e.target.closest?.("#journal-jump,#journal-sidebar,#natureJournalOpen,#journal");
    if(!button||button.disabled)return;
    if(button.id==="journal"&&file!=="little-wonders-expansion.html")return;
-   e.preventDefault();e.stopImmediatePropagation();load("field","au",button);
+   e.preventDefault();e.stopImmediatePropagation();load("field",mapKey,button);
   },true);
  }
  const noTabs=()=>{};

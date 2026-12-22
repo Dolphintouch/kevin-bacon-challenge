@@ -109,7 +109,7 @@
    pages.push(part);
    return {leaf,rows,pages};
   });
-  s.sequential=mobileAU;s.pictorial=pictorial;
+  s.sequential=mobileAU;s.pictorial=pictorial;s.keepSpreadContext=(d.id==="trailJournal"&&d.dataset.folioView==="index")||(d.id==="journal-dialog"&&d.dataset.page==="0");
   s.steps=mobileAU?s.layouts.reduce((sum,p)=>sum+p.pages.length,0):Math.max(1,...s.layouts.map(p=>p.pages.length));
   let entryPart=-1, offset=0;
   if(fresh&&fieldEntry&&!s.landEnd&&!pictorial)for(const {pages} of s.layouts){
@@ -144,7 +144,7 @@
   restore(s);
   let part=s.part;
   for(const {leaf,rows,pages} of s.layouts){
-   const page=pages[part]??(!s.sequential&&s.pictorial&&(leaf.matches(".folio-art-side")||leaf.querySelector(".folio-art-panel"))?pages[0]:undefined);
+   const page=pages[part]??(!s.sequential&&(s.keepSpreadContext||(s.pictorial&&(leaf.matches(".folio-art-side")||leaf.querySelector(".folio-art-panel"))))?pages[0]:undefined);
    leaf.toggleAttribute(away,s.sequential&&!page);
    paintLeaf(leaf,rows,page??[]);
    const mark=q(covers,leaf);if(mark)mark.toggleAttribute(away,s.steps>1);

@@ -6,7 +6,13 @@ const output=cv.getContext("2d"),mask=document.createElement("canvas"),ink=docum
 const stencil=mask.getContext("2d"),pigment=ink.getContext("2d");
 const next=q("myth-paint-next"),finish=q("myth-paint-save"),again=q("myth-paint-again"),status=q("myth-paint-status");
 let session=null,epoch=0,frame=0;
-const zones=9;
+const motion=matchMedia("(prefers-reduced-motion: reduce)");
+const order=[4,1,3,5,7,0,2,6,8];
+next.textContent="Paint this sighting";
+finish.textContent="Retry saving watercolor";
+again.textContent="Replay the brush";
+const instruction=dlg.querySelector(".myth-paint-instruction");
+if(instruction)instruction.textContent="Watch the brush gently reveal your watercolor. It saves beside the sighting automatically.";
 function render(){
  const s=session;if(!s?.img)return;
  const w=cv.width,h=cv.height;
@@ -18,70 +24,67 @@ function render(){
  pigment.globalCompositeOperation="destination-in";pigment.drawImage(mask,0,0);
  pigment.globalCompositeOperation="source-over";output.drawImage(ink,0,0);
 }
-function requestRender(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;render();});}
 function say(){
  const s=session;if(!s?.img)return;
- const painted=s.cells.size;
- next.hidden=s.complete;finish.hidden=!s.complete||s.saved;again.hidden=!s.complete||!s.saved;
+ next.hidden=s.complete||s.painting;finish.hidden=!s.complete||s.saved||!s.saveError;again.hidden=!s.complete;
  cv.toggleAttribute("data-finished",s.complete);
- status.textContent=s.complete?(s.saved?"Saved beside this sighting.":"The watercolor is ready. Keep it in your journal."):`${painted} of ${zones} areas painted`;
-}
-function resetPaper(){
- const s=session;if(!s?.img)return;
- stencil.clearRect(0,0,cv.width,cv.height);
- s.cells.clear();s.complete=false;s.pointer=null;
- next.disabled=false;finish.disabled=false;
- say();render();
+ cv.toggleAttribute("data-painting",s.painting);
+ cv.style.touchAction="manipulation";cv.style.cursor="default";
+ status.textContent=s.painting?"The colour is gently spreading across the paper…":s.complete?(s.saved?"Saved beside this sighting.":s.saveError||"The watercolor is ready."):"Tap once to watch your watercolor appear.";
 }
 function dab(x,y,radius){
  const g=stencil.createRadialGradient(x,y,0,x,y,radius);
  g.addColorStop(0,"#000");g.addColorStop(.66,"#000");g.addColorStop(.86,"#000a");g.addColorStop(1,"#0000");
  stencil.fillStyle=g;stencil.fillRect(x-radius,y-radius,radius*2,radius*2);
 }
-function section(i){
- const s=session;if(!s?.img||s.complete||s.cells.has(i))return;
+function showSection(i,progress=1){
  const w=cv.width,h=cv.height,x=(i%3+.5)*w/3,y=(Math.floor(i/3)+.5)*h/3;
- dab(x,y,Math.hypot(w/3,h/3)*.69);
- s.cells.add(i);
- s.complete=s.cells.size===zones;
- say();requestRender();
+ dab(x,y,Math.max(1,Math.hypot(w/3,h/3)*.76*progress));
 }
-function stroke(e){
- const s=session;if(!s?.img||s.complete)return;
- const box=cv.getBoundingClientRect();
- if(!box.width||!box.height)return;
- const u=Math.max(0,Math.min(.999,(e.clientX-box.left)/box.width)),v=Math.max(0,Math.min(.999,(e.clientY-box.top)/box.height));
- const x=u*cv.width,y=v*cv.height;
- const from=s.previous||{x,y};
- const dx=x-from.x,dy=y-from.y,n=Math.min(26,Math.max(1,Math.ceil(Math.hypot(dx,dy)/24)));
- for(let k=1;k<=n&&!s.complete;k++){
-  const bx=from.x+dx*k/n,by=from.y+dy*k/n;
-  section(Math.min(2,Math.max(0,Math.floor(by/cv.height*3)))*3+Math.min(2,Math.max(0,Math.floor(bx/cv.width*3))));
-  if(!s.complete)dab(bx,by,Math.min(cv.width,cv.height)*.15);
+function savePainting(s){
+ if(!s.saved){
+  try{
+   const error=s.save();
+   if(error)s.saveError=error;else{s.saved=true;s.saveError=null;}
+  }catch{s.saveError="The watercolor couldn’t save. You can retry without repainting.";}
  }
- s.previous={x,y};requestRender();
+ say();
 }
-cv.addEventListener("pointerdown",e=>{
- const s=session;if(!s?.img||s.complete||s.pointer!=null||e.button!==0)return;
- s.pointer=e.pointerId;s.previous=null;cv.setPointerCapture(e.pointerId);stroke(e);
-});
-cv.addEventListener("pointermove",e=>{if(session?.pointer===e.pointerId)stroke(e);});
-for(const name of ["pointerup","pointercancel","lostpointercapture"])cv.addEventListener(name,e=>{
- if(session?.pointer===e.pointerId){session.pointer=null;session.previous=null;}
-});
-next.addEventListener("click",()=>{
- const s=session;if(!s?.img||s.complete)return;
- const order=[4,1,3,5,7,0,2,6,8],id=order.find(i=>!s.cells.has(i));
- if(id!==undefined)section(id);
- if(s.complete)finish.hidden?again.focus({preventScroll:true}):finish.focus({preventScroll:true});
-});
-finish.addEventListener("click",()=>{
- const s=session;if(!s?.complete||s.saved)return;
- const error=s.save();
- if(error){status.textContent=error;return;}
- s.saved=true;say();again.focus({preventScroll:true});
-});
-again.addEventListener("click",()=>{resetPaper();next.focus({preventScroll:true});});
+function finishPainting(s){
+ if(session!==s||!dlg.open)return;
+ if(frame){cancelAnimationFrame(frame);frame=0;}
+ s.complete=true;s.painting=false;
+ render();savePainting(s);
+}
+function startPainting(){
+ const s=session;if(!s?.img||s.painting||!dlg.open)return;
+ stencil.clearRect(0,0,cv.width,cv.height);
+ s.complete=false;s.painting=true;s.saveError=null;
+ next.disabled=false;finish.disabled=false;
+ say();render();
+ if(motion.matches){finishPainting(s);return;}
+ const duration=2700;
+ let started=null;
+ function animate(time){
+  frame=0;
+  if(session!==s||!dlg.open||!s.painting)return;
+  if(started===null)started=time;
+  const progress=Math.min(1,(time-started)/duration);
+  if(progress>=1||motion.matches){finishPainting(s);return;}
+  stencil.clearRect(0,0,cv.width,cv.height);
+  // Soft overlapping washes open in sequence, with a brief blend rather than hard sections.
+  for(let n=0;n<order.length;n++){
+   const t=Math.max(0,Math.min(1,progress*(order.length+1)-n));
+   if(t>0)showSection(order[n],Math.sin(t*Math.PI/2));
+  }
+  render();
+  frame=requestAnimationFrame(animate);
+ }
+ frame=requestAnimationFrame(animate);
+}
+next.addEventListener("click",startPainting);
+finish.addEventListener("click",()=>{const s=session;if(s?.complete&&!s.saved)savePainting(s);});
+again.addEventListener("click",startPainting);
 q("myth-paint-close").addEventListener("click",()=>dlg.close());
 dlg.addEventListener("close",()=>{
  const old=session;session=null;epoch++;
@@ -90,7 +93,7 @@ dlg.addEventListener("close",()=>{
 });
 window.MythicalWatercolor={open({name,src,saved,save,back}){
  if(dlg.open)return;
- const generation=++epoch,s={img:null,cells:new Set(),complete:false,pointer:null,saved,save,back};
+ const generation=++epoch,s={img:null,complete:false,painting:false,saveError:null,saved,save,back};
  session=s;next.hidden=false;next.disabled=true;finish.hidden=true;again.hidden=true;
  cv.hidden=true;cv.removeAttribute("data-finished");
  q("myth-paint-title").textContent=name+" · Watercolor";
@@ -109,8 +112,8 @@ window.MythicalWatercolor={open({name,src,saved,save,back}){
   guide.fillStyle="#f3e8d1";guide.fillRect(0,0,paper.width,paper.height);
   guide.globalAlpha=.26;guide.filter="grayscale(1)";guide.drawImage(image,0,0,paper.width,paper.height);
   s.img=image;s.paper=paper;s.complete=saved;
-  if(saved)for(let i=0;i<zones;i++)s.cells.add(i);
   cv.hidden=false;next.disabled=false;finish.disabled=false;say();render();
+  if(!saved)startPainting();
  };
  image.onerror=()=>{if(session===s)status.textContent="The watercolor couldn’t load. Close it and try again.";};
  image.src=src;

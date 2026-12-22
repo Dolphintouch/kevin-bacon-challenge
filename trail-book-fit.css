@@ -140,3 +140,32 @@ html.mythical-pocket-mode #mythical-journal[data-folio-fit]:has(#journal-storyte
  .folio-art-panel .book-paint-art,.trail-journal .folio-art-panel .tj-thumb img,.folio-art-panel .folio-art-reference{max-height:calc(var(--folio-height,20rem)*.48)}
  .folio-art-panel .book-painting,.trail-journal .folio-art-panel .tj-thumb{width:min(78%,calc(var(--folio-height,20rem)*.78))}
 }
+/* Compact chapter contents: the normal page turn starts with the first actual illustration.
+   The optional named directory is separate, with a deliberate short list on each leaf. */
+.tj-summary-list{list-style:none;padding:0;margin:.45rem 0;font-size:clamp(.84rem,1.4vw,1rem);line-height:1.36}
+.tj-summary-list li{padding:.22rem .05rem;border-bottom:1px solid #ae926a4a}
+.tj-jump-label{display:block;margin-top:.7rem;font-weight:650;color:#435744}
+.tj-jump-record{display:block;width:100%;max-width:100%;min-height:44px;font:inherit;color:#344c44;background:#fffae6;border:1px solid #b59b70;border-radius:.4rem;padding:.35rem}
+.tj-index-tip{font-size:.88rem}
+.tj-short-missing li{margin:.28rem 0;padding:.15rem 0}
+.tj-short-missing small{line-height:1.25}
+.trail-chapter-page-select{font:inherit;min-height:40px;max-width:42%;padding:.32rem .55rem;border:1px solid #ad966b99;border-radius:.4rem;background:#27394a;color:#ffeed1}
+.trail-chapter-page-select[hidden]{display:none!important}
+.book-nav-middle{min-width:0;display:flex;align-items:center;justify-content:center;gap:.35rem;flex-wrap:wrap}
+#book-contents-jump{font-size:.83rem;padding:.28rem .45rem;min-height:36px}
+#book-contents-jump[hidden]{display:none!important}
+@media(max-height:600px) and (orientation:landscape){
+ .tj-contents .tj-page h3{margin:.25rem 0;font-size:1.1rem}
+ .tj-contents .tj-page p{margin:.26rem 0;font-size:.85rem;line-height:1.28}
+ .tj-summary-list{margin:.2rem 0;line-height:1.2}
+ .tj-summary-list li{padding:.1rem 0}
+ .tj-jump-label{margin-top:.3rem}
+ .tj-contents .tj-goal-note{margin:.25rem 0;padding:.25rem .4rem}
+ .tj-contents .tj-missing-toggle,.tj-contents .tj-log,.tj-jump-record{min-height:36px}
+}
+@media(max-width:500px){
+ .trail-chapter-head{gap:.26rem;flex-wrap:wrap}
+ .trail-chapter-head h2{font-size:1.08rem}
+ .trail-chapter-page-select{max-width:38%;font-size:.9rem}
+ .trail-chapter-head button{padding:.3rem .48rem;font-size:.9rem}
+}

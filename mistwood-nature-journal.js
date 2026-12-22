@@ -5,7 +5,7 @@ window.TrailJournal=function({title,atlas,places,records,isLogged,onLog,where,fa
  const all=records.flatMap((list,area)=>list.map((rec,j)=>({area,j,rec,key:area+":"+j})));
  const saved=()=>all.filter(e=>isLogged(e.area,e.j));
 
- let view="cover",picked=null,serial=0,returnFocus=null,paintingTurn=0,fieldSpotter=false,missingMode=false,filter="all";
+ let view="cover",picked=null,serial=0,returnFocus=null,paintingTurn=0,fieldSpotter=false,missingMode=false,filter="all",missingPage=0;
  const watercolours=new Set();
  try{const list=JSON.parse(localStorage.getItem(paintSlot)||"[]");if(Array.isArray(list))list.forEach(k=>{if(all.some(e=>e.key===k))watercolours.add(k)})}catch{}
  function savePaint(e){watercolours.add(e.key);try{localStorage.setItem(paintSlot,JSON.stringify([...watercolours]));return true}catch{return false}}
@@ -44,7 +44,7 @@ window.TrailJournal=function({title,atlas,places,records,isLogged,onLog,where,fa
  function render(motion=false){
   dialog.dataset.folioView=view;
   stage.replaceChildren();const list=saved(),pos=picked?list.findIndex(e=>e.key===picked.key):-1;
-  nav.hidden=view==="cover"||view==="painting";index.hidden=view==="index"||(view==="entry"&&pos<=0);prev.disabled=false;next.disabled=false;
+  nav.hidden=view==="cover"||view==="painting";index.hidden=view==="index"&&!missingMode;prev.disabled=false;next.disabled=false;
   if(view==="cover"){
    const c=tag("div",null,"tj-cover"),jacket=tag("div",null,"tj-jacket");const im=tag("img");im.src="moonlight-leather-journal.webp";im.alt="An old leather field journal";jacket.append(im,jacketTwine());
 
@@ -56,7 +56,7 @@ window.TrailJournal=function({title,atlas,places,records,isLogged,onLog,where,fa
       setTimeout(()=>{if(dialog.open&&n===serial)change("index",null,false)},1250);
     },1570);
    },"strong");
-   b.dataset.tjFocus="";c.append(tag("span",title,"tj-cover-label"),jacket,b,button("Show what I’m missing",()=>{missingMode=true;change("index",null,false)},"tj-missing-toggle"));stage.append(c);return;
+   b.dataset.tjFocus="";c.append(tag("span",title,"tj-cover-label"),jacket,b,button("Show what I’m missing",()=>{missingMode=true;missingPage=0;change("index",null,false)},"tj-missing-toggle"));stage.append(c);return;
   }
   if(view==="back"){
    prev.textContent=list.length?"‹ Last entry":"‹ Contents";next.disabled=!window.TrailBookChapters?.hasTurn(1);next.textContent=next.disabled?"End of journal":"Next chapter ›";q("tj-count").textContent="Back cover";
@@ -71,70 +71,47 @@ window.TrailJournal=function({title,atlas,places,records,isLogged,onLog,where,fa
   left.append(tag("span","Page "+(view==="index"?1:pnum),"tj-kicker tj-folio"));
   right.append(tag("span","Page "+(view==="index"?2:pnum+1),"tj-kicker tj-folio"));
   if(view==="index"){
-  const leftHead=tag("h3",missingMode?"What I’m missing":fieldSpotter?"Field spotter checklist":"Sightings checklist");
-  if(view==="index")leftHead.dataset.tjFocus="";
-  left.append(leftHead);
-  const goalArea=picked?.area??activeArea(),goals=required[goalArea]||[];
-  if(goals.length){const box=tag("section",null,"tj-goal-note");box.append(tag("strong","Required finds · "+places[goalArea]));const ul=tag("ul");for(const j of goals){const rec=records[goalArea][j];ul.append(tag("li",(isLogged(goalArea,j)?"✓ ":"○ ")+rec[3]+" · "+rec[0]));}box.append(ul);left.append(box);}
-  const missing=all.filter(e=>!isLogged(e.area,e.j));
-  left.append(button(missingMode?"Back to sightings checklist":"Show what I’m missing ("+missing.length+")",()=>{
-   missingMode=!missingMode;render(false);focus(stage.querySelector(".tj-missing-toggle"));
-  },"tj-missing-toggle"));
-  if(missingMode){
-   left.append(tag("p",missing.length?missing.length+" nature "+(missing.length===1?"find":"finds")+" left across Mistwood.":"All "+all.length+" nature finds are logged.","tj-tally"));
-   for(const [area,place] of places.entries()){
-    const entries=missing.filter(e=>e.area===area);
-    if(!entries.length)continue;
-    const group=tag("section",null,"tj-area"),head=tag("h4",place);
-    head.append(tag("span",String(entries.length)+" left"));group.append(head);
-    const names=tag("ul",null,"tj-missing-names");
-    for(const e of entries){
-     const row=tag("li"),location=where(e.area,e.j);
-     row.append(tag("strong",e.rec[3]));
-     const clues=[location?.title,e.rec[0]].filter(Boolean);
-     if(clues.length)row.append(tag("small",clues.join(" · ")));
-     names.append(row);
-    }
-    group.append(names);left.append(group);
+   const missing=all.filter(e=>!isLogged(e.area,e.j)), goalArea=activeArea(),goals=required[goalArea]||[];
+   const leftHead=tag("h3",missingMode?"What I’m missing":"Sightings checklist");leftHead.dataset.tjFocus="";left.append(leftHead);
+   if(missingMode){
+    // This is an optional directory, not part of the normal turn-through.
+    // Six compact rows per spread, with the locations and clues still visible.
+    const chunk=6, pages=Math.max(1,Math.ceil(missing.length/chunk));missingPage=Math.max(0,Math.min(pages-1,missingPage));
+    const piece=missing.slice(missingPage*chunk,(missingPage+1)*chunk);
+    left.append(tag("p",missing.length?missing.length+" discoveries left in this chapter.":"Every nature find in this chapter is logged.","tj-tally"));
+    right.append(tag("h3","Where to look"));
+    const renderMissing=(host,rows)=>{
+     const ul=tag("ul",null,"tj-missing-names tj-short-missing");
+     for(const e of rows){const li=tag("li"),loc=where(e.area,e.j);li.append(tag("strong",e.rec[3]));const hints=[places[e.area],loc?.title,e.rec[0]].filter(Boolean);if(hints.length)li.append(tag("small",hints.join(" · ")));ul.append(li);}
+     if(rows.length)host.append(ul);
+    };
+    renderMissing(left,piece.slice(0,Math.ceil(piece.length/2)));
+    renderMissing(right,piece.slice(Math.ceil(piece.length/2)));
+    if(piece.length<2)right.append(tag("p",piece.length?"Use the clue beside your remaining find.":"You’ve completed the checklist!"));
+    right.append(button("Back to journal",()=>{missingMode=false;missingPage=0;change("index",null,false)},"tj-missing-toggle"));
+    prev.textContent=missingPage?"‹ Earlier finds":"‹ Contents";
+    next.textContent=missingPage+1<pages?"More missing finds ›":"Back to journal ›";
+    q("tj-count").textContent="Missing finds · "+(missingPage+1)+" / "+pages;
+   }else{
+    left.append(tag("p",list.length+" / "+all.length+" nature finds recorded","tj-tally"));
+    if(goals.length){const box=tag("section",null,"tj-goal-note");box.append(tag("strong","Required finds · "+places[goalArea]));const ul=tag("ul");for(const j of goals){const rec=records[goalArea][j];if(rec)ul.append(tag("li",(isLogged(goalArea,j)?"✓ ":"○ ")+rec[3]));}box.append(ul);left.append(box);}
+    const areaList=tag("ul",null,"tj-summary-list");
+    for(const [area,place] of places.entries()){const entries=all.filter(e=>e.area===area);if(entries.length)areaList.append(tag("li",place+" · "+entries.filter(e=>isLogged(e.area,e.j)).length+" / "+entries.length));}
+    left.append(areaList,button("Show what I’m missing ("+missing.length+")",()=>{missingMode=true;missingPage=0;change("index",null,false)},"tj-missing-toggle"));
+    right.append(tag("h3","Your illustrated field notes"));
+    if(list.length){
+     right.append(button("Open first recorded find ›",()=>change("entry",list[0]),"tj-log"));
+     const label=tag("label","Jump straight to a recorded find","tj-jump-label");label.htmlFor="tj-jump-record";
+     const jump=tag("select",null,"tj-jump-record");jump.id="tj-jump-record";jump.setAttribute("aria-label","Jump to a recorded find");
+     const placeholder=tag("option","Choose a sighting…");placeholder.value="";jump.append(placeholder);
+     for(const e of list){const option=tag("option",e.rec[3]+" · "+places[e.area]);option.value=e.key;jump.append(option);}
+     jump.addEventListener("change",()=>{const e=list.find(x=>x.key===jump.value);if(e)change("entry",e);});right.append(label,jump);
+     right.append(tag("p","Each recorded sighting has its watercolour on one leaf and its notes on the other. Turn Next to begin.","tj-index-tip"));
+    }else right.append(tag("p","Your first sighting is waiting out on the trail. Log a find and watch its watercolour appear here."));
+    prev.textContent=window.TrailBookChapters?.hasTurn(-1)?"‹ Previous chapter":"‹ Front cover";
+    next.textContent=list.length?"Next ›":window.TrailBookChapters?.hasTurn(1)?"Next chapter ›":"Back cover ›";
+    q("tj-count").textContent="Contents · "+list.length+" / "+all.length+" finds";
    }
-  }else{
-   const checklist=all.filter(e=>fieldSpotter||e.rec[5]==="Wildlife"),
-    observed=checklist.filter(e=>isLogged(e.area,e.j)).length;
-   left.append(tag("p",observed+" / "+checklist.length+(fieldSpotter?" nature finds logged":" wildlife sightings logged"),"tj-tally"));
-   for(const [area,place] of places.entries()){
-    const entries=checklist.filter(e=>e.area===area),found=entries.filter(e=>isLogged(e.area,e.j));
-    const group=tag("section",null,"tj-area"),head=tag("h4",place);
-    head.append(tag("span",found.length+"/"+entries.length));group.append(head);
-    if(found.length){
-     const ul=tag("ul",null,"tj-area-list tj-recorded-list");
-     for(const e of found){const li=tag("li");li.append(button("✓ "+e.rec[3],()=>change("entry",e),"tj-seen"));ul.append(li);}
-     group.append(ul);
-    }
-    if(entries.length>found.length){
-     const count=entries.length-found.length;
-     group.append(tag("p",count+" "+(fieldSpotter?(count===1?"find":"finds"):(count===1?"wildlife sighting":"wildlife sightings"))+" still to discover","tj-unseen-count"));
-    }
-    left.append(group);
-   }
-   left.append(button(fieldSpotter?"‹ Wildlife checklist":"Open field spotter checklist ›",()=>{
-    fieldSpotter=!fieldSpotter;render(false);focus(stage.querySelector(".tj-list-toggle"));
-   },"tj-list-toggle"));
-  }
-   prev.textContent=window.TrailBookChapters?.hasTurn(-1)?"‹ Previous page":"‹ Front cover";next.textContent=list.length?"Next ›":window.TrailBookChapters?.hasTurn(1)?"Next chapter ›":"Back cover ›";q("tj-count").textContent="Pages 1–2 · "+list.length+" / "+all.length+" finds";
-   right.append(tag("h3","How to use this journal"));
-   right.append(tag("p","Tap a creature or a nature sparkle to open its journal entry. The checklist names the two specific finds you need for the level. Everything else is optional and can still be painted."));
-   right.append(tag("p","Turn the page to browse the notes and watercolours you’ve collected."));
-   if(list.length){
-    const bar=tag("div",null,"tj-filter");bar.setAttribute("role","group");bar.setAttribute("aria-label","Filter field notes");
-    for(const [k,l] of [["all","All notes"],["wild","Wildlife"],["other","Other nature"]]){
-     const b=button(l,()=>{filter=k;render(false);stage.querySelector('[data-tj-filter="'+k+'"]')?.focus({preventScroll:true})});b.dataset.tjFilter=k;b.setAttribute("aria-pressed",String(filter===k));bar.append(b)
-    }
-    right.append(bar,tag("h4","Field notes"));
-    const notes=tag("ul",null,"tj-notes");
-    const entries=list.filter(e=>filter==="all"||(filter==="wild")=== (e.rec[5]==="Wildlife"));
-    entries.forEach(e=>{const li=tag("li");li.append(button(e.rec[3],()=>change("entry",e),"tj-note-link"),tag("small",places[e.area]+" · "+e.rec[5]));if(watercolours.has(e.key))li.append(tag("span","Watercolour saved","tj-note-saved"));notes.append(li)});
-    if(entries.length)right.append(notes);else right.append(tag("p","No notes in this group yet."));
-   }else right.append(tag("p","The pages are still blank. Your first sighting is waiting out on the trail."));
   }else{
    prev.textContent=pos>0?"‹ Back":"‹ Contents";next.textContent=pos<0?"Next ›":pos===list.length-1?(window.TrailBookChapters?.hasTurn(1)?"Next chapter ›":"Back cover ›"):"Next ›";next.disabled=pos<0;
    q("tj-count").textContent=pos<0?"New sighting":"Pages "+pnum+"–"+(pnum+1)+" · Entry "+(pos+1)+" of "+list.length;
@@ -200,16 +177,16 @@ window.TrailJournal=function({title,atlas,places,records,isLogged,onLog,where,fa
  }
  q("trailJournalTitle").textContent=title;q("tj-close").onclick=()=>dialog.close();
 
- q("natureJournalOpen").onclick=e=>{fieldSpotter=false;missingMode=false;filter="all";begin(window.TrailBookChapters?.frameMode?"index":"cover",null,e.currentTarget)};
+ q("natureJournalOpen").onclick=e=>{fieldSpotter=false;missingMode=false;missingPage=0;filter="all";begin(window.TrailBookChapters?.frameMode?"index":"cover",null,e.currentTarget)};
  dialog.addEventListener("trail-last-page",()=>{const last=saved().at(-1);change(last?"entry":"index",last||null,false);});
  let swipeStart=null;
  stage.addEventListener("pointerdown",e=>{if(e.pointerType!=="touch"||e.target.closest("button,a")||!["index","entry"].includes(view))return;swipeStart={x:e.clientX,y:e.clientY}});
  stage.addEventListener("pointercancel",()=>{swipeStart=null});
  stage.addEventListener("pointerup",e=>{if(!swipeStart)return;const dx=e.clientX-swipeStart.x,dy=e.clientY-swipeStart.y;swipeStart=null;if(Math.abs(dx)<58||Math.abs(dx)<Math.abs(dy)*1.55)return;const b=dx<0?next:prev;if(!b.disabled)b.click()});
 
- index.onclick=()=>change("index");
- prev.onclick=()=>{const list=saved(),i=picked?list.findIndex(e=>e.key===picked.key):-1;if(view==="index"){if(!window.TrailBookChapters?.requestTurn(-1))change("cover",null,false);}else if(view==="back"&&list.length)change("entry",list.at(-1));else if(i>0)change("entry",list[i-1],true,-1);else change("index",null,true,-1)};
- next.onclick=()=>{const list=saved(),i=picked?list.findIndex(e=>e.key===picked.key):-1;if(view==="index"&&list.length)change("entry",list[0]);else if(i>=0&&i+1<list.length)change("entry",list[i+1]);else if(!window.TrailBookChapters?.requestTurn(1))change("back")};
+ index.onclick=()=>{missingMode=false;missingPage=0;change("index")};
+ prev.onclick=()=>{const list=saved(),i=picked?list.findIndex(e=>e.key===picked.key):-1;if(view==="index"){if(missingMode){if(missingPage>0){missingPage--;change("index",null,true,-1);}else{missingMode=false;change("index",null,true,-1);}return;}if(!window.TrailBookChapters?.requestTurn(-1))change("cover",null,false);}else if(view==="back"&&list.length)change("entry",list.at(-1));else if(i>0)change("entry",list[i-1],true,-1);else change("index",null,true,-1)};
+ next.onclick=()=>{const list=saved(),i=picked?list.findIndex(e=>e.key===picked.key):-1;if(view==="index"&&missingMode){const max=Math.max(1,Math.ceil(all.filter(e=>!isLogged(e.area,e.j)).length/6));if(missingPage+1<max){missingPage++;change("index",null,true);}else{missingMode=false;missingPage=0;change("index",null,false);}return;}if(view==="index"&&list.length)change("entry",list[0]);else if(i>=0&&i+1<list.length)change("entry",list[i+1]);else if(!window.TrailBookChapters?.requestTurn(1))change("back")};
  dialog.addEventListener("close",()=>{serial++;paintingTurn++;const target=onClose(picked?.area,picked?.j)||returnFocus;if(target?.isConnected)target.focus({preventScroll:true})});
- return {openContents(from,missing=false){fieldSpotter=false;missingMode=missing;filter="all";begin("index",null,from)},openSighting(area,j,from){const e=all.find(e=>e.area===area&&e.j===j);if(e)begin("entry",e,from)},close(){if(dialog.open)dialog.close()}};
+ return {openContents(from,missing=false){fieldSpotter=false;missingMode=missing;missingPage=0;filter="all";begin("index",null,from)},openSighting(area,j,from){const e=all.find(e=>e.area===area&&e.j===j);if(e)begin("entry",e,from)},close(){if(dialog.open)dialog.close()}};
 };
