@@ -548,6 +548,17 @@ function mount(){
    alt:"A freshwater fish jumps in the twilight pool at Dragonfly Bend.",land,zoom:1,x:50,y:50};
   shutterReturn=d.opener;clickShutter();showPrint(photo);
  });
+ stage.addEventListener("rockpool-camera-shutter",e=>{
+  const d=e.detail;if(!d)return;
+  if(!au||file()!=="moonlight-painted-coast-pools.webp"||!Number.isInteger(d.phase)||d.phase<0||d.phase>5){d.error="Return to the rock pool to photograph the hermit crab.";return;}
+  if(!get().camera){d.error="Pick up the brass camera at Where the Paths Meet, then come back to the pool.";return;}
+  if(darkroom.open||finder.open){d.error="Close the camera before taking another photo.";return;}
+  if(get().photos.length>=max){d.error="Your scrapbook is full. Remove a photo to make room.";return;}
+  const labels=["In its sandy shell","Inspecting the green shell","Between two shells","Trying on the green shell","Going back to its own shell","Back in its sandy shell"];
+  const photo={file:"moonlight-painted-rockpool-print-"+d.phase+".webp",caption:"Hermit crab at Tidal Rock Pools · "+labels[d.phase],region:where,
+   alt:"A close-up of a hermit crab in a moonlit rock pool. "+labels[d.phase]+".",zoom:1,x:50,y:50};
+  d.error="";shutterReturn=d.opener;clickShutter();showPrint(photo);
+ });
  function headlandCheck(mode) {
   if(!au||file()!==headlandFile||!["lookout","binoculars"].includes(mode))return "Return to Moonwater Headland to take a whale photo.";
   if(!get().camera)return "Pick up the brass camera at Where the Paths Meet.";

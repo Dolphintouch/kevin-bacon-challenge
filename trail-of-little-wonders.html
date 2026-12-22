@@ -713,9 +713,10 @@ body:has(dialog[open]){overflow:hidden}
 <link rel="stylesheet" href="trail-discovery-recap.css?v=1"><script src="trail-discovery-recap.js?v=1"></script>
 <link rel="stylesheet" href="trail-travelling-tags.css?v=painted-rowan-1"><script src="trail-travelling-tags.js?v=early-kevin-1"></script><link rel="stylesheet" href="trail-early-kevin.css?v=1"><script src="trail-early-kevin.js?v=1"></script>
 <link rel="stylesheet" href="trail-cache-shop.css?v=creek-lights-1"><link rel="stylesheet" href="trail-shared-hides.css?v=1"><script src="trail-shared-hides.js?v=regional-keepsakes-1"></script><link rel="stylesheet" href="trail-hide-scroll.css?v=1"><script src="trail-hide-scroll.js?v=1"></script><script src="trail-shopkeeper-motion.js?v=pam-wattle-1"></script><link rel="stylesheet" href="pam-trail-guide.css?v=2"><link rel="stylesheet" href="pam-trail-guide-wattle.css?v=1"><link rel="stylesheet" href="trail-water-motion.css?v=1"><link rel="stylesheet" href="trail-woodland-motion.css?v=1"><script src="trail-water-motion.js?v=1" defer></script><script src="trail-woodland-motion.js?v=1" defer></script><script src="trail-hide-workshop.js?v=picnic-shelf-1"></script>
-<link rel="stylesheet" href="trail-camera.css?v=moon-post-1"><link rel="stylesheet" href="trail-book-pocket.css?v=full-size-books-1"><script src="trail-book-pocket.js?v=folio-turn-1" defer></script><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-exp-netherlands.js?v=trail-moments-1" defer></script><script src="trail-exp-germany.js?v=trail-moments-1" defer></script><script src="trail-exp-scotland.js?v=trail-moments-1" defer></script><link rel="stylesheet" href="trail-scrapbook-film.css?v=1"><link rel="stylesheet" href="trail-loch-otter.css?v=1"><script src="trail-loch-otter.js?v=1" defer></script><script src="trail-camera.js?v=early-kevin-1" defer></script><link rel="stylesheet" href="trail-book-chapters.css?v=folio-turn-1"><link rel="stylesheet" href="trail-book-fit.css?v=1"><script src="trail-book-fit.js?v=sighting-landing-1" defer></script>
+<link rel="stylesheet" href="trail-camera.css?v=moon-post-1"><link rel="stylesheet" href="trail-book-pocket.css?v=full-size-books-1"><script src="trail-book-pocket.js?v=folio-turn-1" defer></script><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-exp-netherlands.js?v=trail-moments-1" defer></script><script src="trail-exp-germany.js?v=trail-moments-1" defer></script><script src="trail-exp-scotland.js?v=trail-moments-1" defer></script><link rel="stylesheet" href="trail-scrapbook-film.css?v=1"><link rel="stylesheet" href="trail-loch-otter.css?v=1"><script src="trail-loch-otter.js?v=1" defer></script><script src="trail-camera.js?v=rockpool-1" defer></script><link rel="stylesheet" href="trail-book-chapters.css?v=folio-turn-1"><link rel="stylesheet" href="trail-book-fit.css?v=1"><script src="trail-book-fit.js?v=sighting-landing-1" defer></script>
 <script src="trail-book-chapters.js?v=fit-leaves-1" defer></script><link rel="stylesheet" href="trail-backpack-pockets.css?v=1"><link rel="stylesheet" href="trail-magnifier.css?v=1"><script src="trail-magnifier.js?v=1"></script><link rel="stylesheet" href="trail-ant-picnic.css?v=sunset-1"><script src="trail-ant-picnic.js?v=sunset-1"></script><script src="trail-backpack-pockets.js?v=1" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
 <link rel="stylesheet" href="trail-backpack-style.css?v=backpack-view-1"><link rel="stylesheet" href="trail-earned-patches.css?v=handmade-1"><script src="trail-earned-patches.js?v=handmade-1" defer></script><script src="trail-backpack-style-patches.js?v=angle-1" defer></script><link rel="stylesheet" href="trail-backpack-charms.css?v=dangle-1"><script src="trail-backpack-charm-pins.js?v=1"></script>
+<link rel="stylesheet" href="au-firefly-exposure.css?v=1"><script src="au-firefly-exposure.js?v=1"></script>
 <link rel="stylesheet" href="trail-first-cache.css?v=1"><script src="trail-first-cache.js?v=1"></script>
 <link rel="stylesheet" href="trail-reset.css?v=1"><script src="trail-reset.js?v=map-iv-1"></script>
 <style id="glade-stars-ui">
@@ -745,6 +746,8 @@ body:has(dialog[open]){overflow:hidden}
 (() => {const url = new URL(location.href);document.documentElement.dataset.trailEntrance = url.hash || url.searchParams.has("book-chapter") || url.searchParams.get("local-map")==="1" ? "entered" : "welcome";})();
 </script><link rel="stylesheet" href="pam-glade-music.css?v=start-music-1"><script src="pam-glade-music.js?v=start-music-1" defer></script>
 <link rel="stylesheet" href="trail-wayfinding.css?v=first-trail-1">
+<link rel="stylesheet" href="trail-rockpool.css?v=1">
+<script src="trail-rockpool.js?v=1"></script>
 </head>
 <body><header><a href="./">Dolphintouch · Kevin Bacon Challenge</a><span class="badge">Moonlight expedition</span></header>
 <main><section class="hero trail-entrance" id="trail-entrance" aria-labelledby="entrance-title">
@@ -2143,6 +2146,7 @@ function chooseProfile(raw){
  }else if(other){state=clean();state.player=name;}
  else{state={...state,player:name};}
  if(!save()){state=old;el("profile-status").textContent="This browser couldn’t save that name. Your current progress is unchanged.";return false;}
+ if(!oldName&&!known)window.TrailFireflyExposure?.nameGuest(state.player);
  window.TrailSleighLoot?.profileChanged();render();if(oldName&&playerKey(oldName)!==playerKey(state.player)||known&&old!==state)painted.reset();profileView(true);
  el("profile-status").textContent=known&&key!==playerKey(oldName)?"Resumed "+state.player+".":"Saved as "+state.player+" in this browser.";
  return true;
@@ -2926,6 +2930,9 @@ const painted=(()=>{
   img.src="moonlight-painted-"+n.art+".webp";img.alt=n.alt;el("painted-badge").textContent=n.title;el("painted-help").textContent=n.text;note.textContent="";
   stage.classList.remove("arriving","moment-view");stage.removeAttribute("data-moment");void stage.offsetWidth;stage.classList.add("arriving");markers.replaceChildren();foot.replaceChildren();
   for(const [id,name,x,y] of n.steps||[])trailDirection(id,name,[x,y],routeDirection(id,name,n));
+  if(at==="glade"&&window.TrailFireflyExposure){
+   const glass=control("Set up a firefly photo",false,()=>window.TrailFireflyExposure.open(glass,()=>playerKey(state.player)),"observe");
+  }
   stopHeadlandSea?.();stopHeadlandSea=null;
   if(key==="coast-headland"){
    if(routeTrail.at(-2)==="coast-banksia-rise")trailDirection("coast-banksia-rise","Back to Banksia Rise",null,"back");
@@ -3063,6 +3070,7 @@ const painted=(()=>{
   if(at!=="glade"){const previous=n.parent||(at==="crossing"?"glade":"crossing"),label=n.returnText||(n.parent?"Back to "+nodes[previous].title:"Take the path back");trailDirection(previous,label,n.returnMarker,"back");}
   paintNature(at);wildlifeMeter(at);
   reef?.controls(at,{stage,foot,marker:makeMarker,control,note});
+  if(key==="coast-pools")window.TrailRockpool?.mount({stage,control,marker:makeMarker});
   if(at==="coast-reef-cave"&&window.openMoonwaterJigsaw){
    const onRock=()=>{
     const name=playerKey(state.player),slot=nextKey+":moonwater-jigsaw:"+encodeURIComponent(name);

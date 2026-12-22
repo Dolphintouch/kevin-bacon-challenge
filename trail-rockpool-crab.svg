@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 136">
+ <defs>
+ <linearGradient id="leg" x2=".2" y2="1"><stop stop-color="#ecbf88"/><stop offset=".4" stop-color="#a75439"/><stop offset=".7" stop-color="#683725"/><stop offset="1" stop-color="#301f1a"/></linearGradient>
+ <radialGradient id="claw" cx=".35" cy=".27" r=".78"><stop stop-color="#ffd59f"/><stop offset=".33" stop-color="#da8867"/><stop offset=".64" stop-color="#94442b"/><stop offset="1" stop-color="#3b271f"/></radialGradient>
+ <radialGradient id="body"><stop stop-color="#cd8263"/><stop offset=".65" stop-color="#963f2e"/><stop offset="1" stop-color="#563122"/></radialGradient>
+ <filter id="s" x="-30%" y="-40%" width="160%" height="190%"><feGaussianBlur stdDeviation="3"/></filter>
+ </defs>
+ <ellipse cx="109" cy="104" rx="70" ry="12" fill="#162519" opacity=".6" filter="url(#s)"/>
+ <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M94 81Q68 94 57 112L44 117M104 85Q81 100 80 116L68 122M118 87L105 107L110 121M128 83L150 98L160 109" stroke="#392824" stroke-width="9" opacity=".85"/>
+ <path d="M94 81Q68 94 57 112L44 117M104 85Q81 100 80 116L68 122M118 87L105 107L110 121M128 83L150 98L160 109" stroke="url(#leg)" stroke-width="6"/>
+ <path d="M99 79Q72 90 62 106M111 92Q91 108 94 113M125 84L132 103L142 117" stroke="#e3a477" stroke-width="3" opacity=".85"/>
+ </g>
+ <path d="M68 81C66 64 76 59 93 61 117 59 135 61 148 70L152 89C141 101 122 102 110 95 93 97 75 96 68 81Z" fill="url(#body)" stroke="#513d2a" stroke-width="2"/>
+ <path d="M124 73Q137 54 150 55M134 77Q151 66 162 68" fill="none" stroke="#b77559" stroke-linecap="round" stroke-width="5"/>
+ <g fill="#182825" stroke="#8e654a" stroke-width="1"><ellipse cx="150" cy="54" rx="6" ry="5"/><ellipse cx="162" cy="68" rx="5" ry="4"/></g>
+ <path d="M149 52l1-1m11 15 1-1" stroke="#fff1d1" stroke-width="2" stroke-linecap="round"/>
+ <path d="M143 75Q166 45 194 41M143 78Q165 56 186 55" fill="none" stroke="#e5b186" stroke-width="1.5" stroke-linecap="round"/>
+ <path d="M126 84Q150 77 165 80Q180 66 188 74L197 79Q197 84 183 85L198 89Q186 104 166 96L149 97 132 94Z" fill="url(#claw)" stroke="#683e2e" stroke-width="2"/>
+ <path d="M166 83Q179 77 187 78M161 89Q172 93 188 92" fill="none" stroke="#f8bd91" stroke-linecap="round" stroke-width="2" opacity=".75"/>
+ <path d="M125 79Q135 73 145 78M85 82Q92 76 104 77M106 95l7-3" fill="none" stroke="#fac18c" stroke-width="2" opacity=".65"/>
+</svg>

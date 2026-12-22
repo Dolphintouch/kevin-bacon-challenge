@@ -1,0 +1,28 @@
+.au-exposure-dialog{box-sizing:border-box;width:min(46rem,calc(100vw - 1rem));max-height:calc(100dvh - 1rem);color:#fff2d5;background:#172139;border:1px solid #c69b67;border-radius:1rem;padding:clamp(.65rem,2.2vw,1.1rem);box-shadow:0 1rem 3.8rem #050814bf;overflow:auto}
+.au-exposure-dialog::backdrop{background:#0a1024c7;backdrop-filter:blur(3px)}
+.au-exposure-head,.au-exposure-actions{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+.au-exposure-actions{justify-content:flex-start}
+.au-exposure-head h2{color:#ffdda6;font:700 clamp(1.24rem,4.7vw,1.75rem)/1.1 Georgia,serif;margin:0}
+.au-exposure-head button,.au-exposure-actions button,.au-exposure-actions a{min-height:44px;box-sizing:border-box}
+.au-exposure-actions a:not([hidden]){display:inline-flex;align-items:center;padding:.45rem .65rem;color:#ded8ff}
+.au-exposure-actions [hidden],.au-exposure-picture [hidden]{display:none}
+.au-exposure-picture{position:relative;isolation:isolate;margin:.56rem 0;overflow:hidden;aspect-ratio:3/2;background:#162543;border:1px solid #deb975;border-radius:.65rem;box-shadow:0 .28rem .7rem #05071754}
+.au-exposure-dialog .au-exposure-picture{max-height:min(52dvh,26rem)}
+.au-exposure-picture .au-exposure-wood,.au-exposure-picture .au-exposure-wing{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.au-exposure-picture .au-exposure-wood{filter:brightness(.77) saturate(.9)}
+.au-exposure-picture[data-phase="photo"] .au-exposure-wood{filter:brightness(.86) saturate(.83)}
+.au-exposure-camera{position:absolute;width:clamp(2.7rem,14%,6rem);left:25%;bottom:8%;filter:drop-shadow(0 .2rem .5rem #050614)}
+.au-exposure-dots{position:absolute;inset:0;pointer-events:none}
+.au-exposure-dots i{position:absolute;left:var(--x);top:var(--y);width:4px;height:4px;border-radius:50%;background:#fff1b1;box-shadow:0 0 9px 3px #ffb839aa;animation:auExposureDrift 2s var(--t) ease-in-out infinite alternate}
+.au-exposure-picture:not([data-phase="exposing"]) .au-exposure-dots,.au-exposure-picture:not([data-phase="setup"]) .au-exposure-camera{display:none}
+.au-exposure-picture[data-phase="photo"] .au-exposure-wing{animation:auExposureDevelop .6s ease-out both}
+@keyframes auExposureDrift{from{opacity:.18;transform:translate(calc(var(--dx) * -.4),calc(var(--dy) * -.4))}to{opacity:1;transform:translate(var(--dx),var(--dy))}}
+@keyframes auExposureDevelop{from{opacity:.12;filter:blur(3px)}to{opacity:1;filter:blur(0)}}
+.au-exposure-note{color:#eee0c9;font-size:.94rem;line-height:1.45;margin:.6rem 0}
+.myth-folio-leaf .au-exposure-picture{max-height:min(32dvh,19rem);width:min(100%,24rem);margin:.45rem auto;border:3px solid #f3e2be;border-radius:.25rem;filter:sepia(.12)}
+@media (prefers-reduced-motion:reduce){.au-exposure-picture *{animation:none!important}}
+.au-exposure-stump{position:absolute;left:6%;bottom:-12%;width:45%;height:28%;background:url("moonlight-backpack-stump.webp") 74% 76%/205% auto;border-radius:48% 52% 18% 20%/38% 42% 1% 1%;box-shadow:inset 0 -1.1rem 1.3rem #251525a8,0 -.1rem .25rem #4b3350;filter:brightness(.8) saturate(.75)}
+.au-exposure-picture[data-phase="photo"] .au-exposure-stump{display:none}
+.au-exposure-picture[data-phase="exposing"] .au-exposure-camera{display:block;animation:auExposureCamera .4s ease-out both}
+@keyframes auExposureCamera{from{transform:translate(.4rem,-.85rem) rotate(-5deg);opacity:.1}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.au-exposure-picture[data-phase="exposing"] .au-exposure-camera{animation:none}}

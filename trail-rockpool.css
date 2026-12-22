@@ -1,0 +1,35 @@
+.trail-rockpool-dialog{box-sizing:border-box;width:min(92vw,670px);max-height:92dvh;color:#fbedd4;background:linear-gradient(160deg,#243948,#111c2b);border:1px solid #a68c58;border-radius:1.1rem;padding:clamp(.7rem,2.8vw,1.35rem);scrollbar-width:thin;overflow:auto;box-shadow:0 22px 80px #08141dce}
+.trail-rockpool-dialog::backdrop{background:#06111ad9}
+.trail-rockpool-dialog header,.trail-rockpool-controls{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.trail-rockpool-dialog h2{margin:0;color:#f5db9d;font-size:clamp(1.23rem,4.7vw,1.7rem);line-height:1.14}
+.trail-rockpool-dialog button{min-height:44px;color:#fcf0d9;background:#234655;border:1px solid #9eaa89;border-radius:.55rem;padding:.38rem .68rem;font-size:.95rem}
+.trail-rockpool-dialog button:focus-visible{outline:3px solid #ffe9af;outline-offset:2px}
+.trail-rockpool-intro,.trail-rockpool-caption{font-size:.92rem;line-height:1.35;margin:.52rem 0;color:#d9e8ee}
+.trail-rockpool-caption{min-height:2.7em;color:#fce3b3}
+.trail-rockpool-lens{position:relative;width:min(100%,460px,48dvh);aspect-ratio:1;margin:.5rem auto;border-radius:50%;border:clamp(6px,1.5vw,11px) solid #a68746;box-shadow:0 0 0 1px #f3dc9d,inset 0 0 0 2px #1f2a28,0 .45rem 1.3rem #040b17;overflow:hidden;isolation:isolate}
+.trail-rockpool-lens::after{position:absolute;content:"";z-index:8;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 33px #061d2e,inset 0 0 0 2px #e7d39888;background:linear-gradient(148deg,#c9f4e41c,transparent 30%,transparent 61%,#040c1824)}
+.trail-rockpool-dialog:not([data-lowered]) .trail-rockpool-world{opacity:.42;filter:blur(2px) brightness(.82)}
+.trail-rockpool-dialog:not([data-lowered]) .trail-rockpool-crab,.trail-rockpool-dialog:not([data-lowered]) .trail-rockpool-shell{visibility:hidden}
+.trail-rockpool-world{position:absolute;inset:0;margin:0;overflow:hidden;background:#183b46 url(trail-rockpool-backdrop.webp) center/cover no-repeat;isolation:isolate}
+.trail-rockpool-world::before{position:absolute;content:"";inset:0;pointer-events:none;z-index:7;background:
+ radial-gradient(ellipse at 26% var(--tide,40%),#f3e9a827,transparent 31%),
+ repeating-radial-gradient(ellipse at 38% 42%,transparent 0 6%,#b6ede515 7%,transparent 9% 15%);
+ mix-blend-mode:screen;opacity:.7;animation:rockpool-wash 7s linear infinite}
+.trail-rockpool-world img{position:absolute;display:block;height:auto;pointer-events:none;user-select:none;margin:0;max-width:none}
+.trail-rockpool-crab{left:0;top:48%;z-index:3;width:37%;transform:translateX(var(--crab-x,49%)) scaleX(var(--face,1));transition:transform .8s ease-in-out}
+.trail-rockpool-shell{top:48%;width:25%;transition:left .8s ease-in-out,top .7s ease,transform .45s ease;left:25%}
+.trail-rockpool-original{left:var(--original-x,25%);top:var(--original-y,48%);z-index:4;transform:rotate(-13deg)}
+.trail-rockpool-new{z-index:5;left:var(--new-x,60%);top:var(--new-y,49%);transform:rotate(var(--new-angle,4deg))}
+.trail-rockpool-world[data-phase="0"],.trail-rockpool-world[data-phase="5"]{--crab-x:44%;--original-x:21%;--original-y:45%}
+.trail-rockpool-world[data-phase="1"]{--crab-x:83%;--original-x:35%;--original-y:45%}
+.trail-rockpool-world[data-phase="2"]{--crab-x:104%;--original-x:36%;--original-y:51%}
+.trail-rockpool-world[data-phase="3"]{--crab-x:150%;--original-x:36%;--original-y:51%;--new-x:57%;--new-y:43%;--new-angle:-15deg}
+.trail-rockpool-world[data-phase="4"]{--crab-x:86%;--original-x:36%;--original-y:51%;--face:-1;--new-angle:17deg}
+.trail-rockpool-world[data-running] .trail-rockpool-crab{animation:rockpool-step .29s ease-in-out infinite alternate}
+@keyframes rockpool-wash{0%,100%{transform:translate(-3%,-1%) scale(1.12)}50%{transform:translate(3%,2%) scale(1.16)}}
+@keyframes rockpool-step{to{translate:0 -.6%;rotate:-1.2deg}}
+.trail-rockpool-dialog [hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.trail-rockpool-dialog *, .trail-rockpool-world::before{animation:none!important;transition:none!important}}
+.trail-rockpool-dialog .trail-rockpool-world{transition:opacity .5s ease,filter .5s ease}
+.trail-rockpool-dialog[data-lowered] .trail-rockpool-lens{animation:rockpool-lower .56s ease-out both}
+@keyframes rockpool-lower{from{scale:.88;rotate:-4deg}to{scale:1;rotate:0deg}}

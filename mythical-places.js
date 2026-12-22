@@ -11,6 +11,7 @@ const journalChapters={au:"Australia",uk:"England",de:"Germany",us:"United State
 const requestedChapter=params.get("chapter");
 const current=Object.hasOwn(regions,region)?region:"au", config=regions[current];
 const crownEntry=current==="au"&&params.get("from")==="moonlit-crown";
+const fromFirefly=current==="au"&&params.get("from")==="firefly-glade";
 const fromPocket=params.get("from")==="book-pocket"&&window.parent!==window;
 if(fromPocket)document.documentElement.classList.add("mythical-pocket-mode");
 const auKey="dolphintouch-little-wonders-expedition",active=read(auKey);
@@ -46,6 +47,8 @@ function fromStore(){
 }
 const requested=Number(params.get("scene"))-1;
 const chapterOrder=Object.keys(journalChapters);
+const firefly=window.TrailFireflyExposure;
+function bookIds(r){const ids=plans[r]?.flat()||[];if(r==="au"&&firefly?.has(owner))ids.push(-1);return ids;}
 const firstChapter=Object.hasOwn(journalChapters,requestedChapter)?requestedChapter:"au";
 let chapterDivider=false;
 let state=fromStore(),lens=false,page=firstChapter,focusBack=null,encounter=-1,currentGlimpses=null,path=Number.isInteger(requested)&&scenePlan[requested]?requested:0;
@@ -319,6 +322,11 @@ function paperSound(){
  audio.volume=Math.min(1,volume*1.8);audio.currentTime=0;audio.play().catch(()=>{});
 }
 function pageCard(r,i,index){
+ if(i===-1){
+  const card=make("article",null,"myth-folio-leaf");
+  card.append(make("div","Firefly Glade · Photograph","myth-folio-chapter"),make("h3",firefly.title),firefly.picture("myth-lanternwing-record"),make("p",firefly.caption),make("span",String(index+1),"myth-folio-number"));
+  return card;
+ }
  const row=entry(r,i),seen=state.finds[r].includes(i)&&row;
  const card=make("article",null,"myth-folio-leaf");
  card.append(make("div",place(r,sceneFor(r,i)),"myth-folio-chapter"),make("h3",seen?row[0]:"Undiscovered encounter"));
@@ -355,7 +363,8 @@ function journalPage(r){
  }
  const n=state.finds[r].length;
  str("journal-count",country+" · "+n+" of "+totalPerCountry+" logged · "+Object.values(state.finds).reduce((s,a)=>s+a.length,0)+" of "+(totalPerCountry*Object.keys(regions).length)+" worldwide");
- const ids=plans[r].flat(),count=leafCount();
+ const ids=bookIds(r),count=leafCount();
+ if(r==="au"&&ids.includes(-1))q("journal-count").append(document.createTextNode(" · 1 bonus photograph"));
  folioIndex=Math.min(Math.floor(folioIndex/count)*count,Math.floor((ids.length-1)/count)*count);
  const stop=Math.min(ids.length,folioIndex+count);
  const children=ids.slice(folioIndex,stop).map((id,at)=>pageCard(r,id,folioIndex+at));
@@ -368,13 +377,13 @@ function journalPage(r){
 }
 function clearFlip(){if(!flip)return;const f=flip;flip=null;f.animation?.cancel();f.leaf.remove();}
 function turnPage(dir){
- const at=chapterOrder.indexOf(page),count=Object.hasOwn(regions,page)?plans[page].flat().length:0;
+ const at=chapterOrder.indexOf(page),count=bookIds(page).length;
  const next=folioIndex+dir*leafCount();
  if(chapterDivider||next<0||next>=count){
   clearFlip();
   if(chapterDivider){
    chapterDivider=false;
-   if(dir<0){page=chapterOrder[at-1];folioIndex=Object.hasOwn(regions,page)?plans[page].flat().length-1:0;}
+   if(dir<0){page=chapterOrder[at-1];folioIndex=Math.max(0,bookIds(page).length-1);}
    else folioIndex=0;
   }else if(dir<0&&at>0){chapterDivider=true;}
   else if(dir>0&&at<chapterOrder.length-1){page=chapterOrder[at+1];chapterDivider=true;folioIndex=0;}
@@ -404,7 +413,7 @@ journal.addEventListener("keydown",e=>{
 });
 oneLeaf.addEventListener("change",()=>{clearFlip();if(journal.open)journalPage(page);});
 function openBook(){
- state=fromStore();page=firstChapter;chapterDivider=false;folioIndex=0;clearFlip();journalPage(page);
+ state=fromStore();page=firstChapter;chapterDivider=false;folioIndex=fromFirefly&&params.get("bonus")==="lanternwing"?Math.max(0,bookIds(page).indexOf(-1)):0;clearFlip();journalPage(page);
  if(journal.open)return;
  if(fromPocket)journal.show();else journal.showModal();
  if(!motion.matches){
@@ -415,9 +424,10 @@ function openBook(){
 q("journal-open").onclick=openBook;
 journal.addEventListener("close",()=>{clearFlip();audio?.pause();clearTimeout(unfoldTimer);folio.removeAttribute("data-unfolding");});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)audio?.pause();});
-const back=crownEntry?"trail-of-little-wonders.html?v=roseglass-nook-1#moonlit-crown":config.back;
+const back=crownEntry?"trail-of-little-wonders.html?v=roseglass-nook-1#moonlit-crown":fromFirefly?"trail-of-little-wonders.html#painted-trail":config.back;
 q("trail-back").href=back;q("locked-back").href=back;
 if(crownEntry)q("trail-back").textContent="← Back to Moonlit Crown";
+if(fromFirefly)q("trail-back").textContent="← Back to the Australian trail";
 if(fromPocket){
  journal.querySelector(".journal-head form").hidden=true;
  q("journal-open").click();
