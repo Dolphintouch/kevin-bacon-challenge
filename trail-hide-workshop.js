@@ -245,6 +245,51 @@ function hideSpotUnlocked(key,progress){
  * explorer changed or storage is blocked. The game owns all backpack records.
  */
 let workId=0;
+function mountShopMusic(shop){
+ const row=words("div",null,"trail-shop-music");
+ const button=btn("♫ Shop music",toggle,"quiet");button.setAttribute("aria-pressed","false");
+ button.title="Lantern-Lit Cottage · created by Dolphintouch with Suno";
+ const note=words("span","","trail-shop-music-note");note.setAttribute("role","status");
+ row.append(button,note);
+ let media,ac,gain,run=0,timer=0,playing=false,pref=null;
+ const master=()=>document.getElementById("field-sound-open")||document.getElementById("regionalSound");
+ function level(){const v=parseFloat(document.getElementById("field-volume")?.value);return master()?.getAttribute("aria-pressed")==="true"&&Number.isFinite(v)?(.24+.76*v/100)*.8:.76;}
+ function ramp(v,sec){
+  if(gain&&ac){const now=ac.currentTime,g=gain.gain;if(g.cancelAndHoldAtTime)g.cancelAndHoldAtTime(now);else{g.cancelScheduledValues(now);g.setValueAtTime(g.value,now);}g.linearRampToValueAtTime(v,now+sec)}
+  else if(media){try{media.volume=v}catch{}}
+ }
+ function state(on){playing=on;button.setAttribute("aria-pressed",String(on));note.textContent=on?" · Playing softly":""}
+ function audio(){
+  if(media)return media;
+  media=new Audio();media.src="lantern-lit-cottage.mp3?v=1";media.loop=true;media.preload="none";
+  try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){ac=new AC();gain=ac.createGain();gain.gain.value=0;ac.createMediaElementSource(media).connect(gain).connect(ac.destination);}}catch{gain=null}
+  return media;
+ }
+ function stop(immediate=false){
+  ++run;clearTimeout(timer);state(false);if(!media)return;
+  ramp(0,immediate?0:.22);const pause=()=>media.pause();
+  if(immediate||!gain)pause();else timer=setTimeout(pause,235);
+ }
+ function play(){
+  if(!shop.open||document.hidden||playing)return;
+  clearTimeout(timer);const token=++run;const bed=audio();state(true);
+  ac?.resume().catch(()=>{});ramp(level(),.35);
+  bed.play().then(()=>{if(token!==run&&!playing)bed.pause()}).catch(()=>{if(token===run){stop(true);note.textContent=" · Tap to try again";}});
+ }
+ function toggle(){pref=!playing;if(playing)stop();else play()}
+ function open(browse){
+  if(browse&&(pref===true||(pref!==false&&master()?.getAttribute("aria-pressed")==="true")))play();
+ }
+ shop.addEventListener("close",()=>stop());shop.addEventListener("cancel",()=>stop());
+ new MutationObserver(()=>{if(!shop.open)stop()}).observe(shop,{attributes:true,attributeFilter:["open"]});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)stop(true)});
+ window.addEventListener("pagehide",()=>stop(true));
+ document.addEventListener("input",e=>{if(playing&&e.target.id==="field-volume")ramp(level(),.12)});
+ // Mute with the game's own sound control, if it is changed while shopping.
+ document.addEventListener("click",e=>{if(playing&&e.target.closest?.("#field-sound-open,#regionalSound"))queueMicrotask(()=>{if(master()?.getAttribute("aria-pressed")==="false")stop(true)})});
+ return {row,open};
+}
+
 function mount(ctx) {
  const suffix=workId++ ? "-"+workId : "";
  const storeRegion=ctx.retailOnly?ctx.region:"au";
@@ -254,6 +299,7 @@ function mount(ctx) {
  const heading=words("h2",ctx.title||"Crossroads Cache Shop");heading.id="trail-shop-title"+suffix;
  const header=words("header",null,"trail-shop-head"),closeShop=btn("Back to the trail",()=>shop.close(),"quiet");
  header.append(heading,closeShop);
+ const music=mountShopMusic(shop);
  const purse=words("p",null,"trail-shop-purse"),lead=words("p",ctx.lead||"Find geocoins along the trail or earn them by recording nature finds, wildlife, and main caches. Your hides stay private unless you share a public copy. Choose “Look for shared explorer hides” at Lanternwood Creek Bank, Moonwater Shoreline or Starlight Wildflower Track.","trail-shop-lead");
  const status=words("p",null,"trail-shop-status");status.setAttribute("role","status");status.tabIndex=-1;
  const nav=words("div",null,"trail-shop-nav"),body=words("div",null,"trail-shop-body");
@@ -268,7 +314,7 @@ function mount(ctx) {
  const tabButtons=tabs.map((t,i)=>btn(t,()=>{tab=i;status.textContent="";renderShop();body.focus({preventScroll:true});nav.scrollIntoView({block:"start",behavior:"instant"});},"quiet"));
  nav.append(...tabButtons);
  body.tabIndex=-1;
- shop.append(header,purse);if(counter.hasChildNodes())shop.append(counter);if(!ctx.retailOnly||ctx.localWorkshop)shop.append(nav);shop.append(lead,body,status);
+ shop.append(header,music.row,purse);if(counter.hasChildNodes())shop.append(counter);if(!ctx.retailOnly||ctx.localWorkshop)shop.append(nav);shop.append(lead,body,status);
  document.body.append(shop);
  const visitor=words("dialog",null,"trail-cache-shop trail-personal-hide");visitor.setAttribute("aria-labelledby","trail-personal-hide-title"+suffix);
  document.body.append(visitor);
@@ -277,7 +323,7 @@ function mount(ctx) {
  const update=()=>{if((at||at===0)&&foot&&markers){if(ctx.retailOnly)renderPersonal(at,foot,markers);else renderScene(at,foot,markers)}updatePurse();};
  function openShop(e,initialTab=0){
   if(shop.open)return;owner=keyFor(ctx.name());tab=initialTab;opener=e?.currentTarget||document.activeElement;
-  status.textContent="";renderShop();shop.showModal();shop.scrollTop=0;closeShop.focus();
+  status.textContent="";renderShop();shop.showModal();shop.scrollTop=0;closeShop.focus();music.open(initialTab===0);
  }
  function assign(message){status.textContent=message||"";renderShop();update();status.focus({preventScroll:true});}
  function transaction(action,expected=owner){

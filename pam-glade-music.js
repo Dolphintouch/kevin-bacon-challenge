@@ -33,7 +33,7 @@
   const theme=()=>welcome.open||help?.open?"pam":"start";
   const tracks={
    start:{src:"whispers-of-the-ancient-grove.mp3?v=3",title:"Whispers of the Ancient Grove"},
-   pam:{src:"pam-glade-music.mp3?v=1",title:"Lanternlight at Pam’s"}
+   pam:{src:"pam-welcome-to-woodshop.mp3?v=1",title:"Welcome to the Woodshop"}
   };
   let player,context,gain,wanted=false,restart=0,fadeTimer=0,track=null,pendingTrack=null;
   const sound=()=>document.getElementById("field-sound-open");
