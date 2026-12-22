@@ -188,9 +188,28 @@ function draw(move=false){
  if(cfg.moment?.enhanced&&window.TrailExpansionMoments)window.TrailExpansionMoments.draw({key,slot,cfg:{...cfg,scenes:cfg.scenes.slice(0,cacheIndex()+1)},scene,action,stat,sheet,source:q("scene"),body:dialogBody,redraw:()=>draw(false),extension:f.extension&&cfg.scenes[scene+1]?{...f.extension,go:()=>nav(scene+1)}:null});
  else if(scene===cacheIndex()&&cfg.moment)action(cfg.moment.label,"✦",()=>moment());
  window.TrailLochOtter?.draw({key:q("scene").dataset.archClose?"":key,cfg,scene,action,stat,source:q("scene"),art:q("art"),photo:q("photo")});
+ if(window.TrailMagnifier?.isReady())action("Use magnifying glass","⌕",source=>useMagnifier(source),null,"visit");
  drawTheme();
  stats();fitTrail();
  if(move){q("sceneName").focus({preventScroll:true});q("sceneName").scrollIntoView({block:"nearest"});}
+}
+const magnifierCoordinates={
+ de:{dipper:[70,67],fern:[15,81],sorrel:[11,67],"fire-salamander":[90,85]},
+ nl:{marram:[42,51],bindweed:[15,77],oystercatcher:[68,48],cockle:[15,82],kingfisher:[18,65]},
+ sc:{"bell-heather":[24,75],"red-deer":[88,33],coot:[29,59],"red-squirrel":[85,21]}
+};
+function equipPreviewMagnifier(source){
+ window.TrailMagnifier?.takeOut(null,false);
+ if(![...q("actions").children].some(b=>b.textContent==="Use magnifying glass"))action("Use magnifying glass","⌕",btn=>useMagnifier(btn),null,"visit");
+ fitTrail();useMagnifier(source);
+}
+function useMagnifier(source){
+ const f=cfg.scenes[scene],image=q("art");
+ const targets=q("scene").dataset.archClose?[]:f.finds.map(found=>{
+  const xy=magnifierCoordinates[key]?.[found.id]||found.xy;
+  return {x:xy[0]/100,y:xy[1]/100,name:found.name,note:found.detail,open:()=>sighting(found,q("pack"))};
+ });
+ window.TrailMagnifier?.openScene({image,title:q("sceneName").textContent,targets,opener:source});
 }
 function magicMoment(m){
  activeMoment=m.id;data.magic.revealed=true;store();draw(false);
@@ -354,17 +373,19 @@ function pack(source){
   const listener=e=>{if(e.origin!==location.origin||e.source!==iframe.contentWindow)return;
    if(e.data==="trail-shared-pack-ready"){note.hidden=true;iframe.hidden=false;}
    if(e.data==="trail-shared-pack-close")close();
+   if(e.data?.type==="trail-shared-pack-tool"&&e.data.tool==="magnifier"){const activate=()=>equipPreviewMagnifier(q("pack"));if(details.open){details.addEventListener("close",activate,{once:true});close();}else activate();}
   };
   const cleanup=()=>{window.removeEventListener("message",listener);details.classList.remove("exp-pack-overlay");iframe.remove();};
   details.addEventListener("close",cleanup,{once:true});
   window.addEventListener("message",listener);
-  iframe.hidden=true;iframe.src="trail-of-little-wonders.html?book-chapter=backpack&v=angle-physical-3";
+  iframe.hidden=true;iframe.src="trail-of-little-wonders.html?book-chapter=backpack&v=trail-lens-2";
   setTimeout(()=>{if(iframe.isConnected&&iframe.hidden){note.textContent="The backpack is taking a moment to load.";iframe.hidden=false;}},6500);
   return;
  }
  sheet("Your trail backpack",source);
  dialogBody.append(el("div",null,"pack-paper"));
  const options=el("div",null,"actions");
+ options.append(btn("Use brass magnifying glass",()=>{details.addEventListener("close",()=>equipPreviewMagnifier(q("pack")),{once:true});close();}));
  options.append(btn("Open Field Journal",e=>window.TrailBookChapters?window.TrailBookChapters.open("field",key,e.currentTarget):journal(source)),btn("Open Scrapbook",e=>album(e.currentTarget)),btn("Open Mythical Journal",e=>window.TrailBookChapters?.open("mythical",key,e.currentTarget)));
  const travellers=el("section",null,"trail-traveller-pack");dialogBody.append(travellers);window.TrailTravellingTags?.renderBackpack(travellers);
  if(window.TrailRegionalShops?.hasWorkshop(player)){
