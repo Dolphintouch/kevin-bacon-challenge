@@ -25,7 +25,7 @@
     <use href="#rainHideTread" transform="translate(399 284) rotate(53) scale(.94 .71)"/>
    </svg>
    <div class="rain-hide-box" hidden>
-    <button type="button" data-rain-open class="rain-hide-lid" aria-label="Lift the wet cache lid" title="Lift the wet cache lid"><span aria-hidden="true">◇</span></button>
+    <button type="button" data-rain-open class="rain-hide-lid" aria-label="Lift the wet cache lid" title="Lift the wet cache lid"></button>
     <span class="rain-hide-drip" aria-hidden="true"></span>
    </div>
   </div>

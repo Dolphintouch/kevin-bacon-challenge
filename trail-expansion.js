@@ -303,6 +303,25 @@ function album(source){
  paper.append(list);dialogBody.append(paper);
 }
 function pack(source){
+ if(initialPlayer===player||!player){
+  sheet("Your travelling backpack",source);
+  const iframe=el("iframe",null,"exp-shared-pack");iframe.title="Your complete shared backpack";iframe.referrerPolicy="same-origin";
+  const note=el("p","Opening your shared gear, charms, patches and books…","exp-gear-loading");
+  const trailTools=el("div",null,"actions exp-gear-tools");
+  if(data.signature)trailTools.append(el("span","This trail: "+cfg.reward));
+  if(window.TrailRegionalShops?.hasWorkshop(player))trailTools.append(btn("Place a hide in "+cfg.country,e=>window.TrailRegionalShops.openWorkshop(key,player,e)));
+  dialogBody.append(note,iframe,trailTools);details.classList.add("exp-pack-overlay");
+  const listener=e=>{if(e.origin!==location.origin||e.source!==iframe.contentWindow)return;
+   if(e.data==="trail-shared-pack-ready"){note.hidden=true;iframe.hidden=false;}
+   if(e.data==="trail-shared-pack-close")close();
+  };
+  const cleanup=()=>{window.removeEventListener("message",listener);details.classList.remove("exp-pack-overlay");iframe.remove();};
+  details.addEventListener("close",cleanup,{once:true});
+  window.addEventListener("message",listener);
+  iframe.hidden=true;iframe.src="trail-of-little-wonders.html?book-chapter=backpack&v=shared-gear-1";
+  setTimeout(()=>{if(iframe.isConnected&&iframe.hidden){note.textContent="The backpack is taking a moment to load.";iframe.hidden=false;}},6500);
+  return;
+ }
  sheet("Your trail backpack",source);
  dialogBody.append(el("div",null,"pack-paper"));
  const options=el("div",null,"actions");

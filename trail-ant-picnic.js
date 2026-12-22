@@ -4,7 +4,7 @@
 const key = owner => "dolphintouch:au:ant-picnic:v1:"+encodeURIComponent(String(owner ?? ""));
 const item = Object.freeze({
  k:"picnic:seed-charm",kind:"reef",name:"Lanternwood Seed Charm",
- image:"trail-ant-seed.svg",description:"A tiny brass seed the ants uncovered during your Lanternwood picnic. A keepsake, not a swap."
+ image:"trail-ant-seed.svg?v=painted-1",description:"A tiny brass seed the ants uncovered during your Lanternwood picnic. A keepsake, not a swap."
 });
 function hasCharm(owner){
  try{return localStorage.getItem(key(owner))==="1";}catch{return false;}

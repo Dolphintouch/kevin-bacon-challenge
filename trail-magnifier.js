@@ -1,6 +1,6 @@
 (() => {
 "use strict";
-const name="Brass magnifying glass", art="trail-magnifier.svg";
+const name="Brass magnifying glass", art="trail-magnifier.svg?v=painted-1";
 const owner=()=>{try{return String(JSON.parse(localStorage.getItem("dolphintouch-little-wonders-expedition")||"{}").player||"").trim().toLowerCase()}catch{return ""}};
 const key=()=> "dolphintouch-magnifier-ready:"+encodeURIComponent(owner());
 let inHand=null, current=null, dialog, frame, glass, source, report, etched, lensStatus="", x=.5,y=.48;

@@ -20,9 +20,9 @@
 .trail-rockpool-shell{top:48%;width:25%;transition:left .8s ease-in-out,top .7s ease,transform .45s ease;left:25%}
 .trail-rockpool-original{left:var(--original-x,25%);top:var(--original-y,48%);z-index:4;transform:rotate(-13deg)}
 .trail-rockpool-new{z-index:5;left:var(--new-x,60%);top:var(--new-y,49%);transform:rotate(var(--new-angle,4deg))}
-.trail-rockpool-world[data-phase="0"],.trail-rockpool-world[data-phase="5"]{--crab-x:44%;--original-x:21%;--original-y:45%}
-.trail-rockpool-world[data-phase="1"]{--crab-x:83%;--original-x:35%;--original-y:45%}
-.trail-rockpool-world[data-phase="2"]{--crab-x:104%;--original-x:36%;--original-y:51%}
+.trail-rockpool-world[data-phase="0"],.trail-rockpool-world[data-phase="5"]{--crab-x:60%;--original-x:21%;--original-y:45%}
+.trail-rockpool-world[data-phase="1"]{--crab-x:99%;--original-x:35%;--original-y:45%}
+.trail-rockpool-world[data-phase="2"]{--crab-x:122%;--original-x:36%;--original-y:51%}
 .trail-rockpool-world[data-phase="3"]{--crab-x:150%;--original-x:36%;--original-y:51%;--new-x:57%;--new-y:43%;--new-angle:-15deg}
 .trail-rockpool-world[data-phase="4"]{--crab-x:86%;--original-x:36%;--original-y:51%;--face:-1;--new-angle:17deg}
 .trail-rockpool-world[data-running] .trail-rockpool-crab{animation:rockpool-step .29s ease-in-out infinite alternate}
@@ -33,3 +33,5 @@
 .trail-rockpool-dialog .trail-rockpool-world{transition:opacity .5s ease,filter .5s ease}
 .trail-rockpool-dialog[data-lowered] .trail-rockpool-lens{animation:rockpool-lower .56s ease-out both}
 @keyframes rockpool-lower{from{scale:.88;rotate:-4deg}to{scale:1;rotate:0deg}}
+
+.trail-rockpool-world img{filter:drop-shadow(1px 3px 3px #0a1b1880)}.trail-rockpool-world[data-phase="2"] .trail-rockpool-crab,.trail-rockpool-world[data-phase="4"] .trail-rockpool-crab{z-index:6}

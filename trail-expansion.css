@@ -82,3 +82,27 @@ dialog::backdrop{background:#101424da;backdrop-filter:blur(3px)}
 
 .paper .eyebrow{color:#425b4a}.paper label{display:block;margin:.3rem 0}.paper form{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
 #hotspots button[data-point-type=nature]{background:transparent;border-color:transparent;box-shadow:none;text-shadow:0 1px 4px #07121a,0 0 4px #172233;color:#fff4c7;font-size:1.05rem}#hotspots button[data-point-type=nature]:focus-visible{outline:3px solid #ffdc9d;outline-offset:1px}.exp-visible-hide{position:absolute;transform:translate(-50%,-50%);height:auto;z-index:1;filter:drop-shadow(1px 3px 2px #080c0da8);pointer-events:none}.exp-cache-picture{display:block;max-height:min(39dvh,400px);max-width:100%;width:auto;height:auto;object-fit:contain;margin:.3rem auto .75rem;border-radius:.65rem}.exp-discovery:has(.exp-visible-hide) .hide-glint{display:none}
+
+#overlay.exp-pack-overlay{width:min(76rem,calc(100vw - .4rem));height:calc(100dvh - .4rem);max-height:calc(100dvh - .4rem);padding:.35rem;overflow:hidden;display:flex;flex-direction:column}#overlay.exp-pack-overlay .dialogHead{flex:none;align-items:center}#overlay.exp-pack-overlay .dialogHead h2{font-size:clamp(1.05rem,2.4vw,1.7rem);margin:0 .3rem}#overlay.exp-pack-overlay #body{flex:1;min-height:0;display:flex;flex-direction:column}.exp-shared-pack{flex:1;width:100%;border:0;min-height:0;background:#182437;border-radius:.6rem}.exp-gear-tools{margin:.2rem 0;flex:none;align-items:center;justify-content:center}.exp-gear-tools button{min-height:39px}.exp-gear-loading{color:#f5dcc1;text-align:center}
+/* Keep the exploration scene and actions together on larger landscape displays.
+   Narrow/short screens retain the normal scroll layout rather than shrinking touch controls. */
+@media (min-width:620px) and (min-height:530px) and (orientation:landscape){
+ html:has(#play:not([hidden])) body{min-height:100dvh}
+ body:has(#play:not([hidden])) .top .shell{padding-block:.25rem}
+ body:has(#play:not([hidden])) main{padding-block:.3rem}
+ body:has(#play:not([hidden])) .topbook{padding:.35rem .65rem}
+ body:has(#play:not([hidden])) #intro{display:none}
+ body:has(#play:not([hidden])) #country{margin:0;gap:.3rem}
+ #play{margin-top:.35rem;padding:.35rem .55rem}
+ #play .tools,#play .actions{gap:.3rem;margin:.2rem 0}
+ #play #sceneName{font-size:clamp(1.25rem,2.2vw,2rem);margin:.2rem 0}
+ #play #scene{margin-inline:auto;width:min(100%,calc(max(180px,100dvh - 295px) * 1.5))}
+ #play #caption,#play #progress,#play #status,#play .legend{font-size:.83rem;margin:.16rem 0}
+ #play .camera-controls{padding:.15rem .3rem}
+ body:has(#play:not([hidden])) footer{display:none}
+}
+@media (min-width:620px) and (max-height:700px) and (orientation:landscape){
+ #play #scene{width:min(100%,calc(max(150px,100dvh - 300px) * 1.5))}
+ #play button{padding:.22rem .55rem;font-size:.85rem}
+ #play #hotspots button{padding:0;font-size:1rem}
+}

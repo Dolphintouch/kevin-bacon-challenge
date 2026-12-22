@@ -23,6 +23,7 @@ function originalPhotoChapter(photo){
  if(/^us-/i.test(photo.file))return "us";
  return "au";
 }
+const displayPhoto=file=>/^moonlight-painted-rockpool-print-[0-5]\.webp$/.test(file)?file.replace(/\.webp$/,".svg?v=painted-1"):file;
 function previewPhotos(chapter){
  if(!previewChapters.has(chapter))return [];
  const cfg=window.TrailExpansionData?.[chapter];
@@ -352,7 +353,7 @@ function openFilm(requested,opener){
  }
  function draw(paper){
   const p=photos[at],figure=el("figure",null,"trail-film-print"),pic=el("img");
-  pic.src=p.file;pic.alt=p.alt||p.caption||"A saved trail photo";pic.decoding="async";
+  pic.src=displayPhoto(p.file);pic.alt=p.alt||p.caption||"A saved trail photo";pic.decoding="async";
   const frame=framedImage(pic,p);
   if(p.moment==="otter")window.TrailLochOtter?.decoratePrint?.(frame,p);
   figure.append(frame,photoCaption(p));shown.replaceChildren(figure);
@@ -458,7 +459,7 @@ function mount(){
  });
  function printPicture(photo){
   const print=el("figure",null,"trail-camera-print");
-  const picture=el("img");picture.src=photo.file;picture.alt=photo.alt;picture.decoding="async";
+  const picture=el("img");picture.src=displayPhoto(photo.file);picture.alt=photo.alt;picture.decoding="async";
   print.append(framedImage(picture,photo),photoCaption(photo));return print;
  }
  function showPrint(photo){
@@ -705,7 +706,7 @@ function mount(){
   showSubject(sceneFrame,aiming.photo);
   wildlifeHint.textContent=!subject&&path===marineSubjects.whale.scene?"The humpback has passed. For a whale photo, lower the camera and return to Humpback Passage from Dolphin Run.":"";
   wildlifeHint.hidden=!wildlifeHint.textContent;
-  finderPhoto.alt=aiming.photo.alt;finderPhoto.src=aiming.photo.file;zoom.value="1";refreshFinder();
+  finderPhoto.alt=aiming.photo.alt;finderPhoto.src=displayPhoto(aiming.photo.file);zoom.value="1";refreshFinder();
   backView.hidden=false;eyeView.hidden=true;finderOpener=opener;
   finder.showModal();look.focus({preventScroll:true});
  }
@@ -795,7 +796,7 @@ function mount(){
     if(remove.dataset.confirm!=="yes"){remove.dataset.confirm="yes";remove.textContent="Confirm remove";remove.setAttribute("aria-label","Confirm removal: "+cameraTitle(p)+", page "+(i+1));return;}
     const now=get();const at=now.photos.findIndex(q=>q.id===p.id);if(at>=0){now.photos.splice(at,1);put(now);render(i);update();}
    });
-   photo.src=p.file;photo.alt=p.alt;photo.decoding="async";
+   photo.src=displayPhoto(p.file);photo.alt=p.alt;photo.decoding="async";
    if(remove)remove.setAttribute("aria-label","Remove photo: "+cameraTitle(p)+", page "+(i+1));
    frame.append(framedImage(photo,p),words);
    if(p.moment==="otter")window.TrailLochOtter?.decoratePrint?.(frame.firstElementChild,p);

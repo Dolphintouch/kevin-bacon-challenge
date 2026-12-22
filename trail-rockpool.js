@@ -40,7 +40,7 @@ function build(){
   const intro=el("p","The pool looks still. Lower your brass magnifying glass and see what’s moving in the shallows.","trail-rockpool-intro");
   lens=el("div",null,"trail-rockpool-lens");lens.setAttribute("aria-hidden","true");world=el("div",null,"trail-rockpool-world");world.dataset.phase="0";
   for(const [file,cls] of [["crab","crab"],["shell","shell trail-rockpool-original"],["shell-sea","shell trail-rockpool-new"]]){
-    const img=el("img",null,"trail-rockpool-"+cls);img.alt="";img.src="trail-rockpool-"+file+".svg";img.draggable=false;world.append(img);
+    const img=el("img",null,"trail-rockpool-"+cls);img.alt="";img.src="trail-rockpool-"+file+".svg?v=painted-1";img.draggable=false;world.append(img);
   }
   lens.append(world);
   caption=el("p","A little shell nudges against a pebble.","trail-rockpool-caption");caption.setAttribute("role","status");caption.setAttribute("aria-atomic","true");
