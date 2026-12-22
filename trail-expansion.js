@@ -27,7 +27,20 @@ function normalize(raw){
 function store(){
  if(!save(slot,data))stat("This browser couldn’t save the change. It is still available for this visit.");
 }
-function stat(message){q("status").textContent=message||""}
+let fitFrame=0;
+function fitTrail(){
+ if(typeof requestAnimationFrame!=="function")return;
+ cancelAnimationFrame(fitFrame);fitFrame=requestAnimationFrame(()=>{
+  const art=q("scene");if(!art)return;
+  art.style.removeProperty("--preview-fit-width");
+  if(!matchMedia("(min-width:620px) and (min-height:530px) and (orientation:landscape)").matches||q("play").hidden)return;
+  const rect=art.getBoundingClientRect(),max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+  const available=rect.height-max;
+  if(max>0&&available>=125)art.style.setProperty("--preview-fit-width",Math.floor((available-2)*1.5)+"px");
+ });
+}
+window.addEventListener("resize",fitTrail);
+function stat(message){q("status").textContent=message||"";fitTrail()}
 function stats(){
  if(!cfg)return;
  const found=cfg.required.filter(id=>data.seen.includes(id)).length;
@@ -168,7 +181,7 @@ function draw(move=false){
  else if(scene===cacheIndex()&&cfg.moment)action(cfg.moment.label,"✦",()=>moment());
  window.TrailLochOtter?.draw({key,cfg,scene,action,stat,source:q("scene"),art:q("art"),photo:q("photo")});
  drawTheme();
- stats();
+ stats();fitTrail();
  if(move){q("sceneName").focus({preventScroll:true});q("sceneName").scrollIntoView({block:"nearest"});}
 }
 function moment(){

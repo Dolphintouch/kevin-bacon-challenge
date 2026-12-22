@@ -106,3 +106,5 @@ dialog::backdrop{background:#101424da;backdrop-filter:blur(3px)}
  #play button{padding:.22rem .55rem;font-size:.85rem}
  #play #hotspots button{padding:0;font-size:1rem}
 }
+
+@media (min-width:620px) and (min-height:530px) and (orientation:landscape){#play #scene{max-width:var(--preview-fit-width,100%)}#play #art{aspect-ratio:3/2;width:100%;height:auto}}
