@@ -63,6 +63,7 @@
    const log = node("h3", "Firefly Hollow logbook"); log.tabIndex = -1;
    body.append(log, signature(record), node("p", "You found the hide, signed the logbook and tucked it back for the next explorer. Your entry stays in this browser."));
    focusTarget = log;
+   window.TrailSharedKevins?.cache(actions,"au",4,true);
    if (reason) dispatch(reason, ctx, actions);
   }
   function openTin() {

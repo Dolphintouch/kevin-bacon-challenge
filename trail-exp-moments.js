@@ -70,7 +70,7 @@ function draw(c){
    log.onclick=()=>{state.found=true;state.notice=m.logged;say(m.logged,m.revisit);spot(document.querySelector("#actions button:last-child")||opener);};
    box.append(log);
   } else if(state.found)box.append(el("p","exp-discovery-mark",m.logged));
-  if(state.found&&key!=="de")window.TrailEuropeSwaps?.render(box,{region:key,id:"moment",player:c.player});
+  if(state.found&&key!=="de"){window.TrailSharedKevins?.cache(box.lastElementChild,key,"moment",true);window.TrailEuropeSwaps?.render(box,{region:key,id:"moment",player:c.player});}
   body.append(box);
  };
  const activate=()=>{

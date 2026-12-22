@@ -221,6 +221,7 @@
  const panels=new WeakMap();
  function cache(anchor,region,area,signed,{only}={}){
   if(!anchor)return;
+  window.TrailSharedKevins?.cache(anchor,region,area,signed);
   const place=cacheId(region,area);let panel=panels.get(anchor);
   if(!signed||!place){if(panel)panel.hidden=true;views.delete(anchor);return;}
   if(!panel){
@@ -248,11 +249,12 @@
   views.set(anchor,fill);fill();
  }
  function renderBackpack(panel){
+  const community=window.TrailSharedKevins?.backpack(panel);
   panel.setAttribute("aria-label","Travelling tags");
   const fill=()=>{
    const state=load(),seen=travellers.filter(tag=>state[tag.id].trail.length);
-   panel.hidden=!seen.length;panel.replaceChildren();
-   if(!seen.length)return;
+   panel.hidden=!seen.length&&!community;panel.replaceChildren();
+   if(!seen.length){if(community)panel.append(community);return;}
    panel.append(node("h3",null,"Travelling tags"));
    for(const tag of seen){
     const data=state[tag.id],item=node("div","trail-traveller-line"),caption=node("div");
@@ -264,6 +266,7 @@
     data.trail.slice().reverse().forEach(([place,type])=>log.append(node("li",null,(type==="pick"?"Picked up at ":"Left at ")+locationName(place))));
     history.append(log);panel.append(history);
    }
+   if(community)panel.append(community);
   };
   views.set(panel,fill);fill();return fill;
  }
