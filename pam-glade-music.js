@@ -1,4 +1,4 @@
-/* Path of Wonder: original orchestral woodland theme for the start screen and Pam's welcome. */
+/* Dolphintouch's chosen opening music, with a gentler separate theme for Pam. */
 (()=>{
  "use strict";
  function mount(){
@@ -30,16 +30,20 @@
   if(tips)addControl(row=>tips.after(row),"pam-help-music");
   const onStart=()=>document.documentElement.dataset.trailEntrance==="welcome";
   const inIntro=()=>onStart()||welcome.open;
-  const stopIfLeft=()=>{if(wanted&&!inIntro())stop(false,true);};
-  let player,context,gain,wanted=false,restart=0,fadeTimer=0;
+  const theme=()=>welcome.open||help?.open?"pam":"start";
+  const tracks={
+   start:{src:"whispers-of-the-ancient-grove.mp3?v=3",title:"Whispers of the Ancient Grove"},
+   pam:{src:"pam-glade-music.mp3?v=1",title:"Lanternlight at Pam’s"}
+  };
+  let player,context,gain,wanted=false,restart=0,fadeTimer=0,track=null,pendingTrack=null;
   const sound=()=>document.getElementById("field-sound-open");
   const volume=()=>Number(document.getElementById("field-volume")?.value??25);
-  const level=()=>sound()?.getAttribute("aria-pressed")==="true" ? .24+.76*volume()/100 : .82;
+  const level=()=> (sound()?.getAttribute("aria-pressed")==="true" ? .24+.76*volume()/100 : .82)*(theme()==="pam"?.55:1);
   let lastMaster;
   function audio(){
    if(player)return player;
    player=new Audio();
-   player.preload="none";player.src="pam-path-of-wonder.mp3?v=2";player.loop=true;
+   player.preload="none";player.loop=true;
    try{
     const AudioContext=window.AudioContext||window.webkitAudioContext;
     if(AudioContext){
@@ -62,34 +66,53 @@
    wanted=active;
    for(const {button,status} of controls){
     button.setAttribute("aria-pressed",String(active));
-    status.textContent=active?"Playing softly":"";
+    button.title=tracks[theme()].title;status.textContent=active?"Playing softly":"";
    }
   }
   function stop(immediate=false,rewind=false){
-   ++restart;clearTimeout(fadeTimer);toggle(false);
+   ++restart;clearTimeout(fadeTimer);pendingTrack=null;toggle(false);
    if(!player)return;
    const finish=()=>{player.pause();if(rewind){try{player.currentTime=0}catch{}}};
    ramp(0,immediate?0:.22);
    if(immediate||!gain){finish();return;}
    fadeTimer=setTimeout(finish,235);
   }
-  function playToggle(event){
-   if(wanted){stop();return;}
-   if(!inIntro()||document.hidden)return;
-   clearTimeout(fadeTimer);const run=++restart;
-   const selected=controls.find(c=>c.button===event.currentTarget);
-   const bed=audio();toggle(true);
-   context?.resume().catch(()=>{});
-   ramp(level(),.34);
+  function startTrack(mode,selected){
+   clearTimeout(fadeTimer);pendingTrack=null;const run=++restart;
+   const bed=audio();
+   if(track!==mode){bed.pause();bed.src=tracks[mode].src;track=mode;}
+   toggle(true);context?.resume().catch(()=>{});
+   ramp(level(),.45);
    bed.play().then(()=>{if(run!==restart&&!wanted)bed.pause();}).catch(()=>{
     if(run!==restart)return;
     stop(true);
-    selected?.status.replaceChildren("Music couldn’t play. Tap to try again.");
+    (selected||controls.find(c=>c.button.id===(theme()==="pam"?"pam-glade-music":"entrance-glade-music")))?.status.replaceChildren("Music couldn’t play. Tap to try again.");
    });
   }
-  const stage=new MutationObserver(stopIfLeft);
+  function playToggle(event){
+   if(wanted){stop();return;}
+   if(!inIntro()||document.hidden)return;
+   startTrack(theme(),controls.find(c=>c.button===event.currentTarget));
+  }
+  function syncStage(){
+   if(!wanted)return;
+   if(!inIntro()){stop(false,true);return;}
+   const next=theme();
+   if(next===track){
+    if(pendingTrack){clearTimeout(fadeTimer);pendingTrack=null;ramp(level(),.25);}
+    return;
+   }
+   if(next===pendingTrack)return;
+   clearTimeout(fadeTimer);pendingTrack=next;
+   ramp(0,.24);fadeTimer=setTimeout(()=>{
+    if(!wanted||!inIntro())return;
+    startTrack(theme());
+   },250);
+  }
+  const stage=new MutationObserver(syncStage);
   stage.observe(document.documentElement,{attributes:true,attributeFilter:["data-trail-entrance"]});
   stage.observe(welcome,{attributes:true,attributeFilter:["open"]});
+  if(help)stage.observe(help,{attributes:true,attributeFilter:["open"]});
   welcome.addEventListener("cancel",()=>{if(!onStart())stop();},true);
   welcome.addEventListener("click",e=>{if(!onStart()&&e.target.closest("#trail-welcome-guest"))stop();},true);
   // Watch Pam's existing exit flourish, but keep playing if she sends us back to the start.
@@ -98,11 +121,11 @@
   });
   document.addEventListener("visibilitychange",()=>{if(document.hidden)stop(true);});
   window.addEventListener("pagehide",()=>stop(true,true));
-  document.addEventListener("input",e=>{if(wanted&&e.target.id==="field-volume")ramp(level(),.1);});
+  document.addEventListener("input",e=>{if(wanted&&!pendingTrack&&e.target.id==="field-volume")ramp(level(),.1);});
   const monitor=new MutationObserver(()=>{
    const current=sound()?.getAttribute("aria-pressed");
    if(lastMaster==="true"&&current==="false"&&wanted)stop(true);
-   else if(wanted&&current==="true"&&lastMaster!==current)ramp(level(),.1);
+   else if(wanted&&!pendingTrack&&current==="true"&&lastMaster!==current)ramp(level(),.1);
    lastMaster=current;
   });
   const master=sound();
