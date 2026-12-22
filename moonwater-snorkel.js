@@ -84,6 +84,52 @@
   const soundOn=()=>document.getElementById("field-sound-open")?.getAttribute("aria-pressed")==="true"&&
    document.getElementById("field-effects-enabled")?.getAttribute("aria-pressed")!=="false";
   const level=()=>Math.max(0,Math.min(1,Number(document.getElementById("field-volume")?.value??25)/100||0));
+  // Separately controlled, very quiet music bed; NOAA calls remain independent.
+  let oceanAudio=null,oceanContext=null,oceanGain=null,oceanButton=null,oceanActive=false,oceanWanted=true,oceanRun=0,oceanTimer=0;
+  const oceanMaster=()=>document.documentElement.dataset.trailEntrance!=="welcome"&&!(window.parent!==window&&new URLSearchParams(location.search).has("book-chapter"))&&document.getElementById("field-sound-open")?.getAttribute("aria-pressed")==="true";
+  const oceanLevel=()=>level()*.45;
+  function oceanRamp(v,seconds){
+   if(!oceanAudio)return;
+   if(oceanGain&&oceanContext){
+    const t=oceanContext.currentTime,g=oceanGain.gain;
+    if(g.cancelAndHoldAtTime)g.cancelAndHoldAtTime(t);else{g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);}
+    g.linearRampToValueAtTime(v,t+seconds);
+   }else oceanAudio.volume=v;
+  }
+  function oceanLabel(playing){
+   if(!oceanButton)return;
+   oceanButton.textContent=playing?"♫ Ocean music on":"♫ Ocean music off";
+   oceanButton.setAttribute("aria-pressed",String(playing));
+  }
+  function oceanStop(immediate=false,rewind=false){
+   const run=++oceanRun;clearTimeout(oceanTimer);
+   oceanLabel(false);
+   if(!oceanAudio)return;
+   oceanRamp(0,immediate?0:.3);
+   const stop=()=>{if(run!==oceanRun)return;oceanAudio.pause();if(rewind)try{oceanAudio.currentTime=0}catch{}};
+   if(immediate||!oceanGain)stop();else oceanTimer=setTimeout(stop,320);
+  }
+  function syncOcean(){
+   if(!oceanActive||!oceanWanted||!oceanMaster()||document.hidden||!level()){oceanStop(true);return;}
+   clearTimeout(oceanTimer);const run=++oceanRun;
+   if(!oceanAudio){
+    oceanAudio=new Audio("ocean-serenity.mp3");oceanAudio.preload="none";oceanAudio.loop=true;oceanAudio.volume=0;
+    try{
+     const C=window.AudioContext||window.webkitAudioContext;
+     if(C){oceanContext=new C();oceanGain=oceanContext.createGain();oceanGain.gain.value=0;
+      oceanContext.createMediaElementSource(oceanAudio).connect(oceanGain).connect(oceanContext.destination);oceanAudio.volume=1;}
+    }catch{oceanGain=null;}
+   }
+   oceanContext?.resume().catch(()=>{});oceanRamp(oceanLevel(),oceanAudio.paused?1.5:.15);
+   oceanLabel(true);
+   if(oceanAudio.paused)oceanAudio.play().then(()=>{if(!oceanActive||!oceanWanted||!oceanMaster()||document.hidden||!level())oceanAudio.pause();}).catch(()=>{if(run===oceanRun)oceanLabel(false);});
+  }
+  function leaveOcean(){
+   oceanActive=false;oceanButton=null;
+   // go() immediately mounts the next reef room; don't restart music there.
+   queueMicrotask(()=>{if(!oceanActive)oceanStop(false,true);});
+  }
+  window.addEventListener("pagehide",()=>oceanStop(true,true));
   function stopCall(){if(callAudio){callAudio.pause();callAudio.remove();callAudio=null;}callKind=null;}
   function syncCall(){
    if(!callAudio)return;
@@ -109,13 +155,13 @@
     if(asked)note.textContent=kind==="whale"?"Listen for the humpback’s low, drawn-out notes.":"Listen for the dolphin’s whistles and clicks.";
    }
   }
-  document.addEventListener("visibilitychange",syncCall);
+  document.addEventListener("visibilitychange",()=>{syncCall();syncOcean();});
   const bindSound=()=>{
-   const observer=new MutationObserver(syncCall);
+   const observer=new MutationObserver(()=>{syncCall();syncOcean();});
    for(const id of ["field-sound-open","field-effects-enabled"]){
     const b=document.getElementById(id);if(b)observer.observe(b,{attributes:true,attributeFilter:["aria-pressed"]});
    }
-   document.getElementById("field-volume")?.addEventListener("input",syncCall);
+   document.getElementById("field-volume")?.addEventListener("input",()=>{syncCall();syncOcean();});
   };
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bindSound,{once:true});else bindSound();
   const dialog=el("dialog",null,"reef-cache-dialog"),heading=el("h2","Bonus cache"),close=button("Back to the trail",()=>dialog.close());
@@ -246,9 +292,18 @@
    draw();if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
    content.querySelector("button")?.focus({preventScroll:true});
   }
-  function cancel(stage){clearTimeout(busy);busy=0;stopCall();stage.querySelectorAll(".reef-wake,.reef-shore-log,.reef-swimmer,.dingo-trail-hide").forEach(e=>e.remove());stage.removeAttribute("data-underwater");}
+  function cancel(stage){clearTimeout(busy);busy=0;leaveOcean();stopCall();stage.querySelectorAll(".reef-wake,.reef-shore-log,.reef-swimmer,.dingo-trail-hide").forEach(e=>e.remove());stage.removeAttribute("data-underwater");}
   function controls(at,{stage,foot,marker,control,note}){
    const s=get();
+   if(at.startsWith("coast-reef-")){
+    oceanActive=true;
+    oceanButton=control("♫ Ocean music off",false,()=>{
+     if(!oceanMaster()){note.textContent="Enable Sound at the top to hear Ocean Serenity.";return;}
+     oceanWanted=!(oceanAudio&&!oceanAudio.paused&&oceanWanted);syncOcean();
+    });
+    oceanButton.title="Ocean Serenity · generated with Treblo · very soft music";
+    syncOcean();
+   }
    const find=(key,label,x,y)=>{
     const run=e=>open(key,e), b=marker(label,"search",x,y,run);
     b.classList.add("reef-hide-pin");if(key==="dingo")b.dataset.dingoPin="";if(s.logs.includes(key))b.textContent="✓";
@@ -339,7 +394,10 @@
     credits.title="Bottlenose dolphin and humpback whale recordings, NOAA Fisheries Passive Acoustics Group; edited excerpts.";
     credits.target="_blank";credits.rel="noopener noreferrer";foot.append(credits);
    }
-   if(at.startsWith("coast-reef-"))control("Surface at Moonwater Shoreline",false,()=>visit("coast-shore"));
+   if(at.startsWith("coast-reef-")){
+    const music=el("small","Music: Ocean Serenity · Dolphintouch, made with Treblo","reef-sound-credit");foot.append(music);
+    control("Surface at Moonwater Shoreline",false,()=>visit("coast-shore"));
+   }
   }
   return {controls,cancel};
  }
