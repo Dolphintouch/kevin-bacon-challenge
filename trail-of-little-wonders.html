@@ -445,32 +445,56 @@ body:has(dialog[open]){overflow:hidden}
 @keyframes gum-mote{0%{opacity:.08;transform:translate(0,9px) scale(.7)}45%{opacity:.8}100%{opacity:.16;transform:translate(var(--drift),-13px) scale(.9)}}
 @media(prefers-reduced-motion:reduce){.gum-fireflies i{animation:none;opacity:.36}}
 .river-wildlife{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
-.painted-stage .river-wildlife img{position:absolute;width:auto;height:auto;object-fit:contain}
-.painted-stage .river-wildlife .river-fish{width:clamp(24px,9.7%,104px);top:61%;left:42%;opacity:0;transform:translate(-50%,-50%)}
-.painted-stage .river-wildlife .river-fish.is-leaping{animation:river-fish-leap 1.27s linear both}
+.painted-stage .river-wildlife img{position:absolute;height:auto;max-height:none;object-fit:contain;pointer-events:none}
+.painted-stage .river-wildlife .river-fish{width:4.6%;top:67%;left:40%;opacity:0;transform:translate(-50%,-50%)}
+.painted-stage .river-wildlife .river-fish.is-leaping{animation:river-fish-leap .86s linear both}
 @keyframes river-fish-leap{
- 0%,6%{opacity:0;transform:translate(-76%,25%) rotate(-22deg) scale(.82)}
- 15%{opacity:.98}
- 43%{opacity:1;transform:translate(-43%,-144%) rotate(-12deg)}
- 64%{opacity:1;transform:translate(-20%,-122%) rotate(14deg)}
- 87%{opacity:.94;transform:translate(16%,-10%) rotate(41deg)}
- 100%{opacity:0;transform:translate(37%,36%) rotate(51deg) scale(.88)}
+ 0%,5%{left:40%;top:67%;opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(.78)}
+ 20%{left:41.4%;top:62.2%;opacity:.78;transform:translate(-50%,-50%) rotate(8deg) scale(.97)}
+ 43%{left:43.2%;top:59.2%;opacity:.94;transform:translate(-50%,-50%) rotate(39deg)}
+ 58%{left:44.4%;top:59.8%;opacity:.90;transform:translate(-50%,-50%) rotate(62deg)}
+ 77%{left:46.3%;top:62.45%;opacity:.83;transform:translate(-50%,-50%) rotate(83deg) scale(.94)}
+ 94%{left:47.4%;top:67%;opacity:.18;transform:translate(-50%,-50%) rotate(101deg) scale(.8)}
+ 100%{left:47.6%;top:68%;opacity:0;transform:translate(-50%,-50%) rotate(107deg) scale(.75)}
 }
-.painted-stage .river-wildlife .river-dragonfly{width:clamp(24px,8.4%,88px);top:46%;left:69%;opacity:.97;transform:translate(-50%,-50%) rotate(-8deg);animation:river-dragonflight 9.4s ease-in-out infinite}
-@keyframes river-dragonflight{
- 0%,100%{transform:translate(-50%,-50%) rotate(-8deg)}
- 24%{transform:translate(-150%,-96%) rotate(-25deg) scale(.89)}
- 44%{transform:translate(-22%,-145%) rotate(14deg) scale(.92)}
- 64%,81%{transform:translate(-46%,-49%) rotate(-8deg)}
+.painted-stage .river-wildlife .river-dragonfly{width:4.2%;top:32.8%;left:67.4%;opacity:.89;transform:translate(-50%,-50%) rotate(24deg)}
+.river-flight{position:absolute;inset:0;animation:river-dragon-darts 13.2s linear infinite}
+@keyframes river-dragon-darts{
+ 0%,27%,69%,100%{transform:translate(0,0)}
+ 28.8%{transform:translate(-3.1%,-3.4%)}
+ 30.6%{transform:translate(-8.8%,1.1%)}
+ 31.7%,38.5%{transform:translate(-8.8%,.9%)}
+ 40.7%,46%{transform:translate(-5.2%,5%)}
+ 48.3%,56.4%{transform:translate(-2.7%,.1%)}
+ 58.2%{transform:translate(1.05%,-2.8%)}
+ 61%,65.1%{transform:translate(.62%,-1.25%)}
 }
-.river-wildlife .river-ripple{position:absolute;top:61%;left:42%;width:5.7%;height:1.4%;border:1px solid #b5e2e7b3;border-radius:50%;opacity:0}
-.river-wildlife.leaping .river-ripple{animation:river-jump-ripple 1.55s ease-out both;animation-delay:-.2s}
-.river-wildlife.leaping .river-ripple.is-landing{left:46%;top:62%;animation-delay:1.03s}
-@keyframes river-jump-ripple{0%{opacity:0;transform:translate(-50%,-50%) scale(.34)}27%{opacity:.85}100%{opacity:0;transform:translate(-50%,-50%) scale(1.48,1.35)}}
+.painted-stage .river-flight .river-dragonfly{animation:river-dragon-bank 13.2s linear infinite}
+@keyframes river-dragon-bank{
+ 0%,27%,69%,100%{transform:translate(-50%,-50%) rotate(24deg)}
+ 28%,29.1%,30%{transform:translate(-50%,-50%) rotate(-92deg) scaleY(.8)}
+ 28.35%,29.5%{transform:translate(-50%,-50%) rotate(-93deg) scaleY(.96)}
+ 31.7%,38.5%{transform:translate(-50%,-50%) rotate(-41deg)}
+ 40.7%,46%{transform:translate(-50%,-50%) rotate(69deg) scaleY(.88)}
+ 48.3%,56.4%{transform:translate(-50%,-50%) rotate(24deg) scaleY(.91)}
+ 58.2%{transform:translate(-50%,-50%) rotate(13deg) scaleY(.79)}
+ 61%,65.1%{transform:translate(-50%,-50%) rotate(30deg)}
+}
+.painted-stage .river-wildlife .river-reed{left:68.620%;top:33.398%;width:6.51%;transform:translate(-50%,-50%)}
+.painted-stage .river-wildlife .river-wake{top:64.95%;left:40%;width:5.4%;opacity:0;transform:translate(-50%,-50%)}
+.painted-stage .river-wildlife .river-wake.is-landing{left:47.6%;top:66.25%}
+.painted-stage .river-wildlife.leaping .river-wake{animation:river-wake-spread 1.25s ease-out both}
+.painted-stage .river-wildlife.leaping .river-wake.is-landing{animation-delay:.72s}
+@keyframes river-wake-spread{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.53,.72)}
+ 20%{opacity:.9}
+ 48%{opacity:.61}
+ 100%{opacity:0;transform:translate(-50%,-50%) scale(1.5,1)}
+}
 @media(prefers-reduced-motion:reduce){
- .painted-stage .river-wildlife .river-dragonfly,.river-wildlife.leaping .river-ripple{animation:none}
- .painted-stage .river-wildlife .river-fish.is-leaping{animation:none;opacity:1;transform:translate(-43%,-110%) rotate(-12deg)}
- .river-wildlife.leaping .river-ripple{opacity:.53;transform:translate(-50%,-50%)}
+ .river-wildlife .river-flight,.painted-stage .river-flight .river-dragonfly,.painted-stage .river-wildlife.leaping .river-wake{animation:none}
+ .painted-stage .river-wildlife .river-fish.is-leaping{animation:none;left:43.2%;top:59.2%;opacity:.94;transform:translate(-50%,-50%) rotate(39deg)}
+ .painted-stage .river-wildlife.leaping .river-wake:not(.is-landing){opacity:.55;transform:translate(-50%,-50%) scale(.95,1)}
 }
 .headland-sea{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .painted-stage.arriving .headland-sea{animation:headland-sea-arrive .78s linear both}
@@ -678,7 +702,7 @@ body:has(dialog[open]){overflow:hidden}
 <style>
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
 </style>
-<link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="wildlife-cues.js?v=8" defer></script><script src="wildlife-departure.js?v=1"></script><link rel="stylesheet" href="moonwater-snorkel.css?v=reef-life-1"><script src="moonwater-snorkel.js?v=reef-life-1"></script><script src="moonwater-tide.js?v=2"></script><link rel="stylesheet" href="moonwater-jigsaw.css?v=onsite-3"><script src="moonwater-jigsaw.js?v=replay-4"></script><script src="moonheart-treasure.js?v=3"></script><link rel="stylesheet" href="moonheart-certificate.css?v=2"><script src="moonheart-certificate.js?v=1"></script><link rel="preload" as="image" href="moonlight-leather-journal.webp"><link rel="stylesheet" href="moonlight-field-kit.css"><script src="moonlight-field-kit.js?v=6" defer></script><script src="kevin-six.js?v=7"></script><script src="moonlight-scope.js?v=1" defer></script><script src="moonlight-lantern.js?v=2" defer></script>
+<link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="wildlife-cues.js?v=8" defer></script><script src="wildlife-departure.js?v=1"></script><script src="au-painted-wildlife.js?v=1"></script><link rel="stylesheet" href="moonwater-snorkel.css?v=reef-poses-1"><script src="moonwater-snorkel.js?v=reef-poses-1"></script><script src="moonwater-tide.js?v=2"></script><link rel="stylesheet" href="moonwater-jigsaw.css?v=onsite-3"><script src="moonwater-jigsaw.js?v=replay-4"></script><script src="moonheart-treasure.js?v=3"></script><link rel="stylesheet" href="moonheart-certificate.css?v=2"><script src="moonheart-certificate.js?v=1"></script><link rel="preload" as="image" href="moonlight-leather-journal.webp"><link rel="stylesheet" href="moonlight-field-kit.css"><script src="moonlight-field-kit.js?v=6" defer></script><script src="kevin-six.js?v=7"></script><script src="moonlight-scope.js?v=1" defer></script><script src="moonlight-lantern.js?v=2" defer></script>
 <style>
 /* A fixed-format field journal; only the parchment leaves scroll. */
 #journal-dialog[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr);box-sizing:border-box;block-size:min(48rem,calc(100vh - 1rem));block-size:min(48rem,calc(100dvh - 1rem));overflow:hidden;overscroll-behavior:contain}
@@ -703,7 +727,7 @@ body:has(dialog[open]){overflow:hidden}
 </style>
 <style>
 .painted-stage .nature-creature.roo-sighting{z-index:2;max-height:24%;filter:drop-shadow(0 2px 2px #202421c0)}
-.painted-stage .painted-marker.roo-spot{width:max(44px,16%);height:max(44px,22%);align-content:end;justify-content:end}
+.painted-stage .painted-marker.roo-spot{width:max(44px,9%);height:max(44px,12%);align-content:end;justify-content:end}
 .pack-charm-thumb{width:3.4rem;height:3.4rem;object-fit:contain;flex:none}
 @media(max-width:560px){.stump-scene:is([data-rows="4"],[data-rows="5"],[data-rows="6"]){min-height:calc(18rem + var(--swag-stump-extra,0rem))}.stump-scene[data-rows="4"]{--swag-stump-extra:13rem}.stump-scene[data-rows="5"]{--swag-stump-extra:19rem}.stump-scene[data-rows="6"]{--swag-stump-extra:25rem}}
 </style>
@@ -713,7 +737,7 @@ body:has(dialog[open]){overflow:hidden}
 <link rel="stylesheet" href="trail-discovery-recap.css?v=1"><script src="trail-discovery-recap.js?v=1"></script>
 <link rel="stylesheet" href="trail-travelling-tags.css?v=painted-rowan-1"><script src="trail-travelling-tags.js?v=early-kevin-1"></script><link rel="stylesheet" href="trail-early-kevin.css?v=1"><script src="trail-early-kevin.js?v=1"></script>
 <link rel="stylesheet" href="trail-cache-shop.css?v=creek-lights-1"><link rel="stylesheet" href="trail-shared-hides.css?v=1"><script src="trail-shared-hides.js?v=regional-keepsakes-1"></script><link rel="stylesheet" href="trail-hide-scroll.css?v=1"><script src="trail-hide-scroll.js?v=1"></script><script src="trail-shopkeeper-motion.js?v=pam-wattle-1"></script><link rel="stylesheet" href="pam-trail-guide.css?v=2"><link rel="stylesheet" href="pam-trail-guide-wattle.css?v=1"><link rel="stylesheet" href="trail-water-motion.css?v=1"><link rel="stylesheet" href="trail-woodland-motion.css?v=1"><script src="trail-water-motion.js?v=1" defer></script><script src="trail-woodland-motion.js?v=1" defer></script><script src="trail-hide-workshop.js?v=picnic-shelf-1"></script>
-<link rel="stylesheet" href="trail-camera.css?v=moon-post-1"><link rel="stylesheet" href="trail-book-pocket.css?v=full-size-books-1"><script src="trail-book-pocket.js?v=folio-turn-1" defer></script><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-exp-netherlands.js?v=trail-moments-1" defer></script><script src="trail-exp-germany.js?v=trail-moments-1" defer></script><script src="trail-exp-scotland.js?v=trail-moments-1" defer></script><link rel="stylesheet" href="trail-scrapbook-film.css?v=1"><link rel="stylesheet" href="trail-loch-otter.css?v=1"><script src="trail-loch-otter.js?v=1" defer></script><script src="trail-camera.js?v=rockpool-1" defer></script><link rel="stylesheet" href="trail-book-chapters.css?v=folio-turn-1"><link rel="stylesheet" href="trail-book-fit.css?v=1"><script src="trail-book-fit.js?v=sighting-landing-1" defer></script>
+<link rel="stylesheet" href="trail-camera.css?v=moon-post-1"><link rel="stylesheet" href="trail-book-pocket.css?v=full-size-books-1"><script src="trail-book-pocket.js?v=folio-turn-1" defer></script><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-exp-netherlands.js?v=trail-moments-1" defer></script><script src="trail-exp-germany.js?v=trail-moments-1" defer></script><script src="trail-exp-scotland.js?v=trail-moments-1" defer></script><link rel="stylesheet" href="trail-scrapbook-film.css?v=1"><link rel="stylesheet" href="trail-loch-otter.css?v=1"><script src="trail-loch-otter.js?v=1" defer></script><script src="trail-camera.js?v=natural-wildlife-1" defer></script><link rel="stylesheet" href="trail-book-chapters.css?v=folio-turn-1"><link rel="stylesheet" href="trail-book-fit.css?v=1"><script src="trail-book-fit.js?v=sighting-landing-1" defer></script>
 <script src="trail-book-chapters.js?v=fit-leaves-1" defer></script><link rel="stylesheet" href="trail-backpack-pockets.css?v=1"><link rel="stylesheet" href="trail-magnifier.css?v=1"><script src="trail-magnifier.js?v=1"></script><link rel="stylesheet" href="trail-ant-picnic.css?v=sunset-1"><script src="trail-ant-picnic.js?v=sunset-1"></script><script src="trail-backpack-pockets.js?v=1" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
 <link rel="stylesheet" href="trail-backpack-style.css?v=backpack-view-1"><link rel="stylesheet" href="trail-earned-patches.css?v=handmade-1"><script src="trail-earned-patches.js?v=handmade-1" defer></script><script src="trail-backpack-style-patches.js?v=angle-1" defer></script><link rel="stylesheet" href="trail-backpack-charms.css?v=dangle-1"><script src="trail-backpack-charm-pins.js?v=1"></script>
 <link rel="stylesheet" href="au-firefly-exposure.css?v=1"><script src="au-firefly-exposure.js?v=1"></script>
@@ -1241,7 +1265,7 @@ function showWildlife(){
 }
 
 function moveWildlife(options){
- const motion=window.TrailWildlifeDeparture;
+ const motion=options.stage?.id==="painted-stage"&&window.AuPaintedWildlife?window.AuPaintedWildlife:window.TrailWildlifeDeparture;
  if(motion){motion.play(options);return;}
  window.WildlifeCue?.play(options.cue);
  if(options.stillHere())options.finish();
@@ -2687,7 +2711,7 @@ const painted=(()=>{
    "ridge-ledge":{title:"Starlight Viewfinder Ledge",art:"ridge-ledge",alt:"An old brass telescope watches the aurora sweep over the valley.",parent:"ridge",text:"The valley opens below you. Check the flat rocks and the old viewing platform.",telescope:true,zone:2,steps:[["ridge-track","Return to the wildflower track",29,70]]},
    moonheart:{title:"Moonheart Grove",art:"moonheart",alt:"Ancient ghost gums ring a still pool with a lantern beside the water.",text:"You found the hidden grove. There’s one last little light to kindle."}
  };
- let at="glade",oldBearing=0,encounterTurn=0,encounterPending=false,owlLeft=false,tideKnown=false,tideCancel=null;
+ let at="glade",oldBearing=0,encounterTurn=0,encounterPending=false,tideKnown=false,tideCancel=null;
  const routeTrail=["glade"];
  function markTrailStep(destination){
   const prior=routeTrail.lastIndexOf(destination);
@@ -2699,12 +2723,11 @@ const painted=(()=>{
   return destination===n.parent||routeTrail.includes(destination)||namedReturn?"back":"onward";
  }
  let stopHeadlandWatch,stopHeadlandSea,stopRiverWatch;
- const emptyGlade=new Image();emptyGlade.src="moonlight-painted-glade-empty.webp";
  const gpsPos={glade:[0,-9],crossing:[0,6],coast:[-21,11],"coast-pools":[-23,9],"coast-banksia-rise":[-22,13],"coast-shore":[-26,13],"coast-cove":[-31,15],"coast-photo-cove":[-32,17],"coast-shelf":[-19,12],"coast-headland":[-17,16],"coast-reef-kelp":[-28,8],"coast-reef-dolphin":[-30,5],"coast-reef-whale":[-33,3],"coast-reef-hall":[-35,1],"coast-reef-cave":[-34,0],wood:[0,24],"wood-bank":[-3,22],"wood-hollow":[-6,31],"wood-gum-root":[-7,32],"wood-gum-spiral":[-7,33],"wood-gum-canopy":[-8,34],"wood-bridge":[1,25],"wood-far-bank":[3,27],"wood-dragonfly-bend":[5,29],ridge:[22,18],"ridge-track":[20,15],"ridge-ledge":[24,19],moonheart:[0,43]};
  const gpsKeys=["coast","wood","ridge","moonheart"];
  const img=el("painted-img"),stage=el("painted-stage"),foot=el("painted-foot"),markers=el("painted-beacons"),note=el("painted-note"),dialog=el("painted-dialog"),expand=el("painted-expand");
  const reef=window.MoonwaterSnorkel?.mount({get:()=>state.reef,save,visit:key=>go(key),packChanged:renderPack,player:()=>state.player,refresh:()=>go(at,false),trade:{contents:bonusOffer,commit:bonusExchange,removeWear:removeSwapWear}});
- function close(restore=true){encounterTurn++;encounterPending=false;reef?.cancel(stage);tideCancel?.();tideCancel=null;window.TrailWildlifeDeparture?.cancel(stage);if(dialog.open)dialog.close();el("painted-home").appendChild(el("painted-inner"));expand.textContent="Fill screen";if(restore)expand.focus()}
+ function close(restore=true){encounterTurn++;encounterPending=false;reef?.cancel(stage);tideCancel?.();tideCancel=null;window.TrailWildlifeDeparture?.cancel(stage);window.AuPaintedWildlife?.cancel(stage);if(dialog.open)dialog.close();el("painted-home").appendChild(el("painted-inner"));expand.textContent="Fill screen";if(restore)expand.focus()}
  function makeMarker(text,kind,x,y,callback){
   const b=button(kind==="observe"?"✧":kind==="search"?"⌕":"↑",callback);b.className="painted-marker";b.type="button";b.dataset.kind=kind;b.title=text;b.setAttribute("aria-label",text);b.style.left=x+"%";b.style.top=y+"%";markers.appendChild(b);return b;
  }
@@ -2749,7 +2772,7 @@ const painted=(()=>{
    if(rec.art){const a=element("img","");a.className="nature-creature";a.dataset.natureSprite=i;a.src="moonlight-nature-"+rec.art+".webp";a.alt="";a.setAttribute("aria-hidden","true");a.style.left=rec.x+"%";a.style.top=rec.y+"%";a.style.width=rec.size+"%";if(i===kangarooIndex)a.classList.add("roo-sighting");stage.appendChild(a);}
    const isWhale=key==="coast-reef-whale"&&rec.name==="Humpback whale";
    const named=state.nature.includes(i),markerLabel=named?"Revisit "+rec.name:isWhale?"Observe the humpback whale":rec.hint;
-   const b=makeMarker(markerLabel,"nature",isWhale?21:rec.x,isWhale?48:rec.y,()=>showNature(i,b));
+   const b=makeMarker(markerLabel,"nature",isWhale?21:i===kangarooIndex?89:rec.x,isWhale?48:rec.y,()=>showNature(i,b));
    if(isWhale){b.classList.add("whale-flipper-spot");control("Observe the humpback whale",false,()=>showNature(i,b));}
    if(rec.name==="Curtain of light")b.classList.add("aurora-find-spot");
    b.textContent=named?"✓":"✦";b.dataset.logged=String(named);if(rec.art)b.classList.add("animal-hit");if(i===kangarooIndex)b.classList.add("roo-spot");
@@ -2789,19 +2812,20 @@ const painted=(()=>{
  function addRiverWildlife(){
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   const layer=element("div","");layer.className="river-wildlife";layer.setAttribute("aria-hidden","true");
-  const fish=element("img",""),fly=element("img","");fish.alt=fly.alt="";
-  fish.className="river-fish nature-creature";fish.src="moonlight-river-jumping-fish.webp";
-  fly.className="river-dragonfly nature-creature";fly.src="moonlight-river-dragonfly.webp";
-  const ripple=element("span",""),landing=element("span","");ripple.className="river-ripple";landing.className="river-ripple is-landing";
-  layer.append(ripple,landing,fish,fly);stage.appendChild(layer);
+  const art=(name,cls)=>{const a=element("img","");a.alt="";a.src=name;a.className=cls;return a;};
+  const fish=art("au-river-dusk-fish.webp","river-fish"),fly=art("au-river-dusk-fly.webp","river-dragonfly");
+  const rise=art("au-river-surface-ring.svg","river-wake"),landing=art("au-river-surface-ring.svg","river-wake is-landing");
+  const reed=art("au-river-front-reed.webp","river-reed");
+  const flight=element("div","");flight.className="river-flight";flight.append(fly);
+  layer.append(rise,landing,fish,flight,reed);stage.appendChild(layer);
   let dead=false,busy=false;const timers=new Set();
   const later=(fn,ms)=>{const t=setTimeout(()=>{timers.delete(t);if(!dead&&layer.isConnected)fn()},ms);timers.add(t);return t;};
   const jump=async (opener=null,automatic=false)=>{
    if(dead||busy||document.hidden||(automatic&&document.querySelector("dialog[open]:not(#painted-dialog)")))return;
    busy=true;watch.disabled=shutter.disabled=true;
-   const result=await Promise.allSettled([fish.decode(),fly.decode(),img.decode()]);
+   const result=await Promise.allSettled([fish.decode(),fly.decode(),rise.decode(),reed.decode(),img.decode()]);
    if(dead||!layer.isConnected)return;
-   if(result[0].status!=="fulfilled"){
+   if(result[0].status!=="fulfilled"||result[1].status!=="fulfilled"){
     busy=false;watch.disabled=shutter.disabled=false;
     note.textContent="The wildlife illustration couldn’t load. Try again in a moment.";return;
    }
@@ -2809,11 +2833,13 @@ const painted=(()=>{
    layer.classList.add("leaping");fish.classList.add("is-leaping");
    note.textContent=opener?"Camera ready. Watch the middle of the pool.":"A silver flash breaks the quiet water.";
    if(opener)later(()=>{
+    // Sample the rendered midpoint rather than letting tab/frame scheduling miss the fish.
+    if(!reduced.matches)fish.getAnimations().forEach(a=>{a.currentTime=370;});
     const shot={opener};
     stage.dispatchEvent(new CustomEvent("river-camera-shutter",{detail:shot}));
     if(shot.error)note.textContent=shot.error;
-   },reduced.matches?80:538);
-   later(()=>{layer.classList.remove("leaping");fish.classList.remove("is-leaping");busy=false;watch.disabled=shutter.disabled=false;},reduced.matches?2750:2660);
+   },reduced.matches?80:370);
+   later(()=>{layer.classList.remove("leaping");fish.classList.remove("is-leaping");busy=false;watch.disabled=shutter.disabled=false;},reduced.matches?1900:2050);
   };
   const watch=control("Watch for jumping fish",false,()=>jump());
   const shutter=control("Take a wildlife photo",false,()=>{
@@ -2921,12 +2947,11 @@ const painted=(()=>{
   stopHeadlandWatch?.();stopHeadlandWatch=null;stopRiverWatch?.();stopRiverWatch=null;
   window.closeMoonwaterJigsaw?.();
   reef?.cancel(stage);
-  encounterTurn++;encounterPending=false;window.TrailWildlifeDeparture?.cancel(stage);
+  encounterTurn++;encounterPending=false;window.TrailWildlifeDeparture?.cancel(stage);window.AuPaintedWildlife?.cancel(stage);
   tideCancel?.();tideCancel=null;
   stage.querySelector(".moonheart-map")?.remove();stage.querySelector(".gum-fireflies")?.remove();
   if(key!==at){const from=gpsPos[at],to=gpsPos[key];oldBearing=Math.atan2(to[0]-from[0],to[1]-from[1]);markTrailStep(key);if(saveResume&&document.documentElement.dataset.trailEntrance==="entered")rememberPath(key);}at=key;
   window.setTrailSoundScene?.(key.startsWith("coast")?"coast":key==="moonheart"?"moonheart":"wood");const n=nodes[key];lastTrailMode="painted";if(walking.active())walking.pause();
-  if(key==="glade")owlLeft=false;
   img.src="moonlight-painted-"+n.art+".webp";img.alt=n.alt;el("painted-badge").textContent=n.title;el("painted-help").textContent=n.text;note.textContent="";
   stage.classList.remove("arriving","moment-view");stage.removeAttribute("data-moment");void stage.offsetWidth;stage.classList.add("arriving");markers.replaceChildren();foot.replaceChildren();
   for(const [id,name,x,y] of n.steps||[])trailDirection(id,name,[x,y],routeDirection(id,name,n));
@@ -2987,13 +3012,6 @@ const painted=(()=>{
    const record=()=>openSighting("wild",j,()=>{wildlifeMeter(at);note.textContent=fauna[j].name+" added to your nature journal.";});
    const watch=()=>{
     if(encounterPending)return;
-    if(j===0&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
-     if(owlLeft){record();return;}
-     owlLeft=true;
-     img.src=emptyGlade.src;
-     img.alt="The same moonlit ghost gums and winding path. The branch where the owl perched is empty.";
-     pin.setAttribute("aria-label","Revisit Moonbarn Owl");
-    }
     encounter(aussieMotion("wild",j,fauna[j]),pin,x,y,null,fauna[j].name,record);
    };
    const pin=makeMarker(label,"observe",x,y,watch);pin.classList.add("animal-hit");control(label,false,watch);

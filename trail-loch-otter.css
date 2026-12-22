@@ -1,38 +1,38 @@
 /* Independent of the loch’s lantern effect; everything follows the painting's frame. */
 .loch-otter-live,.loch-otter-sequence{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .loch-otter-live{z-index:5}
-.loch-otter-swim{position:absolute;left:49.5%;top:54.5%;width:13.4%;aspect-ratio:2.32;transform:translate(-50%,-52%);opacity:0}
-.loch-otter-swim .loch-otter-animal,.loch-otter-swim .loch-otter-reflection{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;transform-origin:center;filter:brightness(.73) saturate(.75) drop-shadow(0 1px 1px #14203599)}
-.loch-otter-swim .loch-otter-animal{clip-path:inset(var(--otter-rise,0%) 0 23% 0);transform-origin:50% 71%}
-.loch-otter-swim .loch-otter-reflection{top:60%;filter:blur(1.2px) brightness(.54) saturate(.75);transform:scaleY(-.38);transform-origin:50% 40%;opacity:.27;mask-image:linear-gradient(to top,transparent,#000 72%)}
-.loch-otter-waterline{position:absolute;top:66%;left:5%;right:-4%;height:40%;border-radius:50%;background:repeating-radial-gradient(ellipse at 60% 55%,transparent 0 26%,#cad6ed44 31% 36%,transparent 47% 55%,#d9bad04d 63% 65%,transparent 72% 100%);transform:scaleY(.6);opacity:.7;mix-blend-mode:screen}
+.loch-otter-swim{position:absolute;left:49.5%;top:58%;width:10.6%;aspect-ratio:2.32;transform:translate(-50%,-52%);opacity:0}
+.loch-otter-swim .loch-otter-animal,.loch-otter-swim .loch-otter-reflection{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;transform-origin:center;filter:brightness(.86) saturate(.75) contrast(.82) blur(.3px)}
+.loch-otter-swim .loch-otter-animal{clip-path:inset(var(--otter-rise,0%) 0 42% 0);transform-origin:50% 59%;mask-image:linear-gradient(#000 43%,#000d 52%,transparent 60%)}
+.loch-otter-swim .loch-otter-reflection{top:45%;filter:blur(1.35px) brightness(.67) saturate(.62);transform:scaleY(-.31);transform-origin:50% 32%;opacity:.25;mask-image:linear-gradient(transparent,#000 39% 74%,transparent 95%)}
+.loch-otter-waterline{position:absolute;top:47%;left:-6%;right:-9%;height:37%;border-radius:50%;background:repeating-radial-gradient(ellipse at 51% 36%,transparent 0 23%,#cad6ed44 29% 33%,transparent 40% 55%,#d9bad04d 59% 63%,transparent 72% 100%);transform:scaleY(.57);opacity:.75;mix-blend-mode:screen}
 .loch-otter-wake{position:absolute;inset:0}
-.loch-otter-ring{position:absolute;left:54%;top:54%;width:11%;height:5.4%;border-radius:50%;border:1px solid #d9d0e9b8;box-shadow:inset 0 -1px 2px #eed3a289,0 1px 1px #2229418e;transform:translate(-50%,-50%) scale(.2);opacity:0}
-.loch-otter-ring:nth-child(2){left:46%;top:56%}
+.loch-otter-ring{position:absolute;left:54%;top:58.5%;width:10%;height:5.4%;border-radius:50%;border:1px solid #d9d0e9b8;box-shadow:inset 0 -1px 2px #eed3a289,0 1px 1px #2229418e;transform:translate(-50%,-50%) scale(.2);opacity:0}
+.loch-otter-ring:nth-child(2){left:46%;top:58.9%}
 .loch-otter-sequence[data-stage="swimming"] .loch-otter-swim{animation:loch-otter-glide 9.4s linear both}
 .loch-otter-sequence[data-stage="swimming"] .loch-otter-animal{animation:loch-otter-roll 9.4s ease-in-out both}
 .loch-otter-sequence[data-stage="swimming"] .loch-otter-ring{animation:loch-otter-ripple 3.1s ease-out .12s both}
 .loch-otter-sequence[data-stage="swimming"] .loch-otter-ring:nth-child(2){animation-delay:6.3s}
-.loch-otter-sequence:is([data-stage="reduced"],[data-stage="print"]) .loch-otter-swim{opacity:1;transform:translate(-50%,-52%) rotate(-5deg)}
+.loch-otter-sequence:is([data-stage="reduced"],[data-stage="print"]) .loch-otter-swim{opacity:1;transform:translate(-50%,-52%) rotate(-2deg)}
 .loch-otter-sequence:is([data-stage="reduced"],[data-stage="print"]) .loch-otter-ring:first-child{opacity:.25;transform:translate(-50%,-50%) scale(.8)}
 .loch-otter-print{z-index:1}
 .loch-otter-shutter{position:absolute;right:.6rem;top:.6rem;pointer-events:auto;min-height:44px;padding:.35rem .65rem;font:inherit;font-size:clamp(.74rem,2vw,.98rem);font-weight:650;color:#fff5e4;background:#232737ed;border:1px solid #e2c88f;border-radius:.45rem;box-shadow:0 3px 8px #07121a80}
 .loch-otter-shutter[hidden]{display:none!important}
 .loch-otter-shutter:focus-visible{outline:2px solid #ffdf9b;outline-offset:2px}
 @keyframes loch-otter-glide{
- 0%{opacity:0;transform:translate(-1%,-32%) rotate(13deg) scale(.75)}
- 16%{opacity:0;transform:translate(-9%,-42%) rotate(12deg) scale(.8)}
- 25%{opacity:1;transform:translate(-19%,-53%) rotate(-10deg) scale(.92)}
- 52%{opacity:1;transform:translate(-50%,-53%) rotate(-5deg)}
- 74%{opacity:1;transform:translate(-90%,-48%) rotate(8deg)}
- 86%{opacity:0;transform:translate(-111%,-28%) rotate(22deg) scale(.91)}
- 100%{opacity:0;transform:translate(-126%,-23%) rotate(20deg) scale(.86)}
+ 0%{opacity:0;transform:translate(-1%,-32%) rotate(5deg) scale(.75)}
+ 16%{opacity:0;transform:translate(-9%,-42%) rotate(4deg) scale(.8)}
+ 25%{opacity:1;transform:translate(-19%,-53%) rotate(-3deg) scale(.92)}
+ 52%{opacity:1;transform:translate(-50%,-53%) rotate(-2deg)}
+ 74%{opacity:1;transform:translate(-90%,-48%) rotate(3deg)}
+ 86%{opacity:0;transform:translate(-111%,-28%) rotate(8deg) scale(.91)}
+ 100%{opacity:0;transform:translate(-126%,-23%) rotate(6deg) scale(.86)}
 }
 @keyframes loch-otter-roll{
  0%,15%{--otter-rise:48%;transform:translateY(13%) scaleY(.74)}
  29%{--otter-rise:0%;transform:translateY(0) scaleY(1)}
  43%{--otter-rise:0%;transform:rotateX(26deg) rotateZ(-3deg) scaleY(.94)}
- 54%{--otter-rise:0%;transform:rotateX(70deg) rotateZ(-6deg) scaleY(.83);filter:brightness(.84) saturate(.69)}
+ 54%{--otter-rise:0%;transform:rotateX(27deg) rotateZ(-2deg) scaleY(.83);filter:brightness(.8) saturate(.69) contrast(.82) blur(.3px)}
  66%{--otter-rise:0%;transform:rotateX(14deg) rotateZ(2deg) scaleY(.94)}
  73%{--otter-rise:0%;transform:rotateX(0) scaleY(1)}
  88%,100%{--otter-rise:53%;transform:translateY(22%) scaleY(.78)}

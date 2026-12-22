@@ -127,7 +127,7 @@
 <link rel="stylesheet" href="trail-seasonal-travellers.css?v=bridge-ribbon-1"><script src="trail-seasonal-travellers.js?v=bridge-ribbon-1"></script>
 <link rel="stylesheet" href="trail-discovery-recap.css?v=1"><script src="trail-discovery-recap.js?v=1"></script>
 <link rel="stylesheet" href="trail-travelling-tags.css?v=painted-rowan-1"><script src="trail-travelling-tags.js?v=early-kevin-1"></script>
-<link rel="stylesheet" href="trail-camera.css?v=moon-post-1"><link rel="stylesheet" href="trail-book-pocket.css?v=full-size-books-1"><script src="trail-book-pocket.js?v=folio-turn-1" defer></script><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-exp-netherlands.js?v=trail-moments-1" defer></script><script src="trail-exp-germany.js?v=trail-moments-1" defer></script><script src="trail-exp-scotland.js?v=trail-moments-1" defer></script><link rel="stylesheet" href="trail-scrapbook-film.css?v=1"><link rel="stylesheet" href="trail-loch-otter.css?v=1"><script src="trail-loch-otter.js?v=1" defer></script><link rel="stylesheet" href="trail-heron-dawn.css?v=1"><script src="trail-heron-dawn.js?v=1"></script><script src="trail-camera.js?v=moon-post-1" defer></script><link rel="stylesheet" href="trail-book-chapters.css?v=folio-turn-1"><link rel="stylesheet" href="trail-book-fit.css?v=1"><script src="trail-book-fit.js?v=sighting-landing-1" defer></script>
+<link rel="stylesheet" href="trail-camera.css?v=moon-post-1"><link rel="stylesheet" href="trail-book-pocket.css?v=full-size-books-1"><script src="trail-book-pocket.js?v=folio-turn-1" defer></script><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-exp-netherlands.js?v=trail-moments-1" defer></script><script src="trail-exp-germany.js?v=trail-moments-1" defer></script><script src="trail-exp-scotland.js?v=trail-moments-1" defer></script><link rel="stylesheet" href="trail-scrapbook-film.css?v=1"><link rel="stylesheet" href="trail-loch-otter.css?v=1"><script src="trail-loch-otter.js?v=1" defer></script><link rel="stylesheet" href="trail-heron-dawn.css?v=1"><script src="trail-heron-dawn.js?v=1"></script><script src="trail-camera.js?v=natural-wildlife-1" defer></script><link rel="stylesheet" href="trail-book-chapters.css?v=folio-turn-1"><link rel="stylesheet" href="trail-book-fit.css?v=1"><script src="trail-book-fit.js?v=sighting-landing-1" defer></script>
 <script src="trail-book-chapters.js?v=fit-leaves-1" defer></script><link rel="stylesheet" href="trail-backpack-pockets.css?v=1"><link rel="stylesheet" href="trail-magnifier.css?v=1"><script src="trail-magnifier.js?v=1"></script><script src="trail-backpack-pockets.js?v=1" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
 <link rel="stylesheet" href="trail-backpack-style.css?v=backpack-view-1"><link rel="stylesheet" href="trail-earned-patches.css?v=handmade-1"><script src="trail-earned-patches.js?v=handmade-1" defer></script><script src="trail-backpack-style-patches.js?v=angle-1" defer></script><link rel="stylesheet" href="trail-backpack-charms.css?v=dangle-1"><script src="trail-backpack-charm-pins.js?v=1"></script>
 <link rel="stylesheet" href="trail-placement-preview.css?v=1"><link rel="stylesheet" href="trail-cache-shop.css?v=creek-lights-1"><link rel="stylesheet" href="trail-hide-scroll.css?v=1"><script src="trail-hide-scroll.js?v=1"></script><link rel="stylesheet" href="trail-regional-shops.css?v=painted-1"><script src="trail-shopkeeper-motion.js?v=gentle-greetings-1"></script><link rel="stylesheet" href="trail-water-motion.css?v=1"><link rel="stylesheet" href="trail-woodland-motion.css?v=1"><script src="trail-water-motion.js?v=1" defer></script><script src="trail-woodland-motion.js?v=1" defer></script><script src="trail-hide-workshop.js?v=river-shelf-target-1"></script><script src="trail-regional-hide-workshop.js?v=six-map-spots-1"></script>
@@ -295,6 +295,44 @@ function drawNature(){
  hints.hidden=!options.childElementCount;
  set("count",saves.seals.length+" / 3 postcards · "+observedCount()+" / "+natureTotal+" nature finds");
 }
+// Wildlife already painted into the American landscape stays where it is.
+function quietAmericanSighting({stage,x,y,name,cue,stillHere,finish}){
+ const effectByName={
+  "Great blue heron":"water","Red-cockaded woodpecker":"pine","Bald eagle":"sky",
+  "Yellow-bellied slider":"water","Common whitetail":"whitetail"
+ };
+ const effect=effectByName[name];if(!effect)return false;
+ if(cue)window.WildlifeCue?.play(cue);
+ const end=()=>{if(stillHere())finish()};
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches||!stage.animate){end();return true;}
+ stage.querySelector(":scope > .quiet-sighting")?.remove();
+ const ss=document.createElement("span");
+ ss.className="quiet-sighting";ss.dataset.effect=effect;ss.setAttribute("aria-hidden","true");
+ const yy=effect==="water"?y+7:effect==="pine"?y-6:y;
+ ss.style.cssText="position:absolute;z-index:5;pointer-events:none;left:"+x+"%;top:"+yy+"%;transform:translate(-50%,-50%);";
+ let time=490,frames;
+ if(effect==="water"){
+  ss.style.cssText+="width:clamp(28px,7%,72px);height:clamp(5px,2.4%,16px);border:1px solid #d8cdb08c;border-radius:50%;box-shadow:0 0 4px #ae9a7570;";
+  frames=[{opacity:0,scale:".35"},{opacity:.61,offset:.30,scale:".68"},{opacity:0,scale:"1.18"}];
+ }else if(effect==="whitetail"){
+  ss.style.cssText+="width:clamp(12px,3.05%,30px);height:auto;";
+  ss.innerHTML='<svg viewBox="0 0 41 28" style="display:block" focusable="false" aria-hidden="true"><path d="M19 14Q8 2 2 7q-1 5 15 9M22 13Q31 1 38 6q2 5-15 11M18 16q-14-4-13 1t14 1M23 16q15-6 14-1t-13 4" fill="#e8e3d1" fill-opacity=".35" stroke="#eee7db" stroke-opacity=".55" stroke-width=".55"/><path d="M21 9q-1 4 0 14" stroke="#d9d8ce" stroke-width="1.7" stroke-linecap="round"/><circle cx="21" cy="9" r="1.25" fill="#7b827b"/></svg>';
+  time=580;frames=[{opacity:0,translate:"-6px 3px",rotate:"-18deg"},
+   {opacity:.79,offset:.22,translate:"0px 0px",rotate:"9deg"},
+   {opacity:.61,offset:.50,translate:"10px -6px",rotate:"-11deg"},
+   {opacity:.65,offset:.68,translate:"6px -10px",rotate:"14deg"},
+   {opacity:0,translate:"20px -16px",rotate:"0deg"}];
+ }else{
+  const sky=effect==="sky";
+  ss.style.cssText+=sky?"width:clamp(24px,6%,70px);height:1px;background:linear-gradient(90deg,transparent,#d2d9dea0,transparent);":
+   "width:clamp(18px,4%,42px);height:clamp(9px,2.5%,18px);border-radius:60%;background:radial-gradient(ellipse,#c5b18655,transparent 72%);";
+  frames=[{opacity:0,translate:"-3px 1px"},{opacity:.61,offset:.36,translate:"2px -2px"},{opacity:0,translate:sky?"17px -4px":"0px 2px"}];
+ }
+ stage.append(ss);
+ const animation=ss.animate(frames,{duration:time,easing:"ease-out"});
+ animation.finished.then(()=>{const active=ss.isConnected;ss.remove();if(active)end()},()=>ss.remove());
+ return true;
+}
 function peekNature(j){
  if(current<0||!unlocked(current)||!nature[current][j])return;
  let [,x,y,name,,kind]=nature[current][j];const point=fieldRoutes[current].spots[trailStop].nature?.[j];if(!point)return;[x,y]=point;
@@ -302,9 +340,10 @@ function peekNature(j){
  if(pending===j)return;const area=current,t=++scouting;pending=j;
  const moving=/slider|turtle/i.test(name)?"turtle":/whitetail|jewelwing|dragonfly|beetle/i.test(name)?"insect":/frog/i.test(name)?"swim":/lizard|mouse/i.test(name)?"run":"fly";
  const cue=j===0?["blue-heron","red-cockaded-woodpecker","bald-eagle"][area]:null;
- moveWildlife({stage:by("scene"),x,y,mode:moving,cue,name,stillHere:()=>{
+ const sighting={stage:by("scene"),x,y,mode:moving,cue,name,stillHere:()=>{
   if(t!==scouting)return false;pending=-1;return area===current&&!by("diary").open;
- },finish:()=>showNatureReadout(j)});
+ },finish:()=>showNatureReadout(j)};
+ if(!quietAmericanSighting(sighting))moveWildlife(sighting);
 }
 function showNatureReadout(j){
  if(current>=0)trailJournal?.openSighting(current,j,document.activeElement);

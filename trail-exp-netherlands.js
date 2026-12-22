@@ -123,8 +123,8 @@ window.TrailExpansionData ||= {}; window.TrailExpansionData.nl={
     "kind": "tide",
     "walk": "Follow the oystercatcher footprints across the sandbar",
     "walkXY": [
-      68,
-      53
+      48,
+      35
     ],
     "arrived": "At the far end of the sandbar, the footprints pass a piece of driftwood with a dry hollow underneath.",
     "inspect": "Search the sandbar driftwood",

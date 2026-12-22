@@ -1,0 +1,73 @@
+/* Wildlife is painted over the landscape, not onto the touch target. */
+#spots .hotspot.nature:is(.whisper-wildlife,.falcon-spot),
+#spots .hotspot.nature:is(.whisper-wildlife,.falcon-spot):is(:hover,:focus-visible),
+#spots .hotspot.nature:is(.whisper-wildlife,.falcon-spot)[data-logged="true"]{
+ width:44px;height:44px;min-width:44px;min-height:44px;aspect-ratio:auto;
+ padding:0;background:none;border:0;box-shadow:none;text-indent:0;
+ z-index:4;
+}
+#spots .hotspot.nature:is(.whisper-wildlife,.falcon-spot):not(:focus-visible){outline:none}
+#spots .hotspot.nature:is(.whisper-wildlife,.falcon-spot):focus-visible{outline:2px solid #fff5d5;outline-offset:0}
+#spots .whisper-glint{
+ position:absolute;top:68%;left:70%;width:auto;height:auto;display:block;
+ border:0;border-radius:0;background:none;color:#f4edbd;font:600 .75rem/1 system-ui;
+ text-shadow:0 1px 2px #172023,0 0 5px #070f1b;pointer-events:none;
+}
+#spots .hotspot[data-walk-nature="15"] .whisper-glint{left:9%;top:72%}
+#spots .falcon-spot .whisper-glint{left:79%;top:35%}
+#spots .hotspot:is(:hover,:focus-visible) .whisper-glint{color:#fff9dd;text-shadow:0 1px 3px #14180e,0 0 6px #fff1ae}
+#spots .hotspot[data-logged="true"] .whisper-glint{color:#d0f4d9}
+.walking-falls .scene #spots img.mistwood-trail-animal{
+ position:absolute;left:var(--animal-x);top:var(--animal-y);width:var(--animal-size);height:auto;
+ max-height:none;max-width:none;transform:translate(-50%,-50%);
+ display:block;pointer-events:none;z-index:2;
+ filter:saturate(.86) drop-shadow(.25px 1px 1px #101913ad);
+}
+.walking-falls .scene #spots img.mistwood-art-demoiselle{filter:brightness(1.18) saturate(.82) drop-shadow(0 0 .6px #cbd6b780)}
+.walking-falls .scene #spots img.mistwood-art-peregrine{filter:brightness(.91) saturate(.69) drop-shadow(0 1px 1px #263b568a)}
+/* The picture's own reeds and flowers cover the bottom edge of placed art. */
+.walking-falls .scene #spots .mistwood-foreground{
+ position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;
+ background-size:cover;background-position:center;
+}
+.mistwood-shelf-foreground{
+ background-image:url("mistwood-walk-hollow-shelf.webp");
+ clip-path:polygon(34% 100%,36% 89%,38% 88%,39% 91%,41% 87%,43% 86%,44% 90%,46% 88%,46% 94%,49% 95%,50% 97%,53% 96%,55% 98%,57% 93%,60% 94%,62% 90%,64% 92%,65% 100%);
+}
+.mistwood-vole-foreground{
+ background-image:url("mistwood-walk-beck-bank.webp");
+ clip-path:polygon(27% 80%,27.9% 77.8%,28.7% 77.2%,28.4% 79.2%,30% 78.5%,30.8% 76.8%,31% 79.8%,32.2% 79.6%,32.7% 80.4%,32% 82%,28.2% 82%);
+}
+.walking-falls .scene #spots img.glass-shelf-stump{
+ top:87%;width:23%;filter:brightness(1.06) saturate(.84) drop-shadow(0 3px 4px #162216aa);
+ mask-image:linear-gradient(to bottom,#000 0 77%,#0009 94%,transparent 100%);
+}
+.walking-falls .scene #spots .glass-shelf-fungus-marker{z-index:4}
+.walking-falls .scene #spots img.coppice-wren{
+ top:43%;width:5%;filter:saturate(.85) drop-shadow(0 1px 1px #192016b3);
+}
+@media(prefers-reduced-motion:no-preference){
+ .mistwood-art-demoiselle{animation:mistwood-reed-hover 4.8s ease-in-out infinite}
+ .mistwood-art-wagtail{transform-origin:68% 64%;animation:mistwood-tail-bob 7.3s ease-in-out infinite}
+ .mistwood-art-frog{transform-origin:58% 80%;animation:mistwood-stone-breath 4.3s ease-in-out infinite}
+ .mistwood-art-vole{transform-origin:48% 73%;animation:mistwood-vole-sniff 8s ease-in-out infinite}
+ .mistwood-art-woodlice{animation:mistwood-bark-creep 11s ease-in-out infinite alternate}
+ .mistwood-art-red-squirrel{transform-origin:52% 79%;animation:mistwood-branch-pause 8.2s ease-in-out infinite}
+ .mistwood-art-peregrine{animation:mistwood-glide 9.8s ease-in-out infinite}
+ .coppice-wren{transform-origin:53% 75%;animation:mistwood-perch-twitch 9s ease-in-out infinite}
+ @keyframes mistwood-reed-hover{0%,19%,100%{transform:translate(-50%,-50%)}35%{transform:translate(-55%,-88%) rotate(-8deg) scaleY(.87)}49%{transform:translate(-15%,-104%) rotate(6deg) scaleY(.69)}61%{transform:translate(-8%,-62%) rotate(8deg) scaleY(.95)}78%{transform:translate(-50%,-50%)}}
+ @keyframes mistwood-tail-bob{0%,39%,52%,100%{transform:translate(-50%,-50%)}42%,48%{transform:translate(-50%,-52%) rotate(7deg)}45%{transform:translate(-50%,-50%) rotate(-3deg)}}
+ @keyframes mistwood-stone-breath{0%,100%{transform:translate(-50%,-50%)}49%{transform:translate(-50%,-50%) scaleY(1.055)}}
+ @keyframes mistwood-vole-sniff{0%,24%,43%,100%{transform:translate(-50%,-50%)}31%{transform:translate(-55%,-56%) rotate(3deg)}36%{transform:translate(-57%,-52%) rotate(-2deg)}}
+ @keyframes mistwood-bark-creep{0%,28%{transform:translate(-50%,-50%)}68%,100%{transform:translate(-68%,-46%) rotate(-4deg)}}
+ @keyframes mistwood-branch-pause{0%,67%,83%,100%{transform:translate(-50%,-50%)}74%{transform:translate(-44%,-52%) rotate(4deg) scaleY(1.04)}}
+ @keyframes mistwood-glide{0%,100%{transform:translate(-50%,-50%)}42%{transform:translate(-3%,-82%) rotate(-12deg) scale(.96)}70%{transform:translate(-66%,-62%) rotate(6deg) scale(.91)}}
+ @keyframes mistwood-perch-twitch{0%,65%,77%,100%{transform:translate(-50%,-50%)}72%{transform:translate(-50%,-52%) rotate(6deg)}}
+}
+/* Leave Turkey tail's bands visible on the stump; preserve its full touch area. */
+#spots .hotspot.nature.glass-shelf-fungus-marker,
+#spots .hotspot.nature.glass-shelf-fungus-marker[data-logged="true"]{
+ background:transparent;box-shadow:none;border-color:transparent;font-size:1rem;
+ text-indent:1.18rem;color:#f3efc7;text-shadow:0 1px 3px #172023,0 0 4px #070f1b;
+}
+#spots .hotspot.nature.glass-shelf-fungus-marker:not(:focus-visible){outline:none}

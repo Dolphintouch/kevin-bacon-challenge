@@ -3,26 +3,7 @@
 <style>
 :root{color-scheme:dark;--ink:#fff1dc;--muted:#ded5dc;--gold:#f7d699;--line:#b09c725b;--panel:#141d33;--light:#b2e8da}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 3%,#302944,transparent 55rem),#10162a;color:var(--ink);font:1rem/1.5 system-ui,sans-serif}a{color:var(--light)}a:focus-visible,button:focus-visible{outline:3px solid #ffdf9e;outline-offset:3px}h1,h2,h3{font-weight:400;font-family:Georgia,serif;color:var(--gold);line-height:1.12}h1{font-size:clamp(2.1rem,7vw,4.3rem);margin:.18em 0}h2{font-size:clamp(1.65rem,4vw,2.55rem);margin:.24em 0}h3{font-size:1.25rem;margin:.4rem 0}p{margin:.5rem 0 1rem}.shell{width:min(100% - 1.4rem,72rem);margin-inline:auto}header{padding:1rem 0;border-bottom:1px solid var(--line)}header .shell,.row{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem .85rem;justify-content:space-between}main{padding:1.5rem 0 2.5rem}.eyebrow{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.18em;color:var(--light);font-weight:700}.intro{max-width:60ch;color:var(--muted)}button,.button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:44px;padding:.45rem .8rem;background:#262943;color:var(--ink);border:1px solid var(--line);border-radius:.55rem;font:inherit;cursor:pointer}button:hover,.button:hover{background:#454264}button:disabled{cursor:default;opacity:.42}button.strong,.button.strong{background:#e5c287;color:#202039;font-weight:700}button.strong:hover,.button.strong:hover{background:#ffe3aa}.atlas,.scene{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:.95rem;box-shadow:0 18px 36px #080a18a0;background:linear-gradient(135deg,#263449,#282745)}.atlas img,.scene img{display:block;width:100%;height:100%;object-fit:cover}.atlas{aspect-ratio:1.9}.atlas img{position:absolute;inset:0}.atlas:after,.scene:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 38px #12162b76;pointer-events:none}.route{position:absolute;left:var(--x);top:var(--y);z-index:1;transform:translate(-50%,-50%);display:grid;text-align:left;place-items:start;background:#17172ae9;padding:.3rem .7rem;border-color:#ffe1aaab;box-shadow:0 0 17px #ffde8c57;white-space:nowrap}.route:disabled{opacity:.85;color:#ece3df;box-shadow:none;background:#161b31dd}.route small{color:var(--light);font-size:.76rem}.toolbar{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0}.panel{border:1px solid var(--line);border-radius:.85rem;padding:clamp(.8rem,3vw,1.3rem);background:linear-gradient(155deg,#22243d,#141d33);margin:.85rem 0}.scene{aspect-ratio:2;min-height:180px}.scene .hotspot{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);z-index:2;min-width:46px;border:1px solid #ffe4b7;border-radius:50%;background:#201d37e8;box-shadow:0 0 16px #ffde8c92}.scene .hotspot[data-reading="true"]{border-color:#98e8ce;box-shadow:0 0 7px #9be2bc72;color:#a5e9db}.notice,.status{color:#bbeddc}.clue{border-left:3px solid #d4b180;padding:.3rem .7rem;background:#131c31;color:#fff1de}.choices{display:flex;flex-wrap:wrap;gap:.45rem}.stack{display:grid;gap:.5rem}ol.order{display:flex;min-height:2.6em;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;counter-reset:steps}ol.order li{background:#121c30;border:1px solid var(--line);border-radius:.45rem;padding:.4rem .55rem;counter-increment:steps}ol.order li:before{content:counter(steps) " · ";color:#dcbf92}.badge{display:inline-flex;gap:.35em;border:1px solid var(--line);border-radius:20px;padding:.25em .7em;font-size:.85rem}.good{color:#adf3ca}.muted{color:var(--muted)}[hidden]{display:none!important}dialog{width:min(41rem,calc(100% - 1rem));max-height:calc(100dvh - 1rem);border-radius:1rem;color:#352e32;border:1px solid #d9b582;padding:1rem;background:#f1dfbb;box-shadow:0 1.4rem 4rem #070912d9}dialog::backdrop{background:#060a19db;backdrop-filter:blur(6px)}dialog h2,dialog h3{color:#40333d}dialog ul,dialog ol{padding-left:1.4rem}dialog li{margin:.46rem 0}.unlock{background:radial-gradient(ellipse at 20% 30%,#374b4b,#1d2740);border-color:#dec689}.save-note{margin-top:1rem;color:#ddd2d2;font-size:.87rem}footer{border-top:1px solid var(--line);padding:.85rem 0 1.25rem}.compact{margin:.35rem 0}.cache-seal{font-size:2.1rem;color:#ffe2a2;text-shadow:0 0 20px #ffdc8a;line-height:1}@media(max-width:580px){.atlas{aspect-ratio:1.37}.atlas img{object-fit:cover}.route{padding:.2rem .32rem;font-size:.72rem;white-space:normal;max-width:30%}.toolbar button{flex:1 1 7rem}.scene{aspect-ratio:1.55}.row{gap:.45rem}.shell{width:calc(100% - .85rem)}}
 .nature-panel summary{cursor:pointer;min-height:44px;align-content:center}.hotspot.nature{color:#d2f5ce;border-color:#b3e5ac;background:#16342eea;min-width:44px;min-height:44px}.hotspot.nature[data-logged=true]{box-shadow:0 0 18px #b3e5ac66}.nature-panel a{color:#d2f5ce}
-.walking-falls .scene button.whisper-wildlife{
- display:grid;place-items:center;overflow:visible;width:clamp(46px,var(--wild-width,8%),96px);height:auto;aspect-ratio:1.25;
- padding:0;border:0;background:none;box-shadow:none;z-index:3;
-}
-.whisper-wildlife img{
- display:block;width:100%;height:auto;max-height:none;object-fit:contain;pointer-events:none;
- filter:drop-shadow(0 2px 1px #111c19a6);
-}
-.whisper-wildlife .whisper-glint{
- position:absolute;top:74%;left:79%;display:grid;place-items:center;width:1.12rem;height:1.12rem;
- border:1px solid #cde5bda6;border-radius:50%;background:#112a26e8;color:#eaf8d2;
- font:normal .74rem/1 system-ui;text-shadow:0 0 7px #b5eca6;pointer-events:none;
-}
-.whisper-wildlife[data-walk-nature="15"] .whisper-glint{left:10%}
-.whisper-wildlife[data-walk-nature="15"] img{filter:brightness(1.17) drop-shadow(0 2px 1px #111c19a6)}
 .whisper-field-portrait{display:block;width:clamp(5.5rem,23vw,8rem);height:auto;max-height:7rem;object-fit:contain;margin:.25rem auto .55rem;filter:drop-shadow(0 3px 3px #30271855)}
-@media(prefers-reduced-motion:no-preference){
- .whisper-wildlife[data-walk-nature="10"] img{animation:whisper-hover 3.4s ease-in-out infinite}
- @keyframes whisper-hover{50%{transform:translate(2px,-4px) rotate(-3deg)}}
-}
 .field-sighting-note{margin:.6rem 0;padding:.5rem .62rem;border:1px solid #a9ccaa60;border-radius:.55rem;background:#182c32}.field-sighting-note p{margin:.22rem 0;font-size:.91rem}.field-sighting-note a{color:#c7edc4;text-decoration:underline}
 
 .walking-falls .scene{aspect-ratio:1.51;min-height:0;isolation:isolate}
@@ -146,7 +127,7 @@
 <link rel="stylesheet" href="trail-seasonal-travellers.css?v=bridge-ribbon-1"><script src="trail-seasonal-travellers.js?v=bridge-ribbon-1"></script>
 <link rel="stylesheet" href="trail-discovery-recap.css?v=1"><script src="trail-discovery-recap.js?v=1"></script>
 <link rel="stylesheet" href="trail-travelling-tags.css?v=painted-rowan-1"><script src="trail-travelling-tags.js?v=early-kevin-1"></script><link rel="stylesheet" href="mistwood-hidden-bell.css?v=1"><script src="mistwood-hidden-bell.js?v=1"></script>
-<link rel="stylesheet" href="trail-camera.css?v=moon-post-1"><link rel="stylesheet" href="trail-book-pocket.css?v=full-size-books-1"><script src="trail-book-pocket.js?v=folio-turn-1" defer></script><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-exp-netherlands.js?v=trail-moments-1" defer></script><script src="trail-exp-germany.js?v=trail-moments-1" defer></script><script src="trail-exp-scotland.js?v=trail-moments-1" defer></script><link rel="stylesheet" href="trail-scrapbook-film.css?v=1"><link rel="stylesheet" href="trail-loch-otter.css?v=1"><script src="trail-loch-otter.js?v=1" defer></script><script src="trail-camera.js?v=moon-post-1" defer></script><link rel="stylesheet" href="trail-book-chapters.css?v=folio-turn-1"><link rel="stylesheet" href="trail-book-fit.css?v=1"><script src="trail-book-fit.js?v=sighting-landing-1" defer></script>
+<link rel="stylesheet" href="trail-camera.css?v=moon-post-1"><link rel="stylesheet" href="trail-book-pocket.css?v=full-size-books-1"><script src="trail-book-pocket.js?v=folio-turn-1" defer></script><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-exp-netherlands.js?v=trail-moments-1" defer></script><script src="trail-exp-germany.js?v=trail-moments-1" defer></script><script src="trail-exp-scotland.js?v=trail-moments-1" defer></script><link rel="stylesheet" href="trail-scrapbook-film.css?v=1"><link rel="stylesheet" href="trail-loch-otter.css?v=1"><script src="trail-loch-otter.js?v=1" defer></script><script src="trail-camera.js?v=natural-wildlife-1" defer></script><link rel="stylesheet" href="trail-book-chapters.css?v=folio-turn-1"><link rel="stylesheet" href="trail-book-fit.css?v=1"><script src="trail-book-fit.js?v=sighting-landing-1" defer></script>
 <script src="trail-book-chapters.js?v=fit-leaves-1" defer></script><link rel="stylesheet" href="trail-backpack-pockets.css?v=1"><link rel="stylesheet" href="trail-magnifier.css?v=1"><script src="trail-magnifier.js?v=1"></script><script src="trail-backpack-pockets.js?v=1" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
 <link rel="stylesheet" href="trail-backpack-style.css?v=backpack-view-1"><link rel="stylesheet" href="trail-earned-patches.css?v=handmade-1"><script src="trail-earned-patches.js?v=handmade-1" defer></script><script src="trail-backpack-style-patches.js?v=angle-1" defer></script><link rel="stylesheet" href="trail-backpack-charms.css?v=dangle-1"><script src="trail-backpack-charm-pins.js?v=1"></script>
 <link rel="stylesheet" href="mistwood-wayfarer-ember.css?v=roof-2"><script src="mistwood-wayfarer-ember.js?v=roof-3"></script>
@@ -165,6 +146,7 @@
 .regional-direction-key span:last-child strong{color:#e8d4ff}
 </style>
 <link rel="stylesheet" href="trail-wayfinding.css?v=first-trail-1">
+<link rel="stylesheet" href="mistwood-grounded-wildlife.css?v=habitat-1">
 <body class="regional"><header><div class="shell"><a href="trail-of-little-wonders.html">← The Trail of Little Wonders</a><span class="badge">✧ Map II · A British woodland adventure</span></div></header>
 <main class="shell">
 <div class="row"><div><span class="eyebrow">Beyond the Moonlight Chest</span><h1>The Mistwood Expedition</h1></div><span id="count" class="badge" hidden></span></div>
@@ -318,37 +300,46 @@ function enter(i,focus=true,{stop="arrival",persist=true}={}){
 }
 // The dipper is already in the painting: leave its bib uncovered.
 const whisperWildlife={
- 0:{art:"dipper",painted:true,width:8},
- 6:{art:"wagtail",width:9,exit:[87,-53],cue:"chirp"},
- 8:{art:"frog",width:8,exit:[-41,17],cue:"splash"},
- 10:{art:"demoiselle",width:8,exit:[47,-53],cue:"flutter"},
- 15:{art:"vole",width:9,exit:[-51,9],cue:"rustle"},
- 18:{art:"woodlice",width:7,exit:[-22,12],cue:"scurry"}
+ 0:{art:"dipper",painted:true},
+ 6:{art:"wagtail",width:5.1,exit:[1.25,-1.4],cue:"chirp"},
+ 8:{art:"frog",width:4.65,exit:[-1.1,.51],cue:"splash"},
+ 10:{art:"demoiselle",width:3.55,exit:[2.65,-2.8],cue:"flutter"},
+ 15:{art:"vole",width:5.1,exit:[-1.25,.24],cue:"rustle"},
+ 18:{art:"woodlice",width:3.1,exit:[-.8,.19],cue:"scurry"}
 };
-const oakDoorwaySquirrel={art:"red-squirrel",width:7.5,exit:[73,-24],cue:"red-squirrel"};
+const oakDoorwaySquirrel={art:"red-squirrel",width:5.2,exit:[1.55,-.66],cue:"red-squirrel"};
 const visibleMistwoodWildlife=(area,j)=>area===0?whisperWildlife[j]:area===1&&j===0?oakDoorwaySquirrel:null;
 const whisperArt=name=>"mistwood-wild-"+name+".webp";
+function paintMistwoodAnimal(spots,{art,file,width,x,y,index}){
+ const animal=document.createElement("img");
+ animal.className="mistwood-trail-animal mistwood-art-"+art+(art==="peregrine"?" regional-falcon":"");
+ animal.src=file||whisperArt(art);animal.alt="";animal.draggable=false;animal.setAttribute("aria-hidden","true");
+ animal.dataset.mistwoodArt=String(index);
+ animal.style.setProperty("--animal-x",x+"%");animal.style.setProperty("--animal-y",y+"%");animal.style.setProperty("--animal-size",width+"%");
+ spots.append(animal);
+}
+function mistwoodForeground(spots,type){
+ const foreground=document.createElement("span");foreground.className="mistwood-foreground mistwood-"+type+"-foreground";
+ foreground.setAttribute("aria-hidden","true");spots.append(foreground);
+}
 function drawNature(){
  if(current<0)return;
  const options=by("natureOptions"),hints=by("natureHints"),spots=by("spots");options.replaceChildren();
- spots.querySelectorAll(".nature,.regional-falcon").forEach(p=>p.remove());
+ spots.querySelectorAll(".nature,.mistwood-trail-animal,.mistwood-vole-foreground").forEach(p=>p.remove());
  const points=walkScenes[current][fallsStop].nature||{};
  nature[current].forEach(([spot,,,name],j)=>{
   if(!points[j])return;const [x,y]=points[j],found=saves.nature[current].includes(j);
-  if(current===2&&j===0){
-   const bird=document.createElement("img");bird.className="regional-falcon";bird.src="mistwood-peregrine-flight.webp";bird.alt="";bird.setAttribute("aria-hidden","true");
-   bird.style.left=x+"%";bird.style.top=y+"%";spots.append(bird);
-  }
+  const falcon=current===2&&j===0;
+  if(falcon)paintMistwoodAnimal(spots,{art:"peregrine",file:"mistwood-peregrine-flight.webp",width:6.7,x,y,index:j});
   const pin=btn("✦",()=>peekNature(j));pin.className="hotspot nature";if(current===1&&fallsStop==="shelf"&&j===3)pin.classList.add("glass-shelf-fungus-marker");
   if(current===2&&j===0){pin.classList.add("falcon-spot");pin.title="Look at the falcon out over the valley";}pin.dataset.logged=found;pin.dataset.walkNature=j;pin.dataset.required=String(requiredFinds[current].includes(j));pin.dataset.grade=String(current+1);
   const markerLabel=found?"Revisit "+name:"Look closely: "+spot;
   const wildlife=visibleMistwoodWildlife(current,j);
-  if(wildlife){
-   pin.classList.add("whisper-wildlife");
-   pin.style.setProperty("--wild-width",wildlife.width+"%");
+  if(wildlife||falcon){
+   if(!falcon)pin.classList.add("whisper-wildlife");
    const glint=document.createElement("span");glint.className="whisper-glint";glint.setAttribute("aria-hidden","true");glint.textContent=found?"✓":"✦";
    pin.replaceChildren();
-   if(!wildlife.painted){const animal=document.createElement("img");animal.src=whisperArt(wildlife.art);animal.alt="";animal.draggable=false;pin.append(animal);}
+   if(wildlife&&!wildlife.painted)paintMistwoodAnimal(spots,{art:wildlife.art,width:wildlife.width,x,y,index:j});
    pin.append(glint);
   }
   pin.setAttribute("aria-label",markerLabel);
@@ -356,6 +347,7 @@ function drawNature(){
   pin.style.setProperty("--x",x+"%");pin.style.setProperty("--y",y+"%");spots.append(pin);
   options.append(btn("Look near "+spot,()=>peekNature(j)));
  });
+ if(current===0&&fallsStop==="beck-bank")mistwoodForeground(spots,"vole");
  hints.hidden=!options.childElementCount;
  set("count",saves.seals.length+" / 3 seals · "+observedCount()+" / "+natureTotal+" nature finds");
 }
@@ -365,13 +357,20 @@ function peekNature(j){
  if(kind!=="Wildlife"||(current===1&&j===16)){scouting++;pending=-1;showNatureReadout(j);return;}
  if(pending===j)return;const area=current,t=++scouting;pending=j;
  const artwork=visibleMistwoodWildlife(area,j);
- const sprite=artwork&&!artwork.painted?by("spots").querySelector('[data-walk-nature="'+j+'"] img'):null;
+ const sprite=artwork&&!artwork.painted?by("spots").querySelector('[data-mistwood-art="'+j+'"]'):null;
  if(sprite&&artwork.exit){
   if(regionSound&&artwork.cue)window.WildlifeCue?.play(artwork.cue);
   const open=()=>{if(t!==scouting||area!==current)return;pending=-1;showNatureReadout(j)};
   if(!sprite.animate||matchMedia("(prefers-reduced-motion: reduce)").matches){open();return}
-  const [dx,dy]=artwork.exit;
-  const motion=sprite.animate([{transform:"translate(0,0)",opacity:1,offset:0},{transform:"translate("+(dx*.16)+"px,"+(dy*.2)+"px) rotate(-4deg)",opacity:1,offset:.28},{transform:"translate("+dx+"px,"+dy+"px) scale(.72)",opacity:0,offset:1}],{duration:920,easing:"ease-in"});
+  const width=sprite.getBoundingClientRect().width,[side,rise]=artwork.exit,dx=width*side,dy=width*rise;
+  const start=getComputedStyle(sprite).transform;
+  const move=(x,y,tilt,scale=1)=>"translate(calc(-50% + "+x+"px),calc(-50% + "+y+"px)) rotate("+tilt+"deg) scale("+scale+")";
+  const flying=artwork.art==="demoiselle"||artwork.art==="wagtail";
+  const middleY=artwork.art==="frog"?-width*.38:dy*.42;
+  const motion=sprite.animate([{transform:start,opacity:1,offset:0},
+   {transform:move(dx*.13,middleY,side*4),opacity:1,offset:.35},
+   {transform:move(dx*.8,dy*.87,side*5,.87),opacity:.9,offset:.77},
+   {transform:move(dx,dy,side*5,.72),opacity:0,offset:1}],{duration:flying?680:775,easing:"ease-in"});
   motion.finished.then(open,open);return;
  }
  const extra=extraEncounters[area][j-6];
@@ -542,9 +541,9 @@ walkScenes[0]["moonbow-lookout"]={
 };
 walkScenes[0]["pool"].nature[6]=[15,88];
 walkScenes[0]["bank"].nature[7]=[41,84];
-walkScenes[0]["beck-bank"].nature[8]=[57,74];
+walkScenes[0]["beck-bank"].nature[8]=[62,73];
 walkScenes[0]["beck-spring"].nature[9]=[51,68];
-walkScenes[0]["beck-bank"].nature[10]=[57,56];
+walkScenes[0]["beck-bank"].nature[10]=[55,54];
 walkScenes[0]["beck-spring"].nature[11]=[79,54];
 walkScenes[0]["beck-bank"].nature[12]=[77,68];
 walkScenes[0]["arrival"].nature[13]=[59,29];
@@ -672,7 +671,7 @@ function walkFalls(key,focus=true,persist=true){
  }
  if(current===1&&key==="shelf"){
   const stump=document.createElement("img");stump.className="glass-shelf-stump";
-  stump.src="mistwood-turkey-tail-stump.webp";stump.alt="";stump.draggable=false;spots.prepend(stump);
+  stump.src="mistwood-turkey-tail-stump.webp";stump.alt="";stump.draggable=false;spots.prepend(stump);mistwoodForeground(spots,"shelf");
  }
  if(current===1&&key==="fox-den")renderFoxDenCharm(stage,spots,markers);
  if(current===2&&key==="ring"&&!hasStarglass())action("Take the brass starglass from the shelf","✦",takeStarglass,22,61);

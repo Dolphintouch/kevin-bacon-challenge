@@ -75,8 +75,8 @@ function printId(photos){
 }
 const cameraTitle=p=>p.caption+(shotMode(p)==="binoculars"?" · Binoculars":shotMode(p)==="lookout"?" · Whale sighting":"");
 const marineSubjects={
- whale:{file:"moonwater-humpback-swimmer.webp",name:"Humpback whale",scene:"moonlight-painted-reef-whale-arch.webp"},
- dolphin:{file:"moonwater-dolphin-swimmer.webp",name:"Bottlenose dolphin",scene:"moonlight-painted-reef-whale-hall.webp"}
+ whale:{file:"moonwater-humpback-swimmer.webp",name:"Humpback whale",posedFile:"moonwater-humpback-reef-poses.webp",scene:"moonlight-painted-reef-whale-arch.webp"},
+ dolphin:{file:"moonwater-dolphin-swimmer.webp",name:"Bottlenose dolphin",posedFile:"moonwater-dolphin-reef-poses.webp",scene:"moonlight-painted-reef-whale-hall.webp"}
 };
 const landSubjects={
  shelfstump:{file:"mistwood-turkey-tail-stump.webp",name:"Mossy oak stump with turkey tail fungus",match:/^mistwood-walk-hollow-shelf\.webp$/},
@@ -85,6 +85,11 @@ const landSubjects={
  moonbow:{file:"mistwood-moonbow-light.svg",name:"Moonbow",match:/^mistwood-walk-moonbow-lookout\.webp$/},
  riverfish:{file:"moonlight-river-jumping-fish.webp",name:"Freshwater fish",match:/^moonlight-painted-wood-dragonfly-bend\.webp$/},
  riverdragonfly:{file:"moonlight-river-dragonfly.webp",name:"Dragonfly",match:/^moonlight-painted-wood-dragonfly-bend\.webp$/},
+ // Retain the old subject keys and art for photographs already in a scrapbook.
+ riverduskWake:{file:"au-river-surface-ring.svg",name:"",match:/^moonlight-painted-wood-dragonfly-bend\.webp$/},
+ riverduskFish:{file:"au-river-dusk-fish.webp",name:"Freshwater fish",match:/^moonlight-painted-wood-dragonfly-bend\.webp$/},
+ riverduskFly:{file:"au-river-dusk-fly.webp",name:"Dragonfly",match:/^moonlight-painted-wood-dragonfly-bend\.webp$/},
+ riverduskReed:{file:"au-river-front-reed.webp",name:"",match:/^moonlight-painted-wood-dragonfly-bend\.webp$/},
  humpback:{file:"moonlight-headland-humpback.webp",name:"Humpback whale",match:/^moonlight-painted-coast-headland-open-sea\.webp$/},
  pigeon:{file:"mistwood-balloon-pigeon.webp",name:"Carrier pigeon",match:/^mistwood-balloon-day\.webp$/},
  kangaroo:{file:"moonlight-nature-kangaroo.webp",name:"Eastern grey kangaroo",match:/^moonlight-painted-crossing\.webp$/},
@@ -137,7 +142,7 @@ function animalNames(p){
  const natural=(paintedAnimals[f]||[]).filter(([,x,y])=>centered(x,y)).map(([name])=>name);
  for(const value of [p.subject,...(p.land||[])]){
   const a=validSubject(value,p.file);
-  if(a&&centered(a.x,a.y,Math.min(a.width*.24,12)))natural.push(animalArt[a.kind].name);
+  if(a&&animalArt[a.kind].name&&centered(a.x,a.y,Math.min(a.width*.24,12)))natural.push(animalArt[a.kind].name);
  }
  return [...new Set(natural)];
 }
@@ -153,7 +158,7 @@ function validSubject(value,scene){
  const art=animalArt[value.kind];
  if(art.scene?art.scene!==scene:!art.match.test(scene))return null;
  if(![value.x,value.y,value.width,value.angle,value.opacity].every(Number.isFinite))return null;
- return {kind:value.kind,x:bounded(value.x,-100,200,50),y:bounded(value.y,-100,200,50),width:bounded(value.width,1,150,30),angle:bounded(value.angle,-180,180,0),opacity:bounded(value.opacity,0,1,1)};
+ return {kind:value.kind,x:bounded(value.x,-100,200,50),y:bounded(value.y,-100,200,50),width:bounded(value.width,1,150,30),angle:bounded(value.angle,-180,180,0),opacity:bounded(value.opacity,0,1,1),...(art.posedFile&&[0,25,50,75,100].includes(value.reefPose)?{reefPose:value.reefPose}:{})};
 }
 function setFrame(frame,p){
  frame.style.setProperty("--shot-zoom",bounded(p.zoom,1,3,1));
@@ -175,6 +180,10 @@ function showSubject(frame,photo){
  const subject=el("img",null,"trail-camera-subject");
  subject.src=animalArt[p.kind].file;subject.alt=animalArt[p.kind].name;subject.draggable=false;
  subject.style.left=p.x+"%";subject.style.top=p.y+"%";subject.style.width=p.width+"%";
+ if(p.reefPose!==undefined){
+  subject.src=animalArt[p.kind].posedFile;
+  subject.style.aspectRatio="3 / 1";subject.style.objectFit="cover";subject.style.objectPosition=p.reefPose+"% center";subject.style.filter="none";
+ }
  subject.style.opacity=p.opacity;subject.style.transform="translate(-50%,-50%) rotate("+p.angle+"deg)";
  composition.append(subject);
  }
@@ -206,7 +215,12 @@ function sampleSubject(stage,background,scene){
  for(const [kind,cfg] of Object.entries(marineSubjects)){
   if(cfg.scene!==scene)continue;
   const layer=stage.querySelector(".reef-swimmer-"+kind);
-  return sampleLayer(layer,bounds,kind,scene);
+  const subject=sampleLayer(layer,bounds,kind,scene);
+  if(subject&&layer.hasAttribute("data-reef-pose")){
+   const x=parseFloat(getComputedStyle(layer).objectPosition);
+   subject.reefPose=Number.isFinite(x)?25*Math.max(0,Math.min(4,Math.round(x/25))):50;
+  }
+  return subject;
  }
  return null;
 }
@@ -541,11 +555,14 @@ function mount(){
   const d=e.detail;if(!d)return;
   d.error=riverCheck();if(d.error)return;
   const land=sampleLand(stage,img,riverFile);
-  if(!land.some(a=>a.kind==="riverfish")){
+  if(!land.some(a=>a.kind==="riverduskFish")){
    d.error="That fish slipped back underwater. Try taking another photo.";return;
   }
+  if(!land.some(a=>a.kind==="riverduskFly")){
+   d.error="The dragonfly was out of the frame. Try taking another photo.";return;
+  }
   const photo={file:riverFile,caption:clean(caption.textContent,100),region:where,
-   alt:"A freshwater fish jumps in the twilight pool at Dragonfly Bend.",land,zoom:1,x:50,y:50};
+   alt:"A freshwater fish jumps while a dragonfly moves among the reeds at Dragonfly Bend.",land,zoom:1,x:50,y:50};
   shutterReturn=d.opener;clickShutter();showPrint(photo);
  });
  stage.addEventListener("rockpool-camera-shutter",e=>{
