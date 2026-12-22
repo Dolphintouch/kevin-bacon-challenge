@@ -17,8 +17,8 @@ const shopItems={
  "cedar-compass":{name:"Clover’s Cedar Compass",price:4,detail:"A brass compass set into warm cedar, a souvenir of the American forest trails.",kind:"swag",art:"cedar-compass",region:"us"},
 };
 const picnicWares=Object.freeze({
- sandwich:Object.freeze({name:"Packed sandwich",price:1,image:"trail-picnic-sandwich.svg",description:"Wrapped in paper for a quiet stop by Lanternwood Creek. It’s optional, not something you have to eat."}),
- water:Object.freeze({name:"Bottle of water",price:1,image:"trail-picnic-water.svg",description:"A cool bottle of water for a picnic by Lanternwood Creek. It stays with your gear."}),
+ sandwich:Object.freeze({name:"Packed sandwich",price:1,image:"trail-picnic-sandwich.webp",description:"Wrapped in paper for a quiet stop by Lanternwood Creek. It’s optional, not something you have to eat."}),
+ water:Object.freeze({name:"Bottle of water",price:1,image:"trail-picnic-water.webp",description:"A cool bottle of water for a picnic by Lanternwood Creek. It stays with your gear."}),
 });
 const provisionFlags=data=>({sandwich:data?.provisions?.sandwich===true,water:data?.provisions?.water===true});
 const spaces={

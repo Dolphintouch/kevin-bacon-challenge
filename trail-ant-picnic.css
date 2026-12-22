@@ -45,3 +45,12 @@
 .sunset-picnic-supplies li{display:flex;align-items:center;gap:.35rem;color:#f7dfba;font-size:.88rem}
 .sunset-picnic-supplies img{width:2.4rem;height:2.2rem;object-fit:contain}
 @media(prefers-reduced-motion:reduce){.sunset-water-glint{animation:none}}
+
+/* Painted, dimensional provisions shared with Pam's shop and the sunset picnic. */
+.trail-ant-picnic .picnic-bread,.trail-ant-picnic .picnic-water{
+ border:0;border-radius:0;box-shadow:none;background-color:transparent;background-repeat:no-repeat;background-size:contain;background-position:center;
+ filter:drop-shadow(.12rem .2rem .12rem #21131b70)
+}
+.trail-ant-picnic .picnic-bread{background-image:url(trail-picnic-sandwich.webp);width:52%;height:70%;transform:rotate(5deg)}
+.trail-ant-picnic .picnic-water{background-image:url(trail-picnic-water.webp);width:24%;left:65%;height:76%;transform:rotate(12deg)}
+.trail-ant-picnic .picnic-water::before,.trail-ant-picnic .picnic-water::after{content:none}

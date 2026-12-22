@@ -35,7 +35,7 @@
   const page=chapters.find(c=>c[0]===key)[2];
   if(book==="mythical")return "mythical-places.html?region=au&chapter=au&from=book-pocket&journal=open&v=fit-leaves-1";
   if(book==="scrapbook"||book==="film")return "trail-of-little-wonders.html?book-chapter=scrapbook&reading-region="+(book==="film"?key:"au")+(book==="film"?"&reading-mode=film":"")+"&v=fit-leaves-1";
-  return page+"?book-chapter=field&reading-region="+key+"&book-edge="+edge+(page==="little-wonders-expansion.html"?"&trail="+key:"")+"&v=fit-leaves-1";
+  return page+"?book-chapter=field&reading-region="+key+"&book-edge="+edge+(page==="little-wonders-expansion.html"?"&trail="+key:"")+"&v=preview-journals-1";
  }
  let reader,screen,loading,dividerArea,headTitle,focusBack,timer,bookKind,keyAt,dividerOpen,loadToken;
  function initReader(){
@@ -121,7 +121,7 @@
  function enableFrame(){
   if(!frameMode)return;
   const isScrap=params.get("book-chapter")==="scrapbook";
-  const dialog=q(isScrap?"trail-photo-scrapbook":mapKey==="au"?"journal-dialog":file==="little-wonders-expansion.html"?"overlay":"trailJournal");
+  const dialog=q(isScrap?"trail-photo-scrapbook":mapKey==="au"?"journal-dialog":"trailJournal");
   const open=isScrap?[...document.querySelectorAll(".trail-camera-controls button")].find(b=>b.textContent.trim().startsWith("Scrapbook")):
    q(mapKey==="au"?"journal-jump":file==="little-wonders-expansion.html"?"journal":"natureJournalOpen");
   if(!dialog||!open)return;
@@ -135,8 +135,7 @@
   if(dialog.open){
    keepOnly(dialog);
    if(!isScrap){
-    if(file==="little-wonders-expansion.html")addTurnNav(dialog);
-    else if(mapKey!=="au")addTurnNav(dialog,true);
+    if(mapKey!=="au")addTurnNav(dialog,true);
     if(params.get("book-edge")==="end")dialog.dispatchEvent(new Event("trail-last-page"));
    }
    if(isScrap&&params.get("reading-mode")==="film")window.TrailScrapbook?.openFilm(params.get("reading-region"),open);

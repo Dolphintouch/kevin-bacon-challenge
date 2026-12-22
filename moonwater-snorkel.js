@@ -81,12 +81,12 @@
   const pic=(src,alt,cls)=>{const i=el("img",null,cls);i.src=src;i.alt=alt;return i};
   let trigger,cached=null,busy=0,refreshGear=false,opened=false;
   let callKind=null,callAudio=null;
-  const soundOn=()=>document.getElementById("field-sound-open")?.getAttribute("aria-pressed")==="true"&&
+  const soundOn=()=>!document.getElementById("map-dialog")?.open&&document.getElementById("field-sound-open")?.getAttribute("aria-pressed")==="true"&&
    document.getElementById("field-effects-enabled")?.getAttribute("aria-pressed")!=="false";
   const level=()=>Math.max(0,Math.min(1,Number(document.getElementById("field-volume")?.value??25)/100||0));
   // Separately controlled, very quiet music bed; NOAA calls remain independent.
   let oceanAudio=null,oceanContext=null,oceanGain=null,oceanButton=null,oceanActive=false,oceanWanted=true,oceanRun=0,oceanTimer=0;
-  const oceanMaster=()=>document.documentElement.dataset.trailEntrance!=="welcome"&&!(window.parent!==window&&new URLSearchParams(location.search).has("book-chapter"))&&document.getElementById("field-sound-open")?.getAttribute("aria-pressed")==="true";
+  const oceanMaster=()=>!document.getElementById("map-dialog")?.open&&document.documentElement.dataset.trailEntrance!=="welcome"&&!(window.parent!==window&&new URLSearchParams(location.search).has("book-chapter"))&&document.getElementById("field-sound-open")?.getAttribute("aria-pressed")==="true";
   const oceanLevel=()=>level()*.45;
   function oceanRamp(v,seconds){
    if(!oceanAudio)return;
@@ -162,6 +162,7 @@
     const b=document.getElementById(id);if(b)observer.observe(b,{attributes:true,attributeFilter:["aria-pressed"]});
    }
    document.getElementById("field-volume")?.addEventListener("input",()=>{syncCall();syncOcean();});
+   const map=document.getElementById("map-dialog");if(map)observer.observe(map,{attributes:true,attributeFilter:["open"]});
   };
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bindSound,{once:true});else bindSound();
   const dialog=el("dialog",null,"reef-cache-dialog"),heading=el("h2","Bonus cache"),close=button("Back to the trail",()=>dialog.close());

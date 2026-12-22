@@ -37,7 +37,7 @@ function previewPhotos(chapter){
  if(!Array.isArray(photos))return [];
  return photos.slice(-20).reverse().flatMap(p=>{
   const scene=Number.isInteger(p?.at)?cfg.scenes[p.at]:null;
-  if(!scene||!/^assets\/[a-z0-9-]+\.(?:webp|png|jpe?g)$/i.test(scene.art))return [];
+  if(!scene||!(/^assets\/[a-z0-9-]+\.(?:webp|png|jpe?g)$/i.test(scene.art)||scene.art==="assets/trail-exp-de-2.svg"))return [];
   return [{file:scene.art,caption:clean(scene.name,100),alt:clean(scene.alt,165),region:chapterNames.get(chapter),zoom:1,x:50,y:50,preview:true,...(chapter==="sc"&&p.moment==="otter"?{moment:"otter"}:{})}];
  });
 }

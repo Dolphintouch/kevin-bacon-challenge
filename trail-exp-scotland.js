@@ -23,8 +23,8 @@ window.TrailExpansionData ||= {}; window.TrailExpansionData.sc={
           "name": "Bell heather",
           "type": "Plant",
           "xy": [
-            24,
-            75
+            32,
+            68
           ],
           "detail": "Look for the little bell-shaped flowers hanging together near the ground.",
           "hint": "Look low in the purple patch on the left."
@@ -34,8 +34,8 @@ window.TrailExpansionData ||= {}; window.TrailExpansionData.sc={
           "name": "Red deer",
           "type": "Wildlife",
           "xy": [
-            86,
-            44
+            88,
+            39
           ],
           "detail": "A deer stands on the slope, ears turned to the still loch.",
           "hint": "Look high on the far right slope."
@@ -66,7 +66,7 @@ window.TrailExpansionData ||= {}; window.TrailExpansionData.sc={
           "type": "Wildlife",
           "xy": [
             35,
-            62
+            51
           ],
           "detail": "A white bill and forehead shield stand out against its dark head.",
           "hint": "Look on the water left of the broken crossing."
@@ -81,8 +81,8 @@ window.TrailExpansionData ||= {}; window.TrailExpansionData.sc={
         "text": "The wave sits immediately after the cairn."
       },
       "hideXY": [
-        68,
-        92
+        61,
+        91
       ]
     }
   ],
@@ -118,8 +118,8 @@ window.TrailExpansionData ||= {}; window.TrailExpansionData.sc={
     "arrived": "Under the arch the loch goes still. A small dry recess shows in the upper stonework.",
     "inspect": "Search the dry recess in the arch",
     "inspectXY": [
-      73,
-      38
+      78,
+      25
     ],
     "revisit": "Revisit the Lantern Arch Hide",
     "hide": "The Lantern Arch Hide",

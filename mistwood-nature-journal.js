@@ -211,5 +211,5 @@ window.TrailJournal=function({title,atlas,places,records,isLogged,onLog,where,fa
  prev.onclick=()=>{const list=saved(),i=picked?list.findIndex(e=>e.key===picked.key):-1;if(view==="index"){if(!window.TrailBookChapters?.requestTurn(-1))change("cover",null,false);}else if(view==="back"&&list.length)change("entry",list.at(-1));else if(i>0)change("entry",list[i-1],true,-1);else change("index",null,true,-1)};
  next.onclick=()=>{const list=saved(),i=picked?list.findIndex(e=>e.key===picked.key):-1;if(view==="index"&&list.length)change("entry",list[0]);else if(i>=0&&i+1<list.length)change("entry",list[i+1]);else if(!window.TrailBookChapters?.requestTurn(1))change("back")};
  dialog.addEventListener("close",()=>{serial++;paintingTurn++;const target=onClose(picked?.area,picked?.j)||returnFocus;if(target?.isConnected)target.focus({preventScroll:true})});
- return {openSighting(area,j,from){const e=all.find(e=>e.area===area&&e.j===j);if(e)begin("entry",e,from)},close(){if(dialog.open)dialog.close()}};
+ return {openContents(from,missing=false){fieldSpotter=false;missingMode=missing;filter="all";begin("index",null,from)},openSighting(area,j,from){const e=all.find(e=>e.area===area&&e.j===j);if(e)begin("entry",e,from)},close(){if(dialog.open)dialog.close()}};
 };

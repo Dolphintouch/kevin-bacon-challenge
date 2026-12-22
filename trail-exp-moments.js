@@ -40,6 +40,7 @@ function visual(host,key,state,replay=false){
   if(cls==="bird-tracks"||cls==="stepping-stones")for(let j=0;j<6;j++){const mark=el("i");mark.style.setProperty("--step",j);part.append(mark);}
   panel.append(part);
  }
+ if(state.walked&&key!=="de"&&window.TrailPreviewCacheArt?.[key+"-optional"]){const [x,y,w]=key==="nl"?[93,74,4.5]:[84,31,2.8];const im=el("img","exp-visible-hide");im.src=window.TrailPreviewCacheArt[key+"-optional"];im.alt="";im.style.cssText="left:"+x+"%;top:"+y+"%;width:"+w+"%";panel.append(im);}
  host.append(panel);
 }
 function draw(c){
@@ -52,7 +53,7 @@ function draw(c){
  const spot=(opener)=>{
   sheet(m.hide,opener);
   const box=el("section","exp-discovery-note");
-  const art=el("div","exp-discovery-closeup closeup-"+key);art.setAttribute("aria-hidden","true");
+  const k=key==="nl"?"netherlands-oystercatcher":key==="sc"?"scotland-lantern-arch":"",src=window.TrailPreviewCacheArt?.[k+"-"+(state.found?"open":"closed")];const art=src?el("img","exp-cache-picture"):el("div","exp-discovery-closeup closeup-"+key);if(src){art.src=src;art.alt=state.found?"Opened optional cache with log":"Optional cache container";}else art.setAttribute("aria-hidden","true");
   box.append(art,el("h3",null,m.object),el("p",null,m.discovery));
   if(!state.found&&key!=="de"){
    const log=el("button","primary","Log this optional hide");log.type="button";

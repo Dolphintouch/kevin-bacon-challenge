@@ -23,8 +23,8 @@ window.TrailExpansionData ||= {}; window.TrailExpansionData.de={
           "name": "White-throated dipper",
           "type": "Wildlife",
           "xy": [
-            70,
-            67
+            75,
+            61
           ],
           "detail": "A flash of white marks the bird's chest as it bobs on a river stone.",
           "hint": "Search the stones in the shallows, just off the bridge.",
@@ -35,8 +35,8 @@ window.TrailExpansionData ||= {}; window.TrailExpansionData.de={
           "name": "Fern frond",
           "type": "Plant",
           "xy": [
-            17,
-            78
+            22,
+            73
           ],
           "detail": "The arching frond is made of rows of smaller leaflets.",
           "hint": "Check the green fronds at the near edge of the path."
@@ -66,8 +66,8 @@ window.TrailExpansionData ||= {}; window.TrailExpansionData.de={
           "name": "Wood sorrel",
           "type": "Plant",
           "xy": [
-            12,
-            68
+            18,
+            61
           ],
           "detail": "Three heart-shaped leaflets open like tiny green fans beneath the roots.",
           "hint": "Look low beneath the riverside roots, where the path bends.",
@@ -83,9 +83,27 @@ window.TrailExpansionData ||= {}; window.TrailExpansionData.de={
         "text": "The Bridge comes immediately before the Wheel. The Wheel ends the trail."
       },
       "hideXY": [
-        76,
-        83
+        64,
+        79
+      ],
+      "onward": "Walk further along the woodland path",
+      "onwardXY": [
+        23,
+        55
       ]
+    },
+    {
+      "name": "Lanternwood Millstream",
+      "caption": "Beyond the mill, a little lantern glows under the beech branches. Sit by the stream and listen to the water.",
+      "alt": "Autumn beech woodland, mossy stone seat and glowing lantern beside a moonlit stream.",
+      "art": "assets/trail-exp-de-2.svg",
+      "returnXY": [
+        44,
+        88
+      ],
+      "backTo": 1,
+      "side": true,
+      "finds": []
     }
   ],
   "required": [

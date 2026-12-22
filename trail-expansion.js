@@ -8,17 +8,19 @@ const old=get("dolphintouch-little-wonders-expedition");
 const initialPlayer=typeof old?.player==="string"?old.player.trim().slice(0,40):"";
 const playerKey="dolphintouch-europe-preview-player-v1";
 let player=initialPlayer||(typeof get(playerKey)==="string"?get(playerKey).slice(0,40):"");
-let key="", cfg=null, data=null, slot="", scene=0, activeMoment="", opener=null, sequence=[];
+let key="", cfg=null, data=null, slot="", scene=0, activeMoment="", opener=null, sequence=[], expansionJournal=null;
 const el=(tag,label,cls)=>{let n=document.createElement(tag);if(label!=null)n.textContent=label;if(cls)n.className=cls;return n};
 const btn=(label,fn,cls)=>{const b=el("button",label,cls);b.type="button";b.onclick=fn;return b};
 const picture=(src,alt)=>{const n=el("img");n.src=src;n.alt=alt||"";n.loading="lazy";return n};
 const unique=list=>Array.from(new Set(list));
 const catalog=()=>cfg.scenes.flatMap((s,i)=>s.finds.map(f=>({...f,at:i})));
+const cacheIndex=()=>cfg.scenes.findIndex(s=>Array.isArray(s.hideXY));
+const scenic=()=>scene>=cacheIndex();
 const validMoment=k=>["tide","river","mist","otter"].includes(k);
 function normalize(raw){
  const ids=new Set(catalog().map(f=>f.id)), max=cfg.scenes.length-1;
  const a=Array.isArray(raw?.seen)?raw.seen.filter(x=>ids.has(x)):[];
- const clues=Array.isArray(raw?.clues)?raw.clues.filter(i=>Number.isInteger(i)&&i>=0&&i<=max):[];
+ const clues=Array.isArray(raw?.clues)?raw.clues.filter(i=>Number.isInteger(i)&&i>=0&&i<=max&&cfg.scenes[i]?.clue):[];
  const photos=Array.isArray(raw?.photos)?raw.photos.filter(p=>p&&Number.isInteger(p.at)&&p.at>=0&&p.at<=max&&Number.isFinite(p.when)).slice(-20).map(p=>({at:p.at,when:p.when,moment:validMoment(p.moment)?p.moment:""})):[];
  return {seen:unique(a),clues:unique(clues),photos,at:Number.isInteger(raw?.at)&&raw.at>=0&&raw.at<=max?raw.at:0,far:raw?.far===true,signature:typeof raw?.signature==="string"?raw.signature.trim().slice(0,40):""};
 }
@@ -29,7 +31,7 @@ function stat(message){q("status").textContent=message||""}
 function stats(){
  if(!cfg)return;
  const found=cfg.required.filter(id=>data.seen.includes(id)).length;
- q("progress").textContent=found+"/"+cfg.required.length+" required nature finds · "+data.clues.length+"/"+cfg.scenes.length+" clues"+(data.signature?" · ✓ Cache logged":"");
+ q("progress").textContent=found+"/"+cfg.required.length+" required nature finds · "+data.clues.length+"/"+cfg.scenes.filter(s=>s.clue).length+" clues"+(data.signature?" · ✓ Cache logged":"");
  q("scrapbook").textContent="▧ Scrapbook · "+data.photos.length;
 }
 function sheet(title,source){
@@ -42,10 +44,10 @@ q("close").onclick=close;
 details.addEventListener("close",()=>{if(opener?.isConnected)opener.focus({preventScroll:true});opener=null});
 function setCountry(id,{move=false,writeUrl=true}={}){
  if(!order.includes(id)||!all[id])return;
- if(details.open)close();
+ if(details.open)close();expansionJournal?.close();
  key=id;cfg=all[id];
  slot="dolphintouch-europe-preview-v1:"+id+":"+encodeURIComponent(player.trim().toLowerCase());
- data=normalize(get(slot));scene=data.at;activeMoment="";sequence=[];
+ data=normalize(get(slot));scene=data.at;activeMoment="";sequence=[];mountExpansionJournal();
  if(writeUrl){const u=new URL(location.href);u.searchParams.set("trail",id);history.replaceState(null,"",u)}
  document.title=cfg.title+" · The Trail of Little Wonders";
  if(/^#[a-f0-9]{6}$/i.test(cfg.palette||""))document.documentElement.style.setProperty("--accent",cfg.palette);
@@ -74,7 +76,7 @@ function point(label,icon,xy,kind,run){
  const p=btn(icon,()=>run(p));p.setAttribute("aria-label",label);p.title=label;p.dataset.kind=kind;
  p.style.setProperty("--x",Math.max(6,Math.min(94,xy[0]))+"%");
  p.style.setProperty("--y",Math.max(7,Math.min(92,xy[1]))+"%");
- q("hotspots").append(p);
+ q("hotspots").append(p);return p;
 }
 // Gentle, opt-in regional music at each second scenic stop.
 const countryThemes={
@@ -105,7 +107,7 @@ function stopTheme(immediate=false){
 }
 const themeModal=()=>!!document.querySelector("dialog[open]");
 function toggleTheme(){
- if(!countryThemes[key]||scene!==cfg.scenes.length-1||document.hidden||themeModal())return;
+ if(!countryThemes[key]||!scenic()||document.hidden||themeModal())return;
  if(themeAudio&&!themeAudio.paused){stopTheme(true);return;}
  clearTimeout(themeTimer);const run=++themeRun;
  if(!themeAudio||themeKey!==key){
@@ -121,10 +123,10 @@ function toggleTheme(){
  }
  const a=themeAudio;
  themeContext?.resume().catch(()=>{});themeRamp(.55,1.8);themeLabel(true);
- a.play().then(()=>{if(a!==themeAudio||themeKey!==key||document.hidden||themeModal()||scene!==cfg.scenes.length-1||themeButton?.getAttribute("aria-pressed")!=="true")a.pause();}).catch(()=>{if(run===themeRun){themeLabel(false);stat("Music couldn't play. Tap the music button to try again.");}});
+ a.play().then(()=>{if(a!==themeAudio||themeKey!==key||document.hidden||themeModal()||!scenic()||themeButton?.getAttribute("aria-pressed")!=="true")a.pause();}).catch(()=>{if(run===themeRun){themeLabel(false);stat("Music couldn't play. Tap the music button to try again.");}});
 }
 function drawTheme(){
- const selected=countryThemes[key],eligible=!!selected&&scene===cfg.scenes.length-1&&!(window.parent!==window&&new URLSearchParams(location.search).has("book-chapter"));
+ const selected=countryThemes[key],eligible=!!selected&&scenic()&&!(window.parent!==window&&new URLSearchParams(location.search).has("book-chapter"));
  if(!eligible||themeKey&&themeKey!==key)stopTheme(true);
  themeButton?.remove();themeButton=null;
  if(!eligible)return;
@@ -142,24 +144,28 @@ function draw(move=false){
  q("caption").textContent=f.caption;
  q("art").src=f.art;q("art").alt=f.alt;
  q("hotspots").replaceChildren();q("actions").replaceChildren();
+ q("scene").querySelector(".exp-visible-hide")?.remove();
+ if(scene===cacheIndex()&&window.TrailPreviewCacheArt?.[key]){const positions={de:[70,86,5.5],nl:[69,86,6],sc:[69,88,6]},[x,y,w]=positions[key]; const im=picture(window.TrailPreviewCacheArt[key],"");im.className="exp-visible-hide";im.style.cssText="left:"+x+"%;top:"+y+"%;width:"+w+"%";q("scene").append(im);}
  const glow=q("glow");delete glow.dataset.moment;
  if(activeMoment)glow.dataset.moment=activeMoment;
  window.TrailRegionalShops?.render({region:key,area:0,stop:scene,spots:q("hotspots"),controls:q("actions"),player});
  if(scene===0)action(f.onward||"Follow the trail","↑",()=>nav(1),f.onwardXY,"on");
- else action("Back to "+cfg.scenes[0].name,"↶",()=>nav(0),f.returnXY,"back");
+ else {const back=f.backTo??0;action("Back to "+cfg.scenes[back].name,"↶",()=>nav(back),f.returnXY,"back");}
+ if(scene>0&&f.onward&&cfg.scenes[scene+1])action(f.onward,"↑",()=>nav(scene+1),f.onwardXY,"on");
+ if(f.side)action("Sit beside the millstream","✦",()=>stat("The lantern dances in the water as the gentle stream slips past."));
  if(f.clue){
   const read=data.clues.includes(scene);
   action(read?"Reread: "+f.clue.label:f.clue.label,read?"✓":"◇",source=>clue(source),f.clue.xy,read?"found":"clue");
  }
  for(const found of f.finds){
   const logged=data.seen.includes(found.id);
-  point((logged?"Recorded: ":"Look closely: ")+found.name,logged?"✓":"✦",found.xy,logged?"found":"nature",source=>sighting(found,source));
+  const marker=point((logged?"Recorded: ":"Look closely: ")+found.name,logged?"✓":"✦",found.xy,logged?"found":"nature",source=>sighting(found,source));marker.dataset.expFind=found.id;marker.dataset.pointType="nature";
  }
- if(scene===cfg.scenes.length-1){
+ if(scene===cacheIndex()){
   action(data.signature?"Revisit "+cfg.cacheName:"Search for "+cfg.cacheName,"⌕",source=>cache(source),f.hideXY,"visit");
  }
- if(cfg.moment?.enhanced&&window.TrailExpansionMoments)window.TrailExpansionMoments.draw({key,slot,cfg,scene,action,stat,sheet,source:q("scene"),body:dialogBody,redraw:()=>draw(false)});
- else if(scene===cfg.scenes.length-1&&cfg.moment)action(cfg.moment.label,"✦",()=>moment());
+ if(cfg.moment?.enhanced&&window.TrailExpansionMoments)window.TrailExpansionMoments.draw({key,slot,cfg:{...cfg,scenes:cfg.scenes.slice(0,cacheIndex()+1)},scene,action,stat,sheet,source:q("scene"),body:dialogBody,redraw:()=>draw(false)});
+ else if(scene===cacheIndex()&&cfg.moment)action(cfg.moment.label,"✦",()=>moment());
  window.TrailLochOtter?.draw({key,cfg,scene,action,stat,source:q("scene"),art:q("art"),photo:q("photo")});
  drawTheme();
  stats();
@@ -179,34 +185,47 @@ function clue(source){
  const paper=el("div",null,"paper");paper.append(el("p",f.text),el("p","✓ Clue copied into your field journal."));
  dialogBody.append(paper,btn("Back to the trail",close,"primary"));
 }
+const natureArt={
+ de:{dipper:"trail-journal-uk-0-0.webp",sorrel:"trail-journal-uk-0-1.webp",fern:"trail-journal-de-fern.webp"},
+ nl:{marram:"trail-journal-nl-marram.webp",bindweed:"trail-journal-nl-bindweed.webp",oystercatcher:"trail-journal-nl-oystercatcher.webp",cockle:"trail-journal-nl-cockle.webp"},
+ sc:{"bell-heather":"trail-journal-sc-bell-heather.webp","red-deer":"trail-journal-sc-red-deer.webp",coot:"trail-journal-sc-coot.webp"}
+};
+function journalFind(area,j){return cfg.scenes[area]?.finds[j]}
+function journalPicture(area,j){const id=journalFind(area,j)?.id;return window.TrailPreviewPaint?.[key+":"+id]||natureArt[key]?.[id]}
+function mountExpansionJournal(){
+ if(!window.TrailJournal)return;
+ const tmpl=q("exp-journal-template");if(!tmpl)return;
+ q("trailJournal")?.remove();document.body.append(tmpl.content.cloneNode(true));
+ const required=cfg.scenes.map(s=>s.finds.map((f,i)=>cfg.required.includes(f.id)?i:-1).filter(i=>i>=0));
+ expansionJournal=window.TrailJournal({
+  title:cfg.country+" nature journal",places:cfg.scenes.map(s=>s.name),
+  records:cfg.scenes.map(s=>s.finds.map(f=>[f.hint,"","",f.name,f.detail,f.type])),
+  required,activeArea:()=>scene,
+  isLogged:(area,j)=>data.seen.includes(journalFind(area,j)?.id),
+  onLog:(area,j)=>{
+   const f=journalFind(area,j);if(!f||data.seen.includes(f.id))return;
+   data.seen.push(f.id);store();stats();
+   const m=[...q("hotspots").children].find(n=>n.dataset.expFind===f.id);
+   if(m){m.textContent="✓";m.dataset.kind="found";m.setAttribute("aria-label","Recorded: "+f.name);m.title="Recorded: "+f.name;}
+  },
+  where:(area,j)=>({title:cfg.scenes[area].name}),
+  facts:(host,area,j)=>{
+   const f=journalFind(area,j),im=el("img",null,"tj-place-photo");im.src=journalPicture(area,j);im.alt="Field study of "+f.name;host.append(im);
+   const note=el("p"),label=el("strong","What you saw: ");note.append(label,document.createTextNode(f.detail));host.append(note);
+   const place=el("p"),where=el("strong","Found along the trail: ");place.append(where,document.createTextNode(cfg.scenes[area].name));host.append(place);
+   if(f.source&&/^https:\/\//.test(f.source)){const guide=el("a","Read more in the field guide ↗");guide.href=f.source;guide.target="_blank";guide.rel="noopener noreferrer";host.append(guide);}
+  },
+  onClose:(area,j)=>[...q("hotspots").children].find(n=>n.dataset.expFind===journalFind(area,j)?.id)||null,
+  paintUrl:journalPicture,paintSlot:slot+":paintings-v1"
+ });
+}
 function sighting(f,source){
- sheet(f.name,source);
- const paper=el("div",null,"paper");paper.append(el("p",f.type+" · "+cfg.scenes[scene].name,"eyebrow"),el("p",f.detail));
- if(f.source&&/^https:\/\//.test(f.source)){const guide=el("a","Read more in the field guide");guide.href=f.source;guide.target="_blank";guide.rel="noopener";paper.append(guide);}
- if(cfg.required.includes(f.id))paper.append(el("p","Required nature find for this stretch."));
- if(data.seen.includes(f.id))paper.append(el("p","✓ Already logged."));
- else paper.append(btn("Log this find",()=>{
-   if(!data.seen.includes(f.id)){data.seen.push(f.id);store();stats();}
-   if(source?.isConnected){source.textContent="✓";source.dataset.kind="found";source.setAttribute("aria-label","Recorded: "+f.name);}
-   sighting(f,source);
- },"primary"));
- dialogBody.append(paper,btn("Back to the trail",close));
+ const j=cfg.scenes[scene].finds.findIndex(x=>x.id===f.id);
+ if(j>=0&&expansionJournal)expansionJournal.openSighting(scene,j,source);
 }
 function journal(source,missing=false){
- sheet(missing?"What I’m missing":"Field Journal",source);window.TrailBookChapters?.fieldTabs(details,details.querySelector(".dialogHead"),key);
- const paper=el("section",null,"paper"), list=el("ul",null,"cozy-list");
- const labels=cfg.required.map(id=>catalog().find(x=>x.id===id)).filter(Boolean);
- paper.append(el("h3","Required nature finds"));
- for(const e of labels)paper.append(el("p",(data.seen.includes(e.id)?"✓ Logged: ":"Still needed: ")+e.name+" · "+cfg.scenes[e.at].name));
- paper.append(btn(missing?"Back to logged sightings":"Show what I’m missing",()=>journal(source,!missing)));
- const items=catalog().filter(f=>data.seen.includes(f.id)!==missing);
- if(!items.length)paper.append(el("p",missing?"Every nature find on this stretch is logged.":"Nothing recorded yet. Tap a sparkle in the scene to start."));
- for(const f of items){
-  const row=el("li",null,"card");row.append(el("h3",f.name),el("p",cfg.scenes[f.at].name+" · "+f.type),el("p",missing?f.hint:f.detail));list.append(row);
- }
- paper.append(list,el("h3","Cache clues"));
- cfg.scenes.forEach((s,i)=>paper.append(el("p",data.clues.includes(i)?"✓ "+s.clue.text:"Not read yet · "+s.name)));
- dialogBody.append(paper);
+ if(details.open)close();
+ expansionJournal?.openContents(source,missing);
 }
 function mapOpen(source){
  sheet(cfg.country+" trail map",source);
@@ -226,14 +245,15 @@ function gpsOpen(source){
  const next=cfg.scenes.findIndex((s,i)=>s.clue&&!data.clues.includes(i));
  const here=cfg.scenes[scene];
  receiver.append(el("p","WILDERNESS RECEIVER · VIRTUAL GRID","eyebrow"),display);
- display.append(el("h3",here.name),el("p","Your position · "+(scene===0?"B2":"D4")),el("p",next<0?"✓ All cache clues recorded":"Next unread clue · "+cfg.scenes[next].name));
+ display.append(el("h3",here.name),el("p","Your position · "+(scene===0?"B2":scene===1?"D4":"E5")),el("p",next<0?"✓ All cache clues recorded":"Next unread clue · "+cfg.scenes[next].name));
  if(next<0)receiver.append(btn("Open field journal",()=>journal(source)));
  else if(next===scene)receiver.append(btn("Inspect the clue here",()=>clue(source),"primary"));
  else receiver.append(btn(next===0?"↶ Walk back to the trailhead":"↑ Follow the trail",()=>nav(next),"primary"));
  dialogBody.append(receiver);
 }
+function cachePicture(open){const name={de:"germany",nl:"netherlands",sc:"scotland"}[key],src=window.TrailPreviewCacheArt?.[name+"-"+(open?"open":"closed")];if(!src)return;const im=picture(src,open?"Open cache with logbook and reward":"The hidden cache container");im.className="exp-cache-picture";dialogBody.append(im);}
 function cache(source,keep=false){
- sheet(cfg.cacheName,source);
+ sheet(cfg.cacheName,source);cachePicture(!!data.signature);
  const card=el("section",null,"riddle"), complete=cfg.required.every(id=>data.seen.includes(id)), clues=cfg.scenes.every((s,i)=>!s.clue||data.clues.includes(i));
  if(data.signature){
   card.append(el("p","✓ Found it · Log signed by "+data.signature),el("h3",cfg.reward),el("p","Kept in this trail’s collection."));
@@ -254,7 +274,7 @@ function cache(source,keep=false){
   cfg.words.forEach(w=>{const b=btn(w,()=>{if(!sequence.includes(w)&&sequence.length<cfg.answer.length){sequence.push(w);cache(source,true);}});b.disabled=sequence.includes(w);options.append(b)});
   const tryLock=btn("Try the lock",()=>{
    if(sequence.join("|")!==cfg.answer.join("|")){reply.textContent="Not quite. Reread the clues or try a hint.";return;}
-   sheet(cfg.cacheName,source);
+   sheet(cfg.cacheName,source);cachePicture(true);
    const book=el("section",null,"paper"), form=el("form"), input=el("input");
    input.maxLength=40;input.required=true;input.id="trail-signature";input.value=player;input.autocomplete="off";
    const label=el("label","Explorer name");label.htmlFor=input.id;
@@ -286,7 +306,7 @@ function pack(source){
  sheet("Your trail backpack",source);
  dialogBody.append(el("div",null,"pack-paper"));
  const options=el("div",null,"actions");
- options.append(btn("Open Field Journal",e=>window.TrailBookChapters?window.TrailBookChapters.open("field","au",e.currentTarget):journal(source)),btn("Open Scrapbook",e=>album(e.currentTarget)),btn("Open Mythical Journal",e=>window.TrailBookChapters?.open("mythical",key,e.currentTarget)));
+ options.append(btn("Open Field Journal",e=>window.TrailBookChapters?window.TrailBookChapters.open("field",key,e.currentTarget):journal(source)),btn("Open Scrapbook",e=>album(e.currentTarget)),btn("Open Mythical Journal",e=>window.TrailBookChapters?.open("mythical",key,e.currentTarget)));
  const travellers=el("section",null,"trail-traveller-pack");dialogBody.append(travellers);window.TrailTravellingTags?.renderBackpack(travellers);
  if(window.TrailRegionalShops?.hasWorkshop(player)){
   options.append(btn("Open the cache workshop",e=>window.TrailRegionalShops.openWorkshop(key,player,e)));

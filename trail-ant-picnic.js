@@ -114,7 +114,7 @@ function openSunset({opener,getProvisions=()=>({})}={}){
   for(const [key,name] of [["sandwich","Packed sandwich"],["water","Bottle of water"]]){
    if(!provisions[key])continue;
    const item=node("li"),img=node("img");
-   img.alt="";img.src=key==="sandwich"?"trail-picnic-sandwich.svg":"trail-picnic-water.svg";
+   img.alt="";img.src=key==="sandwich"?"trail-picnic-sandwich.webp":"trail-picnic-water.webp";
    item.append(img,node("span",null,name));supplies.append(item);
   }
   dialog.append(supplies);

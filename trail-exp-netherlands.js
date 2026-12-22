@@ -23,8 +23,8 @@ window.TrailExpansionData ||= {}; window.TrailExpansionData.nl={
           "name": "Marram grass",
           "type": "Plant",
           "xy": [
-            42,
-            51
+            48,
+            43
           ],
           "detail": "The stiff blades catch blowing sand, helping the dune build around them. Stay on the path and let the tuft do its work.",
           "hint": "Look at the tuft leaning over the sand on the seaward side."
@@ -34,8 +34,8 @@ window.TrailExpansionData ||= {}; window.TrailExpansionData.nl={
           "name": "Sea bindweed",
           "type": "Plant",
           "xy": [
-            15,
-            77
+            23,
+            75
           ],
           "detail": "The pink-and-white trumpets of sea bindweed grow on creeping stems that trail over the sand.",
           "hint": "Look low on the sandy edge for a pink trumpet."
@@ -65,8 +65,8 @@ window.TrailExpansionData ||= {}; window.TrailExpansionData.nl={
           "name": "Eurasian oystercatcher",
           "type": "Wildlife",
           "xy": [
-            68,
-            48
+            75,
+            39
           ],
           "detail": "The long orange-red bill probes the shore for worms and shellfish. Watch where the wet sand gives way to shallow water.",
           "hint": "Look for black-and-white plumage and a long orange bill by the nearest runnel."
@@ -76,8 +76,8 @@ window.TrailExpansionData ||= {}; window.TrailExpansionData.nl={
           "name": "Common cockle shell",
           "type": "Shell",
           "xy": [
-            15,
-            82
+            23,
+            77
           ],
           "detail": "A fan of raised ribs runs from the hinge to the shell's rounded edge. The empty shell is a clue to what's beneath the flats.",
           "hint": "Look for a ridged shell lying on the dry bank."
@@ -92,8 +92,8 @@ window.TrailExpansionData ||= {}; window.TrailExpansionData.nl={
         "text": "The shell sits immediately before the wave."
       },
       "hideXY": [
-        78,
-        79
+        74,
+        91
       ]
     }
   ],
@@ -129,8 +129,8 @@ window.TrailExpansionData ||= {}; window.TrailExpansionData.nl={
     "arrived": "At the far end of the sandbar, the footprints pass a piece of driftwood with a dry hollow underneath.",
     "inspect": "Search the sandbar driftwood",
     "inspectXY": [
-      80,
-      47
+      90,
+      64
     ],
     "revisit": "Revisit the Oystercatcher Hide",
     "hide": "The Oystercatcher Hide",
