@@ -76,6 +76,66 @@ function point(label,icon,xy,kind,run){
  p.style.setProperty("--y",Math.max(7,Math.min(92,xy[1]))+"%");
  q("hotspots").append(p);
 }
+// Gentle, opt-in regional music at each second scenic stop.
+const countryThemes={
+ sc:{name:"Mist Over the Glen",file:"scotland-mist-over-the-glen.mp3"},
+ nl:{name:"A New Path",file:"netherlands-a-new-path.mp3"},
+ de:{name:"Wandering Through Wonder",file:"germany-wandering-through-wonder.mp3"}
+};
+let themeAudio=null,themeKey="",themeButton=null,themeRun=0,themeContext=null,themeGain=null,themeTimer=0;
+function themeLabel(playing){
+ if(!themeButton)return;
+ themeButton.setAttribute("aria-pressed",String(playing));
+ themeButton.textContent=playing?"♫ Scenic music on":"♫ Scenic music off";
+}
+function themeRamp(v,t){
+ if(!themeAudio)return;
+ if(themeContext&&themeGain){
+  const now=themeContext.currentTime,g=themeGain.gain;
+  if(g.cancelAndHoldAtTime)g.cancelAndHoldAtTime(now);else{g.cancelScheduledValues(now);g.setValueAtTime(g.value,now);}
+  g.linearRampToValueAtTime(v,now+t);
+ }else themeAudio.volume=v;
+}
+function stopTheme(immediate=false){
+ const a=themeAudio,run=++themeRun;clearTimeout(themeTimer);themeLabel(false);
+ if(!a)return;
+ themeRamp(0,immediate?0:.26);
+ const pause=()=>{if(run===themeRun)a.pause();};
+ if(immediate||!themeGain)pause();else themeTimer=setTimeout(pause,280);
+}
+const themeModal=()=>!!document.querySelector("dialog[open]");
+function toggleTheme(){
+ if(!countryThemes[key]||scene!==cfg.scenes.length-1||document.hidden||themeModal())return;
+ if(themeAudio&&!themeAudio.paused){stopTheme(true);return;}
+ clearTimeout(themeTimer);const run=++themeRun;
+ if(!themeAudio||themeKey!==key){
+  if(themeAudio)themeAudio.pause();
+  try{themeContext?.close().catch(()=>{});}catch{}
+  themeContext=null;themeGain=null;
+  themeKey=key;themeAudio=new Audio(countryThemes[key].file);themeAudio.loop=true;themeAudio.preload="none";themeAudio.volume=0;
+  try{
+   const C=window.AudioContext||window.webkitAudioContext;
+   if(C){themeContext=new C();themeGain=themeContext.createGain();themeGain.gain.value=0;
+    themeContext.createMediaElementSource(themeAudio).connect(themeGain).connect(themeContext.destination);themeAudio.volume=1;}
+  }catch{themeGain=null;}
+ }
+ const a=themeAudio;
+ themeContext?.resume().catch(()=>{});themeRamp(.55,1.8);themeLabel(true);
+ a.play().then(()=>{if(a!==themeAudio||themeKey!==key||document.hidden||themeModal()||scene!==cfg.scenes.length-1||themeButton?.getAttribute("aria-pressed")!=="true")a.pause();}).catch(()=>{if(run===themeRun){themeLabel(false);stat("Music couldn't play. Tap the music button to try again.");}});
+}
+function drawTheme(){
+ const selected=countryThemes[key],eligible=!!selected&&scene===cfg.scenes.length-1&&!(window.parent!==window&&new URLSearchParams(location.search).has("book-chapter"));
+ if(!eligible||themeKey&&themeKey!==key)stopTheme(true);
+ themeButton?.remove();themeButton=null;
+ if(!eligible)return;
+ themeButton=btn("♫ Scenic music off",toggleTheme);
+ themeButton.title=selected.name+" · Dolphintouch, made with Treblo";
+ q("actions").append(themeButton);
+ themeLabel(!!themeAudio&&!themeAudio.paused&&themeKey===key);
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopTheme(true);});
+window.addEventListener("pagehide",()=>stopTheme(true));
+new MutationObserver(()=>{if(themeAudio&&!themeAudio.paused&&themeModal())stopTheme(true);}).observe(document.body,{subtree:true,attributes:true,attributeFilter:["open"]});
 function draw(move=false){
  const f=cfg.scenes[scene];
  q("sceneName").textContent=f.name;
@@ -101,6 +161,7 @@ function draw(move=false){
  if(cfg.moment?.enhanced&&window.TrailExpansionMoments)window.TrailExpansionMoments.draw({key,slot,cfg,scene,action,stat,sheet,source:q("scene"),body:dialogBody,redraw:()=>draw(false)});
  else if(scene===cfg.scenes.length-1&&cfg.moment)action(cfg.moment.label,"✦",()=>moment());
  window.TrailLochOtter?.draw({key,cfg,scene,action,stat,source:q("scene"),art:q("art"),photo:q("photo")});
+ drawTheme();
  stats();
  if(move){q("sceneName").focus({preventScroll:true});q("sceneName").scrollIntoView({block:"nearest"});}
 }
