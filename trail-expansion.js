@@ -94,17 +94,25 @@ function point(label,icon,xy,kind,run){
  p.style.setProperty("--y",Math.max(7,Math.min(92,xy[1]))+"%");
  q("hotspots").append(p);return p;
 }
-// Gentle, opt-in regional music at each second scenic stop.
+// Quiet country themes: opt in once, keep listening while exploring.
 const countryThemes={
  sc:{name:"Mist Over the Glen",file:"scotland-mist-over-the-glen.mp3"},
  nl:{name:"A New Path",file:"netherlands-a-new-path.mp3"},
  de:{name:"Wandering Through Wonder",file:"germany-wandering-through-wonder.mp3"}
 };
-let themeAudio=null,themeKey="",themeButton=null,themeRun=0,themeContext=null,themeGain=null,themeTimer=0;
-function themeLabel(playing){
+const themePreference="dolphintouch-scenic-music";
+let themeWanted=false;
+try{themeWanted=sessionStorage.getItem(themePreference)==="yes"}catch{}
+let themeAudio=null,themeKey="",themeButton=null,themeRun=0,themeContext=null,themeGain=null,themePending=false,themeBlocked=false;
+const themeEligible=()=>!!countryThemes[key]&&!(window.parent!==window&&new URLSearchParams(location.search).has("book-chapter"));
+const otherTheme=()=>!!document.querySelector('.trail-map-music-toggle[aria-pressed="true"],.trail-shop-music button[aria-pressed="true"]');
+function themeLabel(){
  if(!themeButton)return;
- themeButton.setAttribute("aria-pressed",String(playing));
- themeButton.textContent=playing?"♫ Scenic music on":"♫ Scenic music off";
+ const on=themeWanted&&!themeBlocked;
+ if(themeButton.getAttribute("aria-pressed")!==String(on)){
+  themeButton.setAttribute("aria-pressed",String(on));
+  themeButton.textContent=on?"♫ Scenic music on":"♫ Scenic music off";
+ }
 }
 function themeRamp(v,t){
  if(!themeAudio)return;
@@ -114,22 +122,19 @@ function themeRamp(v,t){
   g.linearRampToValueAtTime(v,now+t);
  }else themeAudio.volume=v;
 }
-function stopTheme(immediate=false){
- const a=themeAudio,run=++themeRun;clearTimeout(themeTimer);themeLabel(false);
- if(!a)return;
- themeRamp(0,immediate?0:.26);
- const pause=()=>{if(run===themeRun)a.pause();};
- if(immediate||!themeGain)pause();else themeTimer=setTimeout(pause,280);
+function pauseTheme(){
+ if(!themeAudio||(!themePending&&themeAudio.paused))return;
+ ++themeRun;themePending=false;themeRamp(0,0);themeAudio.pause();
 }
-const themeModal=()=>!!document.querySelector("dialog[open]");
-function toggleTheme(){
- if(!countryThemes[key]||!scenic()||document.hidden||themeModal())return;
- if(themeAudio&&!themeAudio.paused){stopTheme(true);return;}
- clearTimeout(themeTimer);const run=++themeRun;
- if(!themeAudio||themeKey!==key){
-  if(themeAudio)themeAudio.pause();
-  try{themeContext?.close().catch(()=>{});}catch{}
-  themeContext=null;themeGain=null;
+function syncTheme(){
+ themeLabel();
+ if(!themeWanted||themeBlocked||!themeEligible()||document.hidden||otherTheme()){pauseTheme();return;}
+ if(themeAudio&&themeKey!==key){
+  pauseTheme();try{themeContext?.close().catch(()=>{});}catch{}
+  themeAudio=null;themeContext=null;themeGain=null;
+ }
+ if(themePending||themeAudio&&!themeAudio.paused)return;
+ if(!themeAudio){
   themeKey=key;themeAudio=new Audio(countryThemes[key].file);themeAudio.loop=true;themeAudio.preload="none";themeAudio.volume=0;
   try{
    const C=window.AudioContext||window.webkitAudioContext;
@@ -137,23 +142,34 @@ function toggleTheme(){
     themeContext.createMediaElementSource(themeAudio).connect(themeGain).connect(themeContext.destination);themeAudio.volume=1;}
   }catch{themeGain=null;}
  }
- const a=themeAudio;
- themeContext?.resume().catch(()=>{});themeRamp(.55,1.8);themeLabel(true);
- a.play().then(()=>{if(a!==themeAudio||themeKey!==key||document.hidden||themeModal()||!scenic()||themeButton?.getAttribute("aria-pressed")!=="true")a.pause();}).catch(()=>{if(run===themeRun){themeLabel(false);stat("Music couldn't play. Tap the music button to try again.");}});
+ const a=themeAudio,run=++themeRun;
+ themePending=true;themeContext?.resume().catch(()=>{});themeRamp(.55,1.8);
+ a.play().then(()=>{
+  if(run!==themeRun){if(a!==themeAudio||!themeWanted||document.hidden||otherTheme())a.pause();return;}
+  themePending=false;
+  if(!themeWanted||document.hidden||otherTheme())pauseTheme();
+ }).catch(()=>{
+  if(run===themeRun){themePending=false;themeBlocked=true;themeLabel();stat("Tap Scenic music to start playback.");}
+ });
+}
+function toggleTheme(){
+ themeWanted=themeBlocked||!themeWanted;themeBlocked=false;
+ try{sessionStorage.setItem(themePreference,themeWanted?"yes":"no")}catch{}
+ syncTheme();
 }
 function drawTheme(){
- const selected=countryThemes[key],eligible=!!selected&&scenic()&&!(window.parent!==window&&new URLSearchParams(location.search).has("book-chapter"));
- if(!eligible||themeKey&&themeKey!==key)stopTheme(true);
  themeButton?.remove();themeButton=null;
- if(!eligible)return;
+ if(!themeEligible()){pauseTheme();return;}
  themeButton=btn("♫ Scenic music off",toggleTheme);
- themeButton.title=selected.name+" · Dolphintouch, made with Treblo";
+ themeButton.title=countryThemes[key].name+" · Dolphintouch, made with Treblo";
  q("actions").append(themeButton);
- themeLabel(!!themeAudio&&!themeAudio.paused&&themeKey===key);
+ syncTheme();
 }
-document.addEventListener("visibilitychange",()=>{if(document.hidden)stopTheme(true);});
-window.addEventListener("pagehide",()=>stopTheme(true));
-new MutationObserver(()=>{if(themeAudio&&!themeAudio.paused&&themeModal())stopTheme(true);}).observe(document.body,{subtree:true,attributes:true,attributeFilter:["open"]});
+document.addEventListener("visibilitychange",syncTheme);
+window.addEventListener("pagehide",pauseTheme);
+// Ordinary clues, journals, camera and backpack never switch music off.
+// The separately selected map/shop soundtrack temporarily takes precedence.
+new MutationObserver(syncTheme).observe(document.body,{subtree:true,attributes:true,attributeFilter:["open","aria-pressed"]});
 function draw(move=false){
  const f=cfg.scenes[scene];
  q("sceneName").textContent=f.name;
