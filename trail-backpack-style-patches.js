@@ -213,6 +213,7 @@ inspectHead.append(inspectTitle,inspectClose);
 const inspectArt=node("div",null,"trail-pack-inspect-art");
 inspectArt.setAttribute("role","img");
 const inspectHint=node("p",null,"trail-pack-inspect-hint");
+const inspectWorn=node("div",null,"trail-pack-worn-strip");inspectWorn.setAttribute("role","list");inspectWorn.setAttribute("aria-label","All decorations currently attached");
 
 const inspectViews = [
  ["front","Front","Clipped charms and sewn patches"],
@@ -234,7 +235,13 @@ orbitStyle.textContent=`
 .trail-pack-inspect .trail-pack-orient button[aria-pressed="true"]{background:#f5dfad;color:#241b1c;border-color:#f5dfad;font-weight:700}
 .trail-pack-inspect .trail-pack-orient button:focus-visible{outline:2px solid #c9f4e5;outline-offset:2px}
 .trail-pack-inspect .trail-pack-orient-status{margin:0 0 .35rem;font:.85rem system-ui;color:#f5dfad}
-.trail-pack-inspect .trail-pack-orient-art{width:min(90%,29rem);height:auto;aspect-ratio:1;max-height:48vh;display:grid;place-items:center;transform-origin:center}
+.trail-pack-inspect .trail-pack-orient-art{position:relative;width:min(90%,29rem,48dvh);height:auto;aspect-ratio:1;display:grid;place-items:center;transform-origin:center}
+.trail-pack-inspect .trail-pack-angle-wear{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;filter:drop-shadow(.7px 1px 1px #1e1618a8)}
+.trail-pack-inspect .trail-pack-worn-strip{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.26rem;margin:.42rem 0 .05rem}
+.trail-pack-inspect .trail-pack-worn-strip[hidden]{display:none}
+.trail-pack-inspect .trail-pack-worn-strip span{display:grid;place-items:center;width:2rem;height:2rem;border:1px solid #c2a77a75;border-radius:.35rem;background:#18253a}
+.trail-pack-inspect .trail-pack-worn-strip span[data-visible="false"]{opacity:.60}
+.trail-pack-inspect .trail-pack-worn-strip img,.trail-pack-inspect .trail-pack-worn-strip svg{display:block;width:1.7rem;height:1.7rem;object-fit:contain}
 .trail-pack-inspect .trail-pack-orient-art img{display:block;max-width:100%;max-height:100%;height:100%;width:100%;object-fit:contain;user-select:none;pointer-events:none;filter:drop-shadow(0 8px 9px #090e1699)}
 @media(max-width:520px){.trail-pack-inspect .trail-pack-orient{grid-template-columns:repeat(3,minmax(0,1fr))}}
 `;
@@ -264,7 +271,84 @@ function revealInspect(view, animate) {
   ],{duration:230,easing:"ease-out"});
  }
 }
-function drawAngle(style,key,label,description,animate,turn) {
+// Map the unchanged attachment slots onto the actual painted side, back and
+// top/bottom silhouettes. Foreshortened pieces stay at the edge of the bag;
+// pieces on the opposite side are listed, never duplicated or moved.
+const angleSlots={
+ left:{
+  charm:{strap:[70,70,1,1,-9],"upper-strap":[60,29,.85,.9,12],front:[25,59,.38,.8,-13],flap:[36,26,.68,.85,-22],"flap-edge":[25,40,.58,.8,-12],"lower-seam":[27,83,.67,.72,6]},
+  patch:{"flap-cloth":[35,36,.72,.73,-18],"front-cloth":[25,46,.35,.85,-12],"upper-flap":[43,22,.66,.56,-13],"left-pocket":[31,73,.69,.85,0]}
+ },
+ right:{
+  charm:{side:[53,63,1,1,0],front:[75,58,.38,.8,13],flap:[65,26,.68,.85,22],"upper-buckle":[76,47,.83,.9,9],"flap-edge":[75,40,.58,.8,12]},
+  patch:{"side-cloth":[54,76,.9,.92,0],"right-edge":[60,45,.85,.9,8],"upper-flap":[57,22,.66,.56,13],"front-cloth":[76,46,.35,.85,12]}
+ },
+ back:{
+  charm:{strap:[34,68,.86,.9,9],"upper-strap":[38,34,.87,.85,11],side:[81,71,.35,.85,14]},
+  patch:{"right-edge":[81,57,.43,.77,12],"left-pocket":[19,76,.34,.67,-14]}
+ },
+ top:{
+  charm:{flap:[50,39,1,.78,0],"upper-buckle":[68,69,.9,.66,0],"upper-strap":[33,22,.65,.62,-9],"flap-edge":[56,84,.76,.56,8],side:[87,66,.45,.62,13]},
+  patch:{"flap-cloth":[25,43,.83,.84,-5],"upper-flap":[53,29,1,.95,0],"right-edge":[80,59,.56,.72,11],"front-cloth":[49,80,.83,.38,0]}
+ },
+ bottom:{
+  charm:{"lower-seam":[34,90,.65,.48,-9],front:[51,90,.7,.46,0],side:[88,59,.55,.63,18],strap:[15,57,.55,.65,-14]},
+  patch:{"side-cloth":[86,72,.45,.43,12],"left-pocket":[32,88,.66,.36,-4]}
+ }
+};
+function equipped(){
+ const charms=Array.from(illustration.querySelector(".stump-tipping > .trail-charm-layer")?.children||[]).map(g=>{
+  const item=window.TrailBackpackCharms?.items[g.dataset.charm];
+  return item?{type:"charm",slot:g.dataset.charmSlot,name:item.name,image:item.image,brooch:!!item.brooch,g}:null;
+ }).filter(Boolean);
+ const patches=Array.from(illustration.querySelector(".stump-tipping > .trail-patch-layer")?.children||[]).map(g=>{
+  const item=window.TrailEarnedPatches?.names[g.dataset.patch];
+  return item?{type:"patch",slot:g.dataset.patchSlot,name:item.name,g}:null;
+ }).filter(Boolean);
+ return [...charms,...patches];
+}
+function patchThumbnail(item){
+ const art=svg("svg",{viewBox:"0 0 64 64","aria-hidden":"true"}),g=item.g.cloneNode(true);g.removeAttribute("transform");art.append(g);return art;
+}
+function displayWorn(items,key){
+ const map=angleSlots[key];
+ const shown=items.filter(item=>key==="front"||Boolean(map?.[item.type]?.[item.slot]));
+ const hidden=items.filter(item=>!shown.includes(item));
+ inspectWorn.replaceChildren();
+ inspectWorn.hidden=!items.length;
+ for(const item of items){
+  const token=node("span");token.setAttribute("role","listitem");const visible=shown.includes(item);
+  token.dataset.visible=String(visible);
+  token.title=item.name+(visible?" · visible from this angle":" · still attached, on the other side");
+  token.setAttribute("aria-label",token.title);
+  if(item.type==="patch")token.append(patchThumbnail(item));
+  else{const image=node("img");image.src=item.image;image.alt="";token.append(image);}
+  inspectWorn.append(token);
+ }
+ if(!items.length)inspectHint.textContent="No charms or patches are on this backpack yet.";
+ else if(key==="front")inspectHint.textContent=items.map(i=>i.name).join(" · ");
+ else inspectHint.textContent=(shown.length?"Visible here: "+shown.map(i=>i.name).join(", ")+". ":"No attachments face this angle. ")+(hidden.length?"Still attached around the bag: "+hidden.map(i=>i.name).join(", ")+".":"");
+ return shown;
+}
+function angledDecorations(items,key){
+ const layer=svg("svg",{viewBox:"0 0 100 100",class:"trail-pack-angle-wear","aria-hidden":"true",focusable:"false"});
+ for(const item of items){
+  const pose=angleSlots[key]?.[item.type]?.[item.slot];if(!pose)continue;
+  const [x,y,sx,sy,a]=pose,g=svg("g",{transform:`translate(${x} ${y}) rotate(${a}) scale(${sx} ${sy})`,"data-attached-slot":item.slot,"data-attached-name":item.name});
+  if(item.type==="patch"){
+   const emblem=item.g.cloneNode(true);emblem.setAttribute("transform","scale(.18) translate(-32 -32)");g.append(emblem);
+  }else if(item.brooch){
+   g.append(svg("image",{href:item.image,x:-5.5,y:-4.5,width:11,height:9,preserveAspectRatio:"xMidYMid meet"}));
+  }else{
+   g.append(svg("path",{d:"M-.6 1.2 Q-1.8 -2 .3 -2.3 Q1.8 -1.7 .5 1.3",stroke:"#e7bc73","stroke-width":".6",fill:"none","stroke-linecap":"round"}));
+   g.append(svg("image",{href:item.image,x:-5.4,y:.5,width:10.8,height:11.2,preserveAspectRatio:"xMidYMid meet"}));
+  }
+  layer.append(g);
+ }
+ return layer;
+}
+
+function drawAngle(style,key,label,description,animate,turn,items) {
  const shell=node("div",null,"trail-pack-orient-art");
  const art=node("img");
  art.alt="";
@@ -276,7 +360,7 @@ function drawAngle(style,key,label,description,animate,turn) {
   if(turn!==pendingView)return;
   inspectArt.setAttribute("aria-label",style.name+" backpack, "+label.toLowerCase()+" view. "+description+".");
   viewStatus.textContent=label+" view";
-  shell.replaceChildren(art);
+  shell.replaceChildren(art,angledDecorations(items,key));
   revealInspect(shell,animate);
  });
  art.addEventListener("error",()=>{
@@ -291,16 +375,16 @@ function drawAngle(style,key,label,description,animate,turn) {
  inspectArt.replaceChildren(shell);
  art.src="assets/backpack-views/"+key+".webp";
 }
-inspect.append(inspectHead,viewControls,viewStatus,inspectArt,inspectHint);
+inspect.append(inspectHead,viewControls,viewStatus,inspectArt,inspectWorn,inspectHint);
 document.body.append(inspect);
 function drawInspect(style,animate=false) {
  inspectTitle.textContent=style.name;
  const turn=++pendingView;
  const [key,label,description]=inspectViews.find(view=>view[0]===inspectSide);
  for(const [name,button] of viewButtons)button.setAttribute("aria-pressed",String(key===name));
+ const items=equipped();displayWorn(items,key);
  if(key!=="front"){
-  inspectHint.textContent=description+". Equipped charms and patches are shown on the front.";
-  drawAngle(style,key,label,description,animate,turn);
+  drawAngle(style,key,label,description,animate,turn,items);
   return;
  }
  viewStatus.textContent="Front view";
@@ -314,8 +398,7 @@ function drawInspect(style,animate=false) {
  const patchArt=illustration.querySelector(".stump-tipping > .trail-patch-layer");
  const patches=Array.from(patchArt?.children||[],p=>window.TrailEarnedPatches?.names[p.dataset.patch]?.name).filter(Boolean);
  if(patches.length)drawing.append(patchArt.cloneNode(true));
- const worn=[names.length?"Clipped on: "+names.join(", ")+".":"",patches.length?"Sewn on: "+patches.join(", ")+".":""].filter(Boolean);
- inspectHint.textContent=worn.length?worn.join(" "):"No charms or patches are on this backpack yet.";
+ 
  revealInspect(drawing,animate);
 }
 viewButton.addEventListener("click",()=>{

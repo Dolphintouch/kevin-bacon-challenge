@@ -89,7 +89,7 @@ function draw(state){
  if(!state)return;
  for(const place of places){
   const id=state.stitch[place.id];if(!id)continue;
-  const g=emblem(id);const size=place.size||32;g.setAttribute("transform","translate("+(place.x-size/2)+" "+(place.y-size/2)+") scale("+size/64+")");layer.append(g);
+  const g=emblem(id);g.setAttribute("data-patch-slot",place.id);const size=place.size||32;g.setAttribute("transform","translate("+(place.x-size/2)+" "+(place.y-size/2)+") scale("+size/64+")");layer.append(g);
  }
 }
 function commit(id,place){

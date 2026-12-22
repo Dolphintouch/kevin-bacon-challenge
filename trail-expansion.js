@@ -358,7 +358,7 @@ function pack(source){
   const cleanup=()=>{window.removeEventListener("message",listener);details.classList.remove("exp-pack-overlay");iframe.remove();};
   details.addEventListener("close",cleanup,{once:true});
   window.addEventListener("message",listener);
-  iframe.hidden=true;iframe.src="trail-of-little-wonders.html?book-chapter=backpack&v=shared-gear-1";
+  iframe.hidden=true;iframe.src="trail-of-little-wonders.html?book-chapter=backpack&v=angle-wear-1";
   setTimeout(()=>{if(iframe.isConnected&&iframe.hidden){note.textContent="The backpack is taking a moment to load.";iframe.hidden=false;}},6500);
   return;
  }
