@@ -1,7 +1,7 @@
 (() => {
 "use strict";
 const AU="dolphintouch-little-wonders-expedition",PROFILES="dolphintouch-little-wonders-players-v1";
-const places={au:"Australia (Map I)",uk:"United Kingdom (Map II)",us:"United States (Map III)"};
+const places={au:"Australia (Map I)",uk:"United Kingdom (Map II)",us:"United States (Map IV)"};
 const prefix={uk:"dolphintouch-mistwood-v1:",us:"dolphintouch-american-v1:"};
 const norm=name=>typeof name==="string"?name.trim().replace(/\s+/g," ").toLowerCase():"";
 const key=name=>encodeURIComponent(norm(name));
@@ -31,7 +31,7 @@ function prepare(region,name){
  if(owner){const all=profiles||[],same=all.some(p=>norm(p?.name)===owner);if(!same&&all.length>=20)throw new Error("The explorer list is full. Nothing was reset.");writes.set(PROFILES,JSON.stringify(same?all.map(p=>norm(p?.name)===owner?{...p,progress:next}:p):[...all,{name:au.player,progress:next}]));}
  if(region!=="au"){
   const slot=prefix[region]+who, record=read(slot), kitSlot=slot+":cache-kit-v1",kit=read(kitSlot);
-  writes.set(slot,JSON.stringify({...record,seals:[],clues:[[],[],[]],nature:[[],[],[]]}));
+  writes.set(slot,JSON.stringify({...record,seals:[],clues:[[],[],[]],nature:[[],[],[]],...(region==="uk"?{position:null}:{place:null})}));
   writes.set(slot+":watercolours",null);
   if(kit&&typeof kit==="object"&&!Array.isArray(kit))writes.set(kitSlot,JSON.stringify({...kit,opened:[],logs:["","",""]}));
  }
@@ -55,7 +55,7 @@ function mount(region,trigger,getName){
  document.body.append(d);
  const [cancel,submit]=d.querySelectorAll("button"),status=d.querySelector(".trail-reset-status");
  const explicit=d.querySelector("#trail-reset-title");explicit.textContent="Reset "+places[region]+"?";
- submit.textContent="Reset Map "+{au:"I",uk:"II",us:"III"}[region];
+ submit.textContent="Reset Map "+{au:"I",uk:"II",us:"IV"}[region];
  let owner="";
  trigger.addEventListener("click",()=>{owner=getName();status.textContent="";d.querySelector(".trail-reset-explorer").textContent="Explorer: "+showName(owner);d.showModal();cancel.focus()});
  d.addEventListener("close",()=>trigger.focus());

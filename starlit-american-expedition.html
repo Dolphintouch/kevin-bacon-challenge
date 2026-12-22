@@ -127,11 +127,11 @@
 <link rel="stylesheet" href="trail-seasonal-travellers.css?v=bridge-ribbon-1"><script src="trail-seasonal-travellers.js?v=bridge-ribbon-1"></script>
 <link rel="stylesheet" href="trail-discovery-recap.css?v=1"><script src="trail-discovery-recap.js?v=1"></script>
 <link rel="stylesheet" href="trail-travelling-tags.css?v=painted-rowan-1"><script src="trail-travelling-tags.js?v=early-kevin-1"></script>
-<link rel="stylesheet" href="trail-camera.css?v=moon-post-1"><link rel="stylesheet" href="trail-book-pocket.css?v=full-size-books-1"><script src="trail-book-pocket.js?v=folio-turn-1" defer></script><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-exp-netherlands.js?v=trail-moments-1" defer></script><script src="trail-exp-germany.js?v=trail-moments-1" defer></script><script src="trail-exp-scotland.js?v=trail-moments-1" defer></script><link rel="stylesheet" href="trail-scrapbook-film.css?v=1"><link rel="stylesheet" href="trail-loch-otter.css?v=1"><script src="trail-loch-otter.js?v=1" defer></script><link rel="stylesheet" href="trail-heron-dawn.css?v=1"><script src="trail-heron-dawn.js?v=1"></script><script src="trail-camera.js?v=moon-post-1" defer></script><link rel="stylesheet" href="trail-book-chapters.css?v=folio-turn-1"><link rel="stylesheet" href="trail-book-fit.css?v=1"><script src="trail-book-fit.js?v=1" defer></script>
+<link rel="stylesheet" href="trail-camera.css?v=moon-post-1"><link rel="stylesheet" href="trail-book-pocket.css?v=full-size-books-1"><script src="trail-book-pocket.js?v=folio-turn-1" defer></script><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-exp-netherlands.js?v=trail-moments-1" defer></script><script src="trail-exp-germany.js?v=trail-moments-1" defer></script><script src="trail-exp-scotland.js?v=trail-moments-1" defer></script><link rel="stylesheet" href="trail-scrapbook-film.css?v=1"><link rel="stylesheet" href="trail-loch-otter.css?v=1"><script src="trail-loch-otter.js?v=1" defer></script><link rel="stylesheet" href="trail-heron-dawn.css?v=1"><script src="trail-heron-dawn.js?v=1"></script><script src="trail-camera.js?v=moon-post-1" defer></script><link rel="stylesheet" href="trail-book-chapters.css?v=folio-turn-1"><link rel="stylesheet" href="trail-book-fit.css?v=1"><script src="trail-book-fit.js?v=sighting-landing-1" defer></script>
 <script src="trail-book-chapters.js?v=fit-leaves-1" defer></script><link rel="stylesheet" href="trail-backpack-pockets.css?v=1"><link rel="stylesheet" href="trail-magnifier.css?v=1"><script src="trail-magnifier.js?v=1"></script><script src="trail-backpack-pockets.js?v=1" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
 <link rel="stylesheet" href="trail-backpack-style.css?v=backpack-view-1"><link rel="stylesheet" href="trail-earned-patches.css?v=handmade-1"><script src="trail-earned-patches.js?v=handmade-1" defer></script><script src="trail-backpack-style-patches.js?v=angle-1" defer></script><link rel="stylesheet" href="trail-backpack-charms.css?v=dangle-1"><script src="trail-backpack-charm-pins.js?v=1"></script>
-<link rel="stylesheet" href="trail-placement-preview.css?v=1"><link rel="stylesheet" href="trail-cache-shop.css?v=creek-lights-1"><link rel="stylesheet" href="trail-hide-scroll.css?v=1"><script src="trail-hide-scroll.js?v=1"></script><link rel="stylesheet" href="trail-regional-shops.css?v=painted-1"><script src="trail-shopkeeper-motion.js?v=gentle-greetings-1"></script><link rel="stylesheet" href="trail-water-motion.css?v=1"><link rel="stylesheet" href="trail-woodland-motion.css?v=1"><script src="trail-water-motion.js?v=1" defer></script><script src="trail-woodland-motion.js?v=1" defer></script><script src="trail-hide-workshop.js?v=picnic-shelf-1"></script><script src="trail-regional-hide-workshop.js?v=six-map-spots-1"></script>
-<link rel="stylesheet" href="trail-reset.css?v=1"><script src="trail-reset.js?v=1"></script>
+<link rel="stylesheet" href="trail-placement-preview.css?v=1"><link rel="stylesheet" href="trail-cache-shop.css?v=creek-lights-1"><link rel="stylesheet" href="trail-hide-scroll.css?v=1"><script src="trail-hide-scroll.js?v=1"></script><link rel="stylesheet" href="trail-regional-shops.css?v=painted-1"><script src="trail-shopkeeper-motion.js?v=gentle-greetings-1"></script><link rel="stylesheet" href="trail-water-motion.css?v=1"><link rel="stylesheet" href="trail-woodland-motion.css?v=1"><script src="trail-water-motion.js?v=1" defer></script><script src="trail-woodland-motion.js?v=1" defer></script><script src="trail-hide-workshop.js?v=river-shelf-target-1"></script><script src="trail-regional-hide-workshop.js?v=six-map-spots-1"></script>
+<link rel="stylesheet" href="trail-reset.css?v=1"><script src="trail-reset.js?v=map-iv-1"></script>
 <style id="regional-directions">
 #spots .hotspot[data-direction="back"]{color:#f1e0ff;background:#292646ed;border-color:#c4b2ef;box-shadow:0 0 .7rem #b396e595}
 #spots .hotspot[data-direction="back"]:hover{background:#504375}
@@ -242,7 +242,7 @@ const slot="dolphintouch-american-v1:"+who;
 const data=get(slot);const seals=Array.isArray(data?.seals)?levels.map((_,i)=>i).filter(i=>levels.slice(0,i+1).every((_,j)=>data.seals.includes(j))):[];
 const bag=levels.map((_,i)=>Array.isArray(data?.clues?.[i])?[...new Set(data.clues[i].filter(j=>Number.isInteger(j)&&j>=0&&j<3))]:[]);
 const sightings=nature.map((items,i)=>Array.isArray(data?.nature?.[i])?[...new Set(data.nature[i].filter(j=>Number.isInteger(j)&&j>=0&&j<items.length))]:[]);
-const saves={seals,clues:bag,nature:sightings};let current=-1,sequence=[],attempts=0,watch=-1,scouting=0,pending=-1;
+const saves={seals,clues:bag,nature:sightings,place:data?.place??null};let current=-1,sequence=[],attempts=0,watch=-1,scouting=0,pending=-1;
 const observedCount=()=>saves.nature.flat().length;
 
 const requiredFinds=[[0,1],[0,3],[0,9]];
@@ -275,10 +275,10 @@ function renderAtlas(){
  levels.forEach((l,i)=>{const found=saves.seals.includes(i),b=btn("",()=>enter(i));b.className="route";b.style.setProperty("--x",l.xy[0]+"%");b.style.setProperty("--y",l.xy[1]+"%");b.disabled=!unlocked(i);b.append(document.createTextNode(l.name));b.title="Fictional grid · "+coords[i].replace("Atlas ","");const mini=document.createElement("small");mini.textContent=(found?"✓ Postcard logged":unlocked(i)?"Start level "+(i+1):"Locked")+" · Grid "+["B4","D3","F2"][i];b.append(mini);list.append(b)});
 
 }
-function enter(i,focus=true){
+function enter(i,focus=true,stop=0,persist=true){
  if(!unlocked(i))return;routeTrail.length=0;if(by("regionalMap").open)by("regionalMap").close();scouting++;pending=-1;current=i;sequence=[];attempts=0;by("atlasView").hidden=true;by("done").hidden=true;by("level").hidden=false;const a=levels[i];set("gps","Fictional grid · "+coords[i]);announce(i);set("stageNo","Level "+(i+1)+" of 3");by("targetHints").open=false;set("location",a.name);set("intro",a.intro);set("rule",a.rule);by("lockRecap").open=false;set("readout","Inspect each marked place to collect its clue.");set("status","");set("count",saves.seals.length+" / 3 postcards · "+observedCount()+" / "+natureTotal+" nature finds");
  closeOverlays();set("intro",fieldRoutes[i].intro);set("fallsCacheTitle",fieldRoutes[i].cache);set("cacheNote",fieldRoutes[i].cacheNote);
- walkTo(0,false);if(focus)by("location").focus({preventScroll:true});refreshRegionalControls();
+ walkTo(stop,false,persist);if(focus)by("location").focus({preventScroll:true});refreshRegionalControls();
 }
 function drawNature(){
  if(current<0)return;
@@ -425,8 +425,11 @@ const trailFile=(level,stop)=>"us-walk-"+["savannah","sandhills","james"][level]
 function closeOverlays(){
  trailJournal?.close();sideCaches?.close();if(by("fallsCache").open)by("fallsCache").close();if(by("lostPostcard").open)by("lostPostcard").close();
 }
-function walkTo(stop,focus=true){
- scouting++;pending=-1;watch=-1;window.TrailWildlifeDeparture?.cancel(by("scene"));rememberRegionalStep(stop);trailStop=stop;by("natureHints").open=false;const f=fieldRoutes[current].spots[stop], img=by("picture");
+function walkTo(stop,focus=true,persist=true){
+ scouting++;pending=-1;watch=-1;window.TrailWildlifeDeparture?.cancel(by("scene"));rememberRegionalStep(stop);trailStop=stop;
+ const place={area:current,stop,gateOpen:pineGateOpen};
+ if(persist&&(saves.place?.area!==place.area||saves.place?.stop!==place.stop||saves.place?.gateOpen!==place.gateOpen)){saves.place=place;put(slot,saves);}
+ by("natureHints").open=false;const f=fieldRoutes[current].spots[stop], img=by("picture");
  const gate=current===1&&stop===3;
  img.src=gate&&pineGateOpen?gatePic:trailFile(current,stop);
  img.alt=gate&&pineGateOpen?"The wooden gate is open to a moonlit trail between lantern-lit posts.":f.alt;
@@ -539,7 +542,7 @@ by("fallsCacheClose").onclick=()=>by("fallsCache").close();
 
 fieldRoutes[1].spots[4]={"title":"Moonlit Sand Glade","caption":"Loose sand muffles your steps. The cliff of darkness between the pines turns out to be a low wall of scrub oak, with plenty of life close to the ground. The pale path ahead leads to Pinewood Gate.","alt":"Eye-level path through a moonlit longleaf pine and scrub oak clearing on pale sand.","wide":true,"routes":[["Follow the sandy path to Pinewood Gate",3,52,64],["Back to the lantern pines",2,28,79]],"nature":{}};
 fieldRoutes[1].spots[2].routes.push(["Step into the sandy glade",4,76,59]);
-fieldRoutes[1].spots[4].routes.push(["Follow the path back to Lantern Pine Glade",6,48,63]);
+fieldRoutes[1].spots[4].routes.push(["Follow the path back to Lantern Pine Glade",6,37,55]);
 fieldRoutes[1].spots[5]={"title":"Pitcher-Plant Seep","caption":"Follow the quiet trickle to a little seep where the sand stays wet. Take a close look at the plants without stepping off the path.","alt":"Eye-level view into a wet Carolina pine seep with sedges, golden pitcher plants, and fern fronds.","wide":true,"routes":[["Back to the sandy fork",1,28,79]],"nature":{}};
 fieldRoutes[1].spots[1].routes.push(["Follow the trickle to the seep",5,72,70]);
 (fieldRoutes[1].spots[4].nature||= {})[8]=[26,23];
@@ -560,7 +563,7 @@ fieldRoutes[1].spots[6]={
 };
 
 fieldRoutes[2].spots[4]={"title":"Moonpool Inlet","caption":"Step off the rock shelf and the river hushes to a whisper. Watch the shadows by the reeds and the branches over the water.","alt":"Moonlit Virginia river inlet seen from a muddy path among reeds, with purple pickerelweed, a turtle and birds.","wide":true,"routes":[["Back to the river shelf",1,20,85]],"nature":{}};
-fieldRoutes[2].spots[1].routes.push(["Slip down to the moonlit inlet",4,22,78]);
+fieldRoutes[2].spots[1].routes.push(["Slip down to the moonlit inlet",4,33,87]);
 fieldRoutes[2].spots[5]={"title":"Firefly Overlook","caption":"A short footpath climbs through the hardwoods. One more bend and the whole river opens below, silver in the moonlight.","alt":"Leafy Virginia hardwood trail on a bluff overlooking moonlit bends in the James River.","wide":true,"routes":[["Back to the bluff trail",2,22,78]],"nature":{}};
 fieldRoutes[2].spots[2].routes.push(["Follow the fireflies uphill",5,74,28]);
 fieldRoutes[2].spots[5].routes.push(["Follow the wall toward the hidden bend",6,54,43]);
@@ -673,8 +676,15 @@ if(allowed){
  const fromRoseglass=location.hash==="#roseglass-return";
  const inletStart=location.hash==="#willow-inlet";
  if(fromRoseglass||inletStart||placedHideStop!==undefined)history.replaceState(null,"",location.pathname+location.search);
- enter(fromRoseglass||inletStart||placedHideStop!==undefined?0:Math.min(saves.seals.length,levels.length-1),false);
- if(placedHideStop!==undefined||inletStart){walkTo(inletStart?5:placedHideStop,false);by("scene").scrollIntoView({block:"start"});}
+ const place=saves.place;
+ const resume=place&&Number.isInteger(place.area)&&Number.isInteger(place.stop)&&unlocked(place.area)&&
+  !!fieldRoutes[place.area]?.spots[place.stop]&&(place.area!==2||place.stop!==6||lostPostcard?.hasClue());
+ if(resume)pineGateOpen=place.gateOpen===true;
+ if(fromRoseglass||inletStart||placedHideStop!==undefined){
+  enter(0,false,inletStart?5:(placedHideStop??0),false);
+  if(placedHideStop!==undefined||inletStart)by("scene").scrollIntoView({block:"start"});
+ }else if(resume)enter(place.area,false,place.stop);
+ else enter(Math.min(saves.seals.length,levels.length-1),false);
  if(fromRoseglass){by("fallsCaption").tabIndex=-1;by("fallsCaption").focus({preventScroll:true});by("scene").scrollIntoView({block:"start"});}
 }
 if(allowed)set("saveNote",player?"Playing as "+player+". Your American trail progress saves in this browser.":"Your American trail progress saves in this browser.");

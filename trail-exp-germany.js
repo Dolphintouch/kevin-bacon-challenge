@@ -14,8 +14,8 @@ window.TrailExpansionData ||= {}; window.TrailExpansionData.de={
       "art": "assets/trail-exp-de-0.webp",
       "onward": "Cross the mossy bridge to the mill",
       "onwardXY": [
-        57,
-        40
+        34,
+        62
       ],
       "finds": [
         {
@@ -57,8 +57,8 @@ window.TrailExpansionData ||= {}; window.TrailExpansionData.de={
       "alt": "A half-timbered mill and its old wooden wheel sit on the bank of a forest river.",
       "art": "assets/trail-exp-de-1.webp",
       "returnXY": [
-        30,
-        83
+        31,
+        92
       ],
       "finds": [
         {

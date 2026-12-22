@@ -89,7 +89,7 @@ const trailStarLocations={
  us:{
   "0:1":[1,"a",62,85],"0:3":[1,"b",58,83],
   "1:1":[2,"a",40,80],"1:2":[2,"b",14,74],
-  "2:1":[3,"a",73,81],"2:2":[3,"b",89,56]
+  "2:1":[3,"a",89,64],"2:2":[3,"b",89,56]
  }
 };
 const isTrailStar=id=>gladeStars.includes(id)||id==="trail-star-uk-1-creek"||/^trail-star-(?:au|uk|us)-[1-3]-[ab]$/.test(id);

@@ -145,12 +145,12 @@
 <link rel="stylesheet" href="trail-seasonal-travellers.css?v=bridge-ribbon-1"><script src="trail-seasonal-travellers.js?v=bridge-ribbon-1"></script>
 <link rel="stylesheet" href="trail-discovery-recap.css?v=1"><script src="trail-discovery-recap.js?v=1"></script>
 <link rel="stylesheet" href="trail-travelling-tags.css?v=painted-rowan-1"><script src="trail-travelling-tags.js?v=early-kevin-1"></script><link rel="stylesheet" href="mistwood-hidden-bell.css?v=1"><script src="mistwood-hidden-bell.js?v=1"></script>
-<link rel="stylesheet" href="trail-camera.css?v=moon-post-1"><link rel="stylesheet" href="trail-book-pocket.css?v=full-size-books-1"><script src="trail-book-pocket.js?v=folio-turn-1" defer></script><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-exp-netherlands.js?v=trail-moments-1" defer></script><script src="trail-exp-germany.js?v=trail-moments-1" defer></script><script src="trail-exp-scotland.js?v=trail-moments-1" defer></script><link rel="stylesheet" href="trail-scrapbook-film.css?v=1"><link rel="stylesheet" href="trail-loch-otter.css?v=1"><script src="trail-loch-otter.js?v=1" defer></script><script src="trail-camera.js?v=moon-post-1" defer></script><link rel="stylesheet" href="trail-book-chapters.css?v=folio-turn-1"><link rel="stylesheet" href="trail-book-fit.css?v=1"><script src="trail-book-fit.js?v=1" defer></script>
+<link rel="stylesheet" href="trail-camera.css?v=moon-post-1"><link rel="stylesheet" href="trail-book-pocket.css?v=full-size-books-1"><script src="trail-book-pocket.js?v=folio-turn-1" defer></script><link rel="stylesheet" href="moonwater-photo-memory.css?v=1"><script src="moonwater-photo-memory.js?v=1" defer></script><script src="trail-exp-netherlands.js?v=trail-moments-1" defer></script><script src="trail-exp-germany.js?v=trail-moments-1" defer></script><script src="trail-exp-scotland.js?v=trail-moments-1" defer></script><link rel="stylesheet" href="trail-scrapbook-film.css?v=1"><link rel="stylesheet" href="trail-loch-otter.css?v=1"><script src="trail-loch-otter.js?v=1" defer></script><script src="trail-camera.js?v=moon-post-1" defer></script><link rel="stylesheet" href="trail-book-chapters.css?v=folio-turn-1"><link rel="stylesheet" href="trail-book-fit.css?v=1"><script src="trail-book-fit.js?v=sighting-landing-1" defer></script>
 <script src="trail-book-chapters.js?v=fit-leaves-1" defer></script><link rel="stylesheet" href="trail-backpack-pockets.css?v=1"><link rel="stylesheet" href="trail-magnifier.css?v=1"><script src="trail-magnifier.js?v=1"></script><script src="trail-backpack-pockets.js?v=1" defer></script><script src="trail-fast-travel.js?v=1" defer></script>
 <link rel="stylesheet" href="trail-backpack-style.css?v=backpack-view-1"><link rel="stylesheet" href="trail-earned-patches.css?v=handmade-1"><script src="trail-earned-patches.js?v=handmade-1" defer></script><script src="trail-backpack-style-patches.js?v=angle-1" defer></script><link rel="stylesheet" href="trail-backpack-charms.css?v=dangle-1"><script src="trail-backpack-charm-pins.js?v=1"></script>
 <link rel="stylesheet" href="mistwood-wayfarer-ember.css?v=roof-2"><script src="mistwood-wayfarer-ember.js?v=roof-3"></script>
 <link rel="stylesheet" href="trail-placement-preview.css?v=1"><link rel="stylesheet" href="trail-cache-shop.css?v=creek-lights-1"><link rel="stylesheet" href="trail-hide-scroll.css?v=1"><script src="trail-hide-scroll.js?v=1"></script><link rel="stylesheet" href="trail-regional-shops.css?v=hazel-cottage-large-1"><script src="trail-shopkeeper-motion.js?v=gentle-greetings-1"></script><link rel="stylesheet" href="trail-water-motion.css?v=1"><link rel="stylesheet" href="trail-woodland-motion.css?v=1"><script src="trail-water-motion.js?v=1" defer></script><script src="trail-woodland-motion.js?v=1" defer></script><script src="trail-hide-workshop.js?v=picnic-shelf-1"></script><script src="trail-regional-hide-workshop.js?v=six-map-spots-1"></script>
-<link rel="stylesheet" href="trail-reset.css?v=1"><script src="trail-reset.js?v=1"></script>
+<link rel="stylesheet" href="trail-reset.css?v=1"><script src="trail-reset.js?v=map-iv-1"></script>
 <style id="regional-directions">
 #spots .hotspot[data-direction="back"]{color:#f1e0ff;background:#292646ed;border-color:#c4b2ef;box-shadow:0 0 .7rem #b396e595}
 #spots .hotspot[data-direction="back"]:hover{background:#504375}
@@ -254,7 +254,7 @@
 "use strict";
 const levels=[
  {name:"Whispering Falls",file:"mistwood-falls.webp",alt:"Turquoise pools and stepping stones below the falls.",xy:[23,32],intro:"A stone cache sits above the mist. Its lock follows the river’s journey.",rule:"Arrange the carved markers from the river’s source to the calm water below.",clues:[["Fern bank",27,67,"The small Reed marker sits right at the spring, before the water has reached the rocks."],["Falls ledge",53,37,"A Drop shape is etched midway down the falls, where the water first spills over the ledge."],["Quiet pool",72,73,"The Spiral sign marks the pool, after the falling water settles."]],tiles:["Spiral","Leaf","Drop","Reed"],answer:["Reed","Drop","Spiral"],hint:"Start with the marker at the spring. End in the quiet pool.",seal:"Water Seal",mark:"East",reward:"The Water Seal is engraved with the word EAST. Keep it for the observatory."},
- {name:"Glassroot Hollow",file:"mistwood-hollow.webp",alt:"An old tree’s roots frame a moonlit woodland creek.",xy:[51,67],intro:"Four inlaid stones fell from a root-keeper’s latch. The old bindings tell you how to put them back.",rule:"Set the four stones from left to right. Use every stone once, with all three bindings in agreement.",clues:[["Silver root",27,52,"Alder must sit somewhere left of Amber."],["Glass shelf",55,39,"Amber touches Glass on its left: there is no stone between them."],["Vine loop",75,63,"Vine sits somewhere to the right of Glass."]],tiles:["Glass","Vine","Alder","Amber"],answer:["Alder","Amber","Glass","Vine"],hint:"Treat Amber and Glass as a pair; Alder and Vine must flank them.",seal:"Root Seal",mark:"North",reward:"The Root Seal is engraved with the word NORTH. Keep it for the observatory."},
+ {name:"Glassroot Hollow",file:"mistwood-hollow.webp",alt:"An old tree’s roots frame a moonlit woodland creek.",xy:[51,67],intro:"Four inlaid stones fell from a root-keeper’s latch. The old bindings tell you how to put them back.",rule:"Set the four stones from left to right. Use every stone once, with all three bindings in agreement.",clues:[["Silver root",27,52,"Alder must sit somewhere left of Amber."],["Glass shelf",55,39,"Amber sits immediately to the left of Glass, with no stone between them."],["Vine loop",75,63,"Vine sits somewhere to the right of Glass."]],tiles:["Glass","Vine","Alder","Amber"],answer:["Alder","Amber","Glass","Vine"],hint:"Treat Amber and Glass as a pair; Alder and Vine must flank them.",seal:"Root Seal",mark:"North",reward:"The Root Seal is engraved with the word NORTH. Keep it for the observatory."},
  {name:"Star Observatory",file:"mistwood-observatory.webp",alt:"A bronze armillary sphere beneath a star-filled sky.",xy:[77,32],intro:"The last cache is hidden in the star cabinet. Two route marks from your earlier seals tell you which creatures the cabinet expects.",rule:"Enter three star-signs: first the Water Seal’s route, then the Root Seal’s route, and finally the skylight’s sign. Open your fieldbook to cross-check the seals and chart.",clues:[["Compass stone",24,59,"The route chart pairs East with Heron and West with Owl."],["Bronze ring",56,40,"The ring pairs North with Fox and South with Moth."],["Open skylight",77,26,"The sky shows one clear Wren above the ring. It is the final sign."]],tiles:["Wren","Owl","Heron","Moth","Fox"],answer:["Heron","Fox","Wren"],hint:"Your Water Seal reads EAST; check the compass stone for its matching creature. Your Root Seal reads NORTH; check the bronze ring.",seal:"Star Seal",mark:"Starlight",reward:"The Star Seal has found its place. You opened the final Mistwood cache."}
 ];
 const coords=["N 54° 31.338′ · W 003° 06.936′","N 54° 31.329′ · W 003° 06.917′","N 54° 31.319′ · W 003° 06.898′"];
@@ -278,7 +278,7 @@ const data=get(slot);
 const allowed=window.TrailReset?.access(player,first,data).uk??(first?.won===true);const seals=Array.isArray(data?.seals)?levels.map((_,i)=>i).filter(i=>levels.slice(0,i+1).every((_,j)=>data.seals.includes(j))):[];
 const bag=levels.map((_,i)=>Array.isArray(data?.clues?.[i])?[...new Set(data.clues[i].filter(j=>Number.isInteger(j)&&j>=0&&j<3))]:[]);
 const sightings=nature.map((items,i)=>Array.isArray(data?.nature?.[i])?[...new Set(data.nature[i].filter(j=>Number.isInteger(j)&&j>=0&&j<items.length))]:[]);
-const saves={seals,clues:bag,nature:sightings};let current=-1,sequence=[],attempts=0,watch=-1,scouting=0,pending=-1;
+const saves={seals,clues:bag,nature:sightings,position:data?.position??null};let current=-1,sequence=[],attempts=0,watch=-1,scouting=0,pending=-1;
 const observedCount=()=>saves.nature.flat().length;
 
 const requiredFinds=[[0,1],[2,3],[0,8]];
@@ -311,9 +311,9 @@ function renderAtlas(){
  levels.forEach((l,i)=>{const found=saves.seals.includes(i),b=btn("",()=>enter(i));b.className="route";b.style.setProperty("--x",l.xy[0]+"%");b.style.setProperty("--y",l.xy[1]+"%");b.disabled=!unlocked(i);b.append(document.createTextNode(l.name));b.title="Virtual GPS · "+coords[i];const mini=document.createElement("small");mini.textContent=(found?"✓ Seal logged":unlocked(i)?"Start level "+(i+1):"Locked")+" · Grid "+["B2","D4","F2"][i];b.append(mini);list.append(b)});
 
 }
-function enter(i,focus=true){
+function enter(i,focus=true,{stop="arrival",persist=true}={}){
  if(!unlocked(i))return;routeTrail.length=0;if(by("regionalMap").open)by("regionalMap").close();resetFalls();scouting++;pending=-1;current=i;sequence=[];attempts=0;by("atlasView").hidden=true;by("done").hidden=true;by("level").hidden=false;const a=levels[i];set("gps","Virtual GPS · "+coords[i]);announce(i);set("stageNo","Level "+(i+1)+" of 3");by("targetHints").open=false;set("location",a.name);set("intro",a.intro);set("rule",a.rule);by("lockRecap").open=false;set("readout","Inspect each marked place to collect its clue.");set("status","");set("count",saves.seals.length+" / 3 seals · "+observedCount()+" / "+natureTotal+" nature finds");
- startFalls(i);if(focus)by("location").focus({preventScroll:true});refreshRegionalControls();
+ startFalls(i,stop,persist);if(focus)by("location").focus({preventScroll:true});refreshRegionalControls();
 }
 // The dipper is already in the painting: leave its bib uncovered.
 const whisperWildlife={
@@ -597,14 +597,14 @@ function resetFalls(){
  by("readout").parentElement.hidden=false;
  for(const id of ["fallsPlace","fallsCaption","fallsClue"])by(id).hidden=true;
 }
-function startFalls(i){
+function startFalls(i,stop,persist){
  set("fallsCacheTitle",cacheWalk[i][0]);by("fallsCache").querySelector(".walk-tip").textContent=cacheWalk[i][1];
  by("level").classList.add("walking-falls");
  by("fallsCache").append(by("cachePanel"));
 
  by("readout").parentElement.hidden=true;
  set("intro",["Follow the beck at eye level. Three carvings along the water tell you how to open the hidden cache.","Walk the oakwood at eye level. Find three old bindings leading to the cache in the hollow.","Climb to the observatory. Read three clues and consult the earlier seals in your fieldbook."][i]);
- walkFalls("arrival",false);
+ walkFalls(stop,false,persist);
 }
 function renderFoxDenCharm(stage,spots,markers){
  const label="Pick up the Fox Den charm";
@@ -626,7 +626,8 @@ function renderFoxDenCharm(stage,spots,markers){
  }
  update(cacheKit.hasCharm("fox"));
 }
-function walkFalls(key,focus=true){
+function walkFalls(key,focus=true,persist=true){
+ if(persist&&(saves.position?.area!==current||saves.position?.stop!==key)){saves.position={area:current,stop:key};save();}
  scouting++;pending=-1;watch=-1;window.TrailWildlifeDeparture?.cancel(by("scene"));rememberRegionalStep(key);fallsStop=key;by("natureHints").open=false;const f=walkScenes[current][key], img=by("picture");
  img.src=fallsFile(key);img.alt=f.alt;
  const stage=by("scene");stage.querySelector(".flat-stones-result")?.remove();stage.dataset.fitArt=String(!!f.wide);
@@ -1012,11 +1013,15 @@ if(allowed){
  const waterfallStart=location.hash==="#beck-bank"?"beck-bank":location.hash==="#moonbow-lookout"?"moonbow-lookout":"";
  const oakDoorway=location.hash==="#oak-doorway"&&unlocked(1);
  const coppiceRail=location.hash==="#coppice-rail"&&unlocked(1);
- if(fromRoseglass||waterfallStart||oakDoorway||coppiceRail||placedHideStop!==undefined)history.replaceState(null,"",location.pathname+location.search);
- enter(oakDoorway||coppiceRail?1:fromRoseglass||waterfallStart||placedHideStop!==undefined?0:Math.min(saves.seals.length,levels.length-1),false);
- if(waterfallStart)walkFalls(waterfallStart,false);
- if(coppiceRail)walkFalls("coppice-rail",false);
- if(placedHideStop!==undefined){walkFalls(placedHideStop,false);by("scene").scrollIntoView({block:"start"});}
+ const hasTrailLink=fromRoseglass||waterfallStart||oakDoorway||coppiceRail||placedHideStop!==undefined;
+ if(hasTrailLink)history.replaceState(null,"",location.pathname+location.search);
+ const last=saves.position;
+ const canResume=Number.isInteger(last?.area)&&typeof last?.stop==="string"&&Object.hasOwn(walkScenes,last.area)&&unlocked(last.area)&&Object.hasOwn(walkScenes[last.area],last.stop);
+ const area=hasTrailLink?(oakDoorway||coppiceRail?1:0):canResume?last.area:Math.min(saves.seals.length,levels.length-1);
+ const stop=hasTrailLink?(placedHideStop??(waterfallStart||(coppiceRail?"coppice-rail":"arrival"))):canResume?last.stop:"arrival";
+ // A shortcut previews another scene without replacing this explorer's saved stop.
+ enter(area,false,{stop,persist:false});
+ if(placedHideStop!==undefined)by("scene").scrollIntoView({block:"start"});
  if(fromRoseglass){by("fallsCaption").tabIndex=-1;by("fallsCaption").focus({preventScroll:true});by("scene").scrollIntoView({block:"start"});}
 }
 if(allowed)set("saveNote",player?"Playing as "+player+". Your Mistwood progress saves in this browser.":"Your Mistwood progress saves in this browser.");

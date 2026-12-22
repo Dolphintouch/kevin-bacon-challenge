@@ -14,8 +14,8 @@ window.TrailExpansionData ||= {}; window.TrailExpansionData.sc={
       "art": "assets/trail-exp-sc-0.webp",
       "onward": "Follow the cairns to the old crossing",
       "onwardXY": [
-        68,
-        53
+        66,
+        45
       ],
       "finds": [
         {
@@ -81,8 +81,8 @@ window.TrailExpansionData ||= {}; window.TrailExpansionData.sc={
         "text": "The wave sits immediately after the cairn."
       },
       "hideXY": [
-        75,
-        81
+        68,
+        92
       ]
     }
   ],

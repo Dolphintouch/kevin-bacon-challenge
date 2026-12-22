@@ -76,7 +76,8 @@
   if(mobileAU)leaves[1].setAttribute(away,"");
   const count=q(s.countSel,d);
   const label=(count?.dataset.fitLabel!==undefined&&count.textContent===count.dataset.fitWritten)?count.dataset.fitLabel:(count?.textContent??"");
-  const keys=label+"|"+(d.dataset.page??"")+"|"+(d.dataset.entry??"")+"|"+(d.dataset.folioView??"");
+  const fieldEntry=d.id==="journal-dialog"&&d.dataset.entry==="true"?q("#book-sighting-title",d):null;
+  const keys=(fieldEntry?.textContent??"")+"|"+label+"|"+(d.dataset.page??"")+"|"+(d.dataset.entry??"")+"|"+(d.dataset.folioView??"");
   const fresh=keys!==s.keys||leaves.some((n,i)=>n!==s.nodes[i])||leaves.length!==s.nodes.length;
   if(fresh)s.part=0;
   s.keys=keys;s.nodes=leaves;s.label=label;
@@ -107,7 +108,13 @@
   });
   s.sequential=mobileAU;
   s.steps=mobileAU?s.layouts.reduce((sum,p)=>sum+p.pages.length,0):Math.max(1,...s.layouts.map(p=>p.pages.length));
-  s.part=fresh&&s.landEnd?s.steps-1:Math.min(s.part,s.steps-1);s.landEnd=false;
+  let entryPart=-1, offset=0;
+  if(fresh&&fieldEntry&&!s.landEnd)for(const {pages} of s.layouts){
+   const part=pages.findIndex(page=>page.some(({n})=>n===fieldEntry||n.contains(fieldEntry)));
+   if(part>=0){entryPart=offset+part;break;}
+   if(s.sequential)offset+=pages.length;
+  }
+  s.part=fresh&&s.landEnd?s.steps-1:entryPart>=0?entryPart:Math.min(s.part,s.steps-1);s.landEnd=false;
   draw(s);d.setAttribute("data-folio-measured","");
  }
  function write(s){
