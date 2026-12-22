@@ -237,6 +237,7 @@ orbitStyle.textContent=`
 .trail-pack-inspect .trail-pack-orient-status{margin:0 0 .35rem;font:.85rem system-ui;color:#f5dfad}
 .trail-pack-inspect .trail-pack-orient-art{position:relative;width:min(90%,29rem,48dvh);height:auto;aspect-ratio:1;display:grid;place-items:center;transform-origin:center}
 .trail-pack-inspect .trail-pack-angle-wear{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;filter:drop-shadow(.7px 1px 1px #1e1618a8)}
+.trail-pack-inspect .trail-pack-orient-art>img,.trail-pack-inspect .trail-pack-orient-art>.trail-pack-angle-wear{transform:scale(1.055);transform-origin:center}
 .trail-pack-inspect .trail-pack-worn-strip{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.26rem;margin:.42rem 0 .05rem}
 .trail-pack-inspect .trail-pack-worn-strip[hidden]{display:none}
 .trail-pack-inspect .trail-pack-worn-strip span{display:grid;place-items:center;width:2rem;height:2rem;border:1px solid #c2a77a75;border-radius:.35rem;background:#18253a}
@@ -276,24 +277,24 @@ function revealInspect(view, animate) {
 // pieces on the opposite side are listed, never duplicated or moved.
 const angleSlots={
  left:{
-  charm:{strap:[70,70,1,1,-9],"upper-strap":[60,29,.85,.9,12],front:[25,59,.38,.8,-13],flap:[36,26,.68,.85,-22],"flap-edge":[25,40,.58,.8,-12],"lower-seam":[27,83,.67,.72,6]},
-  patch:{"flap-cloth":[35,36,.72,.73,-18],"front-cloth":[25,46,.35,.85,-12],"upper-flap":[43,22,.66,.56,-13],"left-pocket":[31,73,.69,.85,0]}
+  charm:{strap:[70,70,1,1,-9],"upper-strap":[60,29,.85,.9,12],front:[27,58,.38,.8,-13],flap:[42,22,.68,.85,-15],"flap-edge":[25,40,.58,.8,-12],"lower-seam":[27,83,.67,.72,6]},
+  patch:{"flap-cloth":[28,37,.72,.73,-13],"front-cloth":[33,50,.35,.85,-9],"upper-flap":[49,18,.66,.56,-13],"left-pocket":[42,77,.69,.85,0]}
  },
  right:{
-  charm:{side:[53,63,1,1,0],front:[75,58,.38,.8,13],flap:[65,26,.68,.85,22],"upper-buckle":[76,47,.83,.9,9],"flap-edge":[75,40,.58,.8,12]},
-  patch:{"side-cloth":[54,76,.9,.92,0],"right-edge":[60,45,.85,.9,8],"upper-flap":[57,22,.66,.56,13],"front-cloth":[76,46,.35,.85,12]}
+  charm:{side:[53,63,1,1,0],front:[77,61,.38,.8,13],flap:[60,22,.68,.85,15],"upper-buckle":[75,43,.83,.9,9],"flap-edge":[75,40,.58,.8,12]},
+  patch:{"side-cloth":[55,77,.9,.92,0],"right-edge":[59,44,.85,.9,8],"upper-flap":[52,17,.66,.56,13]}
  },
  back:{
-  charm:{strap:[34,68,.86,.9,9],"upper-strap":[38,34,.87,.85,11],side:[81,71,.35,.85,14]},
-  patch:{"right-edge":[81,57,.43,.77,12],"left-pocket":[19,76,.34,.67,-14]}
+  charm:{strap:[34,68,.86,.9,9],"upper-strap":[38,34,.87,.85,11]},
+  patch:{}
  },
  top:{
-  charm:{flap:[50,39,1,.78,0],"upper-buckle":[68,69,.9,.66,0],"upper-strap":[33,22,.65,.62,-9],"flap-edge":[56,84,.76,.56,8],side:[87,66,.45,.62,13]},
-  patch:{"flap-cloth":[25,43,.83,.84,-5],"upper-flap":[53,29,1,.95,0],"right-edge":[80,59,.56,.72,11],"front-cloth":[49,80,.83,.38,0]}
+  charm:{flap:[50,39,1,.78,0],"upper-buckle":[68,69,.9,.66,0],"upper-strap":[33,22,.65,.62,-9],"flap-edge":[45,86,.76,.56,8],side:[83,67,.45,.62,13]},
+  patch:{"flap-cloth":[25,43,.83,.84,-5],"upper-flap":[53,29,1,.95,0],"right-edge":[76,58,.56,.72,11],"front-cloth":[51,75,.83,.38,0]}
  },
  bottom:{
-  charm:{"lower-seam":[34,90,.65,.48,-9],front:[51,90,.7,.46,0],side:[88,59,.55,.63,18],strap:[15,57,.55,.65,-14]},
-  patch:{"side-cloth":[86,72,.45,.43,12],"left-pocket":[32,88,.66,.36,-4]}
+  charm:{"lower-seam":[34,90,.65,.48,-9],front:[51,83,.7,.46,0],side:[88,59,.55,.63,18],strap:[15,57,.55,.65,-14]},
+  patch:{"side-cloth":[83,70,.45,.43,12],"left-pocket":[32,84,.66,.36,-4]}
  }
 };
 function equipped(){
@@ -334,14 +335,24 @@ function angledDecorations(items,key){
  const layer=svg("svg",{viewBox:"0 0 100 100",class:"trail-pack-angle-wear","aria-hidden":"true",focusable:"false"});
  for(const item of items){
   const pose=angleSlots[key]?.[item.type]?.[item.slot];if(!pose)continue;
-  const [x,y,sx,sy,a]=pose,g=svg("g",{transform:`translate(${x} ${y}) rotate(${a}) scale(${sx} ${sy})`,"data-attached-slot":item.slot,"data-attached-name":item.name});
+  const [x,y,sx,sy,a]=pose;
+  // The front drawing is 232 units wide: preserve the actual sewn sizes
+  // (32/28/27 units) and the same 33x34 charm and 38x30 brooch sizes
+  // in the 100-unit side illustrations. Hanging jewellery hangs freely,
+  // so never flatten it into the narrow profile of the bag.
+  const dangle=item.type==="charm"&&!item.brooch;
+  const uniform=Math.max(.86,Math.min(1,(sx+sy)/2+.17));
+  const px=dangle?uniform:Math.max(.78,sx),py=dangle?uniform:Math.max(.78,sy);
+  const g=svg("g",{transform:`translate(${x} ${y}) rotate(${a}) scale(${px} ${py})`,"data-attached-slot":item.slot,"data-attached-name":item.name});
   if(item.type==="patch"){
-   const emblem=item.g.cloneNode(true);emblem.setAttribute("transform","scale(.18) translate(-32 -32)");g.append(emblem);
+   const units={"upper-flap":28,"right-edge":28,"left-pocket":27}[item.slot]||32;
+   const size=units/64*100/232;
+   const emblem=item.g.cloneNode(true);emblem.setAttribute("transform",`scale(${size}) translate(-32 -32)`);g.append(emblem);
   }else if(item.brooch){
-   g.append(svg("image",{href:item.image,x:-5.5,y:-4.5,width:11,height:9,preserveAspectRatio:"xMidYMid meet"}));
+   g.append(svg("image",{href:item.image,x:-8.19,y:-6.47,width:16.38,height:12.93,preserveAspectRatio:"xMidYMid meet"}));
   }else{
-   g.append(svg("path",{d:"M-.6 1.2 Q-1.8 -2 .3 -2.3 Q1.8 -1.7 .5 1.3",stroke:"#e7bc73","stroke-width":".6",fill:"none","stroke-linecap":"round"}));
-   g.append(svg("image",{href:item.image,x:-5.4,y:.5,width:10.8,height:11.2,preserveAspectRatio:"xMidYMid meet"}));
+   g.append(svg("path",{d:"M-.86 1.29 Q-2.16 -3.02 .86 -1.72 Q2.59 -.43 .86 1.29",stroke:"#e7bc73","stroke-width":".86",fill:"none","stroke-linecap":"round"}));
+   g.append(svg("image",{href:item.image,x:-6.47,y:.43,width:14.22,height:14.66,preserveAspectRatio:"xMidYMid meet"}));
   }
   layer.append(g);
  }
