@@ -4,7 +4,7 @@
 function mount(){
  const q=id=>document.getElementById(id),root=document.documentElement,home=q("painted-home"),inner=q("painted-inner"),stage=q("painted-stage"),foot=q("painted-foot"),side=q("painted-side"),bar=document.querySelector(".trail-toolbar"),dialog=q("painted-dialog");
  if(!home||!inner||!stage||!foot||!side||!bar||root.dataset.trailReadingFrame||new URLSearchParams(location.search).has("book-chapter"))return;
- const landscape=matchMedia("(orientation:landscape) and (min-width:620px)");
+ const landscape=matchMedia("(orientation:landscape) and (min-width:620px), (orientation:portrait) and (min-width:720px)");
  const button=(text,fn)=>{const b=document.createElement("button");b.type="button";b.className="quiet";b.textContent=text;b.onclick=fn;return b};
  let choice=null,frame=0,page=0,lastNodes=[],previous=[],pages=[];
  try{const v=sessionStorage.getItem("trail-viewport-mode");if(v==="yes"||v==="no")choice=v;}catch{}

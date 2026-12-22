@@ -57,3 +57,9 @@ html[data-trail-fit="yes"] #painted-home .trail-camera-controls button{min-heigh
  html[data-trail-fit="yes"] #painted-home #painted-foot>button{font-size:.73rem}
  html[data-trail-fit="yes"] #painted-home #painted-note{font-size:.71rem}
 }
+/* Portrait tablets use the same no-scroll landscape design, stacked vertically. */
+@media(min-width:720px) and (orientation:portrait){
+ html[data-trail-fit="yes"] #painted-home>#painted-inner{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,57%) minmax(0,1fr)}
+ html[data-trail-fit="yes"] #painted-home #painted-stage{width:min(100%,calc(var(--fit-trail-height,60dvh)*.855));max-height:100%;align-self:center}
+ html[data-trail-fit="yes"] #painted-home #painted-foot>button{flex:1 1 30%}
+}

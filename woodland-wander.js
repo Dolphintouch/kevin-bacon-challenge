@@ -39,14 +39,15 @@ function walkable(x,y){
 const step=12,cols=Math.floor(W/step)+1,rows=Math.floor(H/step)+1;
 const grid=Array.from({length:rows*cols},(_,i)=>walkable(i%cols*step,Math.floor(i/cols)*step));
 function pointFor(id){return {x:id%cols*step,y:Math.floor(id/cols)*step}}
-function snap(x,y,limit=64){
+function lineSafe(a,b){const d=dist(a,b),n=Math.max(1,Math.ceil(d/2));for(let i=0;i<=n;i++){const t=i/n;if(!walkable(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t))return false}return true}
+function snap(x,y,limit=64,connect=false){
  let best=-1,d=Infinity;const cx=Math.round(x/step),cy=Math.round(y/step),span=Math.ceil(limit/step);
  for(let yy=Math.max(0,cy-span);yy<=Math.min(rows-1,cy+span);yy++)for(let xx=Math.max(0,cx-span);xx<=Math.min(cols-1,cx+span);xx++){
-  const id=yy*cols+xx;if(!grid[id])continue;const dist=Math.hypot(xx*step-x,yy*step-y);if(dist<d&&dist<=limit){best=id;d=dist}
+  const id=yy*cols+xx;if(!grid[id])continue;const dist=Math.hypot(xx*step-x,yy*step-y);if(dist<d&&dist<=limit&&(!connect||lineSafe({x,y},{x:xx*step,y:yy*step}))){best=id;d=dist}
  }return best;
 }
 function route(from,to){
- const start=snap(from.x,from.y,35),end=snap(to.x,to.y,60);if(start<0||end<0)return [];
+ const start=snap(from.x,from.y,35,true),end=snap(to.x,to.y,60);if(start<0||end<0)return [];
  const prev=new Int32Array(grid.length).fill(-1),queue=[start];prev[start]=start;
  for(let at=0;at<queue.length;at++){
   const n=queue[at];if(n===end)break;const x=n%cols,y=Math.floor(n/cols);
@@ -54,15 +55,16 @@ function route(from,to){
    const nx=x+dx,ny=y+dy;if(nx<0||nx>=cols||ny<0||ny>=rows)continue;
    const k=ny*cols+nx;if(!grid[k]||prev[k]!==-1)continue;
    if(dx&&dy&&(!grid[y*cols+nx]||!grid[ny*cols+x]))continue;
+   if(!lineSafe(pointFor(n),pointFor(k)))continue;
    prev[k]=n;queue.push(k)
   }
  }
  if(prev[end]===-1)return [];
  let list=[];for(let n=end;n!==start;n=prev[n])list.unshift(pointFor(n));
- if(start===end)list=[pointFor(end)];
+ list.unshift(pointFor(start));
  // Coalesce straight grid segments, and use the exact clicked endpoint only if safely on the path.
  list=list.filter((p,i,a)=>i===0||i===a.length-1||Math.abs((p.x-a[i-1].x)*(a[i+1].y-p.y)-(p.y-a[i-1].y)*(a[i+1].x-p.x))>0);
- if(walkable(to.x,to.y)&&dist(pointFor(end),to)<=step*1.5)list.push(to);
+ if(walkable(to.x,to.y)&&dist(pointFor(end),to)<=step*1.5&&lineSafe(pointFor(end),to))list.push(to);
  return list;
 }
 // Also used by the geometry unit test without a DOM or saved data.
@@ -132,8 +134,8 @@ function move(dx,dy,dt){
  direction=Math.abs(dx)>=Math.abs(dy)?dx<0?"left":"right":dy<0?"up":"down";
  const x=state.x+dx*SPEED*dt,y=state.y+dy*SPEED*dt;let moved=false;
  if(walkable(x,y)){state.x=x;state.y=y;moved=true}
- else if(walkable(x,state.y)){state.x=x;moved=true}
- else if(walkable(state.x,y)){state.y=y;moved=true}
+ else if(Math.abs(x-state.x)>.001&&walkable(x,state.y)){state.x=x;moved=true}
+ else if(Math.abs(y-state.y)>.001&&walkable(state.x,y)){state.y=y;moved=true}
  if(moved)dirty=true;return moved
 }
 function updateWalk(dt){

@@ -678,7 +678,7 @@ function fillRegional(isFull){by("level").classList.toggle("regional-fill",isFul
  if(isFull)by("level").scrollTop=0;
 }
 
-by("regionalExpand").onclick=()=>{fillRegional(!by("level").classList.contains("regional-fill"));fitTrailSoon()};
+by("regionalExpand").onclick=()=>{fillRegional(!by("level").classList.contains("regional-fill"));window.TrailCompactView?.refresh()};
 by("regionalMobileExpand").onclick=()=>{by("regionalMoreToggle").click();by("regionalExpand").click();by("regionalExpand").focus({preventScroll:true})};
 by("regionalMoreToggle").onclick=()=>{const t=by("regionalMoreToggle"),on=t.getAttribute("aria-expanded")!=="true";t.setAttribute("aria-expanded",String(on));by("regionalMore").classList.toggle("is-open",on)};
 document.addEventListener("pointerdown",e=>{if(!by("tools").contains(e.target)&&by("regionalMore").classList.contains("is-open"))by("regionalMoreToggle").click()});
@@ -732,5 +732,5 @@ if(new URLSearchParams(location.search).get("local-map")==="1")regionalMapOpen()
 </script>
 <script src="trail-playtest.js?v=shared-chapters-1" data-map="us" defer></script>
 <script src="trail-backpack-music.js?v=sorting-treasures-1" defer></script>
-</html>
+<link rel="stylesheet" href="trail-compact-view.css?v=1"><script src="trail-compact-view.js?v=1" defer></script></html>
 
