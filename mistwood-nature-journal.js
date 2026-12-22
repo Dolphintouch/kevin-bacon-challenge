@@ -70,6 +70,7 @@ window.TrailJournal=function({title,atlas,places,records,isLogged,onLog,where,fa
   const pnum=pos<0?1:3+pos*2;
   left.append(tag("span","Page "+(view==="index"?1:pnum),"tj-kicker tj-folio"));
   right.append(tag("span","Page "+(view==="index"?2:pnum+1),"tj-kicker tj-folio"));
+  if(view==="index"){
   const leftHead=tag("h3",missingMode?"What I’m missing":fieldSpotter?"Field spotter checklist":"Sightings checklist");
   if(view==="index")leftHead.dataset.tjFocus="";
   left.append(leftHead);
@@ -119,7 +120,6 @@ window.TrailJournal=function({title,atlas,places,records,isLogged,onLog,where,fa
     fieldSpotter=!fieldSpotter;render(false);focus(stage.querySelector(".tj-list-toggle"));
    },"tj-list-toggle"));
   }
-  if(view==="index"){
    prev.textContent=window.TrailBookChapters?.hasTurn(-1)?"‹ Previous page":"‹ Front cover";next.textContent=list.length?"Next ›":window.TrailBookChapters?.hasTurn(1)?"Next chapter ›":"Back cover ›";q("tj-count").textContent="Pages 1–2 · "+list.length+" / "+all.length+" finds";
    right.append(tag("h3","How to use this journal"));
    right.append(tag("p","Tap a creature or a nature sparkle to open its journal entry. The checklist names the two specific finds you need for the level. Everything else is optional and can still be painted."));
@@ -138,16 +138,26 @@ window.TrailJournal=function({title,atlas,places,records,isLogged,onLog,where,fa
   }else{
    prev.textContent=pos>0?"‹ Back":"‹ Contents";next.textContent=pos<0?"Next ›":pos===list.length-1?(window.TrailBookChapters?.hasTurn(1)?"Next chapter ›":"Back cover ›"):"Next ›";next.disabled=pos<0;
    q("tj-count").textContent=pos<0?"New sighting":"Pages "+pnum+"–"+(pnum+1)+" · Entry "+(pos+1)+" of "+list.length;
-   const e=picked;right.append(tag("h3","Nature field notes"));
+   const e=picked;left.classList.add("folio-art-side");right.classList.add("folio-notes-side");
+   const artPanel=tag("div",null,"folio-art-panel");
+   artPanel.append(tag("h3",e.rec[3]),tag("p",e.rec[5]+" · "+places[e.area],"folio-art-label"));
+   right.append(tag("h3","Nature field notes"));
    const card=tag("article",null,"tj-sighting");
-   card.append(tag("span",places[e.area]+" · "+e.rec[5],"tj-kicker"));
    if((required[e.area]||[]).includes(e.j))card.append(tag("p","Required find for this level","tj-required-mark"));
    const h=tag("h4",e.rec[3]);h.dataset.tjFocus="";card.append(h);
    if(watercolours.has(e.key)){
     const art=tag("img",null,"tj-painted-entry");art.src=paintUrl(e.area,e.j);art.alt="Watercolour of "+e.rec[3];
-    const thumb=button("",()=>change("painting",e,false),"tj-thumb");thumb.setAttribute("aria-label","View or replay the watercolour of "+e.rec[3]);thumb.append(art,tag("small","Saved watercolour"));card.append(thumb);
+    const thumb=button("",()=>change("painting",e,false),"tj-thumb");thumb.setAttribute("aria-label","View or replay the watercolour of "+e.rec[3]);thumb.append(art,tag("small","Saved watercolour"));artPanel.append(thumb);
    }
    facts(card,e.area,e.j);
+   if(!watercolours.has(e.key)){
+    const portrait=card.querySelector("img");
+    if(portrait){portrait.classList.add("folio-art-reference");artPanel.append(portrait);}
+    else artPanel.append(tag("div","❧","folio-art-empty"));
+    if(pos>=0)artPanel.append(tag("p","Recorded · not painted yet","folio-art-label"),button("Paint this find",()=>change("painting",e,false),"tj-log"));
+    else artPanel.append(tag("p","Log your sighting to unlock the watercolour.","folio-art-label"));
+   }else card.querySelector("img")?.remove();
+   left.append(artPanel);
    const location=where(e.area,e.j);if(location)card.append(tag("span",location.title,"tj-kicker"));
    const actions=tag("div",null,"tj-entry-actions");
    if(pos<0){actions.append(button("Log this find",()=>{if(!isLogged(e.area,e.j))onLog(e.area,e.j);if(isLogged(e.area,e.j))change("entry",e,false)},"tj-log"))}

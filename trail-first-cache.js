@@ -47,7 +47,7 @@
   const close = button("Back to the trail", () => d.close());
   head.append(heading, close);
   const figure = node("figure", "", "trail-first-cache-figure");
-  const art = node("img");art.src = "trail-first-cache.svg";art.width = 800;art.height = 400;
+  const art = node("img");art.src = "trail-first-cache-closed.webp";art.width = 800;art.height = 400;
   art.alt = "A little brass tin between the mossy roots of a moonlit gum.";
   figure.append(art, node("span", "", "trail-first-cache-moonlight"));
   const body = node("div", "", "trail-first-cache-panel");
@@ -57,7 +57,7 @@
   d.append(head, figure, body, actions, status);
   let focusTarget;
   function showLog(record, reason = "") {
-   art.src = "trail-first-cache.svg#open";
+   art.src = "trail-first-cache-open.webp";
    art.alt = "The brass tin is open, with a folded logbook tucked inside.";
    body.replaceChildren();
    const log = node("h3", "Firefly Hollow logbook"); log.tabIndex = -1;
@@ -66,7 +66,7 @@
    if (reason) dispatch(reason, ctx, actions);
   }
   function openTin() {
-   art.src = "trail-first-cache.svg#open";
+   art.src = "trail-first-cache-open.webp";
    art.alt = "The brass tin is open, with a folded logbook tucked inside.";
    body.replaceChildren();
    const log = node("h3", "Inside the tin");

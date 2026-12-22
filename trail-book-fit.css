@@ -86,3 +86,57 @@ html.mythical-pocket-mode #mythical-journal[data-folio-fit]:has(#journal-storyte
  #mythical-journal[data-folio-fit] #myth-page-sound{min-height:34px;font-size:.75rem;padding:.22rem .5rem;margin-top:.22rem}
  #mythical-journal[data-folio-fit] .journal-storytellers:not([open]){position:absolute;right:.6rem;margin-top:-2.25rem}
 }
+
+/* A named watercolour on the facing leaf, with the complete nature notes on its partner. */
+#journal-dialog[data-sighting-spread="true"] #book-pages>.book-page:first-child>:not(#book-left-number):not(#book-art-panel){display:none!important}
+#journal-dialog[data-sighting-spread="true"] #book-first-notes,
+#journal-dialog[data-sighting-spread="true"] #book-filters,
+#journal-dialog[data-sighting-spread="true"] #nature-total,
+#journal-dialog[data-sighting-spread="true"] #original-wild-notes,
+#journal-dialog[data-sighting-spread="true"] #book-note-nav,
+#journal-dialog[data-sighting-spread="true"] #book-sighting>.book-painting,
+#journal-dialog[data-sighting-spread="true"] #book-sighting>img,
+#journal-dialog[data-sighting-spread="true"] #book-sighting .paint-entry{display:none!important}
+#journal-dialog[data-sighting-spread="true"] .nature-records{display:block;margin:.3rem 0;padding:0}
+#journal-dialog[data-sighting-spread="true"] .nature-records li{list-style:none;padding:.15rem;border:0}
+#journal-dialog[data-sighting-spread="true"] .book-sighting,
+.trail-journal .tj-entry .tj-sighting{margin:.22rem 0;padding:.38rem .55rem;background:none;border:0;box-shadow:none}
+#journal-dialog[data-sighting-spread="true"] .trail-field-facts{margin:.12rem 0;padding:.35rem;background:none;border:0}
+#journal-dialog[data-sighting-spread="true"] .folio-fact-pair{margin:.1rem 0 .4rem}
+#journal-dialog[data-sighting-spread="true"] .book-page p,
+.trail-journal .tj-entry .tj-page p{margin:.18rem 0 .45rem;line-height:1.36}
+.folio-art-panel{text-align:center;display:flex;flex-direction:column;align-items:center;gap:.35rem;padding:.12rem .28rem;margin:auto 0}
+.folio-art-panel h3{margin:.15rem 0!important;color:#3b5039;font-size:clamp(1.1rem,2.4vw,1.72rem)!important;line-height:1.1}
+.folio-art-panel p{font:500 .82rem/1.25 system-ui,sans-serif;color:#65523b;margin:0!important}
+.folio-art-panel .book-painting,.trail-journal .folio-art-panel .tj-thumb{
+ float:none!important;display:block;width:min(100%,calc(var(--folio-height,28rem)*.90));max-width:24rem;
+ margin:.1rem auto;padding:.24rem;background:#f8ecd1;border:1px solid #ad8c63;border-radius:.32rem;
+ box-shadow:0 .16rem .4rem #59422626;color:#355245
+}
+.folio-art-panel .book-paint-art{max-height:calc(var(--folio-height,28rem)*.63);width:100%}
+.trail-journal .folio-art-panel .tj-thumb img,.folio-art-panel .folio-art-reference{
+ display:block;float:none;object-fit:contain;width:min(100%,24rem);height:auto;max-height:calc(var(--folio-height,28rem)*.62);margin:auto;
+}
+.folio-art-empty{font-size:clamp(1.8rem,5vw,3.2rem);line-height:1.1;color:#9e8053}
+.folio-art-panel button{min-height:42px}
+#journal-dialog[data-sighting-spread="true"] #book-pages>.book-page:first-child,
+.trail-journal .tj-entry>.folio-art-side{display:flex;flex-direction:column;justify-content:center}
+#journal-dialog[data-sighting-spread="true"] #book-pages>.book-page:first-child>.eyebrow,
+.trail-journal .tj-entry>.folio-art-side>.tj-folio{align-self:start}
+@media(max-width:720px){
+ #journal-dialog[data-folio-fit] #book-pages>.book-page:not([data-folio-fit-away]){display:block!important}
+}
+@media(max-width:650px){
+ .trail-journal[data-folio-fit] .tj-spread{grid-template-columns:minmax(0,1fr)}
+ .trail-journal[data-folio-fit] .tj-spread>.tj-page:not([data-folio-fit-away]){display:block!important}
+ .trail-journal[data-folio-fit] .tj-spread>.tj-page[data-folio-fit-away]{display:none!important}
+}
+@media(max-height:490px){
+ #journal-dialog[data-sighting-spread="true"] #book-pages>.book-page,
+ .trail-journal .tj-entry>.tj-page{padding:.42rem .58rem}
+ .folio-art-panel{gap:.18rem;padding:0}
+ .folio-art-panel h3{font-size:1.12rem!important}
+ .folio-art-panel p{font-size:.72rem}
+ .folio-art-panel .book-paint-art,.trail-journal .folio-art-panel .tj-thumb img,.folio-art-panel .folio-art-reference{max-height:calc(var(--folio-height,20rem)*.48)}
+ .folio-art-panel .book-painting,.trail-journal .folio-art-panel .tj-thumb{width:min(78%,calc(var(--folio-height,20rem)*.78))}
+}

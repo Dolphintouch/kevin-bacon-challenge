@@ -12,7 +12,7 @@
  const states=new WeakMap(), away="data-folio-fit-away";
  const covers=".tj-folio,.paper-folio,.trail-camera-folio,.myth-folio-number";
  // Split lists and groups into readable rows, but keep their surrounding parchment and headings.
- const unpack="ul,ol,details,.tj-area,.tj-check-area,.tj-side-group,.tj-card,.tj-entry-card,.tj-sighting,.wild-check-area,#wild-check-areas,#field-spotter,#field-spotter-areas,#book-sighting,#book-first-notes,#original-wild-notes,.book-sighting,.trail-field-facts";
+ const unpack="ul,ol,details,.tj-area,.tj-check-area,.tj-side-group,.tj-card,.tj-entry-card,.tj-sighting,.wild-check-area,#wild-check-areas,#field-spotter,#field-spotter-areas,#book-sighting,#book-first-notes,#original-wild-notes,.book-sighting,.trail-field-facts,.trail-field-facts dl,.nature-records,.nature-records>li,.tj-entry-actions";
  const level=matchMedia("(max-width:720px)");
  const ios=window.visualViewport;
  let timer=0;
@@ -77,12 +77,15 @@
   const count=q(s.countSel,d);
   const label=(count?.dataset.fitLabel!==undefined&&count.textContent===count.dataset.fitWritten)?count.dataset.fitLabel:(count?.textContent??"");
   const fieldEntry=d.id==="journal-dialog"&&d.dataset.entry==="true"?q("#book-sighting-title",d):null;
-  const keys=(fieldEntry?.textContent??"")+"|"+label+"|"+(d.dataset.page??"")+"|"+(d.dataset.entry??"")+"|"+(d.dataset.folioView??"");
+  const pictorial=d.dataset.sightingSpread==="true"||!!q(".tj-entry>.folio-art-side",d);
+  const keys=(d.dataset.sightingKey??"")+"|"+(fieldEntry?.textContent??"")+"|"+label+"|"+(d.dataset.page??"")+"|"+(d.dataset.entry??"")+"|"+(d.dataset.folioView??"");
   const fresh=keys!==s.keys||leaves.some((n,i)=>n!==s.nodes[i])||leaves.length!==s.nodes.length;
   if(fresh)s.part=0;
   s.keys=keys;s.nodes=leaves;s.label=label;
   if(!leaves.length){s.layouts=[];s.steps=1;write(s);return;}
-  const cap=budgets(s,leaves);
+  const available=budgets(s,leaves);
+  const physical=d.id==="journal-dialog"?q("#book-pages",d)?.clientHeight:0;
+  const cap=physical>0?Math.min(available,physical):available;
   d.style.setProperty("--folio-height",cap+"px");
   d.style.setProperty("--folio-photo",Math.max(40,Math.min(cap*.47,250))+"px");
   s.layouts=leaves.map((leaf,i)=>{
@@ -106,10 +109,10 @@
    pages.push(part);
    return {leaf,rows,pages};
   });
-  s.sequential=mobileAU;
+  s.sequential=mobileAU;s.pictorial=pictorial;
   s.steps=mobileAU?s.layouts.reduce((sum,p)=>sum+p.pages.length,0):Math.max(1,...s.layouts.map(p=>p.pages.length));
   let entryPart=-1, offset=0;
-  if(fresh&&fieldEntry&&!s.landEnd)for(const {pages} of s.layouts){
+  if(fresh&&fieldEntry&&!s.landEnd&&!pictorial)for(const {pages} of s.layouts){
    const part=pages.findIndex(page=>page.some(({n})=>n===fieldEntry||n.contains(fieldEntry)));
    if(part>=0){entryPart=offset+part;break;}
    if(s.sequential)offset+=pages.length;
@@ -141,7 +144,7 @@
   restore(s);
   let part=s.part;
   for(const {leaf,rows,pages} of s.layouts){
-   const page=pages[part];
+   const page=pages[part]??(!s.sequential&&s.pictorial&&(leaf.matches(".folio-art-side")||leaf.querySelector(".folio-art-panel"))?pages[0]:undefined);
    leaf.toggleAttribute(away,s.sequential&&!page);
    paintLeaf(leaf,rows,page??[]);
    const mark=q(covers,leaf);if(mark)mark.toggleAttribute(away,s.steps>1);
