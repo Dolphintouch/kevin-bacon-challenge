@@ -4,7 +4,7 @@
  const specs=[
   ["gear","Main gear",".stump-scene"],["books","Books",".book-pocket"],
   ["hides","Hide supplies",".trail-pack-hide-pocket"],["shop","Shop pouch",".trail-pack-shop-pouch:not(.trail-pack-hide-pocket,.trail-patch-roll)"],
-  ["patches","Patch roll",".trail-patch-roll"],["clipped","Clipped on",".trail-in-use"],
+  ["patches","Patch roll",".trail-patch-roll"],["keepsakes","Trail keepsakes",".trail-full-keepsake-pocket"],["clipped","Clipped on",".trail-in-use"],
   ["travel","Travellers",".trail-traveller-pack"],["seasonal","Seasonal travellers",".season-collection"],
   ["winter","Christmas goodies",".xmas-goodies"],["christmas","Christmas pocket",".sleigh-pocket"],
   ["log","Journey log",".pack-ledger-tog"],["styles","Backpack styles",".trail-pack-style-menu"]
@@ -29,6 +29,23 @@
   const back=toggle("‹ Back to gear",()=>{select("gear");items.get("gear")?.button.focus()});
   foot.append(previous,live,next,back);pack.append(nav,foot);
   const log=pack.querySelector(".pack-ledger-tog");if(log)pack.append(log);
+ const keepsakes=make("details",null,"trail-full-keepsake-pocket");
+ const keepsakeHead=make("summary","Trail keepsakes"),keepsakeNote=make("p","Treasures from your signed caches travel with you."),keepsakeList=make("ul",null,"trail-pouch-grid");
+ keepsakes.append(keepsakeHead,keepsakeNote,keepsakeList);keepsakes.hidden=true;pack.append(keepsakes);
+ const read=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch{return null}};
+ let keepsakeStamp="";
+ const refreshKeepsakes=()=>{
+  const player=read("dolphintouch-little-wonders-expedition")?.player||read("dolphintouch-europe-preview-player-v1")||"";
+  const slug=encodeURIComponent(String(player).trim().slice(0,40).toLowerCase()),earned=[];
+  for(const region of ["de","nl","sc"]){const cfg=window.TrailExpansionData?.[region],state=read("dolphintouch-europe-preview-v1:"+region+":"+slug);if(!cfg||!state)continue;
+   if(state.signature)earned.push({name:cfg.reward,place:cfg.country+" · "+cfg.cacheName});
+   for(const l of cfg.levels||[])if(state.levelLogs?.[l.id]?.signature)earned.push({name:l.reward,place:cfg.country+" · "+l.name,art:l.openArt});
+  }
+  const stamp=JSON.stringify(earned);if(stamp===keepsakeStamp)return;keepsakeStamp=stamp;keepsakes.hidden=!earned.length;
+  keepsakeList.replaceChildren();for(const reward of earned){const li=make("li",null,"card");if(reward.art){const image=make("img");image.src=reward.art;image.alt="Cache contents";li.append(image)}const desc=make("div");desc.append(make("strong",reward.name),make("small",reward.place));li.append(desc);keepsakeList.append(li);}
+ };
+ refreshKeepsakes();
+
   const pocketHot=toggle("Books",()=>{select("books");items.get("books")?.button.focus()});pocketHot.classList.add("pack-book-hit");
   pocketHot.setAttribute("aria-label","Open the backpack’s book pocket");
   scene.append(pocketHot);
@@ -40,7 +57,7 @@
   }
   function listFor(id,panel){
    if(id==="gear")return [...slots.children].filter(n=>n.matches("button"));
-   if(["hides","shop","patches","winter","log"].includes(id))return [...(panel.querySelector(".trail-pouch-grid,.trail-patch-catalog,.pack-ledger,:scope > ul")?.children??[])];
+   if(["hides","shop","patches","winter","log","keepsakes"].includes(id))return [...(panel.querySelector(".trail-pouch-grid,.trail-patch-catalog,.pack-ledger,:scope > ul")?.children??[])];
    if(id==="seasonal")return [...(panel.querySelector(".season-collection-list")?.children??[])];
    if(id==="christmas")return [...(panel.querySelector(".sleigh-pocket-items")?.children??[])];
    if(id==="travel")return [...panel.querySelectorAll(":scope > .trail-traveller-line")];
@@ -56,7 +73,7 @@
   }
   function draw(){
    queued=false;
-   if(pack.open!==lastOpen){lastOpen=pack.open;if(lastOpen&&detail.querySelector("h3,h4,button")&&[...slots.children].some(b=>b.getAttribute("aria-pressed")==="true"))active="detail";}
+   if(pack.open!==lastOpen){lastOpen=pack.open;if(lastOpen)refreshKeepsakes();if(lastOpen&&detail.querySelector("h3,h4,button")&&[...slots.children].some(b=>b.getAttribute("aria-pressed")==="true"))active="detail";}
    for(const [id,label,selector] of specs){
     let panel=find(selector);
     if(!panel&&(id==="christmas"||id==="seasonal")){

@@ -16,6 +16,12 @@ const unique=list=>Array.from(new Set(list));
 const catalog=()=>cfg.scenes.flatMap((s,i)=>s.finds.map(f=>({...f,at:i})));
 const cacheIndex=()=>cfg.scenes.findIndex(s=>Array.isArray(s.hideXY));
 const scenic=()=>scene>=cacheIndex();
+const levelList=()=>[{n:0,id:"first-trail",name:cfg.cacheName,scene:cacheIndex(),required:cfg.required,clueIndices:cfg.scenes.map((s,i)=>s.clue&&!s.level?i:-1).filter(i=>i>=0),reward:cfg.reward},...(cfg.levels||[]).map((l,i)=>({...l,n:i+1}))];
+const levelAt=(i=scene)=>levelList().find(l=>l.n===(cfg.scenes[i]?.level||0))||levelList()[0];
+const levelSigned=l=>l.n===0?data.signature:data.levelLogs?.[l.id]?.signature||"";
+const canEnter=i=>levelList().filter(l=>l.n<levelAt(i).n).every(l=>!!levelSigned(l));
+const requiredAll=()=>unique(levelList().flatMap(l=>l.required));
+const completedTrail=()=>levelList().length>=3&&levelList().every(l=>!!levelSigned(l));
 const crop=(n,lo,hi,f)=>typeof n==="number"&&Number.isFinite(n)?Math.max(lo,Math.min(hi,n)):f;
 const validMoment=k=>["tide","river","mist","otter","moonfall","silverwater","moonbow","stonearch"].includes(k);
 function normalize(raw){
@@ -26,7 +32,8 @@ function normalize(raw){
  const past=Array.isArray(raw?.visited)?raw.visited.filter(i=>Number.isInteger(i)&&i>=0&&i<=max):[];
  const visited=unique([0,...(raw?.far?[1]:[]),...past,...photos.map(p=>p.at),...(Number.isInteger(raw?.at)&&raw.at>=0&&raw.at<=max?[raw.at]:[])]);
  const magic={revealed:raw?.magic?.revealed===true,signature:typeof raw?.magic?.signature==="string"?raw.magic.signature.trim().slice(0,40):""};
- return {seen:unique(a),clues:unique(clues),photos,visited,magic,at:Number.isInteger(raw?.at)&&raw.at>=0&&raw.at<=max?raw.at:0,far:raw?.far===true,signature:typeof raw?.signature==="string"?raw.signature.trim().slice(0,40):""};
+ const levelLogs={};for(const l of cfg.levels||[]){const old=raw?.levelLogs?.[l.id];if(typeof old?.signature==="string"&&old.signature.trim())levelLogs[l.id]={signature:old.signature.trim().slice(0,40),when:Number.isFinite(old.when)?old.when:0};}
+ return {seen:unique(a),clues:unique(clues),photos,visited,magic,levelLogs,at:Number.isInteger(raw?.at)&&raw.at>=0&&raw.at<=max?raw.at:0,far:raw?.far===true,signature:typeof raw?.signature==="string"?raw.signature.trim().slice(0,40):""};
 }
 function store(){
  if(!save(slot,data))stat("This browser couldn’t save the change. It is still available for this visit.");
@@ -47,8 +54,8 @@ window.addEventListener("resize",fitTrail);
 function stat(message){q("status").textContent=message||"";fitTrail()}
 function stats(){
  if(!cfg)return;
- const found=cfg.required.filter(id=>data.seen.includes(id)).length;
- q("progress").textContent=found+"/"+cfg.required.length+" required nature finds · "+data.clues.length+"/"+cfg.scenes.filter(s=>s.clue).length+" clues"+(data.signature?" · ✓ Cache logged":"")+(data.magic?.signature?" · ✓ Hidden sanctuary logged":"");
+ const l=levelAt(),found=l.required.filter(id=>data.seen.includes(id)).length,read=l.clueIndices.filter(i=>data.clues.includes(i)).length,levels=levelList();
+ q("progress").textContent=(levels.length>1?"Level "+(l.n+1)+"/"+levels.length+" · ":"")+found+"/"+l.required.length+" required nature finds · "+read+"/"+l.clueIndices.length+" clues"+(levelSigned(l)?" · ✓ Cache logged":"")+(data.magic?.signature?" · ✓ Hidden sanctuary logged":"")+" · "+levels.filter(x=>levelSigned(x)).length+"/"+levels.length+" main caches";
  q("scrapbook").textContent="▧ Scrapbook · "+data.photos.length;
 }
 function sheet(title,source){
@@ -64,7 +71,7 @@ function setCountry(id,{move=false,writeUrl=true}={}){
  if(details.open)close();expansionJournal?.close();
  key=id;cfg=all[id];
  slot="dolphintouch-europe-preview-v1:"+id+":"+encodeURIComponent(player.trim().toLowerCase());
- data=normalize(get(slot));scene=data.at;activeMoment="";sequence=[];mountExpansionJournal();
+ data=normalize(get(slot));scene=canEnter(data.at)?data.at:0;activeMoment="";sequence=[];mountExpansionJournal();
  if(writeUrl){const u=new URL(location.href);u.searchParams.set("trail",id);history.replaceState(null,"",u)}
  document.title=cfg.title+" · The Trail of Little Wonders";
  if(/^#[a-f0-9]{6}$/i.test(cfg.palette||""))document.documentElement.style.setProperty("--accent",cfg.palette);
@@ -74,6 +81,7 @@ function setCountry(id,{move=false,writeUrl=true}={}){
 }
 function nav(to,{skipSave=false}={}){
  if(!cfg.scenes[to])return;
+ if(!canEnter(to)){const prior=levelList().find(l=>l.n<levelAt(to).n&&!levelSigned(l));stat("Complete "+prior.name+" to open this next stretch. Your earlier discoveries are safe.");return;}
  if(details.open)close();scene=to;activeMoment="";
  data.at=to;if(to>0)data.far=true;if(!data.visited.includes(to))data.visited.push(to);
  if(!skipSave)store();
@@ -185,7 +193,7 @@ function draw(move=false){
  window.TrailRegionalShops?.render({region:key,area:0,stop:scene,spots:q("hotspots"),controls:q("actions"),player});
  if(scene===0)action(f.onward||"Follow the trail","↑",()=>nav(1),f.onwardXY,"on");
  else {const back=f.backTo??0;action("Back to "+cfg.scenes[back].name,"↶",()=>nav(back),f.returnXY,"back");}
- if(scene>0&&f.onward&&cfg.scenes[scene+1])action(f.onward,"↑",()=>nav(scene+1),f.onwardXY,"on");
+ if(scene>0&&f.onward&&cfg.scenes[f.onwardTo??scene+1]){const target=f.onwardTo??scene+1,allowed=canEnter(target);action(allowed?f.onward:"Explore onward · previous cache needed",allowed?"↑":"◇",()=>{if(allowed)nav(target);else{const prior=levelList().find(l=>l.n<levelAt(target).n&&!levelSigned(l));stat("First sign "+prior.name+". You can return to it using the local map.");}},f.onwardXY,allowed?"on":"clue");}
  if(f.side&&!f.magic)action("Sit beside the millstream","✦",()=>stat("The lantern dances in the water as the gentle stream slips past."));
  if(f.magic){
   const m=f.magic;action(activeMoment===m.id?m.replay:m.label,"✦",()=>magicMoment(m),m.xy,"visit");
@@ -199,6 +207,11 @@ function draw(move=false){
   const logged=data.seen.includes(found.id);
   const marker=point((logged?"Recorded: ":"Look closely: ")+found.name,logged?"✓":"✦",found.xy,logged?"found":"nature",source=>sighting(found,source));marker.dataset.expFind=found.id;marker.dataset.pointType="nature";
  }
+ const l=levelAt();
+ if(l.n>0&&scene===l.scene){
+  if(l.visibleHide?.art){const sprite=picture(l.visibleHide.art,"");sprite.className="exp-visible-hide";const [x,y]=l.visibleHide.xy;sprite.style.cssText="left:"+x+"%;top:"+y+"%;width:"+l.visibleHide.width+"%;filter:brightness(.78) drop-shadow(1px 2px 2px #10111b)";q("scene").append(sprite);}
+  action(levelSigned(l)?"Revisit "+l.name:"Search for "+l.name,"⌕",source=>extendedCache(l,source),l.hideXY,"visit");
+ }
  if(scene===cacheIndex()){
   action(data.signature?"Revisit "+cfg.cacheName:"Search for "+cfg.cacheName,"⌕",source=>cache(source),f.hideXY,"visit");
  }
@@ -206,6 +219,7 @@ function draw(move=false){
  else if(scene===cacheIndex()&&cfg.moment)action(cfg.moment.label,"✦",()=>moment());
  window.TrailLochOtter?.draw({key:q("scene").dataset.archClose?"":key,cfg,scene,action,stat,source:q("scene"),art:q("art"),photo:q("photo")});
  if(window.TrailMagnifier?.isReady())action("Use magnifying glass","⌕",source=>useMagnifier(source),null,"visit");
+ if(completedTrail())action("View your "+cfg.country+" explorer certificate","✦",source=>certificate(source),null,"visit");
  drawTheme();
  stats();fitTrail();
  if(move){q("sceneName").focus({preventScroll:true});q("sceneName").scrollIntoView({block:"nearest"});}
@@ -266,12 +280,12 @@ const natureArt={
  sc:{"bell-heather":"trail-journal-sc-bell-heather.webp","red-deer":"trail-journal-sc-red-deer.webp",coot:"trail-journal-sc-coot.webp"}
 };
 function journalFind(area,j){return cfg.scenes[area]?.finds[j]}
-function journalPicture(area,j){const id=journalFind(area,j)?.id;return window.TrailMagicalArt?.[key+":"+id]||window.TrailPreviewPaint?.[key+":"+id]||natureArt[key]?.[id]}
+function journalPicture(area,j){const find=journalFind(area,j),id=find?.id;return find?.paint||window.TrailMagicalArt?.[key+":"+id]||window.TrailPreviewPaint?.[key+":"+id]||natureArt[key]?.[id]}
 function mountExpansionJournal(){
  if(!window.TrailJournal)return;
  const tmpl=q("exp-journal-template");if(!tmpl)return;
  q("trailJournal")?.remove();document.body.append(tmpl.content.cloneNode(true));
- const required=cfg.scenes.map(s=>s.finds.map((f,i)=>cfg.required.includes(f.id)?i:-1).filter(i=>i>=0));
+ const required=cfg.scenes.map(s=>s.finds.map((f,i)=>requiredAll().includes(f.id)?i:-1).filter(i=>i>=0));
  expansionJournal=window.TrailJournal({
   title:cfg.country+" nature journal",places:cfg.scenes.map(s=>s.name),
   records:cfg.scenes.map(s=>s.finds.map(f=>[f.hint,"","",f.name,f.detail,f.type])),
@@ -302,34 +316,40 @@ function journal(source,missing=false){
  if(details.open)close();
  expansionJournal?.openContents(source,missing);
 }
-function mapOpen(source){
+function mapOpen(source,choice=levelAt().n){
  sheet(cfg.country+" trail map",source);
  const base=el("div",null,"stump"),roll=el("section",null,"map-roll"),list=el("ul",null,"cozy-list");
  const atlas=el("a","↶ World Atlas");atlas.href="world-trail-atlas.html";
  roll.append(atlas,el("h3",cfg.title),el("p","Choose a place you’ve reached, or explore onward from the trailhead."));
+ const levels=levelList();
+ if(levels.length>1){const tabs=el("div",null,"actions");tabs.setAttribute("role","group");tabs.setAttribute("aria-label","Map levels");
+  for(const l of levels){const label="Level "+(l.n+1)+" · "+(levelSigned(l)?"✓ Signed":canEnter(l.scene)?"Open":"Locked"),b=btn(label,()=>mapOpen(source,l.n));b.setAttribute("aria-pressed",String(l.n===choice));tabs.append(b);}
+  roll.append(tabs);
+ }
  cfg.scenes.forEach((s,i)=>{
-  const li=el("li",null,"card");
-  const b=btn(s.name,()=>nav(i));b.disabled=!data.visited.includes(i);
-  li.append(picture(s.art,s.alt),b,el("p",i===scene?"You are here.":b.disabled?"Follow the trail to discover this spot.":i===0?"Trailhead":"Also on this stretch"));list.append(li);
+  if(levelAt(i).n!==choice)return;
+  const li=el("li",null,"card"),b=btn(s.name,()=>nav(i));b.disabled=!data.visited.includes(i)||!canEnter(i);
+  li.append(picture(s.art,s.alt),b,el("p",i===scene?"You are here.":!canEnter(i)?"Complete the earlier cache to unlock.":b.disabled?"Follow the trail to discover this spot.":i===0?"Trailhead":"Level "+(levelAt(i).n+1)));list.append(li);
  });
  roll.append(list);base.append(roll);dialogBody.append(base);
 }
 function gpsOpen(source){
  sheet("Trail GPS",source);
  const receiver=el("div",null,"receiver"),display=el("div",null,"screen");
- const next=cfg.scenes.findIndex((s,i)=>s.clue&&!data.clues.includes(i));
+ const next=levelAt().clueIndices.find(i=>!data.clues.includes(i))??-1;
  const here=cfg.scenes[scene];
  receiver.append(el("p","WILDERNESS RECEIVER · VIRTUAL GRID","eyebrow"),display);
- display.append(el("h3",here.name),el("p","Your position · "+(scene===0?"B2":scene===1?"D4":scene===2?"E5":"F6")),el("p",next<0?"✓ All cache clues recorded":"Next unread clue · "+cfg.scenes[next].name));
+ display.append(el("h3",here.name),el("p","Your position · "+(scene===0?"B2":scene===1?"D4":scene===2?"E5":scene===3?"F6":String.fromCharCode(71+scene-4)+String(scene+3))),el("p",next<0?"✓ All cache clues recorded":"Next unread clue · "+cfg.scenes[next].name));
  if(next<0)receiver.append(btn("Open field journal",()=>journal(source)));
  else if(next===scene)receiver.append(btn("Inspect the clue here",()=>clue(source),"primary"));
- else receiver.append(btn(next===0?"↶ Walk back to the trailhead":"↑ Follow the trail",()=>nav(next),"primary"));
+ else if(data.visited.includes(next))receiver.append(btn("Walk to the known clue site",()=>nav(next),"primary"));
+ else receiver.append(btn("Return to the path and explore onward",close,"primary"));
  dialogBody.append(receiver);
 }
 function cachePicture(open){const name={de:"germany",nl:"netherlands",sc:"scotland"}[key],src=window.TrailPreviewCacheArt?.[name+"-"+(open?"open":"closed")];if(!src)return;const im=picture(src,open?"Open cache with logbook and reward":"The hidden cache container");im.className="exp-cache-picture";dialogBody.append(im);}
 function cache(source,keep=false){
  sheet(cfg.cacheName,source);cachePicture(!!data.signature);
- const card=el("section",null,"riddle"), complete=cfg.required.every(id=>data.seen.includes(id)), clues=cfg.scenes.every((s,i)=>!s.clue||data.clues.includes(i));
+ const card=el("section",null,"riddle"), complete=cfg.required.every(id=>data.seen.includes(id)), clues=levelList()[0].clueIndices.every(i=>data.clues.includes(i));
  if(data.signature){
   card.append(el("p","✓ Found it · Log signed by "+data.signature),el("h3",cfg.reward),el("p","Kept in this trail’s collection."));
   if(data.photos.length)card.append(btn("Replay this trail’s photos",e=>window.TrailBookChapters?.open("film",key,e.currentTarget)));
@@ -339,7 +359,7 @@ function cache(source,keep=false){
  card.append(el("p","A little hide sits where the trail clues lead. "+cfg.lockPrompt));
  if(!complete||!clues){
   if(!complete)card.append(el("p","Still needed: "+catalog().filter(f=>cfg.required.includes(f.id)&&!data.seen.includes(f.id)).map(f=>f.name).join(", ")+"."));
-  if(!clues)card.append(el("p","Unread clue: "+cfg.scenes.filter((s,i)=>s.clue&&!data.clues.includes(i)).map(s=>s.name).join(", ")+"."));
+  if(!clues)card.append(el("p","Unread clue: "+levelList()[0].clueIndices.filter(i=>!data.clues.includes(i)).map(i=>cfg.scenes[i].name).join(", ")+"."));
   card.append(btn("Check field journal",()=>journal(source)));}
  else{
   if(!keep)sequence=[];
@@ -363,6 +383,59 @@ function cache(source,keep=false){
  }
  dialogBody.append(card);
 }
+function extendedCache(l,source,chosen=[],unlocked=false){
+ sheet(l.name,source);
+ const signed=levelSigned(l);
+ const opened=!!signed||unlocked;
+ const art=opened?l.openArt:l.closedArt;
+ if(art){const image=picture(art,opened?"Opened cache showing logbook and keepsake":"The concealed cache container");image.className="exp-cache-picture";dialogBody.append(image);}
+ const card=el("section",null,"riddle");dialogBody.append(card);
+ if(signed){
+  card.append(el("h3","✓ Found it"),el("p","Log signed by "+signed),el("p",l.reward+" · In your trail keepsakes."));
+  if(completedTrail())card.append(btn("View explorer certificate",()=>certificate(source),"primary"));
+  const forward=cfg.scenes[l.scene]?.onwardTo??l.scene+1;
+  if(cfg.scenes[forward]&&canEnter(forward))card.append(btn("Continue the adventure",()=>nav(forward),"primary"));
+  card.append(btn("Back to the trail",()=>{close();draw(false);}));
+  return;
+ }
+ if(!opened){
+  const missing=l.required.filter(id=>!data.seen.includes(id)),unread=l.clueIndices.filter(i=>!data.clues.includes(i));
+  card.append(el("p",l.lockPrompt||"The cache opens when the trail symbols are arranged correctly."));
+  if(missing.length||unread.length){
+   if(missing.length)card.append(el("p","Required nature finds still needed: "+catalog().filter(f=>missing.includes(f.id)).map(f=>f.name).join(", ")+"."));
+   if(unread.length)card.append(el("p","Unread clue: "+unread.map(i=>cfg.scenes[i].name).join(", ")+"."));
+   card.append(btn("Check field journal",()=>journal(source)),btn("Back to the trail",close));return;
+  }
+  const row=el("p",chosen.length?chosen.join(" → "):"Choose the symbols in order.","lock-row");
+  const options=el("div",null,"actions"),tools=el("div",null,"actions"),reply=el("p");reply.setAttribute("role","status");
+  for(const word of l.words){const b=btn(word,()=>extendedCache(l,source,[...chosen,word]));b.disabled=chosen.includes(word)||chosen.length>=l.answer.length;options.append(b);}
+  const attempt=btn("Try the lock",()=>{if(chosen.join("|")!==l.answer.join("|")){reply.textContent="Not quite. Reread the waymarks or try the hint.";return;}extendedCache(l,source,chosen,true);},"primary");attempt.disabled=chosen.length!==l.answer.length;
+  tools.append(btn("Clear",()=>extendedCache(l,source)),attempt,btn("Hint",()=>{reply.textContent=l.hint}),btn("Back to the trail",close));
+  card.append(row,options,tools,reply);return;
+ }
+ const form=el("form"),input=el("input");input.maxLength=40;input.required=true;input.id="full-cache-signature";input.value=player;input.autocomplete="off";
+ const label=el("label","Explorer name");label.htmlFor=input.id;const sign=el("button","Sign the logbook","primary");sign.type="submit";
+ card.append(el("h3","The latch opens"),el("p","Inside is a logbook and "+l.reward+". Sign your name to remember the find."),form);form.append(label,input,sign);
+ form.onsubmit=e=>{e.preventDefault();const signature=input.value.trim().slice(0,40);if(!signature)return;data.levelLogs??={};data.levelLogs[l.id]={signature,when:Date.now()};store();stats();extendedCache(l,source);};
+}
+function keepsakes(source){
+ sheet("Your trail keepsakes",source);
+ const list=el("ul",null,"cozy-list");
+ for(const l of levelList().filter(x=>levelSigned(x))){const li=el("li",null,"card");if(l.openArt)li.append(picture(l.openArt,"Cache contents"));li.append(el("h3",l.reward),el("p",l.name+" · signed by "+levelSigned(l)));list.append(li);}
+ dialogBody.append(list,btn("Back to the trail",close));
+ if(completedTrail())dialogBody.append(btn("View explorer certificate",()=>certificate(source),"primary"));
+}
+function certificate(source){
+ if(!completedTrail()){stat("Sign all three main caches to earn this country certificate.");return;}
+ sheet(cfg.country+" explorer certificate",source);
+ const card=el("article",null,"paper exp-certificate");
+ card.style.cssText="border:double 5px #a47f46;padding:clamp(1rem,4vw,2.6rem);text-align:center;max-width:660px;margin:auto;background:#f6e5bc;color:#49351e";
+ card.append(el("p","DOLPHINTOUCH · THE TRAIL OF LITTLE WONDERS","eyebrow"),el("h2","Certificate of exploration"),el("h3",cfg.title),el("p","Presented to"),el("h2",player||levelSigned(levelList().at(-1))||"Explorer"),el("p","For finding and signing all three main caches and discovering the wonders of "+cfg.country+"."));
+ for(const l of levelList())card.append(el("p","✓ "+l.name));
+ card.append(el("p","Keep exploring. Little wonders are everywhere."));
+ dialogBody.append(card,btn("Back to the trail",close));
+}
+
 function album(source){
  if(window.TrailBookChapters){window.TrailBookChapters.open("scrapbook",key,source);return;}
  sheet("Scrapbook",source);
@@ -384,6 +457,7 @@ function pack(source){
   const note=el("p","Opening your shared gear, charms, patches and books…","exp-gear-loading");
   const trailTools=el("div",null,"actions exp-gear-tools");
   if(data.signature)trailTools.append(el("span","This trail: "+cfg.reward));
+  if(levelList().some(l=>l.n&&levelSigned(l)))trailTools.append(btn("Trail keepsakes",e=>{details.addEventListener("close",()=>keepsakes(q("pack")),{once:true});close();}));
   if(data.magic.signature)trailTools.append(el("span","✓ "+cfg.scenes.find(s=>s.magic)?.magic?.keepsake+" · hidden sanctuary logged"));
   if(window.TrailRegionalShops?.hasWorkshop(player))trailTools.append(btn("Place a hide in "+cfg.country,e=>window.TrailRegionalShops.openWorkshop(key,player,e)));
   dialogBody.append(note,iframe,trailTools);details.classList.add("exp-pack-overlay");
@@ -395,7 +469,7 @@ function pack(source){
   const cleanup=()=>{window.removeEventListener("message",listener);details.classList.remove("exp-pack-overlay");iframe.remove();};
   details.addEventListener("close",cleanup,{once:true});
   window.addEventListener("message",listener);
-  iframe.hidden=true;iframe.src="trail-of-little-wonders.html?book-chapter=backpack&v=trail-lens-2";
+  iframe.hidden=true;iframe.src="trail-of-little-wonders.html?book-chapter=backpack&v=full-trails-1";
   setTimeout(()=>{if(iframe.isConnected&&iframe.hidden){note.textContent="The backpack is taking a moment to load.";iframe.hidden=false;}},6500);
   return;
  }
@@ -410,6 +484,7 @@ function pack(source){
  }else{
   const start=el("a","Start a Map I game to use the cache workshop");start.href="trail-of-little-wonders.html";options.append(start);
  }
+ if(levelList().some(l=>l.n&&levelSigned(l)))options.append(btn("Trail keepsakes",()=>keepsakes(source)));
  dialogBody.append(options,el("p",data.signature?"In your backpack: "+cfg.reward+".":"No cache keepsake from this trail yet."));
  if(!initialPlayer&&!player){
   const f=el("form"),i=el("input");i.id="newName";i.maxLength=40;i.required=true;

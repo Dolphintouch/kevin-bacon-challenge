@@ -40,7 +40,7 @@ function previewPhotos(chapter){
   const view={zoom:bounded(p?.zoom,1,3,1),x:bounded(p?.x,0,100,50),y:bounded(p?.y,0,100,50)};
   const scene=Number.isInteger(p?.at)?cfg.scenes[p.at]:null;
   if(chapter==="sc"&&p?.moment==="stonearch"&&p.at===1&&cfg.moment?.arrivedArt==="assets/trail-exp-sc-arch.svg")return [{file:cfg.moment.arrivedArt,caption:"Under the Stonewake Arch",alt:cfg.moment.arrivedAlt,region:chapterNames.get(chapter),...view,preview:true}];
-  if(!scene||!(/^assets\/[a-z0-9-]+\.(?:webp|png|jpe?g)$/i.test(scene.art)||/^assets\/trail-exp-(?:de-[23]|nl-2|sc-2)\.svg$/.test(scene.art)))return [];
+  if(!scene||!(/^assets\/[a-z0-9-]+\.(?:webp|png|jpe?g)$/i.test(scene.art)||/^assets\/(?:trail-exp-(?:de-[23]|nl-2|sc-2)|trail-full-(?:de|nl|sc)-[a-z0-9-]+)\.svg$/.test(scene.art)))return [];
   return [{file:scene.art,caption:clean(scene.name+(p.moment==="moonfall"?" · Moonlit falls":p.moment==="silverwater"?" · Silver moon-path":p.moment==="moonbow"?" · Moonbow":""),100),alt:clean(scene.alt,165),region:chapterNames.get(chapter),...view,preview:true,...(chapter==="sc"&&p.moment==="otter"?{moment:"otter"}:{})}];
  });
 }
@@ -48,15 +48,22 @@ function photosForChapter(chapter){
  return previewChapters.has(chapter)?previewPhotos(chapter):get().photos.filter(p=>originalPhotoChapter(p)===chapter);
 }
 function chapterPostcards(chapter){
- const entries=window.TrailTravellingTags?.postcards?.(chapter);
- if(!Array.isArray(entries))return [];
+ const entries=window.TrailTravellingTags?.postcards?.(chapter)||[];
  const seen=new Set();
- return entries.flatMap(raw=>{
+ const postcards=(Array.isArray(entries)?entries:[]).flatMap(raw=>{
   const kevin=raw?.kevin,place=clean(raw?.place,100),art=typeof raw?.art==="string"?raw.art:"",date=new Date(raw?.date||0);
   if(!Number.isInteger(kevin)||kevin<1||kevin>6||!place||seen.has(kevin+":"+place))return [];
   seen.add(kevin+":"+place);
   return [{kevin,place,region:chapterNames.get(chapter),mapKey:chapter,art:/^(?:assets\/)?[a-z0-9-]+\.(?:webp|png|jpe?g)$/i.test(art)?art:"",date:raw?.date>0&&Number.isFinite(date.valueOf())?date:null}];
  });
+ if(previewChapters.has(chapter)){
+  const cfg=window.TrailExpansionData?.[chapter],original=read(AU,{})?.player;
+  const name=typeof original==="string"&&original.trim()?original.trim().slice(0,40):String(read("dolphintouch-europe-preview-player-v1","")||"").slice(0,40);
+  const state=read("dolphintouch-europe-preview-v1:"+chapter+":"+encodeURIComponent(name.trim().toLowerCase()),{});
+  if(cfg&&state?.signature){const scene=cfg.scenes?.find(s=>Array.isArray(s.hideXY));if(scene)postcards.push({cacheReward:true,title:cfg.reward,place:cfg.cacheName,region:chapterNames.get(chapter),art:scene.art});}
+  for(const l of cfg?.levels||[]){const log=state?.levelLogs?.[l.id],scene=cfg.scenes?.[l.scene];if(log?.signature&&scene){const date=Number.isFinite(log.when)&&log.when>0?new Date(log.when):null;postcards.push({cacheReward:true,title:l.reward,place:l.name,region:chapterNames.get(chapter),art:scene.art,date});}}
+ }
+ return postcards;
 }
 function photoAsset(raw){
  try{
@@ -262,6 +269,14 @@ function airMailCard(post){
  const message=el("p","Carried by pigeon from the basket above Moonrise Ridge.","trail-airmail-message");
  const time=el("time",post.date.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}),"trail-airmail-date");time.dateTime=post.date.toISOString();
  back.append(stamp,head,greeting,message,time);card.append(illustration,back);return card;
+}
+function cacheRewardPostcard(post){
+ const card=el("article",null,"trail-airmail-card");card.setAttribute("aria-label",post.title+" earned postcard");
+ const print=el("img",null,"trail-airmail-print");print.src=post.art;print.alt="Illustrated view of "+post.place;print.decoding="async";
+ const back=el("div",null,"trail-airmail-back"),stamp=el("span","✦","trail-airmail-stamp");stamp.setAttribute("aria-hidden","true");
+ back.append(stamp,el("h3",post.title),el("p",post.place,"trail-airmail-recipient"),el("p","Earned by signing this cache · "+post.region,"trail-airmail-message"));
+ if(post.date){const time=el("time",post.date.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}),"trail-airmail-date");time.dateTime=post.date.toISOString();back.append(time);}
+ card.append(print,back);return card;
 }
 function kevinPostcard(post){
  const card=el("article",null,"trail-airmail-card trail-kevin-postcard");
@@ -792,7 +807,7 @@ function mount(){
    gallery.append(leaf);
    if(post&&i===0){leaf.classList.add("trail-airmail-leaf");leaf.append(airMailCard(post),el("span",String(i+1),"trail-camera-folio"));continue;}
    const card=cards[i-offset-photos.length];
-   if(card){leaf.classList.add("trail-airmail-leaf");leaf.append(kevinPostcard(card),el("span",String(i+1),"trail-camera-folio"));continue;}
+   if(card){leaf.classList.add("trail-airmail-leaf");leaf.append(card.cacheReward?cacheRewardPostcard(card):kevinPostcard(card),el("span",String(i+1),"trail-camera-folio"));continue;}
    if(!p){leaf.append(el("p",total?"Room for another adventure.":"Memories from the trail","trail-camera-leaf-note"));continue;}
    const frame=el("figure",null,"trail-camera-frame"),photo=el("img"),words=photoCaption(p),remove=p.preview?null:button("Remove photo",()=>{
     if(remove.dataset.confirm!=="yes"){remove.dataset.confirm="yes";remove.textContent="Confirm remove";remove.setAttribute("aria-label","Confirm removal: "+cameraTitle(p)+", page "+(i+1));return;}

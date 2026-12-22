@@ -286,7 +286,7 @@ const angleSlots={
  },
  back:{
   charm:{strap:[34,68,.86,.9,9],"upper-strap":[38,34,.87,.85,11]},
-  patch:{}
+  patch:{"back-upper":[50,36,1,1,0],"back-middle":[50,55,1,1,0],"back-lower":[50,74,1,1,0]}
  },
  // The closed top illustration shows the flap and its two buckles, not
  // the front pocket, side panel, drawstring or shoulder straps below it.
@@ -310,11 +310,11 @@ function equipped(){
  return [...charms,...patches];
 }
 function patchThumbnail(item){
- const art=svg("svg",{viewBox:"0 0 64 64","aria-hidden":"true"}),g=item.g.cloneNode(true);g.removeAttribute("transform");art.append(g);return art;
+ const art=svg("svg",{viewBox:"0 0 64 64","aria-hidden":"true"}),g=item.g.cloneNode(true);g.removeAttribute("transform");g.style.display="";art.append(g);return art;
 }
 function displayWorn(items,key){
  const map=angleSlots[key];
- const shown=items.filter(item=>key==="front"||Boolean(map?.[item.type]?.[item.slot]));
+ const shown=items.filter(item=>key==="front"?!item.g?.dataset.otherFace:Boolean(map?.[item.type]?.[item.slot]));
  const hidden=items.filter(item=>!shown.includes(item));
  inspectWorn.replaceChildren();
  inspectWorn.hidden=!items.length;
@@ -328,7 +328,7 @@ function displayWorn(items,key){
   inspectWorn.append(token);
  }
  if(!items.length)inspectHint.textContent="No charms or patches are on this backpack yet.";
- else if(key==="front")inspectHint.textContent=items.map(i=>i.name).join(" · ");
+ else if(key==="front")inspectHint.textContent=(shown.length?shown.map(i=>i.name).join(" · "):"No items on the front.")+(hidden.length?" · On the back: "+hidden.map(i=>i.name).join(", "):"");
  else if(key==="bottom")inspectHint.textContent="The reinforced leather base is undecorated. All your pins, charms and patches are still attached elsewhere on the backpack.";
  else inspectHint.textContent=(shown.length?"Visible here: "+shown.map(i=>i.name).join(", ")+". ":"No attachments face this angle. ")+(hidden.length?"Still attached around the bag: "+hidden.map(i=>i.name).join(", ")+".":"");
  return shown;
@@ -350,9 +350,9 @@ function angledDecorations(items,key){
   const px=dangle?uniform:Math.max(.78,sx),py=dangle?uniform:Math.max(.78,sy);
   const g=svg("g",{transform:`translate(${x} ${y}) rotate(${a}) scale(${px} ${py})`,"data-attached-slot":item.slot,"data-attached-name":item.name});
   if(item.type==="patch"){
-   const units={"upper-flap":28,"right-edge":28,"left-pocket":27}[item.slot]||32;
+   const units={"upper-flap":28,"right-edge":28,"left-pocket":27,"back-upper":28,"back-middle":28,"back-lower":28}[item.slot]||32;
    const size=units/64*100/232;
-   const emblem=item.g.cloneNode(true);emblem.setAttribute("transform",`scale(${size}) translate(-32 -32)`);g.append(emblem);
+   const emblem=item.g.cloneNode(true);emblem.style.display="";emblem.setAttribute("transform",`scale(${size}) translate(-32 -32)`);g.append(emblem);
   }else if(item.brooch){
    g.append(svg("image",{href:item.image,x:-8.19,y:-6.47,width:16.38,height:12.93,preserveAspectRatio:"xMidYMid meet"}));
   }else{
