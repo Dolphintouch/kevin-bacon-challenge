@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>The Tree of a Thousand Journeys · Dolphintouch</title>
+<link rel="stylesheet" href="journey-tree.css?v=1">
+<script defer src="trail-exp-netherlands.js?v=magical-places-1"></script><script defer src="trail-exp-germany.js?v=magical-places-1"></script><script defer src="trail-exp-scotland.js?v=stonewake-close-1"></script><script defer src="trail-full-countries.js?v=full-trails-1"></script><script defer src="trail-nature55.js?v=1"></script><script defer src="trail-magical-art.js?v=1"></script><script defer src="trail-preview-paint-data.js?v=1"></script><script defer src="journey-tree-paintings.js?v=1"></script><script defer src="journey-tree.js?v=1"></script>
+</head><body>
+<header class="tree-header"><a href="trail-of-little-wonders.html#painted-trail" id="returnTrail">↶ Return to the trail</a><span>DOLPHINTOUCH · THE TRAIL OF LITTLE WONDERS</span><a href="world-trail-atlas.html">World Atlas ↗</a></header>
+<main>
+ <div class="title-row"><div><p class="eyebrow">A place to come home to</p><h1>The Tree of a Thousand Journeys</h1></div><div class="title-actions"><button type="button" id="music" aria-pressed="false">♫ Music off</button><button type="button" id="sit" aria-pressed="false">Sit beneath the tree</button></div></div>
+ <div class="tree-layout" id="layout">
+  <section class="clearing" aria-label="Ancient memory tree in a moonlit woodland clearing">
+    <img class="tree-art" src="journey-tree-clearing.svg" alt="An ancient spreading tree with golden bark and mossy roots beside a stone bench in a moonlit grove.">
+    <svg class="journey-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g id="journeyPaths"></g></svg>
+    <div id="treeLights" aria-hidden="true"></div><div id="branchButtons"></div>
+    <div class="root-light" aria-hidden="true"></div>
+    <p class="scene-hint" id="sceneHint">Choose a little light among the branches.</p>
+  </section>
+  <aside class="memory-panel" id="panel" aria-label="Your journey memories">
+    <p class="eyebrow" id="branchEyebrow">Your living memory tree</p>
+    <h2 id="branchName">Every journey leaves a little light</h2>
+    <p id="branchMessage" class="branch-copy">The tree remembers what you discover on the trails. Its branches awaken as you travel.</p>
+    <div class="growth"><div class="growth-label"><span id="growthText">0 of 6 branches awake</span><span id="growthTotal"></span></div><div class="growth-track" aria-hidden="true"><div id="growthBar"></div></div></div>
+    <div class="memory-choices">
+      <button id="openPhotos" type="button"><span class="memory-token leaf" aria-hidden="true">❧</span><span><strong>Memory leaves</strong><small>Scrapbook photos</small></span><b id="photoCount">0</b></button>
+      <button id="openPaintings" type="button"><span class="memory-token flower" aria-hidden="true">✿</span><span><strong>Watercolour blossoms</strong><small>Paintings you saved</small></span><b id="paintingCount">0</b></button>
+      <button id="openTravels" type="button"><span class="memory-token star" aria-hidden="true">✧</span><span><strong>Kevin's golden threads</strong><small>Virtual traveller journeys</small></span><b id="travelCount">0</b></button>
+    </div>
+    <p class="quiet-note" id="quietNote">Nothing is lost or used up here. Every memory belongs to your existing adventure.</p>
+  </aside>
+ </div>
+ <p class="footer-note" id="musicStatus" role="status">Explore at your own pace. The tree reads this browser's saved journey; no memories are uploaded.</p>
+</main>
+<dialog id="memoryDialog"><header class="dialog-head"><div><p class="eyebrow" id="memoryKind"></p><h2 id="memoryTitle"></h2></div><button id="closeMemory" type="button">Close</button></header><div class="memory-body" id="memoryBody"></div><footer class="memory-pager"><button id="prevMemory" type="button">‹ Previous</button><span id="memoryPosition" aria-live="polite"></span><button id="nextMemory" type="button">Next ›</button></footer></dialog>
+</body></html>

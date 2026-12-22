@@ -635,7 +635,7 @@ function mount(){
  function pickup(){
   if(!cameraSpot()||get().camera||pin.hidden)return;
   const v=get();v.camera=true;const durable=put(v);update();
-  stateText.textContent=durable?"Camera picked up. You can photograph painted scenes on all three maps.":"Camera picked up for this visit. This browser didn’t allow a lasting save.";
+  stateText.textContent=durable?"Camera picked up. You can photograph painted scenes on all six maps.":"Camera picked up for this visit. This browser didn’t allow a lasting save.";
   capture.focus();
  }
  const finder=el("dialog",null,"trail-camera-finder");
