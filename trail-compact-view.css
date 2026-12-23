@@ -43,3 +43,21 @@ html[data-compact-region] #compact-trail-side{grid-column:1;height:calc(var(--co
 /* Keep the current goal visible even when the Notes panel is closed. */
 .compact-goal{margin:0;padding:.18rem .3rem;border-radius:.32rem;border:1px solid #9bba9b55;background:#162c32;color:#e0f4d2;font-size:.75rem;line-height:1.25;flex:0 0 auto;font-weight:600}
 .compact-goal[hidden]{display:none!important}
+
+/* Art first on every map: all controls along the bottom, not beside the image. */
+html[data-compact-region] body>main.shell{width:99%;max-width:none;margin:.1rem auto;padding:.1rem .25rem}
+html[data-compact-region] #tools,html[data-compact-region] #play>.tools{margin:0 0 .2rem;gap:.18rem;padding:.15rem .25rem}
+html[data-compact-region] #tools button,html[data-compact-region] #play>.tools button{font-size:clamp(.7rem,1.05vw,.86rem);min-height:40px;padding:.17rem .29rem}
+html[data-compact-region] #level:not([hidden]),html[data-compact-region] #play:not([hidden]){grid-template-columns:minmax(0,1fr);gap:.24rem;padding:.22rem}
+html[data-compact-region] #level>#scene,html[data-compact-region] #play>#scene{grid-column:1;max-height:var(--compact-trail-h,55dvh)}
+html[data-compact-region] #compact-trail-side{grid-column:1;height:var(--compact-control-h,8rem);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"tabs goal" "body pager" "feedback feedback";gap:.17rem .3rem;padding:.2rem .3rem;align-items:start}
+html[data-compact-region] .compact-tabs{grid-area:tabs;justify-content:flex-start}
+html[data-compact-region] .compact-tabs button,html[data-compact-region] .compact-page-nav button{min-height:38px;font-size:.77rem;padding:.15rem .42rem;flex:0 1 auto;white-space:nowrap}
+html[data-compact-region] .compact-goal{grid-area:goal;align-self:center}
+html[data-compact-region] #compact-pane{grid-area:body;min-height:0;height:100%}
+html[data-compact-region] .compact-page-nav{grid-area:pager;align-self:start;gap:.15rem}
+html[data-compact-region] .compact-page-nav output{min-width:2rem;font-size:.72rem}
+html[data-compact-region] #compact-trail-side .compact-feedback{grid-area:feedback;-webkit-line-clamp:1;padding:0 .2rem;border:none}
+html[data-compact-region] #compact-pane #markers,html[data-compact-region] #compact-pane #actions{grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:.22rem}
+html[data-compact-region] #compact-pane #markers button,html[data-compact-region] #compact-pane #actions button{min-height:40px;padding:.22rem .35rem;font-size:.8rem}
+@media(max-width:650px){html[data-compact-region] #compact-pane #markers,html[data-compact-region] #compact-pane #actions{grid-template-columns:repeat(2,minmax(0,1fr))}html[data-compact-region] .compact-goal{font-size:.67rem}}

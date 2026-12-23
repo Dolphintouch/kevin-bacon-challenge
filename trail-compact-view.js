@@ -40,7 +40,7 @@ function mount(){
  const getTools=()=>[...level.querySelectorAll(".trail-camera-controls,.camera-controls,.regional-foot")].filter(n=>!n.closest("dialog"));
  function move(n,group){if(!n||n.parentElement===groups[group]||moves.some(m=>m.n===n))return;const placeholder=document.createComment("compact-original");n.before(placeholder);moves.push({n,placeholder});groups[group].append(n)}
  function take(){move(actions,"paths");for(const n of getInfo())move(n,"notes");for(const n of getTools())move(n,"tools")}
- function restore(){for(const {n,placeholder} of moves){if(placeholder.parentNode)placeholder.replaceWith(n)}moves=[];for(const n of actions.children)n.removeAttribute("data-compact-away");side.hidden=true;root.removeAttribute("data-compact-region");root.style.removeProperty("--compact-trail-h");stage.style.removeProperty("--compact-scene-w")}
+ function restore(){for(const {n,placeholder} of moves){if(placeholder.parentNode)placeholder.replaceWith(n)}moves=[];for(const n of actions.children)n.removeAttribute("data-compact-away");side.hidden=true;root.removeAttribute("data-compact-region");root.style.removeProperty("--compact-trail-h");root.style.removeProperty("--compact-control-h");stage.style.removeProperty("--compact-scene-w")}
  function select(s){section=s;page=0;for(const [name,b] of [["paths",paths],["notes",notes],["tools",gear]]){b.setAttribute("aria-pressed",String(name===s));groups[name].hidden=name!==s;}schedule()}
  function setChoice(yes){preference=yes?"yes":"no";try{sessionStorage.setItem("trail-regional-fit",preference)}catch{};apply(true)}
  function apply(jump=false){
@@ -50,13 +50,14 @@ function mount(){
   if(active)schedule();
  }
  function measure(){
-  const h=window.visualViewport?.height||innerHeight,rect=title.getBoundingClientRect(),height=Math.max(215,Math.floor(h-rect.bottom-16));
-  root.style.setProperty("--compact-trail-h",height+"px");
-  // Respect the scene's own authored aspect ratio and use the full illustration without cropping.
+  const h=window.visualViewport?.height||innerHeight,rect=title.getBoundingClientRect(),height=Math.max(180,Math.floor(h-rect.bottom-16));
+  // The whole image is above the controls, bounded by its actual authored aspect ratio.
   const ar=getComputedStyle(stage).aspectRatio.split("/").map(Number);
-  let ratio=ar.length===2&&ar.every(Number.isFinite)&&ar[1]>0?ar[0]/ar[1]:1.5;
-  const portrait=matchMedia("(orientation:portrait)").matches,limit=portrait?Math.floor(height*.55):height;
-  stage.style.setProperty("--compact-scene-w",Math.floor(Math.max(130,limit-4)*ratio)+"px");
+  const ratio=ar.length===2&&ar.every(Number.isFinite)&&ar[1]>0?ar[0]/ar[1]:1.5;
+  const w=Math.max(80,level.clientWidth-14),low=Math.min(145,Math.max(92,Math.floor(height*.18)));
+  const art=Math.floor(Math.max(45,Math.min(height-low-5,w/ratio))),controls=Math.floor(Math.max(90,Math.min(220,height-art-5)));
+  root.style.setProperty("--compact-trail-h",art+"px");root.style.setProperty("--compact-control-h",controls+"px");
+  stage.style.setProperty("--compact-scene-w",Math.floor(art*ratio)+"px");
  }
  function reflow(){frame=0;if(!active)return;measure();
   const line=regional?goalLine(q("trailNatureGoal")?.textContent,q("lockTitle")?.textContent,false):goalLine(q("progress")?.textContent,"",true);
@@ -82,7 +83,7 @@ function mount(){
  new MutationObserver(()=>apply(true)).observe(level,{attributes:true,attributeFilter:["hidden"]});
  new MutationObserver(onChanges).observe(level,{subtree:true,childList:true,attributes:true,attributeFilter:["hidden","open"]});
  const size=new ResizeObserver(()=>schedule());size.observe(toolbar);size.observe(title);
- navMedia.addEventListener("change",()=>apply(true));window.visualViewport?.addEventListener("resize",schedule);window.addEventListener("resize",schedule);document.addEventListener("toggle",schedule,true);
+ navMedia.addEventListener("change",()=>apply(true));window.visualViewport?.addEventListener("resize",schedule);window.addEventListener("resize",schedule);document.addEventListener("toggle",schedule,true);document.addEventListener("scenic-layout-change",schedule);
  // Existing full-view controls now select the same accessible layout.
  const expand=q("regionalExpand"),mobile=q("regionalMobileExpand");
  if(expand)expand.onclick=()=>setChoice(!active);if(mobile)mobile.onclick=()=>{if(q("regionalMoreToggle")?.getAttribute("aria-expanded")==="true")q("regionalMoreToggle").click();setChoice(!active)};

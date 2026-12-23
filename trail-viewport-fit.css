@@ -1,65 +1,35 @@
-/* A screen-sized illustrated trail with the original, paged action controls. */
-#painted-fit-pages[hidden],[data-trail-viewport-folded]{display:none!important}
-#painted-side{min-width:0}
-#trail-fit-toggle{white-space:nowrap}
+/* Art-first fit view: complete artwork above the original actions, paged underneath. */
+#painted-fit-pages[hidden],[data-trail-viewport-folded],#painted-fit-tabs[hidden],#painted-fit-pane[hidden],#painted-fit-feedback[hidden],#painted-fit-description[hidden]{display:none!important}
 html[data-trail-fit="yes"][data-trail-entrance="entered"]:not([data-trail-reading-frame]) body>header{display:none}
-html[data-trail-fit="yes"] .trail-toolbar{margin:0 0 .26rem;padding:.24rem .31rem;gap:.26rem}
-html[data-trail-fit="yes"] .trail-toolbar .quiet{font-size:clamp(.74rem,1.25vw,.88rem);min-height:44px;padding:.22rem .42rem;gap:.16rem;flex:0 1 auto}
-html[data-trail-fit="yes"] .trail-toolbar button::before{width:1rem;height:1rem;margin-right:.18rem}
-html[data-trail-fit="yes"] #painted-trail{margin:0;padding:.32rem;border-radius:.68rem}
-html[data-trail-fit="yes"] #painted-trail>.eyebrow,
-html[data-trail-fit="yes"] #painted-title,
-html[data-trail-fit="yes"] #painted-trail>.painted-intro,
-html[data-trail-fit="yes"] #free-walk-shell,html[data-trail-fit="yes"] body>footer{display:none}
-html[data-trail-fit="yes"] #painted-trail .season-event-banner{margin:0 0 .28rem;padding:.16rem .4rem;gap:.35rem}
-html[data-trail-fit="yes"] .season-event-banner .season-tag-art{width:1.45rem}
-html[data-trail-fit="yes"] .season-event-banner>div{display:flex;align-items:center;flex-wrap:wrap;gap:.1rem .55rem}
-html[data-trail-fit="yes"] .season-event-banner strong{font:650 .82rem system-ui,sans-serif}
-html[data-trail-fit="yes"] .season-event-banner small,html[data-trail-fit="yes"] .season-event-banner p{font-size:.72rem;margin:0}
-html[data-trail-fit="yes"] .season-event-hint summary{min-height:30px}
-html[data-trail-fit="yes"] #painted-home>#painted-inner{
- display:grid;grid-template-columns:minmax(0,1fr) minmax(12.5rem, min(32vw,29rem));
- gap:.4rem;height:var(--fit-trail-height,calc(100dvh - 180px));min-height:0;align-items:stretch;
-}
-html[data-trail-fit="yes"] #painted-home #painted-stage{align-self:center;width:min(100%,calc(var(--fit-trail-height,60dvh)*1.5));max-height:var(--fit-trail-height,60dvh);height:auto;margin:0 auto;aspect-ratio:3/2}
-html[data-trail-fit="yes"] #painted-home #painted-side{
- height:100%;min-height:0;display:flex;flex-direction:column;gap:.22rem;padding:.2rem .24rem;border:1px solid #a38bb24f;border-radius:.6rem;background:#131c32;
-}
-html[data-trail-fit="yes"] #painted-home #painted-side>:not(#painted-foot){flex:0 0 auto;margin:0}
-html[data-trail-fit="yes"] #painted-home .trail-scene-controls-label,html[data-trail-fit="yes"] #painted-home .painted-direction-key{display:none}
-html[data-trail-fit="yes"] #painted-home #painted-help{order:-3;font-size:.84rem;line-height:1.25;margin:0}
-html[data-trail-fit="yes"] #painted-home #painted-note{order:-2;min-height:0;font-size:.78rem;line-height:1.25;margin:0}
-html[data-trail-fit="yes"] #painted-home #painted-note:empty{display:none}
-html[data-trail-fit="yes"] #painted-home #painted-foot{
- display:flex;flex:1 1 0;min-height:0;align-content:flex-start;align-items:flex-start;gap:.24rem;margin:0;overflow:hidden;
-}
-html[data-trail-fit="yes"] #painted-home #painted-foot>button{font-size:.81rem;min-height:44px;flex:1 1 43%;padding:.25rem .38rem;line-height:1.18}
-html[data-trail-fit="yes"] #painted-home #painted-foot>details{flex:1 1 100%;font-size:.78rem}
-html[data-trail-fit="yes"] #painted-home #painted-foot>div{flex:1 1 100%;margin:0;font-size:.78rem}
-html[data-trail-fit="yes"] #painted-home #wild-route-check{padding:.15rem .25rem;font-size:.76rem;min-height:0}
-html[data-trail-fit="yes"] #painted-home #wild-route-check .quiet,
-html[data-trail-fit="yes"] #painted-home #nature-hints summary{font-size:.79rem;min-height:36px;padding:.2rem}
-html[data-trail-fit="yes"] #painted-home #painted-last{display:flex;gap:.25rem}
-html[data-trail-fit="yes"] #painted-home #painted-last button{flex:1;font-size:.76rem;min-height:40px;line-height:1.15;padding:.24rem}
-#painted-fit-pages{display:flex;align-items:center;justify-content:space-between;gap:.25rem}
-#painted-fit-pages button{font-size:.77rem;min-height:40px;padding:.15rem .38rem}
-#painted-fit-pages output{font-size:.73rem;color:#d6c8e8;text-align:center}
-html[data-trail-fit="yes"] #painted-home #nature-hints[open] .nature-hint-row{max-height:7rem;overflow:auto}
-html[data-trail-fit="yes"] #painted-home .trail-camera-controls{font-size:.76rem;padding:.24rem;gap:.26rem;margin:0}
-html[data-trail-fit="yes"] #painted-home .trail-camera-controls button{min-height:40px;font-size:.76rem;padding:.25rem}
-@media(max-width:650px) and (orientation:portrait){
- html[data-trail-fit="yes"] #painted-home>#painted-inner{height:var(--fit-trail-height,calc(100dvh - 180px));grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,49%) minmax(0,1fr)}
- html[data-trail-fit="yes"] #painted-home #painted-stage{width:min(100%,calc(var(--fit-trail-height,60dvh)*.735));max-height:100%;align-self:center}
- html[data-trail-fit="yes"] .trail-toolbar .quiet{font-size:.7rem;padding:.15rem .28rem;min-height:44px}
-}
-@media(max-height:400px) and (orientation:landscape){
- html[data-trail-fit="yes"] #painted-home #painted-help{font-size:.73rem}
- html[data-trail-fit="yes"] #painted-home #painted-foot>button{font-size:.73rem}
- html[data-trail-fit="yes"] #painted-home #painted-note{font-size:.71rem}
-}
-/* Portrait tablets use the same no-scroll landscape design, stacked vertically. */
-@media(min-width:720px) and (orientation:portrait){
- html[data-trail-fit="yes"] #painted-home>#painted-inner{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,57%) minmax(0,1fr)}
- html[data-trail-fit="yes"] #painted-home #painted-stage{width:min(100%,calc(var(--fit-trail-height,60dvh)*.855));max-height:100%;align-self:center}
- html[data-trail-fit="yes"] #painted-home #painted-foot>button{flex:1 1 30%}
-}
+html[data-trail-fit="yes"][data-trail-entrance="entered"] body>main{width:99%;max-width:none;padding:.2rem .35rem;margin:0 auto}
+html[data-trail-fit="yes"] .trail-toolbar{margin:0 0 .2rem;padding:.16rem .25rem;gap:.18rem}
+html[data-trail-fit="yes"] .trail-toolbar .quiet{font-size:clamp(.7rem,1.05vw,.86rem);min-height:40px;padding:.17rem .29rem;gap:.08rem;flex:0 1 auto}
+html[data-trail-fit="yes"] .trail-toolbar button::before{width:.95rem;height:.95rem;margin-right:.08rem}
+html[data-trail-fit="yes"] #painted-trail{margin:0;padding:.2rem;border-radius:.6rem}
+html[data-trail-fit="yes"] #painted-trail>.eyebrow,html[data-trail-fit="yes"] #painted-title,html[data-trail-fit="yes"] #painted-trail>.painted-intro,html[data-trail-fit="yes"] #free-walk-shell,html[data-trail-fit="yes"] body>footer{display:none}
+html[data-trail-fit="yes"] :is(#painted-home,#painted-mount)>#painted-inner{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:var(--fit-art-h,55dvh) var(--fit-control-h,8rem);gap:.25rem;min-height:0;align-items:stretch}
+html[data-trail-fit="yes"] :is(#painted-home,#painted-mount) #painted-stage{align-self:center;width:min(100%,var(--fit-art-w,100%));height:auto;max-height:var(--fit-art-h,55dvh);margin:0 auto;aspect-ratio:3/2}
+html[data-trail-fit="yes"] :is(#painted-home,#painted-mount) #painted-side{min-width:0;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"tabs description description" "pane pane pages" "feedback feedback feedback";gap:.17rem .3rem;padding:.2rem .28rem;background:#131c32;border:1px solid #a38bb24f;border-radius:.5rem;overflow:hidden;align-items:start}
+html[data-trail-fit="yes"] #painted-fit-tabs{grid-area:tabs;display:flex;gap:.2rem}
+html[data-trail-fit="yes"] #painted-fit-tabs button,html[data-trail-fit="yes"] #painted-fit-pages button{min-height:38px;font-size:.77rem;font-weight:650;padding:.15rem .42rem;white-space:nowrap}
+#painted-fit-tabs button[aria-pressed=true]{background:#e6d3a5!important;color:#2b253a!important;border-color:#f3d4a0}
+#painted-fit-description{grid-area:description;font-size:.79rem;line-height:1.25;align-self:center;margin:0;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#painted-fit-pane{grid-area:pane;min-height:0;height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#painted-fit-pane .painted-fit-group[hidden]{display:none!important}
+#painted-fit-pane .painted-fit-group{height:100%;min-height:0}
+html[data-trail-fit="yes"] #painted-fit-pane #painted-foot{display:grid;height:100%;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:.22rem;margin:0;overflow:hidden;align-content:start;align-items:stretch}
+html[data-trail-fit="yes"] #painted-fit-pane #painted-foot>button{min-height:40px;font-size:.8rem;padding:.24rem .35rem;line-height:1.17;overflow-wrap:anywhere}
+html[data-trail-fit="yes"] #painted-fit-pane #painted-foot>:not(button){grid-column:1/-1;margin:0;font-size:.78rem}
+html[data-trail-fit="yes"] #painted-fit-pane [data-section="notes"]{font-size:.82rem;line-height:1.25}
+html[data-trail-fit="yes"] #painted-fit-pane [data-section="notes"]>*{margin:.15rem .15rem .25rem}
+html[data-trail-fit="yes"] #painted-fit-pane [data-section="tools"]{display:flex;align-items:flex-start;gap:.35rem;flex-wrap:wrap}
+html[data-trail-fit="yes"] #painted-fit-pane [data-section="tools"]>*{margin:.15rem}
+html[data-trail-fit="yes"] #painted-fit-pane #painted-last{display:flex;gap:.25rem;flex-wrap:wrap}
+html[data-trail-fit="yes"] #painted-fit-pane #painted-last button,html[data-trail-fit="yes"] #painted-fit-pane .trail-camera-controls button{font-size:.78rem;min-height:40px;padding:.22rem .35rem}
+#painted-fit-pages{grid-area:pages;display:flex;gap:.2rem;align-self:start;align-items:center}
+#painted-fit-pages output{font-size:.72rem;color:#d6c8e8;min-width:2.2rem;text-align:center}
+#painted-fit-feedback{grid-area:feedback;font-size:.75rem;line-height:1.2;color:#c7e8d1;margin:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
+html[data-trail-fit="yes"] #painted-home .trail-scene-controls-label{display:none}
+html[data-trail-fit="yes"] #painted-dialog[open]{width:calc(100vw - .7rem);height:calc(100dvh - .7rem);max-height:none;padding:.22rem}
+@media(max-width:650px){html[data-trail-fit="yes"] #painted-fit-pane #painted-foot{grid-template-columns:repeat(2,minmax(0,1fr))}html[data-trail-fit="yes"] #painted-fit-description{font-size:.72rem}}
+@media(max-height:430px) and (orientation:landscape){html[data-trail-fit="yes"] #painted-fit-description{display:none}html[data-trail-fit="yes"] #painted-side{grid-template-areas:"tabs tabs tabs" "pane pane pages" "feedback feedback feedback"}}
