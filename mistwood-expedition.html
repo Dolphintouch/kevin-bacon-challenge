@@ -148,7 +148,7 @@
 <link rel="stylesheet" href="trail-wayfinding.css?v=first-trail-1">
 <link rel="stylesheet" href="mistwood-grounded-wildlife.css?v=habitat-1">
 <script src="trail-map-music.js?v=charted-horizons-1" defer></script>
-<body class="regional"><header><div class="shell"><a href="trail-of-little-wonders.html">← The Trail of Little Wonders</a><span class="badge">✧ Map II · A British woodland adventure</span></div></header>
+<script src="trail-kindness.js?v=1"></script><body class="regional"><header><div class="shell"><a href="trail-of-little-wonders.html">← The Trail of Little Wonders</a><span class="badge">✧ Map II · A British woodland adventure</span></div></header>
 <main class="shell">
 <div class="row"><div><span class="eyebrow">Beyond the Moonlight Chest</span><h1>The Mistwood Expedition</h1></div><span id="count" class="badge" hidden></span></div>
 <p class="intro">Cross into a magical landscape inspired by England’s Lake District. Follow a beck through oakwoods and up into the fells. Solve three cache locks and discover the British wildlife and plants along the way.</p>
@@ -711,6 +711,7 @@ function walkFalls(key,focus=true,persist=true){
  window.TrailTravellingTags?.scene({region:"uk",area:current,stop:key,spots,controls:markers});
  window.TrailCacheShop?.regionalPouch(document.querySelector("#regionalBackpack .stump-head"),player,event=>window.TrailRegionalShops?.openWorkshop("uk",player,event));
  window.TrailRegionalShops?.render({region:"uk",area:current,stop:key,spots,controls:markers,player});
+ window.TrailKindness?.scene({region:"uk",title:f.title,owner:player,stage,controls:markers,art:img.getAttribute("src")});
  const matchLevel=current;
  window.RegionalHiddenMatches?.render({region:"uk",level:matchLevel,stop:key,arrival:"arrival",spots,markers,kit:cacheKit,active:()=>current===matchLevel&&fallsStop===key&&unlocked(matchLevel)});
  const sideCache=sideCaches?.at(current,key);

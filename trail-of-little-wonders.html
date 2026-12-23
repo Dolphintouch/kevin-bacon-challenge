@@ -772,7 +772,7 @@ body:has(dialog[open]){overflow:hidden}
 <link rel="stylesheet" href="trail-wayfinding.css?v=first-trail-1">
 <link rel="stylesheet" href="trail-rockpool.css?v=painted-1">
 <script src="trail-rockpool.js?v=painted-1"></script>
-<link rel="stylesheet" href="trail-viewport-fit.css?v=tablet-2"><script src="trail-viewport-fit.js?v=tablet-2" defer></script><script src="trail-map-music.js?v=charted-horizons-1" defer></script><style>.trail-free-note{display:inline-block;font-size:.82em;color:#f8dcab;font-weight:600;margin-top:.4em}</style></head>
+<link rel="stylesheet" href="trail-viewport-fit.css?v=tablet-2"><script src="trail-viewport-fit.js?v=tablet-2" defer></script><script src="trail-map-music.js?v=charted-horizons-1" defer></script><style>.trail-free-note{display:inline-block;font-size:.82em;color:#f8dcab;font-weight:600;margin-top:.4em}</style><script src="trail-kindness.js?v=1"></script></head>
 <body><header><a href="./">Dolphintouch · Kevin Bacon Challenge</a><span class="badge">Moonlight expedition</span></header>
 <main><section class="hero trail-entrance" id="trail-entrance" aria-labelledby="entrance-title">
  <img class="trail-entrance-picture" src="moonlight-painted-glade-owl.webp" width="1440" height="960" fetchpriority="high" alt="A glowing path through moonlit ghost gums, with a barn owl above the ferns.">
@@ -3208,6 +3208,7 @@ const painted=(()=>{
    }
    stage.append(motes);
   }
+  if(document.documentElement.dataset.trailEntrance==="entered")window.TrailKindness?.scene({region:"au",title:n.title,owner:state.player,stage,controls:foot,art:img.getAttribute("src")});
   if(focus){stage.tabIndex=-1;stage.focus({preventScroll:true});if(stage.getBoundingClientRect().bottom<innerHeight*.22)stage.scrollIntoView({block:"start"});}
  }
  stage.addEventListener("trail-optics-configure",event=>{

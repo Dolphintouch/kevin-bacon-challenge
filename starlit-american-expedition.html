@@ -144,7 +144,7 @@
 </style>
 <link rel="stylesheet" href="trail-wayfinding.css?v=first-trail-1">
 <script src="trail-map-music.js?v=charted-horizons-1" defer></script>
-<body class="regional"><header><div class="shell"><a href="mistwood-expedition.html?v=55-trail-finds">← The Mistwood Expedition</a><span class="badge">✧ Map IV · An American adventure</span></div></header>
+<script src="trail-kindness.js?v=1"></script><body class="regional"><header><div class="shell"><a href="mistwood-expedition.html?v=55-trail-finds">← The Mistwood Expedition</a><span class="badge">✧ Map IV · An American adventure</span></div></header>
 <main class="shell">
 <div class="row"><div><span class="eyebrow">Beyond the Mistwood cache</span><h1>Kevin’s Starlit American Trail</h1></div><span id="count" class="badge" hidden></span></div>
 <p class="intro">Follow three fictional hides from a moonlit Georgia riverbank through the Carolina Sandhills to a Virginia river bluff. Solve the cache locks and collect three postcards and keep a nature journal along the way.</p>
@@ -564,6 +564,7 @@ function walkTo(stop,focus=true,persist=true){
  window.TrailTravellingTags?.scene({region:"us",area:current,stop:stop,spots,controls:markers});
  window.TrailCacheShop?.regionalPouch(document.querySelector("#regionalBackpack .stump-head"),player,event=>window.TrailRegionalShops?.openWorkshop("us",player,event));
  window.TrailRegionalShops?.render({region:"us",area:current,stop:stop,spots,controls:markers,player});
+ window.TrailKindness?.scene({region:"us",title:f.title,owner:player,stage,controls:markers,art:img.getAttribute("src")});
  const matchLevel=current;
  window.RegionalHiddenMatches?.render({region:"us",level:matchLevel,stop:stop,arrival:0,spots,markers,kit:cacheKit,active:()=>current===matchLevel&&trailStop===stop&&unlocked(matchLevel)});
  const sideCache=sideCaches?.forStop(current,stop);

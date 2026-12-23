@@ -221,6 +221,7 @@ function draw(move=false){
  window.TrailLochOtter?.draw({key:q("scene").dataset.archClose?"":key,cfg,scene,action,stat,source:q("scene"),art:q("art"),photo:q("photo")});
  if(window.TrailMagnifier?.isReady())action("Use magnifying glass","⌕",source=>useMagnifier(source),null,"visit");
  if(completedTrail())action("View your "+cfg.country+" explorer certificate","✦",source=>certificate(source),null,"visit");
+ window.TrailKindness?.scene({region:key,title:f.name,owner:player,stage:q("scene"),controls:q("actions"),art:q("art").getAttribute("src")});
  drawTheme();
  stats();fitTrail();
  if(move){q("sceneName").focus({preventScroll:true});q("sceneName").scrollIntoView({block:"nearest"});}
@@ -478,6 +479,7 @@ function pack(source){
  sheet("Your trail backpack",source);
  dialogBody.append(el("div",null,"pack-paper"));
  const options=el("div",null,"actions");
+ options.append(btn("Trail letters",e=>window.TrailKindness?.openLetters(player,e.currentTarget)));
  options.append(btn("Use brass magnifying glass",()=>{details.addEventListener("close",()=>equipPreviewMagnifier(q("pack")),{once:true});close();}));
  options.append(btn("Open Field Journal",e=>window.TrailBookChapters?window.TrailBookChapters.open("field",key,e.currentTarget):journal(source)),btn("Open Scrapbook",e=>album(e.currentTarget)),btn("Open Mythical Journal",e=>window.TrailBookChapters?.open("mythical",key,e.currentTarget)));
  const travellers=el("section",null,"trail-traveller-pack");dialogBody.append(travellers);window.TrailTravellingTags?.renderBackpack(travellers);
