@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-20",
+  "checked": "2026-12-23",
   "travellers": [
     {
       "id": "1",
@@ -71,12 +71,12 @@
       "subtitle": "The Germany traveller",
       "ref": "TBBD910",
       "state": "travelling",
-      "place": "Lower Saxony, Germany",
-      "note": "Visited Mühlenbach with gerd9999.",
-      "date": "2026-12-17",
-      "lat": 53,
-      "lon": 10,
-      "log": "TL28AAHQA"
+      "place": "Dümmer See, Lower Saxony, Germany",
+      "note": "Visited seven caches around Dümmer See, including Olgahafen and two lookout towers, with gerd9999. Still in their care.",
+      "date": "2026-12-22",
+      "lat": 52.5,
+      "lon": 8.35,
+      "log": "TL28BB11Q"
     },
     {
       "id": "N",
