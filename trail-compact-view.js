@@ -2,6 +2,23 @@
 (()=>{
 "use strict";
 const q=id=>document.getElementById(id);
+// Read the existing gameplay labels, never the player's identity or saved records.
+// This concise reminder is visible with Paths, not tucked away in Notes.
+function goalLine(natureText,clueText,europe){
+ const a=String(natureText||""),b=String(clueText||"");
+ if(europe){
+  if(/Cache logged/.test(a))return "✓ Cache logged · Explore at your pace";
+  const f=a.match(/(\d+)\s*\/\s*(\d+) required nature finds/),c=a.match(/(\d+)\s*\/\s*(\d+) clues/);
+  if(f&&c){if(f[1]===f[2]&&c[1]===c[2])return "✓ Finds and clues ready · Search for the cache";return "Nature "+f[1]+"/"+f[2]+" · Clues "+c[1]+"/"+c[2];}
+  return "";
+ }
+ if(/^Level complete/.test(a)||/collected/.test(b))return "✓ Cache logged · Explore at your pace";
+ if(/Sign the logbook/.test(b))return "✓ Cache open · Sign the logbook";
+ const f=a.match(/(\d+)\s*\/\s*(\d+) required/),c=b.match(/(\d+)\s*\/\s*(\d+) clues/);
+ const all=/All 3 clues found/.test(b);
+ if(f&&(c||all)){const v=all?"3":c[1];return f[1]===f[2]&&v==="3"?"✓ Finds and clues ready · Search for the cache":"Nature "+f[1]+"/"+f[2]+" · Clues "+v+"/3";}
+ return "";
+}
 function mount(){
  const regional=!!q("level"),level=regional?q("level"):q("play"),stage=q("scene"),toolbar=regional?q("tools"):level?.querySelector(".tools"),root=document.documentElement;
  if(!level||!stage||!toolbar||root.dataset.trailReadingFrame||new URLSearchParams(location.search).has("book-chapter"))return;
@@ -16,7 +33,7 @@ function mount(){
  const count=document.createElement("output");count.setAttribute("aria-live","polite");
  const prev=btn("‹ Earlier",()=>{page--;reflow()}),next=btn("More ›",()=>{page++;reflow()});foot.append(prev,count,next);
  const paths=btn("Paths",()=>select("paths")),notes=btn("Notes",()=>select("notes")),gear=btn("Tools",()=>select("tools"));tabs.append(paths,notes,gear);
- const feedback=document.createElement("p");feedback.className="compact-feedback";feedback.setAttribute("aria-live","polite");feedback.hidden=true;side.append(tabs,body,foot,feedback);side.hidden=true;stage.after(side);
+ const goal=document.createElement("p");goal.className="compact-goal";goal.setAttribute("aria-live","polite");goal.hidden=true;const feedback=document.createElement("p");feedback.className="compact-feedback";feedback.setAttribute("aria-live","polite");feedback.hidden=true;side.append(tabs,goal,body,foot,feedback);side.hidden=true;stage.after(side);
  for(const name of ["paths","notes","tools"]){const n=document.createElement("div");n.className="compact-group";n.dataset.section=name;body.append(n);groups[name]=n;}
  const info=regional?["#intro",".trail-goal-block",".trail-scene-controls-label",".regional-direction-key","#fallsCaption","#fallsClue","#natureHints","#readout"]:["#caption","#progress","#status",".legend"];
  const getInfo=()=>info.map(sel=>level.querySelector(sel)).filter(Boolean).map(n=>n.id==="readout"?n.parentElement:n);
@@ -42,6 +59,9 @@ function mount(){
   stage.style.setProperty("--compact-scene-w",Math.floor(Math.max(130,limit-4)*ratio)+"px");
  }
  function reflow(){frame=0;if(!active)return;measure();
+  const line=regional?goalLine(q("trailNatureGoal")?.textContent,q("lockTitle")?.textContent,false):goalLine(q("progress")?.textContent,"",true);
+  if(goal.textContent!==line)goal.textContent=line;
+  if(goal.hidden===Boolean(line))goal.hidden=!line;
   const message=(regional?q("fallsClue"):q("status"));const copy=message&&!message.hidden?message.textContent.trim():"";if(feedback.textContent!==copy)feedback.textContent=copy;feedback.hidden=!copy||section==="notes";
   const all=[...actions.children];for(const n of all)n.removeAttribute("data-compact-away");
   if(section!=="paths"){foot.hidden=true;return}

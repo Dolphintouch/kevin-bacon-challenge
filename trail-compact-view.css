@@ -39,3 +39,7 @@ html[data-compact-region] #compact-trail-side{grid-column:1;height:calc(var(--co
 @media(max-width:660px){#compact-pane #markers,#compact-pane #actions{grid-template-columns:repeat(2,minmax(0,1fr))}html[data-compact-region] #level:not([hidden]),html[data-compact-region] #play:not([hidden]){grid-template-columns:minmax(0,1fr)}html[data-compact-region] #compact-trail-side{grid-column:1}}
 #compact-trail-side .compact-feedback{font-size:.76rem;line-height:1.3;color:#c7e8d1;margin:0;padding:.22rem .35rem;border-top:1px solid #88795475;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:0 0 auto}
 #compact-trail-side .compact-feedback[hidden]{display:none!important}
+
+/* Keep the current goal visible even when the Notes panel is closed. */
+.compact-goal{margin:0;padding:.18rem .3rem;border-radius:.32rem;border:1px solid #9bba9b55;background:#162c32;color:#e0f4d2;font-size:.75rem;line-height:1.25;flex:0 0 auto;font-weight:600}
+.compact-goal[hidden]{display:none!important}
