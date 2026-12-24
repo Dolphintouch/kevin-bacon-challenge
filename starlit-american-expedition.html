@@ -120,7 +120,7 @@
 .wild-departure-echo{position:absolute;z-index:4;width:clamp(1.8rem,5vw,3rem);height:auto;pointer-events:none;color:#e1f3cf;filter:drop-shadow(0 2px 4px #122353) drop-shadow(0 0 7px #e3f2a866);transform:translate(-50%,-50%)}
 </style>
 <link rel="stylesheet" href="moonlight-field-kit.css"><link rel="stylesheet" href="trail-nature-journal.css?v=9"><script src="regional-cache-kit-pins.js?v=pocket-pages-1"></script><script src="regional-handheld.js?v=2"></script><script src="us-lost-postcard.js?v=2"></script><script src="us-side-caches.js?v=3"></script><link rel="stylesheet" href="us-lost-postcard.css?v=3"><script src="regional-trail-moments.js?v=1"></script><link rel="stylesheet" href="us-pineglade.css?v=1"><script src="us-pineglade.js?v=1"></script><link rel="stylesheet" href="trail-swag-puzzles.css?v=1"><script src="trail-swag-puzzles.js?v=1"></script><script src="mistwood-nature-journal.js?v=illustrated-pages-2"></script><link rel="stylesheet" href="regional-hidden-matches.css?v=stump-2"><script src="regional-hidden-matches.js?v=stump-2"></script>
-<script src="wildlife-cues.js?v=3" defer></script><script src="wildlife-departure.js?v=1"></script>
+<script src="wildlife-cues.js?v=3" defer></script><script src="regional-natural-sighting.js?v=1"></script>
 <script src="kevin-six.js?v=7"></script>
 <link rel="stylesheet" href="trail-toolbar-art.css?v=colour-buttons-3"><link rel="stylesheet" href="trail-binoculars.css?v=1"><script src="trail-binoculars.js?v=brass-camera-1" defer></script>
 <link rel="stylesheet" href="trail-christmas-scenes.css?v=painted-caches-1"><link rel="stylesheet" href="trail-santa-sleigh.css?v=painted-sleigh-1"><link rel="stylesheet" href="trail-sleigh-loot.css?v=1"><script src="trail-sleigh-loot.js?v=christmas-collection-15"></script><script src="trail-santa-sleigh.js?v=christmas-collection-15"></script><script src="trail-christmas-scenes.js?v=sleigh-presents-caches-1"></script>
@@ -225,7 +225,7 @@ const coords=["Atlas B4","Atlas D3","Atlas F2"];
 const nature=[[["Quiet shallows",38,45,"Great blue heron","The long legs and spear-like bill belong to a patient hunter that often stands very still.","Wildlife"],["Knobbly roots",12,74,"Bald cypress","Look for woody knees that rise around some of the trunks in wet ground.","Plant"],["Silvery bend",71,45,"River ripples","Fine ripples break the lantern reflection into tiny flecks of light.","Water"],["Muddy edge",48,85,"Raccoon tracks","Five slender toes leave a little hand-shaped print in the mud.","Tracks"],["Tall jointed stems",15,81,"River cane","Long narrow leaves grow from upright, jointed green stems near the river.","Plant"],["Pale pincushions by the railing",90,37,"Buttonbush","A white ball of little flowers grows on a glossy-leaved shrub above the water.","Plant"],["Grey threads overhead",12,28,"Spanish moss","Silvery threads drape over the path high above the cypress roots.","Plant"],["Pearl glint in the sand",34,73,"Freshwater mussel shell","An empty shell in the sand flashes pale on its inner surface.","Shell"],["Copper bark over the backwater",24,26,"River birch","Thin curls of copper-coloured bark catch the light on a riverside trunk.","Plant"],["Orange flowers at the muddy edge",70,65,"Spotted jewelweed","Small hanging flowers are orange with darker flecks, close to the damp bank.","Plant"],["Purple beads in the clearing",88,46,"American beautyberry","Little rings of violet berries gather around an arching twig.","Plant"],["Low fans beneath the birch",13,76,"Dwarf palmetto","Large green fans rise from the floodplain floor with no visible trunk.","Plant"],["Narrow leaves over the inlet",91,28,"Black willow","Long, finely toothed leaves droop above the slow water.","Plant"],["Green fronds and brown beads",84,81,"Sensitive fern","Broad green fronds surround an upright brown stalk with bead-like divisions.","Plant"],["Blue flower spike in the shallows",23,61,"Pickerelweed","A spike of blue-purple flowers rises from shallow water.","Plant"],["Scarlet bloom at the bank",15,82,"Cardinal flower","A tall splash of scarlet blooms just above the damp bank.","Plant"],["White dragonfly above the reed",58,45,"Common whitetail","A broad white abdomen flashes above the backwater.","Wildlife"],["Striped turtle on a log",65,66,"Yellow-bellied slider","A turtle with yellow head markings is resting on a half-submerged log.","Wildlife"],["Pale cut on the short branch",39,84,"Beaver gnaw marks","Two chisel-like grooves run into a branch shaved down to a point.","Tracks"]],[["Pine trunk",34,34,"Red-cockaded woodpecker","Look for a large white cheek patch on a small black-and-white bird of mature southeastern pine woods.","Wildlife"],["Sandy bank",63,77,"Longleaf pine","Its very long needles grow in bundles of three.","Plant"],["Dry needles off the path",83,65,"Longleaf pine cone","A fallen cone sits in the pine litter, each scale edged with a tiny point.","Seed cone"],["Bare sand patch",18,82,"Sand ripples","The wind has drawn little parallel ridges in the bare sand.","Sand"],["Fine tuft beside the fork",59,65,"Carolina wiregrass","A tuft of very fine wiry blades grows out of the sandy soil.","Plant"],["Yellow-flowered pads at the sandy edge",34,86,"Eastern prickly pear","Low, rounded cactus pads spread over the sand below the left gatepost. A small yellow flower catches the lantern light.","Plant"],["Deep-lobed leaves off the path",22,48,"Turkey oak","Pointed lobes spread out from a leaf, a little like a bird’s footprint.","Plant"],["Winding lines on fallen pine bark",33,82,"Bark beetle galleries","A loose pine bark fragment has a wavy main channel and smaller trails.","Tracks"],["Lobes above the sand",0,0,"Turkey oak","A stiff, deeply cut leaf catches a little moonlight.","Plant"],["A fruit beneath the needles",0,0,"Gopher apple","A low spray of glossy leaves hides a pale fruit.","Plant"],["Fronds in the clearing",0,0,"Bracken fern","A broad, finely divided frond rises over the sandy bank.","Plant"],["A flicker on the stump",0,0,"Eastern fence lizard","A small, rough-scaled lizard freezes against the bark.","Wildlife"],["A call from the grass",0,0,"Northern bobwhite","A little quail slips through the grass, almost level with the path.","Wildlife"],["Green among the reeds",0,0,"Pine Barrens treefrog","A jewel-green frog rests between two slender stems.","Wildlife"],["Golden trumpets",0,0,"Yellow pitcher plant","Tall trumpet-shaped leaves glow warmly on the wet bank.","Plant"],["Dew that doesn't dry",0,0,"Pink sundew","A tiny red rosette is strung with glittering droplets.","Plant"],["A flash of orchid pink",0,0,"Common grass-pink orchid","A magenta orchid is almost hidden behind the sedges.","Plant"],["A cinnamon-coloured spike",0,0,"Cinnamon fern","A rusty upright spike stands among green fronds.","Plant"]],[["High above the river",68,19,"Bald eagle","An adult has a white head and tail that stand out against its dark body.","Wildlife"],["Pale blossoms",38,65,"Flowering dogwood","What look like four white petals are bracts surrounding the small central flowers.","Plant"],["Rock at the bluff edge",85,72,"Gold crust lichen","A little gold crust hugs the weathered surface of the bluff.","Lichen"],["Soft silt by the shallows",15,83,"River otter tracks","A cluster of rounded toe marks leads back towards the water.","Tracks"],["Evergreen fronds at the landing",12,77,"Christmas fern","A low evergreen fern spreads narrow, glossy fronds beside the landing.","Plant"],["Mottled bark above the path",92,35,"American sycamore","Cream, grey and green patches make a patchwork on a tall trunk.","Plant"],["Dark wings by the shaded water",22,70,"Ebony jewelwing","A slender insect with dark wings and a glint of turquoise settles near the water.","Wildlife"],["A blue crest among the branches",69,30,"Blue jay","Black and white markings frame a bright blue crest high in the branches.","Wildlife"],["Still water under the willow",0,0,"Green heron","A stocky little heron watches the shallows without moving.","Wildlife"],["Purple flowers in the shallows",0,0,"Pickerelweed","Violet spikes stand above a cluster of heart-shaped leaves.","Plant"],["Moving rock near the mud",0,0,"Common snapping turtle","A rough shell and pointed beak emerge near the waterline.","Wildlife"],["Low branch over the inlet",0,0,"Belted kingfisher","A blue-grey bird with a shaggy crest watches for fish.","Wildlife"],["Stone scallop at the inlet",0,0,"Fossil scallop","A fan of ribs is pressed into a weathered shell in the bank.","Fossil"],["Green fruit below the lookout",0,0,"Common pawpaw","Two green fruits hang under long, drooping leaves.","Plant"],["Knocking on the old trunk",0,0,"Pileated woodpecker","A bright red crest gives away the bird clinging to the old tree.","Wildlife"],["Pale point on the bluff",0,0,"Raw quartz crystal","A pale crystal sticks out of the weathered rock. Leave it where it is and sketch it instead.","Stone"],["Five toes in a patch of mud",0,0,"American black bear tracks","Five toe marks sit above a broad pad in the soft trail.","Trace"],["Tulip-shaped bloom in the canopy",0,0,"Tuliptree","A green-and-orange bloom sits among four-lobed leaves.","Plant"]]];
 
 function moveWildlife(options){
- const motion=window.TrailWildlifeDeparture;
+ const motion=window.RegionalNaturalSighting;
  if(motion){motion.play({...options,sound:regionSound});return;}
  if(regionSound&&options.cue)window.WildlifeCue?.play(options.cue);
  if(options.stillHere())options.finish();
@@ -296,44 +296,6 @@ function drawNature(){
  hints.hidden=!options.childElementCount;
  set("count",saves.seals.length+" / 3 postcards · "+observedCount()+" / "+natureTotal+" nature finds");
 }
-// Wildlife already painted into the American landscape stays where it is.
-function quietAmericanSighting({stage,x,y,name,cue,stillHere,finish}){
- const effectByName={
-  "Great blue heron":"water","Red-cockaded woodpecker":"pine","Bald eagle":"sky",
-  "Yellow-bellied slider":"water","Common whitetail":"whitetail"
- };
- const effect=effectByName[name];if(!effect)return false;
- if(cue)window.WildlifeCue?.play(cue);
- const end=()=>{if(stillHere())finish()};
- if(matchMedia("(prefers-reduced-motion: reduce)").matches||!stage.animate){end();return true;}
- stage.querySelector(":scope > .quiet-sighting")?.remove();
- const ss=document.createElement("span");
- ss.className="quiet-sighting";ss.dataset.effect=effect;ss.setAttribute("aria-hidden","true");
- const yy=effect==="water"?y+7:effect==="pine"?y-6:y;
- ss.style.cssText="position:absolute;z-index:5;pointer-events:none;left:"+x+"%;top:"+yy+"%;transform:translate(-50%,-50%);";
- let time=490,frames;
- if(effect==="water"){
-  ss.style.cssText+="width:clamp(28px,7%,72px);height:clamp(5px,2.4%,16px);border:1px solid #d8cdb08c;border-radius:50%;box-shadow:0 0 4px #ae9a7570;";
-  frames=[{opacity:0,scale:".35"},{opacity:.61,offset:.30,scale:".68"},{opacity:0,scale:"1.18"}];
- }else if(effect==="whitetail"){
-  ss.style.cssText+="width:clamp(12px,3.05%,30px);height:auto;";
-  ss.innerHTML='<svg viewBox="0 0 41 28" style="display:block" focusable="false" aria-hidden="true"><path d="M19 14Q8 2 2 7q-1 5 15 9M22 13Q31 1 38 6q2 5-15 11M18 16q-14-4-13 1t14 1M23 16q15-6 14-1t-13 4" fill="#e8e3d1" fill-opacity=".35" stroke="#eee7db" stroke-opacity=".55" stroke-width=".55"/><path d="M21 9q-1 4 0 14" stroke="#d9d8ce" stroke-width="1.7" stroke-linecap="round"/><circle cx="21" cy="9" r="1.25" fill="#7b827b"/></svg>';
-  time=580;frames=[{opacity:0,translate:"-6px 3px",rotate:"-18deg"},
-   {opacity:.79,offset:.22,translate:"0px 0px",rotate:"9deg"},
-   {opacity:.61,offset:.50,translate:"10px -6px",rotate:"-11deg"},
-   {opacity:.65,offset:.68,translate:"6px -10px",rotate:"14deg"},
-   {opacity:0,translate:"20px -16px",rotate:"0deg"}];
- }else{
-  const sky=effect==="sky";
-  ss.style.cssText+=sky?"width:clamp(24px,6%,70px);height:1px;background:linear-gradient(90deg,transparent,#d2d9dea0,transparent);":
-   "width:clamp(18px,4%,42px);height:clamp(9px,2.5%,18px);border-radius:60%;background:radial-gradient(ellipse,#c5b18655,transparent 72%);";
-  frames=[{opacity:0,translate:"-3px 1px"},{opacity:.61,offset:.36,translate:"2px -2px"},{opacity:0,translate:sky?"17px -4px":"0px 2px"}];
- }
- stage.append(ss);
- const animation=ss.animate(frames,{duration:time,easing:"ease-out"});
- animation.finished.then(()=>{const active=ss.isConnected;ss.remove();if(active)end()},()=>ss.remove());
- return true;
-}
 function peekNature(j){
  if(current<0||!unlocked(current)||!nature[current][j])return;
  let [,x,y,name,,kind]=nature[current][j];const point=fieldRoutes[current].spots[trailStop].nature?.[j];if(!point)return;[x,y]=point;
@@ -344,7 +306,7 @@ function peekNature(j){
  const sighting={stage:by("scene"),x,y,mode:moving,cue,name,stillHere:()=>{
   if(t!==scouting)return false;pending=-1;return area===current&&!by("diary").open;
  },finish:()=>showNatureReadout(j)};
- if(!quietAmericanSighting(sighting))moveWildlife(sighting);
+ moveWildlife(sighting);
 }
 function showNatureReadout(j){
  if(current>=0)trailJournal?.openSighting(current,j,document.activeElement);

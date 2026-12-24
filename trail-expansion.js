@@ -180,6 +180,7 @@ window.addEventListener("pagehide",pauseTheme);
 // The separately selected map/shop soundtrack temporarily takes precedence.
 new MutationObserver(syncTheme).observe(document.body,{subtree:true,attributes:true,attributeFilter:["open","aria-pressed"]});
 function draw(move=false){
+ window.RegionalNaturalSighting?.cancel(q("scene"));
  const f=cfg.scenes[scene];
  q("sceneName").textContent=f.name;
  q("caption").textContent=f.caption;
@@ -312,7 +313,13 @@ function mountExpansionJournal(){
 }
 function sighting(f,source){
  const j=cfg.scenes[scene].finds.findIndex(x=>x.id===f.id);
- if(j>=0&&expansionJournal)expansionJournal.openSighting(scene,j,source);
+ if(j<0||!expansionJournal)return;
+ const place=scene,country=key,stage=q("scene"),motion=window.RegionalNaturalSighting;
+ motion?.cancel(stage);
+ const stillHere=()=>scene===place&&key===country&&!document.querySelector("dialog[open]")&&(!source||source.isConnected);
+ const open=()=>expansionJournal.openSighting(place,j,source);
+ if(f.type==="Wildlife"&&Array.isArray(f.xy)&&motion){motion.play({stage,x:f.xy[0],y:f.xy[1],name:f.name,stillHere,finish:open});return;}
+ open();
 }
 function journal(source,missing=false){
  if(details.open)close();

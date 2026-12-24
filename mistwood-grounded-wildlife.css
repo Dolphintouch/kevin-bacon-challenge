@@ -71,3 +71,7 @@
  text-indent:1.18rem;color:#f3efc7;text-shadow:0 1px 3px #172023,0 0 4px #070f1b;
 }
 #spots .hotspot.nature.glass-shelf-fungus-marker:not(:focus-visible){outline:none}
+
+/* Smaller subjects inherit the cool dusk palette and remain on their resting surface. */
+.walking-falls .scene #spots img.mistwood-art-demoiselle{filter:brightness(.96) saturate(.77) drop-shadow(0 0 .55px #132b326e)}
+.walking-falls .scene #spots img:is(.mistwood-art-frog,.mistwood-art-vole,.mistwood-art-woodlice){filter:brightness(.91) saturate(.78) contrast(.92) drop-shadow(0 .7px .9px #13221c9c)}
