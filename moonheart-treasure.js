@@ -49,6 +49,18 @@ function open({opener,mode,inventory,locks,unlock,journalCount,claim}){
 .stump-compass-face .needle{inset:17% 43%;background:linear-gradient(#a43335 0 50%,#244959 50% 100%);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);transform:rotate(var(--bearing,0deg));transition:transform .2s ease}
 .stump-compass-actions{display:flex;flex-wrap:wrap;gap:.35rem}
 @media(prefers-reduced-motion:reduce){.stump-compass-face .needle{transition:none}}
+.treasure-worktop{position:relative;isolation:isolate;overflow:hidden;border-radius:.7rem;border:1px solid #b4956fb0;margin:.6rem 0;background:#31292d}
+.treasure-worktop .treasure-art{border:0;margin:0;max-height:30dvh;width:100%;display:block;object-fit:cover;object-position:50% 58%}
+.treasure-worktop-objects{position:absolute;inset:0;pointer-events:none}
+.treasure-worktop-compass{position:absolute;left:31%;top:65%;width:min(15%,18dvh,145px);min-width:40px;transform:translate(-50%,-50%) rotate(-8deg);filter:drop-shadow(1px 6px 4px #3120179c)}
+.treasure-worktop-compass img{display:block;width:100%;height:auto;object-fit:contain}
+.treasure-worktop-compass .stump-compass-face{font-size:clamp(.58rem,1.35vw,.9rem);transform:perspective(350px) rotateX(24deg);box-shadow:inset 0 0 0 4px #57371666,0 4px 1px #8d6336,0 9px 7px #31201785}
+.treasure-worktop-puzzle{position:absolute;left:67%;top:64%;width:min(36%,27dvh);aspect-ratio:3/2;transform:translate(-50%,-50%) perspective(500px) rotateX(21deg) rotate(-5deg);border-radius:2%;box-shadow:0 7px 8px #412d2290}
+.treasure-worktop-puzzle.complete{border:clamp(2px,.5vw,6px) solid #98704b;background:#8f6d4b;box-sizing:border-box;overflow:hidden}
+.treasure-worktop-puzzle.complete img{display:block;width:100%;height:100%;object-fit:cover}
+.treasure-worktop-puzzle.complete:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(33.333% - .5px),#312c3677 33.333%,transparent calc(33.333% + .55px),transparent calc(66.666% - .5px),#312c3677 66.666%,transparent calc(66.666% + .55px)),linear-gradient(0deg,transparent calc(33.333% - .5px),#312c3677 33.333%,transparent calc(33.333% + .55px),transparent calc(66.666% - .5px),#312c3677 66.666%,transparent calc(66.666% + .55px));pointer-events:none}
+.treasure-worktop-puzzle.loose{box-shadow:none}
+.treasure-worktop-puzzle.loose span{position:absolute;width:27%;height:29%;border:1px solid #4933268f;border-radius:5%;background-image:url("moonlight-painted-moonheart.webp");background-size:300% 300%;box-shadow:0 2px 0 #8b6545,0 5px 4px #39281e78}
 .treasure-art{display:block;width:100%;height:auto;max-height:30dvh;object-fit:cover;object-position:50% 58%;border-radius:.7rem;border:1px solid #b4956fb0;margin:.6rem 0;box-sizing:border-box}
 .treasure-locks{display:grid;gap:.5rem;grid-template-columns:1fr 1fr}
 .treasure-lock,.treasure-journal{min-width:0;padding:.62rem;border:1px solid #af9cc67d;border-radius:.65rem;background:#1b263be0}
@@ -61,7 +73,7 @@ function open({opener,mode,inventory,locks,unlock,journalCount,claim}){
 .treasure-reward{display:grid;grid-template-columns:clamp(3.3rem,13vw,5.4rem) minmax(0,1fr);gap:.55rem;align-items:center;margin:.45rem 0 .25rem;color:#ffdf9e}
 .treasure-reward img{width:100%;height:clamp(3.3rem,12vw,5.4rem);object-fit:contain;filter:drop-shadow(0 .35rem .2rem #080f19a0)}
 .treasure-note{min-height:1.3em;color:#ccebd5;font-size:.91rem}
-@media(max-width:550px){.treasure-locks{grid-template-columns:1fr}.treasure-art{max-height:24dvh}.treasure-journal{margin-top:.5rem}}
+@media(max-width:550px){.treasure-locks{grid-template-columns:1fr}.treasure-art,.treasure-worktop .treasure-art{max-height:24dvh}.treasure-journal{margin-top:.5rem}}
 @media(prefers-reduced-motion:no-preference){.treasure-art[data-open="true"]{animation:treasure-glimpse .4s ease-out both}@keyframes treasure-glimpse{from{opacity:.65;filter:brightness(.85)}to{opacity:1;filter:none}}}
 `;document.head.append(style);
  }
@@ -79,6 +91,24 @@ function open({opener,mode,inventory,locks,unlock,journalCount,claim}){
  const intro=node("p",stumpMode?"A strip of old bark covers a hollow in the stump. The flat top is clear enough to work on.":"A small cedar chest lies beneath the roots. The clues to its two locks are hidden in the hollow stump across the grove.");
  const art=node("img",null,"treasure-art");art.width=800;art.height=490;
  const body=node("div"),last=node("section",null,"treasure-journal");
+ const worktop=node("div",null,"treasure-worktop"),objects=node("div",null,"treasure-worktop-objects");
+ objects.setAttribute("aria-hidden","true");worktop.append(art,objects);let searched=false,previewBearing=0,previewCompass=null;
+ function compassFace(){
+  const face=node("div",null,"stump-compass-face");face.setAttribute("aria-hidden","true");
+  face.append(node("span","N","north"),node("span","E","east"),node("span","S","south"),node("span","W","west"),node("span",null,"needle"));return face;
+ }
+ function drawWorktop(){
+  if(!stumpMode||!searched)return;const solved=locks();
+  objects.replaceChildren();const c=node("div",null,"treasure-worktop-compass");
+  if(solved.includes(0)){
+   const im=node("img");im.src="moonheart-stump-brass-compass.webp";im.alt="";im.addEventListener("error",()=>{const f=compassFace();f.style.setProperty("--bearing","45deg");c.replaceChildren(f)},{once:true});c.append(im);previewCompass=null;
+  }else{previewCompass=compassFace();previewCompass.style.setProperty("--bearing",previewBearing+"deg");c.append(previewCompass);}
+  const p=node("div",null,"treasure-worktop-puzzle "+(solved.includes(1)?"complete":"loose"));
+  if(solved.includes(1)){const pic=node("img");pic.src="moonlight-painted-moonheart.webp";pic.alt="";p.append(pic)}
+  else{const order=[4,0,6,2,8,1,5,3,7],scatter=[[2,9,-8],[35,1,8],[70,9,-4],[9,39,7],[38,45,-7],[68,41,9],[1,73,-5],[34,73,4],[71,72,-6]];order.forEach((n,i)=>{const [x,y,a]=scatter[i],tile=node("span");tile.style.cssText="left:"+x+"%;top:"+y+"%;transform:rotate("+a+"deg);background-position:"+(n%3*50)+"% "+(Math.floor(n/3)*50)+"%";p.append(tile)})}
+  objects.append(c,p);art.alt="A broad moonlit stump with a brass compass and "+(solved.includes(1)?"the completed Moonheart Grove picture puzzle.":"loose illustrated puzzle pieces.");
+  if(solved.length===2)intro.textContent="Both puzzles are solved. Your compass and completed Moonheart picture are still laid out on the stump.";
+ }
  const note=node("p",null,"treasure-note");note.setAttribute("role","status");
  function artFor(opened){
   art.dataset.open=String(opened);
@@ -98,15 +128,15 @@ function open({opener,mode,inventory,locks,unlock,journalCount,claim}){
  function seal(i,panel,message){
   const r=unlock(i);note.textContent=r.message;
   if(!r.ok)return false;
-  panel.replaceChildren(node("p",message));
-  chestLink.hidden=false;
+  panel.replaceChildren(...(i===1?[node("h3","Moonheart in pieces"),node("p",message)]:[node("p",message)]));
+  drawWorktop();chestLink.hidden=false;
   note.textContent="Choose Open the treasure chest to see your prize.";
   chestLink.focus();return true;
  }
  function compass(parent){
   const panel=node("section",null,"treasure-lock"),inner=node("div");
   panel.append(node("h3","The brass compass"),inner);parent.append(panel);
-  if(locks().includes(0)){inner.append(node("p","✓ Compass lock open. The compass drawer is ready."));return;}
+  if(locks().includes(0)){inner.append(node("p","✓ Compass lock open. Bearing North-east · 045°. The compass drawer is ready."));return;}
   const clue=node("p","Scratched into the bark: ‘From the moonlit pool, point halfway between North and East.’");
   const block=node("div",null,"stump-compass"),face=node("div",null,"stump-compass-face");
   face.setAttribute("aria-hidden","true");
@@ -116,7 +146,7 @@ function open({opener,mode,inventory,locks,unlock,journalCount,claim}){
   let angle=0;
   const names=["North","North-east","East","South-east","South","South-west","West","North-west"];
   function move(delta){
-   angle+=delta;face.style.setProperty("--bearing",angle+"deg");
+   angle+=delta;face.style.setProperty("--bearing",angle+"deg");previewBearing=angle;previewCompass?.style.setProperty("--bearing",angle+"deg");
    const i=((angle/45)%8+8)%8;bearingText.textContent=names[i]+" · "+String(i*45).padStart(3,"0")+"°";
   }
   const left=button("Turn left",()=>move(-45)),right=button("Turn right",()=>move(45));
@@ -181,13 +211,15 @@ function open({opener,mode,inventory,locks,unlock,journalCount,claim}){
  if(stumpMode){
   art.src="moonlight-backpack-stump.webp";art.alt="A broad sawn stump in the moonlit Australian woods.";
   if(locks().length)intro.textContent="A drawer is unlocked. Open the treasure chest to see your prizes, or search the stump to check the puzzles.";
-  const found=button("Search the hollow stump",()=>{
-   found.remove();
+  function showPuzzles(focus=false){
+   searched=true;body.replaceChildren();
    intro.textContent="Inside are a brass compass and a cloth pouch of picture pieces. You lay them out on the stump.";
-   body.style.display="grid";body.style.gap=".5rem";
-   compass(body);jigsaw(body);body.querySelector("h3")?.scrollIntoView({block:"nearest"});
-   const first=body.querySelector("button");first?.focus({preventScroll:true});
-  },"treasure-choice");body.append(found);
+   body.style.display="grid";body.style.gap=".5rem";drawWorktop();
+   compass(body);jigsaw(body);
+   if(focus)body.querySelector("button")?.focus({preventScroll:true});
+  }
+  if(locks().includes(0)&&locks().includes(1))showPuzzles();
+  else body.append(button("Search the hollow stump",()=>showPuzzles(true),"treasure-choice"));
  }else{
   const solved=locks();artFor(solved.length>0);
   body.className="treasure-locks";
@@ -202,7 +234,7 @@ function open({opener,mode,inventory,locks,unlock,journalCount,claim}){
   if(inventory().includes(2)||done===total)reward(last,2);
   else last.append(node("p",done+" of "+total+" Australian nature finds logged. Finish the journal to earn a "+cards[2].points+"-point "+cards[2].name+"."));
  }
- d.append(head,intro,art,body);if(!stumpMode)d.append(last);d.append(note);document.body.append(d);
+ d.append(head,intro,stumpMode?worktop:art,body);if(!stumpMode)d.append(last);d.append(note);document.body.append(d);
  d.addEventListener("close",()=>{d.remove();if(active===d){active=null;if(opener?.isConnected)opener.focus({preventScroll:true});}},{once:true});
  d.showModal();
 }
