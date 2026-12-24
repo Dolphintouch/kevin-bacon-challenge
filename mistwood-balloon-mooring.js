@@ -17,6 +17,8 @@ window.MistwoodBalloon=({stage,spots,markers,slot,player,soundAllowed})=>{
  let flightAnimations=[],flightSound,launchContext,lastBoard;
  let landingTimer, pendingTouchdown=false;
  let rideMusic,rideGain,rideContext,rideTimer,rideButton,rideScene,musicPref=null,musicPlaying=false,musicRun=0;
+ try{const v=sessionStorage.getItem("dolphintouch-balloon-music");if(v==="yes"||v==="no")musicPref=v==="yes"}catch{}
+ function preferMusic(v){musicPref=v;try{sessionStorage.setItem("dolphintouch-balloon-music",v?"yes":"no")}catch{}}
  function volumeRamp(value,seconds){
   if(rideGain&&rideContext){const p=rideGain.gain,t=rideContext.currentTime;if(p.cancelAndHoldAtTime)p.cancelAndHoldAtTime(t);else{p.cancelScheduledValues(t);p.setValueAtTime(p.value,t);}p.linearRampToValueAtTime(value,t+seconds);}
   else if(rideMusic){try{rideMusic.volume=value}catch{}}
@@ -36,17 +38,17 @@ window.MistwoodBalloon=({stage,spots,markers,slot,player,soundAllowed})=>{
    try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){rideContext=new AC();rideGain=rideContext.createGain();rideGain.gain.value=0;rideContext.createMediaElementSource(rideMusic).connect(rideGain).connect(rideContext.destination);}}catch{rideGain=null}
   }
   musicUI(true);rideContext?.resume().catch(()=>{});
-  volumeRamp(.7,boarded?3.3:.65);
+  volumeRamp(.30,boarded?3.3:1.2);
   rideMusic.play().then(()=>{if(token!==musicRun&&!musicPlaying)rideMusic.pause()}).catch(()=>{if(token===musicRun){stopMusic(true);rideButton.title="Music couldn't play. Tap to try again."; }});
  }
  function showMusic(scene,boarded){
   rideScene=scene;
-  rideButton=button("♫ Flight music",()=>{musicPref=!musicPlaying;if(musicPlaying)stopMusic();else startMusic();},"quiet");
-  rideButton.setAttribute("aria-pressed","false");rideButton.title="Rising Above the Enchanted · created by Dolphintouch with Suno";
+  rideButton=button("♫ Flight music",()=>{preferMusic(!musicPlaying);if(musicPlaying)stopMusic();else startMusic();},"quiet");
+  rideButton.setAttribute("aria-pressed",String(musicPlaying));rideButton.title="Rising Above the Enchanted · created by Dolphintouch with Suno";
   markers.append(rideButton);mounted.push(rideButton);
-  if(boarded&&soundAllowed()&&musicPref!==false)startMusic(true);
+  if((boarded&&soundAllowed()&&musicPref!==false)||musicPref===true)startMusic(boarded);
  }
- document.addEventListener("visibilitychange",()=>{if(document.hidden)stopMusic(true)});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)stopMusic(true);else if(rideScene&&musicPref===true)startMusic()});
  window.addEventListener("pagehide",()=>stopMusic(true,true));
  function resumeSound(){
   if(!soundAllowed())return;
@@ -241,10 +243,10 @@ window.MistwoodBalloon=({stage,spots,markers,slot,player,soundAllowed})=>{
    paperSound=new Audio("gear-book-paper.wav");paperSound.volume=.4;paperSound.play().catch(()=>{});
   }
  }
- function reset(){
+ function reset(keepMusic=false){
   clearTimeout(timer);clearTimeout(landingTimer);landingTimer=null;
   stopFlightMotion();stopFlightSound();
-  stopMusic(true,true);rideScene=null;rideButton=null;
+  if(!keepMusic)stopMusic(false,false);rideScene=null;rideButton=null;
   returnTarget=null;sendOff=null;
   for(const n of mounted)n.remove();
   mounted=[];
@@ -254,7 +256,8 @@ window.MistwoodBalloon=({stage,spots,markers,slot,player,soundAllowed})=>{
  function install(scene){
   const touchedDown=scene==="balloon-mooring"&&pendingTouchdown;
   pendingTouchdown=false;
-  reset();
+  const continuing=!!rideScene&&(scene==="balloon-day"||scene==="balloon-sunset");
+  reset(continuing);
   if(touchedDown){settleBasket();landingAudio()}
   if(scene!=="balloon-day"&&scene!=="balloon-sunset")return;
   const boarded=lastBoard?.destination===scene&&Date.now()-lastBoard.when<5000;
@@ -289,6 +292,6 @@ window.MistwoodBalloon=({stage,spots,markers,slot,player,soundAllowed})=>{
   };
   if(reduced())reveal();else timer=setTimeout(reveal,2550);
  }
- return {install,reset,armLaunch,land,toggleSound:()=>{if(!soundAllowed()){hush();stopFlightSound();stopMusic(true)}else if(rideScene&&musicPref!==false)startMusic()}};
+ return {install,reset,armLaunch,land,toggleSound:()=>{if(!soundAllowed()){preferMusic(false);hush();stopFlightSound();stopMusic(true)}else if(rideScene&&musicPref!==false)startMusic()}};
 };
 })();

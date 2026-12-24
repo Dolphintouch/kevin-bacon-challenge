@@ -29,16 +29,18 @@
   addControl(row=>startNav.append(row),"entrance-glade-music","pam-entrance-music");
   if(tips)addControl(row=>tips.after(row),"pam-help-music");
   const onStart=()=>document.documentElement.dataset.trailEntrance==="welcome";
-  const inIntro=()=>onStart()||welcome.open;
+  const inIntro=()=>onStart()||welcome.open||!!help?.open;
   const theme=()=>welcome.open||help?.open?"pam":"start";
   const tracks={
    start:{src:"whispers-of-the-ancient-grove.mp3?v=3",title:"Whispers of the Ancient Grove"},
    pam:{src:"pam-welcome-to-woodshop.mp3?v=1",title:"Welcome to the Woodshop"}
   };
-  let player,context,gain,wanted=false,restart=0,fadeTimer=0,track=null,pendingTrack=null;
+  let player,context,gain,wanted=false,playing=false,blocked=false,restart=0,fadeTimer=0,track=null,pendingTrack=null;
+  try{wanted=sessionStorage.getItem("dolphintouch-pam-music")==="yes"}catch{}
+  function prefer(on){wanted=on;try{sessionStorage.setItem("dolphintouch-pam-music",on?"yes":"no")}catch{}}
   const sound=()=>document.getElementById("field-sound-open");
   const volume=()=>Number(document.getElementById("field-volume")?.value??25);
-  const level=()=> (sound()?.getAttribute("aria-pressed")==="true" ? .24+.76*volume()/100 : .82)*(theme()==="pam"?.55:1);
+  const level=()=> (sound()?.getAttribute("aria-pressed")==="true" ? .18+.42*volume()/100 : .40)*(theme()==="pam"?.60:1);
   let lastMaster;
   function audio(){
    if(player)return player;
@@ -63,51 +65,54 @@
    }else if(player){try{player.volume=level}catch{}}
   }
   function toggle(active){
-   wanted=active;
+   playing=active;
    for(const {button,status} of controls){
     button.setAttribute("aria-pressed",String(active));
     button.title=tracks[theme()].title;status.textContent=active?"Playing softly":"";
    }
   }
   function stop(immediate=false,rewind=false){
+   if(!playing&&!pendingTrack&&!immediate)return;
    ++restart;clearTimeout(fadeTimer);pendingTrack=null;toggle(false);
    if(!player)return;
    const finish=()=>{player.pause();if(rewind){try{player.currentTime=0}catch{}}};
-   ramp(0,immediate?0:.22);
+   ramp(0,immediate?0:.45);
    if(immediate||!gain){finish();return;}
-   fadeTimer=setTimeout(finish,235);
+   fadeTimer=setTimeout(finish,465);
   }
   function startTrack(mode,selected){
    clearTimeout(fadeTimer);pendingTrack=null;const run=++restart;
    const bed=audio();
    if(track!==mode){bed.pause();bed.src=tracks[mode].src;track=mode;}
-   toggle(true);context?.resume().catch(()=>{});
-   ramp(level(),.45);
-   bed.play().then(()=>{if(run!==restart&&!wanted)bed.pause();}).catch(()=>{
+   blocked=false;toggle(true);context?.resume().catch(()=>{});
+   ramp(level(),1.0);
+   bed.play().then(()=>{if(run!==restart&&!playing)bed.pause();}).catch(()=>{
     if(run!==restart)return;
-    stop(true);
+    blocked=true;stop(true);
     (selected||controls.find(c=>c.button.id===(theme()==="pam"?"pam-glade-music":"entrance-glade-music")))?.status.replaceChildren("Music couldn’t play. Tap to try again.");
    });
   }
   function playToggle(event){
-   if(wanted){stop();return;}
+   if(playing){prefer(false);stop();return;}
    if(!inIntro()||document.hidden)return;
+   prefer(true);blocked=false;
    startTrack(theme(),controls.find(c=>c.button===event.currentTarget));
   }
   function syncStage(){
-   if(!wanted)return;
-   if(!inIntro()){stop(false,true);return;}
+   if(!wanted||!inIntro()||document.hidden){stop(document.hidden);return;}
+   if(blocked)return;
    const next=theme();
+   if(!playing){startTrack(next);return;}
    if(next===track){
     if(pendingTrack){clearTimeout(fadeTimer);pendingTrack=null;ramp(level(),.25);}
     return;
    }
    if(next===pendingTrack)return;
    clearTimeout(fadeTimer);pendingTrack=next;
-   ramp(0,.24);fadeTimer=setTimeout(()=>{
+   ramp(0,.42);fadeTimer=setTimeout(()=>{
     if(!wanted||!inIntro())return;
     startTrack(theme());
-   },250);
+   },435);
   }
   const stage=new MutationObserver(syncStage);
   stage.observe(document.documentElement,{attributes:true,attributeFilter:["data-trail-entrance"]});
@@ -119,17 +124,18 @@
   welcome.addEventListener("submit",()=>{
    queueMicrotask(()=>{if(!onStart()&&(!welcome.open||welcome.querySelector(".pam-exit-art")))stop();});
   });
-  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop(true);});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop(true);else syncStage();});
   window.addEventListener("pagehide",()=>stop(true,true));
   document.addEventListener("input",e=>{if(wanted&&!pendingTrack&&e.target.id==="field-volume")ramp(level(),.1);});
   const monitor=new MutationObserver(()=>{
    const current=sound()?.getAttribute("aria-pressed");
-   if(lastMaster==="true"&&current==="false"&&wanted)stop(true);
+   if(lastMaster==="true"&&current==="false"&&wanted){prefer(false);stop(true);}
    else if(wanted&&!pendingTrack&&current==="true"&&lastMaster!==current)ramp(level(),.1);
    lastMaster=current;
   });
   const master=sound();
   if(master){lastMaster=master.getAttribute("aria-pressed");monitor.observe(master,{attributes:true,attributeFilter:["aria-pressed"]});}
+  if(inIntro()&&wanted)syncStage();
  }
  document.addEventListener("DOMContentLoaded",mount,{once:true});
 })();

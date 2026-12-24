@@ -263,8 +263,10 @@ function mountShopMusic(shop){
  const note=words("span","","trail-shop-music-note");note.setAttribute("role","status");
  row.append(button,note);
  let media,ac,gain,run=0,timer=0,playing=false,pref=null;
+ try{const v=sessionStorage.getItem("dolphintouch-shop-music");if(v==="yes"||v==="no")pref=v==="yes"}catch{}
+ function prefer(v){pref=v;try{sessionStorage.setItem("dolphintouch-shop-music",v?"yes":"no")}catch{}}
  const master=()=>document.getElementById("field-sound-open")||document.getElementById("regionalSound");
- function level(){const v=parseFloat(document.getElementById("field-volume")?.value);return master()?.getAttribute("aria-pressed")==="true"&&Number.isFinite(v)?(.24+.76*v/100)*.8:.76;}
+ function level(){const v=parseFloat(document.getElementById("field-volume")?.value);return master()?.getAttribute("aria-pressed")==="true"&&Number.isFinite(v)?(.16+.4*v/100)*.6:.32;}
  function ramp(v,sec){
   if(gain&&ac){const now=ac.currentTime,g=gain.gain;if(g.cancelAndHoldAtTime)g.cancelAndHoldAtTime(now);else{g.cancelScheduledValues(now);g.setValueAtTime(g.value,now);}g.linearRampToValueAtTime(v,now+sec)}
   else if(media){try{media.volume=v}catch{}}
@@ -278,26 +280,27 @@ function mountShopMusic(shop){
  }
  function stop(immediate=false){
   ++run;clearTimeout(timer);state(false);if(!media)return;
-  ramp(0,immediate?0:.22);const pause=()=>media.pause();
-  if(immediate||!gain)pause();else timer=setTimeout(pause,235);
+  ramp(0,immediate?0:.45);const pause=()=>media.pause();
+  if(immediate||!gain)pause();else timer=setTimeout(pause,465);
  }
  function play(){
   if(!shop.open||document.hidden||playing)return;
   clearTimeout(timer);const token=++run;const bed=audio();state(true);
-  ac?.resume().catch(()=>{});ramp(level(),.35);
+  ac?.resume().catch(()=>{});ramp(level(),1.1);
   bed.play().then(()=>{if(token!==run&&!playing)bed.pause()}).catch(()=>{if(token===run){stop(true);note.textContent=" · Tap to try again";}});
  }
- function toggle(){pref=!playing;if(playing)stop();else play()}
+ function toggle(){prefer(!playing);if(playing)stop();else play()}
  function open(browse){
-  if(browse&&(pref===true||(pref!==false&&master()?.getAttribute("aria-pressed")==="true")))play();
+  let scenic=false;try{scenic=sessionStorage.getItem("dolphintouch-scenic-music")==="yes"}catch{}
+  if(browse&&(pref===true||(pref!==false&&(master()?.getAttribute("aria-pressed")==="true"||scenic))))play();
  }
  shop.addEventListener("close",()=>stop());shop.addEventListener("cancel",()=>stop());
  new MutationObserver(()=>{if(!shop.open)stop()}).observe(shop,{attributes:true,attributeFilter:["open"]});
- document.addEventListener("visibilitychange",()=>{if(document.hidden)stop(true)});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)stop(true);else if(shop.open)open(true)});
  window.addEventListener("pagehide",()=>stop(true));
  document.addEventListener("input",e=>{if(playing&&e.target.id==="field-volume")ramp(level(),.12)});
  // Mute with the game's own sound control, if it is changed while shopping.
- document.addEventListener("click",e=>{if(playing&&e.target.closest?.("#field-sound-open,#regionalSound"))queueMicrotask(()=>{if(master()?.getAttribute("aria-pressed")==="false")stop(true)})});
+ document.addEventListener("click",e=>{if(playing&&e.target.closest?.("#field-sound-open,#regionalSound"))queueMicrotask(()=>{if(master()?.getAttribute("aria-pressed")==="false"){prefer(false);stop(true)}})});
  return {row,open};
 }
 

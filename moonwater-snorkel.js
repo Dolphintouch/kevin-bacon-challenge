@@ -86,8 +86,9 @@
   const level=()=>Math.max(0,Math.min(1,Number(document.getElementById("field-volume")?.value??25)/100||0));
   // Separately controlled, very quiet music bed; NOAA calls remain independent.
   let oceanAudio=null,oceanContext=null,oceanGain=null,oceanButton=null,oceanActive=false,oceanWanted=true,oceanRun=0,oceanTimer=0;
-  const oceanMaster=()=>!document.getElementById("map-dialog")?.open&&document.documentElement.dataset.trailEntrance!=="welcome"&&!(window.parent!==window&&new URLSearchParams(location.search).has("book-chapter"))&&document.getElementById("field-sound-open")?.getAttribute("aria-pressed")==="true";
-  const oceanLevel=()=>level()*.45;
+  try{oceanWanted=sessionStorage.getItem("dolphintouch-ocean-music")!=="no"}catch{}
+  const oceanMaster=()=>!document.getElementById("map-dialog")?.open&&!document.querySelector('.trail-backpack-music-toggle[aria-pressed="true"],.trail-shop-music button[aria-pressed="true"],.pam-glade-music-toggle[aria-pressed="true"]')&&document.documentElement.dataset.trailEntrance!=="welcome"&&!(window.parent!==window&&new URLSearchParams(location.search).has("book-chapter"))&&document.getElementById("field-sound-open")?.getAttribute("aria-pressed")==="true";
+  const oceanLevel=()=>level()*.27;
   function oceanRamp(v,seconds){
    if(!oceanAudio)return;
    if(oceanGain&&oceanContext){
@@ -97,21 +98,23 @@
    }else oceanAudio.volume=v;
   }
   function oceanLabel(playing){
-   if(!oceanButton)return;
+   if(!oceanButton||oceanButton.getAttribute("aria-pressed")===String(playing))return;
    oceanButton.textContent=playing?"♫ Ocean music on":"♫ Ocean music off";
    oceanButton.setAttribute("aria-pressed",String(playing));
   }
   function oceanStop(immediate=false,rewind=false){
-   const run=++oceanRun;clearTimeout(oceanTimer);
+   if(oceanTimer&&!immediate)return;
+   if(!oceanTimer&&oceanAudio?.paused&&!immediate){oceanLabel(false);return;}
+   const run=++oceanRun;clearTimeout(oceanTimer);oceanTimer=0;
    oceanLabel(false);
    if(!oceanAudio)return;
    oceanRamp(0,immediate?0:.3);
-   const stop=()=>{if(run!==oceanRun)return;oceanAudio.pause();if(rewind)try{oceanAudio.currentTime=0}catch{}};
+   const stop=()=>{if(run!==oceanRun)return;oceanAudio.pause();oceanTimer=0;if(rewind)try{oceanAudio.currentTime=0}catch{}};
    if(immediate||!oceanGain)stop();else oceanTimer=setTimeout(stop,320);
   }
   function syncOcean(){
-   if(!oceanActive||!oceanWanted||!oceanMaster()||document.hidden||!level()){oceanStop(true);return;}
-   clearTimeout(oceanTimer);const run=++oceanRun;
+   if(!oceanActive||!oceanWanted||!oceanMaster()||document.hidden||!level()){oceanStop(document.hidden||!oceanWanted||!level()||document.getElementById("field-sound-open")?.getAttribute("aria-pressed")!=="true");return;}
+   clearTimeout(oceanTimer);oceanTimer=0;const run=++oceanRun;
    if(!oceanAudio){
     oceanAudio=new Audio("ocean-serenity.mp3");oceanAudio.preload="none";oceanAudio.loop=true;oceanAudio.volume=0;
     try{
@@ -127,7 +130,7 @@
   function leaveOcean(){
    oceanActive=false;oceanButton=null;
    // go() immediately mounts the next reef room; don't restart music there.
-   queueMicrotask(()=>{if(!oceanActive)oceanStop(false,true);});
+   queueMicrotask(()=>{if(!oceanActive)oceanStop(false,false);});
   }
   window.addEventListener("pagehide",()=>oceanStop(true,true));
   function stopCall(){if(callAudio){callAudio.pause();callAudio.remove();callAudio=null;}callKind=null;}
@@ -158,6 +161,7 @@
   document.addEventListener("visibilitychange",()=>{syncCall();syncOcean();});
   const bindSound=()=>{
    const observer=new MutationObserver(()=>{syncCall();syncOcean();});
+   observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:["aria-pressed"]});
    for(const id of ["field-sound-open","field-effects-enabled"]){
     const b=document.getElementById(id);if(b)observer.observe(b,{attributes:true,attributeFilter:["aria-pressed"]});
    }
@@ -300,7 +304,7 @@
     oceanActive=true;
     oceanButton=control("♫ Ocean music off",false,()=>{
      if(!oceanMaster()){note.textContent="Enable Sound at the top to hear Ocean Serenity.";return;}
-     oceanWanted=!(oceanAudio&&!oceanAudio.paused&&oceanWanted);syncOcean();
+     oceanWanted=!(oceanAudio&&!oceanAudio.paused&&oceanWanted);try{sessionStorage.setItem("dolphintouch-ocean-music",oceanWanted?"yes":"no")}catch{}syncOcean();
     });
     oceanButton.title="Ocean Serenity · generated with Treblo · very soft music";
     syncOcean();
