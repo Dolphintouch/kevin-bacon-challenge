@@ -26,7 +26,7 @@ function clean(x){const o=blank();if(!x||typeof x!=="object")return o;o.last=typ
 function data(owner){return clean(read(PREFIX+norm(owner)))}
 function persist(owner,s){try{localStorage.setItem(PREFIX+norm(owner),JSON.stringify(s));return true}catch{return false}}
 function arrival(s,region,title){const key=region+":"+title,t=tales[region];if(s.last===key)return false;s.last=key;if(t&&t.place===title){let e=s.entries[region]||{visits:0,kind:0};e={...e,visits:Math.min(3,e.visits+1),kind:e.kind===1?2:e.kind};s.entries[region]=e;}if(returnWonders[region]?.place===title)s.wonders[region]=Math.min(2,(s.wonders[region]||0)+1);return true}
-let activeOwner=null;
+let activeOwner=null,activeRegion=null;
 function defaultOwner(){if(location.pathname.endsWith("little-wonders-expansion.html")&&activeOwner!==null)return activeOwner;const au=read("dolphintouch-little-wonders-expedition")?.player;return au||(isFrame?read("dolphintouch-europe-preview-player-v1"):"")||""}
 const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
 const button=(label,fn)=>{const b=make("button",label,"quiet");b.type="button";b.addEventListener("click",fn);return b};
@@ -90,7 +90,7 @@ function openReturnWonder(w,art,opener){
  const box=make("div",undefined,"kindness-scene return-wonder-scene"),im=make("img");im.src=art;im.alt=w.place;box.append(im);wonderLayer(box,w,true);
  m.d.append(box,make("p",w.text),make("p","Stay a little while if you like. This moment will be here whenever you return.","kindness-note"));m.show();
 }
-function scene({region,title,owner,stage,controls,art}){if(isFrame)return;activeOwner=owner||"";const t=tales[region];if(!stage||!controls)return;
+function scene({region,title,owner,stage,controls,art}){if(isFrame)return;activeOwner=owner||"";activeRegion=region;const t=tales[region];if(!stage||!controls)return;
  const sceneInfo={region,title,owner:activeOwner,stage,controls,art};
  for(const feature of ["TrailMicroWorlds","TrailNightSky","TrailWeatherWonders"]){try{window[feature]?.scene?.(sceneInfo)}catch(error){console.warn("An optional trail wonder could not open.",feature,error)}}
  stage.querySelectorAll(":scope > .kindness-glow,:scope > .return-wonder").forEach(n=>n.remove());const s=data(activeOwner);const changed=arrival(s,region,title);if(changed&&!persist(activeOwner,s))return;
@@ -111,7 +111,7 @@ function additionalBooks(){
  for(const pocket of document.querySelectorAll(".book-pocket")){
   if(pocket.querySelector(".trail-new-journal-buttons"))continue;
   const row=make("div",undefined,"trail-new-journal-buttons");
-  const add=(name,module)=>{if(!window[module]?.open)return;const b=button(name,()=>window[module].open(defaultOwner(),b));row.append(b)};
+  const add=(name,module)=>{if(!window[module]?.open)return;const b=button(name,()=>window[module].open(defaultOwner(),b,activeRegion||new URLSearchParams(location.search).get('reading-region')||undefined));row.append(b)};
   add("✧ Night Sky Journal","TrailNightSky");
   add("⌕ Tiny Worlds Notebook","TrailMicroWorlds");
   if(row.childElementCount)pocket.append(row);

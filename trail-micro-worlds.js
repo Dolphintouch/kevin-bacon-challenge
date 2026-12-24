@@ -127,6 +127,6 @@ function scene({region,title,owner,stage,controls,art}={}){
  b.dataset.trailTone="read";b.title="Use the brass magnifying glass to explore a miniature habitat";
  controls.append(b);
 }
-function open(owner,from){renderNotebook(owner??activeOwner,from);}
+function open(owner,from,region){renderNotebook(owner??activeOwner,from,region);}
 window.TrailMicroWorlds=Object.freeze({scene,open});
 })();

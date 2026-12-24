@@ -488,14 +488,14 @@ function pack(source){
   const cleanup=()=>{window.removeEventListener("message",listener);details.classList.remove("exp-pack-overlay");iframe.remove();};
   details.addEventListener("close",cleanup,{once:true});
   window.addEventListener("message",listener);
-  iframe.hidden=true;iframe.src="trail-of-little-wonders.html?book-chapter=backpack&v=community-kevins-1";
+  iframe.hidden=true;iframe.src="trail-of-little-wonders.html?book-chapter=backpack&reading-region="+key+"&v=three-wonders-2";
   setTimeout(()=>{if(iframe.isConnected&&iframe.hidden){note.textContent="The backpack is taking a moment to load.";iframe.hidden=false;}},6500);
   return;
  }
  sheet("Your trail backpack",source);
  dialogBody.append(el("div",null,"pack-paper"));
  const options=el("div",null,"actions");
- options.append(btn("Trail letters",e=>window.TrailKindness?.openLetters(player,e.currentTarget)));if(window.TrailNightSky?.open)options.append(btn("Night Sky Journal",e=>window.TrailNightSky.open(player,e.currentTarget)));if(window.TrailMicroWorlds?.open)options.append(btn("Tiny Worlds Notebook",e=>window.TrailMicroWorlds.open(player,e.currentTarget)));
+ options.append(btn("Trail letters",e=>window.TrailKindness?.openLetters(player,e.currentTarget)));if(window.TrailNightSky?.open)options.append(btn("Night Sky Journal",e=>window.TrailNightSky.open(player,e.currentTarget,key)));if(window.TrailMicroWorlds?.open)options.append(btn("Tiny Worlds Notebook",e=>window.TrailMicroWorlds.open(player,e.currentTarget,key)));
  options.append(btn("Use brass magnifying glass",()=>{details.addEventListener("close",()=>equipPreviewMagnifier(q("pack")),{once:true});close();}));
  options.append(btn("Open Field Journal",e=>window.TrailBookChapters?window.TrailBookChapters.open("field",key,e.currentTarget):journal(source)),btn("Open Scrapbook",e=>album(e.currentTarget)),btn("Open Mythical Journal",e=>window.TrailBookChapters?.open("mythical",key,e.currentTarget)));
  const travellers=el("section",null,"trail-traveller-pack");dialogBody.append(travellers);window.TrailTravellingTags?.renderBackpack(travellers);
