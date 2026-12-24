@@ -1,0 +1,10 @@
+/* One dimensional rose-marked sign for the six optional folklore walks. */
+button.roseglass-scene-sign{position:absolute!important;left:var(--rose-x)!important;top:var(--rose-y)!important;transform:translate(-50%,-80%)!important;width:clamp(46px,7.8%,92px)!important;height:auto!important;min-width:44px!important;min-height:44px!important;aspect-ratio:2/3!important;display:block!important;overflow:visible!important;background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important;border-radius:.4rem!important;z-index:4;cursor:pointer;pointer-events:auto}
+button.roseglass-scene-sign img{width:100%!important;height:100%!important;object-fit:contain!important;display:block!important;filter:drop-shadow(1px 3px 2px #161226aa)}
+button.roseglass-scene-sign:focus-visible,button.roseglass-scene-sign:hover{outline:2px solid #f8c6dc!important;outline-offset:3px}
+button.roseglass-map-link{display:flex;align-items:center;justify-content:center;gap:.4rem;flex-wrap:wrap;width:max-content;max-width:100%;margin:.55rem auto;min-height:44px;padding:.25rem .7rem;color:#ffe0ef;border:1px solid #cb96b5;border-radius:.6rem;background:linear-gradient(145deg,#49303e,#302439);font:600 .9rem system-ui;cursor:pointer}
+button.roseglass-map-link img{width:25px;height:36px;object-fit:contain;display:inline-block}
+.roseglass-atlas-label{display:block;color:#ffcbe3;font:600 .76rem/1.4 system-ui;margin-top:.18rem}
+@media(prefers-reduced-motion:reduce){button.roseglass-scene-sign{transition:none}}
+
+.map a.pin .roseglass-pin-bloom{position:absolute;right:-.32em;top:-.34em;font-size:.72em;line-height:1;color:#ffc3da;background:#48283f;border:1px solid #ffd2ea;padding:.14em;border-radius:50%;box-shadow:0 1px 4px #221b30;pointer-events:none}

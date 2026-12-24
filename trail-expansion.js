@@ -202,7 +202,7 @@ function draw(move=false){
  if(f.magic){const [x,y,w,h]=f.magic.water;glow.style.setProperty("--mx",x+"%");glow.style.setProperty("--my",y+"%");glow.style.setProperty("--mw",w+"%");glow.style.setProperty("--mh",h+"%");}
  if(activeMoment)glow.dataset.moment=activeMoment;
  window.TrailRegionalShops?.render({region:key,area:0,stop:scene,spots:q("hotspots"),controls:q("actions"),player});
- if(scene===0)action(f.onward||"Follow the trail","↑",()=>nav(1),f.onwardXY,"on");
+ if(scene===0){action(f.onward||"Follow the trail","↑",()=>nav(1),f.onwardXY,"on");action("✿ Roseglass Trail · Discover the legends","✿",()=>location.assign("mythical-places.html?region="+key+"&v=six-roseglass-1"));const pos={de:[88,84],nl:[60,82],sc:[12,84]}[key];if(pos)window.TrailRoseglassSigns?.mark(q("hotspots"),key,...pos);}
  else {const back=f.backTo??0;action("Back to "+cfg.scenes[back].name,"↶",()=>nav(back),f.returnXY,"back");}
  if(scene>0&&f.onward&&cfg.scenes[f.onwardTo??scene+1]){const target=f.onwardTo??scene+1,allowed=canEnter(target);action(allowed?f.onward:"Explore onward · previous cache needed",allowed?"↑":"◇",()=>{if(allowed)nav(target);else{const prior=levelList().find(l=>l.n<levelAt(target).n&&!levelSigned(l));stat("First sign "+prior.name+". You can return to it using the local map.");}},f.onwardXY,allowed?"on":"clue");}
  if(f.side&&!f.magic)action("Sit beside the millstream","✦",()=>stat("The lantern dances in the water as the gentle stream slips past."));
@@ -349,7 +349,7 @@ function mapOpen(source,choice=levelAt().n){
   const li=el("li",null,"card"),b=btn(s.name,()=>nav(i));b.disabled=!data.visited.includes(i)||!canEnter(i);
   li.append(picture(s.art,s.alt),b,el("p",i===scene?"You are here.":!canEnter(i)?"Complete the earlier cache to unlock.":b.disabled?"Follow the trail to discover this spot.":i===0?"Trailhead":"Level "+(levelAt(i).n+1)));list.append(li);
  });
- roll.append(list);base.append(roll);dialogBody.append(base);
+ window.TrailRoseglassSigns?.map(roll,key);roll.append(list);base.append(roll);dialogBody.append(base);
 }
 function gpsOpen(source){
  sheet("Trail GPS",source);

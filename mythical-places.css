@@ -110,3 +110,6 @@ dialog{width:min(43rem,calc(100% - 1.35rem));max-height:calc(100dvh - 1.3rem);ov
 .myth-folio-nav output{text-align:center;color:#f1d7e3;font-size:clamp(.69rem,2.5vw,.91rem);white-space:nowrap}
 #myth-page-sound{font-size:.8rem}
 @media(prefers-reduced-motion:reduce){.myth-folio[data-unfolding] .myth-cover,.myth-folio[data-unfolding] .myth-folio-pages{animation:none}.myth-folio[data-unfolding] .myth-cover{display:none}}
+
+/* New Roseglass visions: a softly edged apparition, not a pasted wildlife sticker. */
+#rose-glimpse.rose-dream-vision{inset:auto;left:var(--vision-x,50%);top:var(--vision-y,50%);width:25%;height:auto;aspect-ratio:1;object-fit:cover;transform:translate(-50%,-50%);border-radius:50%;mask-image:radial-gradient(ellipse,#000 25%,#000c 44%,#0005 65%,transparent 76%);-webkit-mask-image:radial-gradient(ellipse,#000 25%,#000c 44%,#0005 65%,transparent 76%);filter:saturate(.83) brightness(.94) sepia(.12);mix-blend-mode:screen;pointer-events:none}

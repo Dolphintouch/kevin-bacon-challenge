@@ -239,7 +239,10 @@ window.MythicalLore={
   "intros": {
     "au": "A quiet billabong gathers stories from around Australia. Let your eyes adjust before you reach for the Rose Glasses.",
     "uk": "A beck winds past the old stonework. Legends from different parts of Britain cross paths here.",
-    "us": "Moonlight falls between the pines. This invented glade gathers American legends from far beyond its own trail."
+    "us": "Moonlight falls between the pines. This invented glade gathers American legends from far beyond its own trail.",
+    "de": "Quiet woodland paths gather stories from Germany’s fairy-tale towns.",
+    "nl": "Look along the reeds for tales of the Dutch countryside.",
+    "sc": "The Highlands hold stories in the shadows of the heather."
   },
   "pickups": {
     "au": [
@@ -253,6 +256,18 @@ window.MythicalLore={
     "us": [
       26,
       84
+    ],
+    "de": [
+      49,
+      83
+    ],
+    "nl": [
+      49,
+      83
+    ],
+    "sc": [
+      49,
+      83
     ]
   },
   "second": {
@@ -267,6 +282,18 @@ window.MythicalLore={
     "us": {
       "place": "Gloaming Lake",
       "intro": "Twilight rests on an imagined Northwoods lake, where two American stories meet at the water’s edge."
+    },
+    "de": {
+      "place": "The Piper’s Lantern Walk",
+      "intro": "Follow the millstream deeper into the tales."
+    },
+    "nl": {
+      "place": "The Lantern Harbour",
+      "intro": "Look out towards the mist over an imagined old harbour."
+    },
+    "sc": {
+      "place": "Loch of Old Stories",
+      "intro": "Look out across the still waters and picture tales from the lochs and islands."
     }
   },
   "third": {
@@ -281,6 +308,18 @@ window.MythicalLore={
     "us": {
       "place": "Whisperbend River",
       "intro": "Trade the lakeshore path for a slow freshwater bend. Keep one eye on the water and the other on the rocks."
+    },
+    "de": {
+      "place": "Rhine of Roses",
+      "intro": "A silver river winds between imagined cliffs."
+    },
+    "nl": {
+      "place": "Waterwolf Fen",
+      "intro": "The reeds whisper stories of water, wind and the sea."
+    },
+    "sc": {
+      "place": "Orkney’s Roseglass Shore",
+      "intro": "An imagined island shoreline gathers stories from Orkney."
     }
   },
   "fourth": {
@@ -325,6 +364,27 @@ window.MythicalLore={
         "Public stories shared with guidance from Eastern Band of Cherokee Indians storytellers · Visit Cherokee NC",
         "https://visitcherokeenc.com/cherokee-legends/"
       ]
+    ],
+    "de": [
+      [
+        "German Fairy Tale Route",
+        "Visit places and discover their stories",
+        "https://www.germany.travel/en/campaign/fairytale-route/home.html"
+      ]
+    ],
+    "nl": [
+      [
+        "The Dutch folktale collection",
+        "Research and context from the Meertens Institute",
+        "https://meertens.knaw.nl/meertens-onderzoek/verhalen-van-stad-en-streek-sagen-en-legenden-in-nederland/"
+      ]
+    ],
+    "sc": [
+      [
+        "Orcadian folktales",
+        "Historic Environment Scotland describes local storytelling traditions",
+        "https://blog.historicenvironment.scot/2024/09/orkney-folktales-the-outrun/"
+      ]
     ]
   },
   "masks": {
@@ -358,5 +418,242 @@ window.MythicalLore={
         10
       ]
     }
-  }
+  },
+  "de": [
+    [
+      "Bremen Town Musicians",
+      "Four animal friends stand one above another in the lantern light.",
+      "In the Grimm fairy tale, a donkey, dog, cat and rooster leave their old lives behind and seek a brighter future together. Bremen celebrates the four companions.",
+      "https://www.germany.travel/en/cities-culture/fairytale-towns.html",
+      "German National Tourist Board",
+      [
+        48,
+        55
+      ]
+    ],
+    [
+      "Frog Prince",
+      "A tiny crowned frog waits by the water.",
+      "The Frog Prince is a Grimm fairy tale, told in variants about an enchanted prince and a promise. The little crown is this trail’s imaginative detail.",
+      "https://www.germany.travel/en/cities-culture/fairytale-towns.html",
+      "German National Tourist Board",
+      [
+        78,
+        65
+      ]
+    ],
+    [
+      "Seven Dwarfs",
+      "Seven lanterns shimmer among miniature figures.",
+      "Snow White is one of the famous tales collected by the Brothers Grimm. In this fictional scene, the seven woodland companions appear quietly by the roots.",
+      "https://www.germany.travel/en/cities-culture/fairytale-towns.html",
+      "German National Tourist Board",
+      [
+        23,
+        56
+      ]
+    ],
+    [
+      "Red Riding Hood’s Wolf",
+      "A grey wolf pauses among the beeches; a red cloak vanishes down the path.",
+      "Little Red Riding Hood is a tale shared in several European traditions and included by the Grimms. The wolf here is a story character, not a lesson about living wolves.",
+      "https://www.germany.travel/en/campaign/fairytale-route/home.html",
+      "German Fairy Tale Route",
+      [
+        74,
+        47
+      ]
+    ],
+    [
+      "Pied Piper",
+      "A traveller raises a small pipe beneath the lanterns.",
+      "Hamelin is associated with the tale of the Pied Piper. The story has many retellings; this scene imagines a fleeting encounter rather than a historical event.",
+      "https://www.germany.travel/en/cities-culture/fairytale-towns.html",
+      "German National Tourist Board",
+      [
+        29,
+        55
+      ]
+    ],
+    [
+      "Lorelei",
+      "Golden hair catches a last glimmer beside the river.",
+      "A legend associated with the Rhine's Lorelei rock tells of a woman whose beauty and song entranced sailors. The actual river bend has dangerous currents and rocks.",
+      "https://www.germany.travel/en/inspiring-germany/magic-by-the-river-dragons-knights-and-courageous-maidens.html",
+      "German National Tourist Board",
+      [
+        25,
+        54
+      ]
+    ],
+    [
+      "Drachenfels Dragon",
+      "An emerald wing folds against a dark outcrop.",
+      "The hills near Königswinter carry dragon legends, including the story linked to Siegfried. This peaceful dragon is the game's own imagined interpretation.",
+      "https://www.germany.travel/en/nature-outdoor-activities/siebengebirge-nature-park.html",
+      "German National Tourist Board",
+      [
+        73,
+        42
+      ]
+    ]
+  ],
+  "nl": [
+    [
+      "Witte Wieven",
+      "Pale shapes drift over the reeds like rising mist.",
+      "The white women are figures in local legends of the Netherlands. Different regions tell different stories; this misty figure is the game's interpretation.",
+      "https://meertens.knaw.nl/meertens-onderzoek/verhalen-van-stad-en-streek-sagen-en-legenden-in-nederland/",
+      "Meertens Institute",
+      [
+        63,
+        45
+      ]
+    ],
+    [
+      "Kabouter",
+      "A tiny red-capped figure peers from a mossy root.",
+      "Kabouters are small supernatural beings in Dutch folk stories. Local traditions differ about their homes and behaviour.",
+      "https://meertens.knaw.nl/meertens-onderzoek/verhalen-van-stad-en-streek-sagen-en-legenden-in-nederland/",
+      "Meertens Institute",
+      [
+        17,
+        61
+      ]
+    ],
+    [
+      "Mermaid of Edam",
+      "A shimmering tail turns beside the shore.",
+      "Dutch stories include a mermaid associated with Edam. Tales of the sea and floods reflect the importance of water to the Netherlands.",
+      "https://pure.knaw.nl/ws/portalfiles/portal/485020/TMFlyingDutchman.pdf",
+      "Meertens Institute · Dutch folktales",
+      [
+        80,
+        63
+      ]
+    ],
+    [
+      "Flying Dutchman",
+      "A distant sailing ship seems to materialise in the mist.",
+      "The ghost ship became associated with Dutch seafaring, although scholarship traces the literary legend to Britain. It is a story, not evidence of a supernatural ship.",
+      "https://pure.knaw.nl/ws/portalfiles/portal/485020/TMFlyingDutchman.pdf",
+      "Meertens Institute · Dutch folktales",
+      [
+        82,
+        49
+      ]
+    ],
+    [
+      "Lady of Stavoren",
+      "A woman holds a golden ring above the water.",
+      "A Frisian legend tells of a wealthy woman of Stavoren and the consequences of pride. The ring belongs to a version of the story preserved in local folklore.",
+      "https://meertens.knaw.nl/meertens-onderzoek/verhalen-van-stad-en-streek-sagen-en-legenden-in-nederland/",
+      "Meertens Institute",
+      [
+        26,
+        61
+      ]
+    ],
+    [
+      "Waterwolf",
+      "A wave curls briefly into the outline of a wolf.",
+      "Waterwolf was a nickname for the expanding Haarlemmermeer, whose waters swallowed land and villages. This is an imagined personification of flooding, not a mythical animal.",
+      "https://haarlemmermeermuseum.nl/waterwolf",
+      "Cruquius Museum",
+      [
+        62,
+        58
+      ]
+    ],
+    [
+      "Bokkenrijder",
+      "A rider and goat seem to leap through the dusk.",
+      "Bokkenrijders appear in Dutch and Belgian regional legends. Folklore about flying goat-riders became intertwined with stories of historical robberies; the supernatural imagery is fictional.",
+      "https://meertens.knaw.nl/v2023/wp-content/uploads/2018/09/Vertelcultuur_420171.pdf",
+      "Meertens Institute publication",
+      [
+        26,
+        40
+      ]
+    ]
+  ],
+  "sc": [
+    [
+      "Highland Unicorn",
+      "An ivory unicorn pauses among the purple heather.",
+      "Scotland has used the mythical unicorn in royal heraldry for centuries; it is the country's national animal. The trail imagines it roaming peacefully in the Highlands.",
+      "https://www.visitscotland.com/things-to-do/culture-history",
+      "VisitScotland",
+      [
+        79,
+        56
+      ]
+    ],
+    [
+      "Brownie",
+      "A small figure in rough brown clothing rests beside a wooden bowl.",
+      "Brownies in Scottish folklore are small supernatural helpers, sometimes said to do household work when nobody is watching. Tales vary by place.",
+      "https://blog.historicenvironment.scot/2018/10/supernatural-creatures-scottish-folklore/",
+      "Historic Environment Scotland",
+      [
+        18,
+        64
+      ]
+    ],
+    [
+      "Fairy Queen",
+      "A green-cloaked figure appears quietly beneath a rowan.",
+      "Scottish Border ballads, including Tam Lin, feature a fairy queen. This is an imagined likeness inspired by the literary tradition rather than a claim about the living landscape.",
+      "https://blog.historicenvironment.scot/2022/07/border-ballads-at-smailholm-tower/",
+      "Historic Environment Scotland",
+      [
+        36,
+        39
+      ]
+    ],
+    [
+      "Nessie",
+      "A long neck and humps slip through a far loch’s reflections.",
+      "The Loch Ness Monster is the subject of many reported sightings and hoaxes. No verified evidence has established its existence.",
+      "https://www.visitscotland.com/things-to-do/culture-history/myths-legends/nessie",
+      "VisitScotland",
+      [
+        65,
+        58
+      ]
+    ],
+    [
+      "Mester Stoor Worm",
+      "A vast sea serpent rolls far offshore.",
+      "Orcadian folklore remembers an enormous sea serpent in stories of the islands' formation. Traditional accounts differ and have been preserved by local storytellers.",
+      "https://blog.historicenvironment.scot/2024/09/orkney-folktales-the-outrun/",
+      "Historic Environment Scotland",
+      [
+        75,
+        47
+      ]
+    ],
+    [
+      "Orkney Trow",
+      "A little shaggy figure peers from a grassy stone mound.",
+      "Trows are beings of Orkney and Shetland folklore. Some stories tell of their mischief around homes and their association with mounds. Respect real archaeological places.",
+      "https://ferries.orkney.com/attractions/holm-of-huip",
+      "Orkney Islands Council ferry journeys",
+      [
+        24,
+        66
+      ]
+    ],
+    [
+      "Finfolk",
+      "A cloaked shape stands where sea and stone meet.",
+      "In the folklore of Orkney, the island of Eynhallow is associated with the shape-changing sea beings called finfolk. The figure here is fictional.",
+      "https://www.historicenvironment.scot/visit/all/eynhallow-church/",
+      "Historic Environment Scotland",
+      [
+        57,
+        69
+      ]
+    ]
+  ]
 };

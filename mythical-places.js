@@ -4,7 +4,10 @@ const q=id=>document.getElementById(id), read=k=>{try{return JSON.parse(localSto
 const regions={
  au:{country:"Australia",title:"Roselight Billabong",back:"trail-of-little-wonders.html#roseglass-return",intro:"Follow a quiet bend in the billabong. At sunset, the still water catches a second sort of light."},
  uk:{country:"United Kingdom",title:"Roseglass Glen",back:"mistwood-expedition.html#roseglass-return",intro:"The old beck slips into a sheltered glen. A thin dusk hangs between the stones."},
- us:{country:"United States",title:"Rosewater Crossing",back:"starlit-american-expedition.html#roseglass-return",intro:"An old crossing in the low country lies beyond the lantern path, where the reeds are still and the shadows run deep."}
+ us:{country:"United States",title:"Rosewater Crossing",back:"starlit-american-expedition.html#roseglass-return",intro:"An old crossing in the low country lies beyond the lantern path, where the reeds are still and the shadows run deep."},
+ de:{country:"Germany",title:"Roseglass Beechwood",back:"little-wonders-expansion.html?trail=de&v=roseglass-six-1",intro:"Quiet woodland paths gather stories from Germany’s fairy-tale towns."},
+ nl:{country:"Netherlands",title:"Roseglass Reedbank",back:"little-wonders-expansion.html?trail=nl&v=roseglass-six-1",intro:"Look along the reeds for tales of the Dutch countryside."},
+ sc:{country:"Scotland",title:"Roseglass Heather Grove",back:"little-wonders-expansion.html?trail=sc&v=roseglass-six-1",intro:"The Highlands hold stories in the shadows of the heather."}
 };
 const params=new URLSearchParams(location.search),region=params.get("region");
 const journalChapters={au:"Australia",uk:"England",de:"Germany",us:"United States",nl:"Netherlands",sc:"Scotland"};
@@ -16,15 +19,17 @@ const fromPocket=params.get("from")==="book-pocket"&&window.parent!==window;
 if(fromPocket)document.documentElement.classList.add("mythical-pocket-mode");
 const auKey="dolphintouch-little-wonders-expedition",active=read(auKey);
 const person=s=>String(s||"").trim().slice(0,40).toLowerCase();
-const owner=person(active?.player), key="dolphintouch-mythical-journal-v1:"+encodeURIComponent(owner);
+const activeOwner=()=>person(read(auKey)?.player||read("dolphintouch-europe-preview-player-v1"));const owner=activeOwner(), key="dolphintouch-mythical-journal-v1:"+encodeURIComponent(owner);
 const uk=read("dolphintouch-mistwood-v1:"+encodeURIComponent(owner));
 const unlocked=window.TrailReset?.access(active?.player,active,uk)??{uk:active?.won===true,us:active?.won===true&&[0,1,2].every(i=>uk?.seals?.includes(i))};
-const access=r=>r==="au"||unlocked[r]===true;
+const european=r=>["de","nl","sc"].includes(r);
+const access=r=>r==="au"||european(r)||unlocked[r]===true;
 const lore=window.MythicalLore||{};
 const plans={
  au:[[0,1,2],[3,4],[5],[6]],
  uk:[[0,1,2],[3,4],[5,6]],
- us:[[0,1,2],[3,4],[5,6]]
+ us:[[0,1,2],[3,4],[5,6]],
+ de:[[0,1,2],[3,4],[5,6]],nl:[[0,1,2],[3,4],[5,6]],sc:[[0,1,2],[3],[4,5,6]]
 };
 const scenePlan=plans[current],totalPerCountry=scenePlan.flat().length;
 const sceneFor=(r,i)=>plans[r].findIndex(path=>path.includes(i));
@@ -49,12 +54,12 @@ const requested=Number(params.get("scene"))-1;
 const chapterOrder=Object.keys(journalChapters);
 const firefly=window.TrailFireflyExposure;
 function bookIds(r){const ids=plans[r]?.flat()||[];if(r==="au"&&firefly?.has(owner))ids.push(-1);return ids;}
-const firstChapter=Object.hasOwn(journalChapters,requestedChapter)?requestedChapter:"au";
+const firstChapter=Object.hasOwn(journalChapters,requestedChapter)?requestedChapter:current;
 let chapterDivider=false;
 let state=fromStore(),lens=false,page=firstChapter,focusBack=null,encounter=-1,currentGlimpses=null,path=Number.isInteger(requested)&&scenePlan[requested]?requested:0;
 const str=(id,value)=>q(id).textContent=value;
 function persist(mutate){
- if(person(read(auKey)?.player)!==owner)return "The active explorer changed. Return to the trail and reopen this area.";
+ if(activeOwner()!==owner)return "The active explorer changed. Return to the trail and reopen this area.";
  const fresh=fromStore();
  mutate(fresh);
  try{localStorage.setItem(key,JSON.stringify(fresh));state=fresh;return ""}
@@ -67,7 +72,7 @@ function link(el,url,label){
 }
 const make=(t,text,cls)=>{const e=document.createElement(t);if(text)e.textContent=text;if(cls)e.className=cls;return e;};
 const button=(text,f)=>{const e=make("button",text);e.type="button";e.onclick=f;return e;};
-const idFor=(r,kind,at=0)=>"mythical-"+r+"-"+(at>0?(at+1)+"-":"")+kind+".webp";
+const idFor=(r,kind,at=0)=>european(r)?"mythical-"+r+"-landscape-"+at+".webp":"mythical-"+r+"-"+(at>0?(at+1)+"-":"")+kind+".webp";
 const pathButtons=scenePlan.map((_,i)=>{
  const b=button(place(current,i),()=>follow(i));b.dataset.path=String(i);
  b.setAttribute("aria-label","Path "+(i+1)+": "+place(current,i));q("rose-paths").append(b);return b;
@@ -101,7 +106,8 @@ const motion=matchMedia("(prefers-reduced-motion: reduce)");
 const maskXY={
  au:[[9,13],[16,8],[11,15],[9,16],[12,11],[13,16],[15,8]],
  uk:[[9,14],[12,17],[10,12],[12,9],[14,13],[13,16],[13,13]],
- us:[[8,12],[11,16],[11,17],[13,9],[12,14],[13,16],[13,13]]
+ us:[[8,12],[11,16],[11,17],[13,9],[12,14],[13,16],[13,13]],
+ de:Array.from({length:7},()=>[13,18]),nl:Array.from({length:7},()=>[13,18]),sc:Array.from({length:7},()=>[13,18])
 };
 function spotLabel(i){
  return state.finds[current].includes(i)?"Look closer: "+entry(current,i)[0]:"Look closer at the shadow";
@@ -121,7 +127,7 @@ function glimpses(){
  wait.className="rose-wait quiet";controls.append(wait);
  const reduced=motion.matches;
  let cursor=0,timer,fade,held=false,finished=false,available=false,pin,action;
- plate.hidden=false;plate.src=idFor(current,"revealed",path);
+ plate.hidden=false;plate.src=idFor(current,"revealed",path);const dreamVision=european(current);plate.classList.toggle("rose-dream-vision",dreamVision);
  function hide(){
   fade?.cancel();fade=null;plate.style.opacity="0";
   pin?.remove();pin=null;
@@ -138,6 +144,7 @@ function glimpses(){
   const i=order[cursor++%order.length],row=entry(current,i),[x,y]=coordinate(row,i);
   const custom=lore.masks?.[current]?.[i];
   const [rx,ry]=Array.isArray(custom)&&custom.length>=2&&custom.slice(0,2).every(n=>Number.isFinite(n)&&n>=3&&n<=48)?custom:maskXY[current][i];
+  if(dreamVision){plate.src=paintingArt(current,i);plate.style.setProperty("--vision-x",x+"%");plate.style.setProperty("--vision-y",y+"%");}
   plate.style.setProperty("--shadow-x",x+"%");plate.style.setProperty("--shadow-y",y+"%");
   plate.style.setProperty("--shadow-w",rx+"%");plate.style.setProperty("--shadow-h",ry+"%");
   pin=button("",e=>openSighting(i,e.currentTarget));pin.className="rose-pin rose-shadow-tip";
@@ -147,12 +154,12 @@ function glimpses(){
   action?.remove();action=button("",e=>openSighting(i,e.currentTarget));
   action.dataset.creature=String(i);syncSpot(action,i);controls.append(action);
   if(available){
-   if(reduced)plate.style.opacity=".56";
+   if(reduced)plate.style.opacity=dreamVision?".86":".56";
    else if(held){
-    plate.style.opacity=".62";
-    fade=plate.animate?.([{opacity:0},{opacity:.62}],{duration:1150,easing:"ease-out"});
+    plate.style.opacity=dreamVision?".88":".62";
+    fade=plate.animate?.([{opacity:0},{opacity:dreamVision ? .88 : .62}],{duration:1150,easing:"ease-out"});
    }else{
-    fade=plate.animate?.([{opacity:0},{opacity:.61,offset:.39},{opacity:.53,offset:.71},{opacity:0}],
+    fade=plate.animate?.([{opacity:0},{opacity:dreamVision ? .85 : .61,offset:.39},{opacity:dreamVision ? .76 : .53,offset:.71},{opacity:0}],
      {duration:6200,easing:"ease-in-out",fill:"both"});
    }
   }
@@ -174,7 +181,7 @@ function glimpses(){
  plate.decode().then(()=>{
   if(finished)return;
   available=true;
-  if(held)plate.style.opacity=".62";
+  if(held)plate.style.opacity=dreamVision?".88":".62";
   else if(!action)later(2250);
  },()=>{
   if(!finished&&!held&&!action)later(2250);
@@ -196,7 +203,7 @@ function paint(){
  picture.src=idFor(current,"plain",path);
  picture.alt=lens?"A softly rose-tinted illustration of "+place(current,path)+".":place(current,path)+" at dusk.";
  q("rose-markers").replaceChildren();q("sighting-controls").replaceChildren();
- if(lens){currentGlimpses=glimpses();return;}
+ if(lens){if(european(current))for(const i of scenePlan[path]){const pre=new Image();pre.src=paintingArt(current,i);}currentGlimpses=glimpses();return;}
  if(!state.glasses&&path===0){
   const pin=button("",take);
   const glasses=make("img");glasses.src="mythical-rose-glasses.webp";glasses.alt="";pin.append(glasses);
