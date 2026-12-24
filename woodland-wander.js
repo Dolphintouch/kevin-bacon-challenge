@@ -29,25 +29,52 @@ const MAP={
  cache:{id:"cache",x:1405,y:365,name:"Moonheart Keepsake Cache",art:"trail-first-cache-open.webp",detail:"A little tin beneath the ancient roots holds its own logbook. Leave a signature for this special woodland walk."},
  bench:{id:"bench",x:1470,y:485,name:"The quiet woodland seat",detail:"The fireflies drift between the gum trees and the stream speaks softly. Sit a while. There is nothing you need to do."}
 };
+// A character-specific home is an optional scene, independent of the three trail finds.
+const DOOR={id:"home-door",x:339,y:500};
+const SIDE_DOOR={id:"side-door",x:1590,y:392};
+const HOMES={
+ pam:{seatPose:[1120,740,245],title:"Pam’s Woodland Cottage",outside:"Pam’s woodland cottage",meal:"a little sandwich and wattle-blossom tea",gift:"Wattle Heart",giftDetail:"A tiny linen heart, hand-sewn with golden wattle blossoms and gum leaves. A reminder that a little rest can be a wonder too."},
+ hazel:{seatPose:[1250,654,226],title:"Hazel’s Treetop Hideaway",outside:"Hazel’s treehouse",meal:"a little nut-and-berry cake and warm herbal tea",gift:"Hazel’s Brass Acorn",giftDetail:"A tiny hand-crafted brass acorn, a home keepsake from Hazel’s cosy treehouse and a reminder to find joy in the little things."},
+ clover:{seatPose:[1230,654,226],title:"Clover’s Riverside Cabin",outside:"Clover’s riverside cabin",meal:"a little berry pie and a mug of warm tea",gift:"Clover’s River Stone Pendant",giftDetail:"A smooth little river stone wrapped in fine wire by hand, a keepsake from Clover’s riverside cabin and a reminder to enjoy life at the river’s gentle pace."},
+ bramble:{seatPose:[1250,654,226],title:"Captain Bramble’s Moonlit Roost",outside:"Captain Bramble’s moonlit roost",meal:"a little scone and a warm cup of berry tea",gift:"Bramble’s Moon Compass",giftDetail:"A tiny handmade brass crescent moon compass charm from Captain Bramble’s peaceful roost, for dreamers who love the night sky."}
+};
+const ROOM={
+ spawn:[224,650],
+ floor:[[30,610],[113,570],[330,570],[360,592],[600,575],[795,550],[1178,555],[1178,717],[1648,717],[1648,915],[24,915]],
+ exit:{id:"home-exit",x:224,y:584,name:"The door to the woodland"},
+ seat:{id:"home-seat",x:1135,y:735,name:"The little dining table",spriteX:1120,spriteY:740},
+ gift:{id:"home-gift",x:500,y:606,name:"A little handmade keepsake",artX:566,artY:391}
+};
+const SIDES={
+ pam:{title:"Pam’s Golden Wattle Garden",short:"Wattle garden",find:"Golden Wattle Medallion Memory",marker:[869,220],copy:"A hand-carved wattle medallion glows above a tiny garden table. Golden flowers brighten the surrounding trees. Take a little moment to appreciate their beauty."},
+ hazel:{title:"Hazel’s Treetop Trail",short:"Treetop trail",find:"Hazel’s Golden Acorn Memory",marker:[860,312],copy:"A little carved golden acorn rests on the far rail of the treehouse platform. Up among the branches, you find a quiet little corner where the forest opens into the night sky."},
+ clover:{title:"Clover’s Hidden Riverside Nook",short:"Riverside nook",find:"River-glass Memory",marker:[835,284],copy:"A little blue river-glass stone glimmers on a rock beside the flowing water. Pause in this sheltered nook and remember its quiet beauty."},
+ bramble:{title:"Captain Bramble’s Moonlit Lookout",short:"Moonlit lookout",find:"Golden Feather Memory",marker:[935,260],copy:"A little golden feather rests by the telescope. The stars look close enough to touch from this moonlit perch. Take a gentle memory of the night sky with you."}
+};
+const SIDE={spawn:[835,850],floor:[[650,915],[1000,915],[1120,810],[1250,700],[1250,535],[970,430],[680,430],[450,535],[450,700],[580,810]],exit:{id:"side-exit",name:"Path back to the woodland",x:835,y:865},find:{id:"side-find",name:"A quiet hidden wonder",x:835,y:455}};
+function insidePolygon(x,y,poly){let hit=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [xi,yi]=poly[i],[xj,yj]=poly[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)hit=!hit}return hit}
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
 function segmentDistance(x,y,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],u=clamp(((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy||1),0,1);return Math.hypot(x-a[0]-dx*u,y-a[1]-dy*u)}
-function walkable(x,y){
+function walkable(x,y,map=MAP){
  if(x<12||y<12||x>W-12||y>H-12)return false;
- if(MAP.clearings.some(c=>((x-c.x)/c.rx)**2+((y-c.y)/c.ry)**2<=1))return true;
- return MAP.roads.some(r=>r.points.some((b,i)=>i>0&&segmentDistance(x,y,r.points[i-1],b)<=r.r));
+ if(map.floor)return insidePolygon(x,y,map.floor);
+ if(map.clearings.some(c=>((x-c.x)/c.rx)**2+((y-c.y)/c.ry)**2<=1))return true;
+ return map.roads.some(r=>r.points.some((b,i)=>i>0&&segmentDistance(x,y,r.points[i-1],b)<=r.r));
 }
 const step=12,cols=Math.floor(W/step)+1,rows=Math.floor(H/step)+1;
-const grid=Array.from({length:rows*cols},(_,i)=>walkable(i%cols*step,Math.floor(i/cols)*step));
+const grids=new Map([MAP,ROOM,SIDE].map(map=>[map,Array.from({length:rows*cols},(_,i)=>walkable(i%cols*step,Math.floor(i/cols)*step,map))]));
 function pointFor(id){return {x:id%cols*step,y:Math.floor(id/cols)*step}}
-function lineSafe(a,b){const d=dist(a,b),n=Math.max(1,Math.ceil(d/2));for(let i=0;i<=n;i++){const t=i/n;if(!walkable(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t))return false}return true}
-function snap(x,y,limit=64,connect=false){
+function lineSafe(a,b,map=MAP){const d=dist(a,b),n=Math.max(1,Math.ceil(d/2));for(let i=0;i<=n;i++){const t=i/n;if(!walkable(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t,map))return false}return true}
+function snap(x,y,limit=64,connect=false,map=MAP){
+ const grid=grids.get(map);
  let best=-1,d=Infinity;const cx=Math.round(x/step),cy=Math.round(y/step),span=Math.ceil(limit/step);
  for(let yy=Math.max(0,cy-span);yy<=Math.min(rows-1,cy+span);yy++)for(let xx=Math.max(0,cx-span);xx<=Math.min(cols-1,cx+span);xx++){
-  const id=yy*cols+xx;if(!grid[id])continue;const dist=Math.hypot(xx*step-x,yy*step-y);if(dist<d&&dist<=limit&&(!connect||lineSafe({x,y},{x:xx*step,y:yy*step}))){best=id;d=dist}
+  const id=yy*cols+xx;if(!grid[id])continue;const dist=Math.hypot(xx*step-x,yy*step-y);if(dist<d&&dist<=limit&&(!connect||lineSafe({x,y},{x:xx*step,y:yy*step},map))){best=id;d=dist}
  }return best;
 }
-function route(from,to){
- const start=snap(from.x,from.y,35,true),end=snap(to.x,to.y,60);if(start<0||end<0)return [];
+function route(from,to,map=MAP){
+ const grid=grids.get(map);
+ const start=snap(from.x,from.y,35,true,map),end=snap(to.x,to.y,60,false,map);if(start<0||end<0)return [];
  const prev=new Int32Array(grid.length).fill(-1),queue=[start];prev[start]=start;
  for(let at=0;at<queue.length;at++){
   const n=queue[at];if(n===end)break;const x=n%cols,y=Math.floor(n/cols);
@@ -55,7 +82,7 @@ function route(from,to){
    const nx=x+dx,ny=y+dy;if(nx<0||nx>=cols||ny<0||ny>=rows)continue;
    const k=ny*cols+nx;if(!grid[k]||prev[k]!==-1)continue;
    if(dx&&dy&&(!grid[y*cols+nx]||!grid[ny*cols+x]))continue;
-   if(!lineSafe(pointFor(n),pointFor(k)))continue;
+   if(!lineSafe(pointFor(n),pointFor(k),map))continue;
    prev[k]=n;queue.push(k)
   }
  }
@@ -64,25 +91,38 @@ function route(from,to){
  list.unshift(pointFor(start));
  // Coalesce straight grid segments, and use the exact clicked endpoint only if safely on the path.
  list=list.filter((p,i,a)=>i===0||i===a.length-1||Math.abs((p.x-a[i-1].x)*(a[i+1].y-p.y)-(p.y-a[i-1].y)*(a[i+1].x-p.x))>0);
- if(walkable(to.x,to.y)&&dist(pointFor(end),to)<=step*1.5&&lineSafe(pointFor(end),to))list.push(to);
+ if(walkable(to.x,to.y,map)&&dist(pointFor(end),to)<=step*1.5&&lineSafe(pointFor(end),to,map))list.push(to);
  return list;
 }
 // Also used by the geometry unit test without a DOM or saved data.
-window.WoodlandGeometry=Object.freeze({map:MAP,walkable,route});
+window.WoodlandGeometry=Object.freeze({map:MAP,room:ROOM,door:DOOR,homes:HOMES,side:SIDE,sideDoor:SIDE_DOOR,sides:SIDES,walkable,route});
 if(typeof document==="undefined")return;
 const load=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch{return null}};
 const owner=()=>String(load("dolphintouch-little-wonders-expedition")?.player||"").trim().replace(/\s+/g," ").slice(0,40).toLowerCase();
 const slot="dolphintouch-woodland-wander-v1:"+encodeURIComponent(owner()),raw=load(slot)||{};
 const ids=new Set(MAP.finds.map(f=>f.id)),validCharacter=id=>CHARACTERS.some(c=>c.id===id);
-const state={character:validCharacter(raw.character)?raw.character:"pam",x:Number.isFinite(raw.x)&&walkable(raw.x,raw.y)?raw.x:MAP.spawn[0],y:Number.isFinite(raw.y)&&walkable(raw.x,raw.y)?raw.y:MAP.spawn[1],finds:[...new Set(Array.isArray(raw.finds)?raw.finds.filter(f=>ids.has(f)):[])],signed:raw.signed===true,signedAt:Number.isFinite(raw.signedAt)?raw.signedAt:0};
+const flags=key=>Object.fromEntries(CHARACTERS.map(c=>[c.id,raw[key]?.[c.id]===true]));
+const zone=raw.zone==="home"?"home":raw.zone==="side"?"side":"outdoor",initialMap=zone==="home"?ROOM:zone==="side"?SIDE:MAP;
+const initialPoint=Number.isFinite(raw.x)&&Number.isFinite(raw.y)&&walkable(raw.x,raw.y,initialMap)?[raw.x,raw.y]:initialMap.spawn;
+const state={character:validCharacter(raw.character)?raw.character:"pam",x:initialPoint[0],y:initialPoint[1],zone,finds:[...new Set(Array.isArray(raw.finds)?raw.finds.filter(f=>ids.has(f)):[])],signed:raw.signed===true,signedAt:Number.isFinite(raw.signedAt)?raw.signedAt:0,homeRested:flags("homeRested"),homeGifts:flags("homeGifts"),sideFinds:flags("sideFinds")};
+const inHome=()=>state.zone==="home",inSide=()=>state.zone==="side",indoors=()=>inHome()||inSide(),world=()=>inHome()?ROOM:inSide()?SIDE:MAP,home=()=>HOMES[state.character],side=()=>SIDES[state.character];
+
 let saved=!!raw.character,playing=false,selected=state.character,dirty=false,lastSave=0;
 function preserve(){try{localStorage.setItem(slot,JSON.stringify(state));saved=true;dirty=false}catch{q("notice").textContent="Your browser couldn't save this mini-game visit. Your main game is untouched."}}
 function character(){return CHARACTERS.find(c=>c.id===state.character)||CHARACTERS[0]}
 const background=new Image();background.src="wander-woodland.svg";
+// New home art is loaded only for the selected character and reused for later visits.
+const homeArt={},outdoorArt={},seatedArt={},giftArt={},sideArt={};
+const imageFor=(cache,id,url)=>{if(!cache[id]){const im=new Image();im.src=url;cache[id]=im}return cache[id]};
+const homeImage=()=>imageFor(homeArt,state.character,"wander-home-"+state.character+".webp");
+const outdoorImage=()=>{const im=state.character==="pam"?background:imageFor(outdoorArt,state.character,"wander-"+state.character+"-exterior.webp");return im.complete&&im.naturalWidth?im:background};
+const seatedImage=()=>imageFor(seatedArt,state.character,"wander-seated-"+state.character+".webp");
+const giftImage=()=>imageFor(giftArt,state.character,"wander-gift-"+state.character+".webp");
+const sideImage=()=>imageFor(sideArt,state.character,"wander-explore-"+state.character+".webp");
 const sheets=Object.fromEntries(CHARACTERS.map(c=>{const im=new Image();im.src="wander-"+c.id+".svg";return [c.id,im]}));
 const itemArt=Object.fromEntries(MAP.finds.map(f=>{const im=new Image();im.src=f.art;return [f.id,im]}));
 const canvas=q("world"),ctx=canvas.getContext("2d"),reduced=matchMedia("(prefers-reduced-motion: reduce)");
-let frame=0,previous=0,walkPhase=0,direction="down",camera={x:0,y:0,w:W,h:H},path=[],keys=new Set(),touch=new Set(),near=null;
+let frame=0,previous=0,walkPhase=0,direction="down",camera={x:0,y:0,w:W,h:H},path=[],keys=new Set(),touch=new Set(),near=null,seated=false;
 const held=()=>q("detail").open||q("mapDialog").open||document.hidden;
 const notice=(copy)=>{q("notice").textContent=copy||""};
 function refreshCards(){
@@ -92,20 +132,22 @@ function refreshCards(){
   b.className="character";b.type="button";b.setAttribute("aria-pressed",String(c.id===selected));sprite.className="sprite";sprite.style.backgroundImage="url(wander-"+c.id+".svg)";name.textContent=c.name;small.textContent=c.subtitle;b.append(sprite,name,small);b.onclick=()=>{selected=c.id;refreshCards();q("characters").querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});};q("characters").append(b);
  }
  q("start").textContent=saved&&state.finds.length?"Continue as "+CHARACTERS.find(c=>c.id===selected).name:"Start as "+CHARACTERS.find(c=>c.id===selected).name;
- q("saveNote").textContent=state.signed?"Your woodland cache is signed. You can keep wandering.":saved?state.finds.length+" of 3 keepsakes found. Your woodland progress is safe.":"Your four friends are ready to explore.";
+ q("saveNote").textContent=(state.signed?"Your woodland cache is signed. You can keep wandering.":saved?state.finds.length+" of 3 keepsakes found. Your woodland progress is safe.":"Your four friends are ready to explore.")+(Object.values(state.homeGifts).some(Boolean)?" "+Object.values(state.homeGifts).filter(Boolean).length+" of four special home keepsakes saved.":"");
 }
 function begin(){
- state.character=selected;playing=true;dirty=true;preserve();q("choose").hidden=true;q("play").hidden=false;q("who").textContent="Exploring as "+character().name;notice(character().line);path=[];keys.clear();touch.clear();resetCamera();resize();updateStatus();canvas.focus({preventScroll:true});if(!frame){previous=0;frame=requestAnimationFrame(loop)}
+ if(selected!==state.character&&indoors()){const exit=inHome()?DOOR:SIDE_DOOR;state.zone="outdoor";state.x=exit.x;state.y=exit.y}
+ state.character=selected;seated=false;outdoorImage();homeImage();seatedImage();giftImage();sideImage();playing=true;dirty=true;preserve();q("choose").hidden=true;q("play").hidden=false;q("who").textContent="Exploring as "+character().name;notice(inHome()?"Welcome back to "+home().title+".":inSide()?"Welcome back to "+side().title+".":character().line);lastNear="";path=[];keys.clear();touch.clear();resetCamera();resize();updateStatus();canvas.focus({preventScroll:true});if(!frame){previous=0;frame=requestAnimationFrame(loop)}
 }
-function selection(){playing=false;path=[];keys.clear();touch.clear();preserve();cancelAnimationFrame(frame);frame=0;pauseMusic();selected=state.character;q("play").hidden=true;q("choose").hidden=false;refreshCards();}
+function selection(){playing=false;seated=false;path=[];keys.clear();touch.clear();preserve();cancelAnimationFrame(frame);frame=0;pauseMusic();selected=state.character;q("play").hidden=true;q("choose").hidden=false;refreshCards();}
 q("start").onclick=begin;q("change").onclick=selection;
 function resize(){
  if(!playing)return;const r=canvas.getBoundingClientRect(),pixel=Math.min(2,devicePixelRatio||1);
  const w=Math.max(1,Math.round(r.width*pixel)),h=Math.max(1,Math.round(r.height*pixel));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;resetCamera()}
 }
 if(typeof ResizeObserver==="function")new ResizeObserver(resize).observe(canvas);window.addEventListener("resize",resize);
-function resetCamera(){const aspect=canvas.width/Math.max(1,canvas.height)||1.6;let vw=Math.min(W,Math.max(780,Math.min(1120,980*aspect/1.6))),vh=vw/aspect;if(vh>H){vh=H;vw=H*aspect}camera={x:clamp(state.x-vw/2,0,Math.max(0,W-vw)),y:clamp(state.y-vh*.57,0,Math.max(0,H-vh)),w:vw,h:vh}}
+function resetCamera(){if(indoors()){camera={x:0,y:0,w:W,h:H};return}const aspect=canvas.width/Math.max(1,canvas.height)||1.6;let vw=Math.min(W,Math.max(780,Math.min(1120,980*aspect/1.6))),vh=vw/aspect;if(vh>H){vh=H;vw=H*aspect}camera={x:clamp(state.x-vw/2,0,Math.max(0,W-vw)),y:clamp(state.y-vh*.57,0,Math.max(0,H-vh)),w:vw,h:vh}}
 function cameraFollow(dt){
+ if(indoors())return;
  const targetX=clamp(state.x-camera.w/2,0,Math.max(0,W-camera.w)),targetY=clamp(state.y-camera.h*.58,0,Math.max(0,H-camera.h));
  const a=reduced.matches?1:Math.min(1,dt*5);camera.x+=(targetX-camera.x)*a;camera.y+=(targetY-camera.y)*a;
 }
@@ -124,18 +166,92 @@ for(const b of document.querySelectorAll("[data-dir]")){
  b.addEventListener("click",e=>{if(e.detail===0){moveStep(dir,.17);updateStatus();preserve()}});
 }
 window.addEventListener("blur",()=>{keys.clear();touch.clear();if(playing)preserve()});
+function sceneTransform(){if(!indoors())return {sx:canvas.width/camera.w,sy:canvas.height/camera.h,ox:0,oy:0};const scale=Math.min(canvas.width/W,canvas.height/H);return {sx:scale,sy:scale,ox:(canvas.width-W*scale)/2,oy:(canvas.height-H*scale)/2}}
+function stroll(target){
+ if(seated)stand();
+ path=route(state,target,world());
+ if(!path.length){notice(inHome()?"Walk along the open floor, around the furniture.":inSide()?"Stay within the safe trail or clearing.":"Stay on the woodland path. The creek and dense undergrowth aren't walkable.");return false}
+ notice(inHome()?"Strolling around the room.":inSide()?"Strolling through "+side().short.toLowerCase()+".":"Strolling along the path.");return true;
+}
 canvas.addEventListener("pointerdown",e=>{
- if(!playing||held())return;const r=canvas.getBoundingClientRect();const target={x:camera.x+(e.clientX-r.left)/r.width*camera.w,y:camera.y+(e.clientY-r.top)/r.height*camera.h};
- path=route(state,target);if(!path.length)notice("Stay on the woodland path. The creek and dense undergrowth aren't walkable.");else notice("Strolling along the path.");canvas.focus({preventScroll:true});
+ if(!playing||held())return;const r=canvas.getBoundingClientRect(),t=sceneTransform();
+ const target={x:camera.x+((e.clientX-r.left)/r.width*canvas.width-t.ox)/t.sx,y:camera.y+((e.clientY-r.top)/r.height*canvas.height-t.oy)/t.sy};
+ if(inHome()){
+  if(target.x>100&&target.x<345&&target.y>150&&target.y<640){if(dist(state,ROOM.exit)<85)leaveHome();else stroll(ROOM.exit)}
+  else if(target.x>1150&&target.x<1648&&target.y>395&&target.y<735){if(dist(state,ROOM.seat)<100&&!seated)sit();else if(!seated)stroll(ROOM.seat)}
+  else if(target.x>350&&target.x<610&&target.y>315&&target.y<620){if(state.homeRested[state.character]&&dist(state,ROOM.gift)<105){if(seated)stand();homeGift()}else stroll(ROOM.gift)}
+  else stroll(target)
+ }else if(inSide()){
+  if(target.y>810&&Math.abs(target.x-SIDE.exit.x)<160){if(dist(state,SIDE.exit)<=90)leaveSide();else stroll(SIDE.exit)}
+  else if((target.y<590&&target.y>320&&Math.abs(target.x-SIDE.find.x)<210)||Math.hypot(target.x-side().marker[0],target.y-side().marker[1])<110){if(dist(state,SIDE.find)<=100)sideFind();else stroll(SIDE.find)}
+  else stroll(target)
+ }else if(Math.abs(target.x-SIDE_DOOR.x)<82&&Math.abs(target.y-SIDE_DOOR.y)<80){if(dist(state,SIDE_DOOR)<=72)enterSide();else stroll(SIDE_DOOR)}
+ else if(Math.abs(target.x-DOOR.x)<74&&target.y>DOOR.y-160&&target.y<DOOR.y+45){if(dist(state,DOOR)<=72)enterHome();else stroll(DOOR)}
+ else stroll(target);
+ canvas.focus({preventScroll:true});
 });
+function enterHome(){
+ if(indoors()||held()||!walkable(state.x,state.y)||dist(state,DOOR)>88)return;
+ state.zone="home";state.x=ROOM.spawn[0];state.y=ROOM.spawn[1];seated=false;path=[];keys.clear();touch.clear();lastNear="";direction="down";homeImage();giftImage();
+ dirty=true;preserve();resetCamera();updateStatus();notice("Welcome to "+home().title+". Walk over to the table when you feel like tea.");canvas.focus({preventScroll:true});
+}
+function leaveHome(){
+ if(!inHome()||held()||dist(state,ROOM.exit)>100)return;
+ state.zone="outdoor";state.x=DOOR.x;state.y=DOOR.y;seated=false;path=[];keys.clear();touch.clear();lastNear="";direction="down";
+ dirty=true;preserve();resetCamera();updateStatus();notice("Back on the woodland path.");canvas.focus({preventScroll:true});
+}
+function sit(){
+ if(!inHome()||held()||dist(state,ROOM.seat)>105)return;
+ state.x=ROOM.seat.x;state.y=ROOM.seat.y;seated=true;path=[];keys.clear();touch.clear();lastNear="";state.homeRested[state.character]=true;dirty=true;preserve();seatedImage();
+ updateStatus();notice(character().name+" pauses for "+home().meal+". Enjoy a peaceful moment. A little handmade keepsake has caught your eye on the cabinet.");canvas.focus({preventScroll:true});
+}
+function stand(){if(!seated)return;seated=false;lastNear="";updateStatus();notice("Whenever you’re ready, there’s more to explore.");}
+function homeGift(){
+ if(!inHome()||held()||!state.homeRested[state.character]||dist(state,ROOM.gift)>110)return;
+ const h=home(),id=state.character,g=state.homeGifts[id];
+ details(h.gift,g?"✓ This special handmade keepsake is already yours. "+h.giftDetail:h.giftDetail,"wander-gift-"+id+".webp",g?null:{label:"Keep this special memory",run:()=>{
+ if(!state.homeGifts[id]){state.homeGifts[id]=true;dirty=true;preserve()}
+ q("detail").close();lastNear="";updateStatus();notice(h.gift+" saved with your Woodland Wander home keepsakes. Your three trail finds are unchanged.");canvas.focus({preventScroll:true});
+ }});
+}
+function enterSide(){
+ if(indoors()||held()||dist(state,SIDE_DOOR)>88)return;
+ state.zone="side";state.x=SIDE.spawn[0];state.y=SIDE.spawn[1];seated=false;path=[];keys.clear();touch.clear();lastNear="";direction="up";sideImage();
+ dirty=true;preserve();resetCamera();updateStatus();notice("Welcome to "+side().title+". Look for a little wonder along the path.");canvas.focus({preventScroll:true});
+}
+function leaveSide(){
+ if(!inSide()||held()||dist(state,SIDE.exit)>105)return;
+ state.zone="outdoor";state.x=SIDE_DOOR.x;state.y=SIDE_DOOR.y;path=[];keys.clear();touch.clear();lastNear="";direction="down";
+ dirty=true;preserve();resetCamera();updateStatus();notice("Back on the woodland trail.");canvas.focus({preventScroll:true});
+}
+function sideFind(){
+ if(!inSide()||held()||dist(state,SIDE.find)>110)return;
+ const info=side(),id=state.character,found=state.sideFinds[id];
+ details(info.find,found?"✓ This little memory is already recorded. "+info.copy:info.copy,"wander-explore-"+id+".webp",found?null:{label:"Remember this little wonder",run:()=>{
+ if(!state.sideFinds[id]){state.sideFinds[id]=true;dirty=true;preserve()}
+ q("detail").close();lastNear="";updateStatus();notice(info.find+" recorded in your Woodland Wander memories.");canvas.focus({preventScroll:true});
+ }});
+}
+q("sideAction").onclick=()=>{
+ if(held()||inHome())return;
+ if(inSide()){if(dist(state,SIDE.exit)<=90)leaveSide();else{stroll(SIDE.exit);notice("Walking back to the woodland path. Choose ‘Back to woodland’ when you arrive.")}}
+ else if(dist(state,SIDE_DOOR)<=72)enterSide();else{stroll(SIDE_DOOR);notice("Walking towards "+side().short.toLowerCase()+". Choose ‘Explore’ at the fork.")}
+ canvas.focus({preventScroll:true});
+};
+q("homeAction").onclick=()=>{
+ if(held()||inSide())return;
+ if(inHome()){if(dist(state,ROOM.exit)<=85)leaveHome();else{stroll(ROOM.exit);notice("Walking towards the door. Choose ‘Back to woodland’ when you arrive.")}}
+ else if(dist(state,DOOR)<=72)enterHome();else {stroll(DOOR);notice("Walking towards "+home().outside+". Choose ‘Enter home’ at the door.")}
+ canvas.focus({preventScroll:true});
+};
 function moveStep(d,dt){const v={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]}[d];if(v)move(v[0],v[1],dt)}
 function move(dx,dy,dt){
- const m=Math.hypot(dx,dy);if(!m)return false;dx/=m;dy/=m;
+ const m=Math.hypot(dx,dy);if(!m)return false;if(seated)stand();dx/=m;dy/=m;
  direction=Math.abs(dx)>=Math.abs(dy)?dx<0?"left":"right":dy<0?"up":"down";
  const x=state.x+dx*SPEED*dt,y=state.y+dy*SPEED*dt;let moved=false;
- if(walkable(x,y)){state.x=x;state.y=y;moved=true}
- else if(Math.abs(x-state.x)>.001&&walkable(x,state.y)){state.x=x;moved=true}
- else if(Math.abs(y-state.y)>.001&&walkable(state.x,y)){state.y=y;moved=true}
+ if(walkable(x,y,world())){state.x=x;state.y=y;moved=true}
+ else if(Math.abs(x-state.x)>.001&&walkable(x,state.y,world())){state.x=x;moved=true}
+ else if(Math.abs(y-state.y)>.001&&walkable(state.x,y,world())){state.y=y;moved=true}
  if(moved)dirty=true;return moved
 }
 function updateWalk(dt){
@@ -143,24 +259,70 @@ function updateWalk(dt){
  const active=new Set([...keys,...touch]);if(active.size){path=[];return move((active.has("right")?1:0)-(active.has("left")?1:0),(active.has("down")?1:0)-(active.has("up")?1:0),dt)}
  if(!path.length)return false;
  const p=path[0],dx=p.x-state.x,dy=p.y-state.y,d=Math.hypot(dx,dy);
- if(d<=SPEED*dt){if(walkable(p.x,p.y)){state.x=p.x;state.y=p.y;dirty=true}path.shift();return true}
+ if(d<=SPEED*dt){if(walkable(p.x,p.y,world())){state.x=p.x;state.y=p.y;dirty=true}path.shift();return true}
  const ok=move(dx,dy,dt);if(!ok){path=[];notice("The way becomes narrow. Tap another part of the path.")}return ok
 }
-function closest(){const targets=[...MAP.finds.filter(f=>!state.finds.includes(f.id)),MAP.cache,MAP.bench];return targets.map(t=>({t,d:dist(state,t)})).sort((a,b)=>a.d-b.d)[0]}
+function closest(){const targets=inHome()?[ROOM.exit,ROOM.seat,...(state.homeRested[state.character]?[ROOM.gift]:[])]:inSide()?[SIDE.exit,SIDE.find]:[...MAP.finds.filter(f=>!state.finds.includes(f.id)),MAP.cache,MAP.bench,{...DOOR,name:home().outside},{...SIDE_DOOR,name:side().short}];return targets.map(t=>({t,d:dist(state,t)})).sort((a,b)=>a.d-b.d)[0]}
 let lastNear="";
 function updateStatus(){
  q("findCount").textContent=state.finds.length+" / "+MAP.finds.length+" keepsakes";q("stamp").hidden=!state.signed;
- const area=MAP.landmarks.map(a=>({a,d:dist(a,state)})).sort((a,b)=>a.d-b.d)[0];q("location").textContent=area?.a.name||"Lanternwood";
- const close=closest();near=close&&close.d<=62?close.t:null;const next=near?.id||"";
- if(next!==lastNear){lastNear=next;q("inspect").disabled=!near;q("inspect").textContent=near?.id==="cache"?(state.signed?"Read logbook":"Inspect cache"):near?.id==="bench"?"Sit quietly":near?"Inspect nearby":"Inspect nearby";q("nearby").textContent=near?"Nearby: "+near.name:"Look for a little glint along the path."}
- q("hint").textContent=state.signed?"Wander at your own pace.":state.finds.length===MAP.finds.length?"Three keepsakes found! Search the old hollow stump.":near?"You’re close enough to inspect.":"Follow the path and watch for little golden glints.";
+ const gifts=Object.values(state.homeGifts).filter(Boolean).length;
+ q("homeGiftCount").hidden=!gifts&&!indoors();q("homeGiftCount").textContent="Home keepsakes: "+gifts+" / 4";
+ const memories=Object.values(state.sideFinds).filter(Boolean).length;q("sideFindCount").hidden=!memories&&!inSide();q("sideFindCount").textContent="Secret spots: "+memories+" / 4";
+ const area=MAP.landmarks.map(a=>({a,d:dist(a,state)})).sort((a,b)=>a.d-b.d)[0];
+ q("world").setAttribute("aria-label",inHome()?home().title+". Walk along the floor, use arrow keys or WASD, tap a path, and press E or Inspect near the door, table or keepsake.":inSide()?side().title+". Walk the clear trail, tap to walk, and press E or Inspect near a discovery.":"Woodland paths. Move with arrow keys or WASD, tap a path, and press E or Inspect near a discovery.");
+ q("location").textContent=inHome()?home().title:inSide()?side().title:area?.a===MAP.landmarks[0]?home().outside:area?.a.name||"Lanternwood";
+ q("homeAction").hidden=inSide();q("sideAction").hidden=inHome();q("homeAction").textContent=inHome()?"Walk to door":"Visit home";q("sideAction").textContent=inSide()?"Walk to exit":"Explore "+side().short.toLowerCase();
+ const close=closest();near=seated?ROOM.seat:close&&close.d<=(indoors()?100:72)?close.t:null;const next=(seated?"seated:":"")+(near?.id||"");
+ if(next!==lastNear){
+  lastNear=next;q("inspect").disabled=!near;
+  q("inspect").textContent=seated?"Stand up":near?.id==="side-door"?"Explore":near?.id==="side-exit"?"Back to woodland":near?.id==="side-find"?(state.sideFinds[state.character]?"View memory":"Inspect wonder"):near?.id==="home-door"?"Enter home":near?.id==="home-exit"?"Back to woodland":near?.id==="home-seat"?"Sit for a bite and tea":near?.id==="home-gift"?(state.homeGifts[state.character]?"View keepsake":"Inspect keepsake"):near?.id==="cache"?(state.signed?"Read logbook":"Inspect cache"):near?.id==="bench"?"Sit quietly":"Inspect nearby";
+  q("nearby").textContent=seated?character().name+" is enjoying a little rest.":near?"Nearby: "+(near.id==="home-gift"?home().gift:near.id==="side-find"?side().find:near.name):inHome()?"Walk towards the table or door.":inSide()?"Follow the quiet path and look for a little wonder.":"Look for a little glint along the path."
+ }
+ q("hint").textContent=inHome()?seated?"Stay as long as you like.":state.homeRested[state.character]?(state.homeGifts[state.character]?"Enjoy your cosy home.":"A little handmade gift awaits on the cabinet."):"Take a seat for a bite and a drink.":inSide()?(state.sideFinds[state.character]?"Your memory is saved. Stay as long as you like.":"Follow the path to discover a little wonder."):near?.id==="side-door"?"A new path awaits. Explore your character’s secret spot.":near?.id==="home-door"?"A welcoming little home. Open the door if you like.":state.signed?"Wander at your own pace.":state.finds.length===MAP.finds.length?"Three keepsakes found! Search the old hollow stump.":near?"You’re close enough to inspect.":"Follow the path and watch for little golden glints.";
 }
 const sprites={down:[0,1],up:[2,3],left:[4,5],right:[6,7]};
 const flies=Array.from({length:25},(_,i)=>({x:((i*137+42)%W),y:((i*97+85)%H),phase:i*.83,size:1+(i%3)*.45}));
+function glowMarker(x,y,now){ctx.save();ctx.globalAlpha=.85;ctx.shadowColor="#ffd978";ctx.shadowBlur=12;ctx.fillStyle="#fff0ba";ctx.beginPath();ctx.arc(x,y,3+(reduced.matches?0:Math.sin(now*.003)),0,Math.PI*2);ctx.fill();ctx.restore()}
+function drawPath(){if(path.length){ctx.save();ctx.globalAlpha=.44;ctx.strokeStyle="#f2d89c";ctx.lineWidth=1.8;ctx.setLineDash([3,9]);ctx.beginPath();ctx.moveTo(state.x,state.y);for(const p of path)ctx.lineTo(p.x,p.y);ctx.stroke();ctx.restore()}}
+function drawHome(now,moving){
+ const t=sceneTransform();ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle="#1d1b20";ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.setTransform(t.sx,0,0,t.sy,t.ox,t.oy);const room=homeImage();
+ if(room.complete&&room.naturalWidth)ctx.drawImage(room,0,0,W,H);else{ctx.fillStyle="#49382a";ctx.fillRect(0,0,W,H);ctx.fillStyle="#ffdfae";ctx.font="28px Georgia";ctx.fillText("Opening the cottage…",60,84)}
+ glowMarker(ROOM.exit.x,ROOM.exit.y-10,now);if(!seated)glowMarker(ROOM.seat.x,ROOM.seat.y-10,now);
+ if(state.homeRested[state.character]&&!state.homeGifts[state.character]){
+  const gift=giftImage();if(gift.complete&&gift.naturalWidth){const h=58,w=h*gift.naturalWidth/gift.naturalHeight;ctx.drawImage(gift,ROOM.gift.artX-w/2,ROOM.gift.artY-h,w,h)}
+  glowMarker(ROOM.gift.artX,ROOM.gift.artY-10,now);
+ }
+ const im=sheets[state.character],size=195+state.y/H*31;
+ if(!seated||state.character==="pam"){ctx.save();ctx.globalAlpha=.35;ctx.fillStyle="#3b1d13";ctx.beginPath();ctx.ellipse(state.x,state.y+1,size*.23,size*.07,0,0,Math.PI*2);ctx.fill();ctx.restore()}
+ const sitting=seated?seatedImage():null;
+ if(sitting?.complete&&sitting.naturalWidth){
+  const [x,y,h]=home().seatPose,w=h*sitting.naturalWidth/sitting.naturalHeight;
+  ctx.drawImage(sitting,x-w/2,y-h,w,h);
+ }else if(im?.complete&&im.naturalWidth){
+  const poses=sprites[direction],pose=poses[moving&&Math.floor(walkPhase*7)%2?1:0],cell=im.naturalWidth/4,cH=im.naturalHeight/2;
+  const bob=moving&&!reduced.matches?Math.abs(Math.sin(walkPhase*7*Math.PI))*1.8:0;
+  ctx.drawImage(im,(pose%4)*cell,Math.floor(pose/4)*cH,cell,cH,state.x-size/2,state.y-size*.94-bob,size,size);
+ }
+ if(!seated)drawPath();
+}
+function drawSide(now,moving){
+ const t=sceneTransform();ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle="#172633";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.setTransform(t.sx,0,0,t.sy,t.ox,t.oy);
+ const scene=sideImage();if(scene.complete&&scene.naturalWidth)ctx.drawImage(scene,0,0,W,H);else{ctx.fillStyle="#394b42";ctx.fillRect(0,0,W,H);ctx.fillStyle="#ffdfae";ctx.font="28px Georgia";ctx.fillText("Opening the little trail…",60,84)}
+ glowMarker(SIDE.exit.x,SIDE.exit.y-10,now);if(!state.sideFinds[state.character])glowMarker(side().marker[0],side().marker[1],now);
+ const im=sheets[state.character],size=115+state.y/H*17;
+ ctx.save();ctx.globalAlpha=.43;ctx.fillStyle="#101519";ctx.beginPath();ctx.ellipse(state.x,state.y+1,size*.22,size*.073,0,0,Math.PI*2);ctx.fill();ctx.restore();
+ if(im?.complete&&im.naturalWidth){const poses=sprites[direction],pose=poses[moving&&Math.floor(walkPhase*7)%2?1:0],cell=im.naturalWidth/4,cH=im.naturalHeight/2,bob=moving&&!reduced.matches?Math.abs(Math.sin(walkPhase*7*Math.PI))*1.8:0;ctx.drawImage(im,(pose%4)*cell,Math.floor(pose/4)*cH,cell,cH,state.x-size/2,state.y-size*.94-bob,size,size)}
+ drawPath();
+}
 function draw(now,moving){
+ if(inHome()){drawHome(now,moving);return}if(inSide()){drawSide(now,moving);return}
+ const background=outdoorImage();
  const sx=canvas.width/camera.w,sy=canvas.height/camera.h;ctx.setTransform(sx,0,0,sy,-camera.x*sx,-camera.y*sy);ctx.clearRect(camera.x,camera.y,camera.w,camera.h);
  if(background.complete&&background.naturalWidth)ctx.drawImage(background,0,0,W,H);else{ctx.fillStyle="#243b39";ctx.fillRect(0,0,W,H)}
  for(const f of flies){const x=f.x+(!reduced.matches?Math.sin(now*.0007+f.phase)*9:0),y=f.y+(!reduced.matches?Math.cos(now*.0005+f.phase)*7:0);ctx.save();ctx.globalAlpha=.25+.35*(.5+.5*Math.sin(now*.002+f.phase));ctx.shadowBlur=5;ctx.shadowColor="#ffdc70";ctx.fillStyle="#ffe49e";ctx.beginPath();ctx.arc(x,y,f.size,0,Math.PI*2);ctx.fill();ctx.restore()}
+ glowMarker(DOOR.x,DOOR.y-10,now);glowMarker(SIDE_DOOR.x,SIDE_DOOR.y-10,now);
  for(const f of MAP.finds)if(!state.finds.includes(f.id)){
   const pulse=reduced.matches?.7:.65+.35*Math.sin(now*.003+f.x),im=itemArt[f.id];ctx.save();ctx.globalAlpha=.65;ctx.shadowColor="#ffd978";ctx.shadowBlur=10*pulse;
   ctx.fillStyle="#ffe6a0";ctx.beginPath();ctx.arc(f.x,f.y-7,3.5+pulse,0,Math.PI*2);ctx.fill();ctx.restore();
@@ -201,6 +363,8 @@ function details(title,copy,art,action){
 }
 function inspect(){
  if(!near||held())return;const t=near;
+ if(seated){stand();return}
+ if(t.id==="side-door"){enterSide();return}if(t.id==="side-exit"){leaveSide();return}if(t.id==="side-find"){sideFind();return}if(t.id==="home-door"){enterHome();return}if(t.id==="home-exit"){leaveHome();return}if(t.id==="home-seat"){sit();return}if(t.id==="home-gift"){homeGift();return}
  if(t.id==="bench"){details(t.name,t.detail,null,null);return}
  if(t.id==="cache"){
   if(state.signed){details(t.name,"✓ Your logbook is signed. You earned the Woodland Wanderer stamp! Keep exploring whenever you like.",t.art,null);return}
@@ -214,8 +378,11 @@ function inspect(){
 q("inspect").onclick=inspect;q("detailClose").onclick=()=>q("detail").close();q("detail").addEventListener("close",()=>{keys.clear();touch.clear();updateStatus();canvas.focus({preventScroll:true})});
 q("map").onclick=()=>{
  path=[];keys.clear();touch.clear();q("mapDialog").showModal();const map=q("overview"),mc=map.getContext("2d");map.width=W;map.height=H;
+ const background=inHome()?homeImage():inSide()?sideImage():outdoorImage();q("mapTitle").textContent=inHome()?home().title+" · room map":inSide()?side().title+" · trail map":"Lanternwood trail map";
+ q("mapNote").textContent=inHome()?"Door to the left, dining table to the right. A little gift appears on the cabinet after a rest.":inSide()?"Follow the quiet path towards the little wonder. The entrance takes you back to the woodland.":"Follow the woodland path to the bridge and clearing. Gold lights show the three keepsakes you still need. The door leads to your character’s home.";
  if(background.complete&&background.naturalWidth)mc.drawImage(background,0,0,W,H);
- mc.fillStyle="#ffe1a0";for(const f of MAP.finds.filter(f=>!state.finds.includes(f.id))){mc.beginPath();mc.arc(f.x,f.y,9,0,Math.PI*2);mc.fill()}
+ const points=inHome()?[ROOM.exit,ROOM.seat,...(state.homeRested[state.character]&&!state.homeGifts[state.character]?[ROOM.gift]:[])]:inSide()?[SIDE.exit,...(!state.sideFinds[state.character]?[SIDE.find]:[])]:[...MAP.finds.filter(f=>!state.finds.includes(f.id)),DOOR,SIDE_DOOR];
+ mc.fillStyle="#ffe1a0";for(const f of points){mc.beginPath();mc.arc(f.x,f.y,9,0,Math.PI*2);mc.fill()}
  mc.fillStyle="#8df0ce";mc.strokeStyle="#153d36";mc.lineWidth=3;mc.beginPath();mc.arc(state.x,state.y,14,0,Math.PI*2);mc.fill();mc.stroke();
  mc.font="bold 21px system-ui";mc.fillText("You are here",state.x+18,state.y-16);
 };q("mapClose").onclick=()=>q("mapDialog").close();q("mapDialog").addEventListener("close",()=>canvas.focus({preventScroll:true}));
