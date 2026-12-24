@@ -17,3 +17,4 @@ dialog{width:min(92vw,680px);max-height:90dvh;overflow:auto;color:#f6e7cb;backgr
 .progress{max-width:45%;text-align:right}
 .tools button{flex:0 0 auto}
 @media(max-width:630px){.tools{width:100%}.tools button{flex:1 1 auto;min-height:44px}.progress{gap:.1rem}.interaction .gold{min-height:44px}.hint{max-width:94%}}
+.progress #legacyProgress{font-size:.78em;color:#c8dacb;border-top:1px solid #ffffff24;padding-top:.22em;margin-top:.12em}
