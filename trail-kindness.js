@@ -9,14 +9,23 @@ const tales={
  nl:{place:"Marram Pass",guide:"The tidekeeper",country:"Netherlands",action:"Collect a loose paper scrap from the sandy path",before:"A loose scrap lies on the path, safely away from the dune plants. You could carry it with you so the wind does not take it into the sea.",after:"You lift the scrap and leave the dunes undisturbed. The path is clear for the next traveller.",revisit:"The sandy path looks clear. A little soft silver light spreads along the horizon.",wonder:"The setting light turns the edge of the distant tidal water rose-gold.",tone:"rose",welcome:"The tide changes the view every time you return. At the lookout, stay on the dry bank and watch the water.",thanks:"Thank you for keeping our sandy paths clean, and for leaving the marram grass to protect the dunes."},
  sc:{place:"Heather Brae",guide:"The loch keeper",country:"Scotland",action:"Leave a friendly note in the trail box",before:"The fictional trail has a little note box by the cairns. You could leave a simple greeting: ‘May you find something lovely today.’",after:"You fold the greeting into the fictional trail box for the next character who passes. No name or message is sent online.",revisit:"There is a small reply in your own Trail letters. A soft bank of mist catches the moonlight over the loch.",wonder:"Moonlit mist gathers in the valley, pale lavender against the distant hills.",tone:"violet",welcome:"The loch is at its loveliest when you stop to listen. Follow the cairns to the old crossing whenever you are ready.",thanks:"Your kind words brightened my walk along the loch. I hope the trail brings you many beautiful little moments too."}
 };
+// A second visit opens a quiet scene. No clock, score, currency or quest gate.
+const returnWonders={
+ au:{place:"Moonwater Headland Lookout",title:"A silver ribbon on the sea",action:"Watch the moonlight on the water",text:"The little waves catch the moon one by one. For a while, they seem to make a ribbon of silver all the way to the horizon.",kind:"water",x:46,y:58,w:22,h:42,color:"#b7d9ff"},
+ uk:{place:"Moonbow Lookout",title:"Where the waterfall meets the evening",action:"Watch for a little moonbow",text:"A faint band of colour begins to appear in the waterfall spray. The evening light turns the mist into a tiny rainbow, then lets it go.",kind:"bow",x:64,y:47,w:27,h:40,color:"#d5d3ff"},
+ us:{place:"Willowglass Pool",title:"A little gathering of fireflies",action:"Sit quietly by the willowglass pool",text:"As the water settles, tiny lights wander out among the reeds. They gather and drift apart, as though the pool has borrowed a handful of stars.",kind:"flies",x:52,y:69,w:41,h:30,color:"#ffe6a1"},
+ de:{place:"Lanternwood Millstream",title:"Lanternlight in the autumn leaves",action:"Watch the lanternlit leaves",text:"A little breeze runs through the copper canopy. Warm fragments of lanternlight drift across the leaves and the old path before the woods settle again.",kind:"leaves",x:35,y:40,w:56,h:53,color:"#ffd39a"},
+ nl:{place:"Silverwater Garden",title:"A garden of reflected stars",action:"Watch the silver reflections",text:"The water in the garden is barely moving. For a moment, the moon catches the tiniest ripples and the canal seems to hold a garden of stars.",kind:"water",x:58,y:69,w:42,h:32,color:"#d3e6fc"},
+ sc:{place:"Stonewake Crossing",title:"A veil of light beneath the bridge",action:"Watch the moonlit mist",text:"The old stone arch stands quietly above the loch. A sliver of pale mist slips beneath it, catching the moonlight before fading over the water.",kind:"mist",x:70,y:54,w:39,h:28,color:"#d9d0ff"}
+};
 const isFrame=new URLSearchParams(location.search).has("book-chapter");
 const norm=s=>encodeURIComponent(String(s||"").trim().slice(0,40).toLowerCase());
 const read=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch{return null}};
-const blank=()=>({last:"",entries:{}});
-function clean(x){const o=blank();if(!x||typeof x!=="object")return o;o.last=typeof x.last==="string"?x.last.slice(0,180):"";for(const id of Object.keys(tales)){let e=x.entries?.[id];if(!e||typeof e!=="object")continue;o.entries[id]={visits:Math.max(0,Math.min(3,Number.isInteger(e.visits)?e.visits:0)),kind:[0,1,2].includes(e.kind)?e.kind:0};}return o}
+const blank=()=>({last:"",entries:{},wonders:{}});
+function clean(x){const o=blank();if(!x||typeof x!=="object")return o;o.last=typeof x.last==="string"?x.last.slice(0,180):"";for(const id of Object.keys(tales)){let e=x.entries?.[id];if(!e||typeof e!=="object")continue;o.entries[id]={visits:Math.max(0,Math.min(3,Number.isInteger(e.visits)?e.visits:0)),kind:[0,1,2].includes(e.kind)?e.kind:0};}for(const id of Object.keys(returnWonders)){const count=x.wonders?.[id];if(Number.isInteger(count)&&count>0)o.wonders[id]=Math.min(2,count)}return o}
 function data(owner){return clean(read(PREFIX+norm(owner)))}
 function persist(owner,s){try{localStorage.setItem(PREFIX+norm(owner),JSON.stringify(s));return true}catch{return false}}
-function arrival(s,region,title){const key=region+":"+title,t=tales[region];if(s.last===key)return false;s.last=key;if(t&&t.place===title){let e=s.entries[region]||{visits:0,kind:0};e={...e,visits:Math.min(3,e.visits+1),kind:e.kind===1?2:e.kind};s.entries[region]=e;}return true}
+function arrival(s,region,title){const key=region+":"+title,t=tales[region];if(s.last===key)return false;s.last=key;if(t&&t.place===title){let e=s.entries[region]||{visits:0,kind:0};e={...e,visits:Math.min(3,e.visits+1),kind:e.kind===1?2:e.kind};s.entries[region]=e;}if(returnWonders[region]?.place===title)s.wonders[region]=Math.min(2,(s.wonders[region]||0)+1);return true}
 let activeOwner=null;
 function defaultOwner(){if(location.pathname.endsWith("little-wonders-expansion.html")&&activeOwner!==null)return activeOwner;const au=read("dolphintouch-little-wonders-expedition")?.player;return au||(isFrame?read("dolphintouch-europe-preview-player-v1"):"")||""}
 const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
@@ -41,7 +50,22 @@ const style=make("style",undefined);style.textContent=`
 .kindness-letter .letter-signature{font-style:italic;font-size:1.2rem;margin-top:.8rem;text-align:right}
 .kindness-nav{display:flex;align-items:center;justify-content:space-between;gap:.35rem;margin-top:.65rem;flex-wrap:wrap;color:#584936;font:600 .85rem system-ui,sans-serif}
 .kindness-action{border-color:#b59a70!important;color:#ffe5ad!important}
-@media(prefers-reduced-motion:reduce){.kindness-glow{animation:none!important}}
+/* Fine light and mist are part of the existing painting rather than a new flat icon. */
+.return-wonder{position:absolute;left:var(--wx);top:var(--wy);width:var(--ww);height:var(--wh);transform:translate(-50%,-50%);pointer-events:none;z-index:2;isolation:isolate;overflow:visible;mix-blend-mode:screen;opacity:.78}
+.return-wonder i{position:absolute;display:block;pointer-events:none}
+.return-wonder[data-kind="water"] i{height:.9%;width:var(--size);left:var(--px);top:var(--py);background:linear-gradient(90deg,transparent,var(--wonder-color),transparent);border-radius:50%;filter:blur(.65px);animation:return-shimmer 6s ease-in-out infinite;animation-delay:var(--delay)}
+.return-wonder[data-kind="flies"] i{left:var(--px);top:var(--py);width:clamp(2px,.58vw,5px);height:clamp(2px,.58vw,5px);border-radius:50%;background:radial-gradient(circle,#fffbe5 5%,var(--wonder-color) 40%,transparent 75%);box-shadow:0 0 7px var(--wonder-color);animation:return-firefly 8s ease-in-out infinite;animation-delay:var(--delay)}
+.return-wonder[data-kind="leaves"] i{width:var(--size);height:12%;left:var(--px);top:var(--py);background:radial-gradient(ellipse,var(--wonder-color) 0,transparent 70%);filter:blur(1.4px);animation:return-dapple 7s ease-in-out infinite;animation-delay:var(--delay)}
+.return-wonder[data-kind="bow"]{background:radial-gradient(ellipse at 50% 82%,transparent 47%,#9bafff00 51%,#b8b3ff60 53%,#aaddd961 55%,#ffddab61 57%,#f9aab451 59%,transparent 64%);filter:blur(2px);mask-image:radial-gradient(ellipse at 58% 43%,#000 24%,transparent 78%);animation:return-bow 10s ease-in-out infinite}
+.return-wonder[data-kind="mist"] i{height:19%;width:var(--size);left:var(--px);top:var(--py);background:radial-gradient(ellipse,var(--wonder-color) 0,transparent 70%);filter:blur(5px);animation:return-mist 11s ease-in-out infinite;animation-delay:var(--delay)}
+.return-wonder[data-focused]{opacity:1}
+.return-wonder-action{border-color:#c8ad78!important;color:#f9e4ad!important}
+@keyframes return-shimmer{0%,100%{opacity:.1;scale:.62 1}35%{opacity:.66;scale:1 1}65%{opacity:.27;scale:.78 1}}
+@keyframes return-firefly{0%,100%{opacity:.1;transform:translate(0,0)}25%{opacity:.75;transform:translate(3px,-6px)}50%{opacity:.18;transform:translate(9px,-3px)}75%{opacity:.63;transform:translate(-4px,-7px)}}
+@keyframes return-dapple{0%,100%{opacity:.06;transform:translate(0,0)}45%{opacity:.50;transform:translate(5px,2px)}75%{opacity:.19;transform:translate(-2px,5px)}}
+@keyframes return-bow{0%,100%{opacity:.14}50%{opacity:.72}}
+@keyframes return-mist{0%,100%{opacity:.08;transform:translate(-8%,0)}50%{opacity:.50;transform:translate(9%,-7%)}}
+@media(prefers-reduced-motion:reduce){.kindness-glow,.return-wonder,.return-wonder i{animation:none!important}.return-wonder i{opacity:.35}.return-wonder[data-kind="bow"]{opacity:.42}}
 @media(max-height:500px){.kindness-dialog .kindness-scene{max-height:27dvh}.kindness-dialog{padding:.6rem}.kindness-letter{min-height:0}.kindness-dialog p{margin:.25rem 0}}
 `;document.head.append(style);
 function glow(at,t){const g=make("span",undefined,"kindness-glow");g.style.setProperty("--kindness-tint",tint[t.tone]);g.setAttribute("aria-hidden","true");at.append(g);return g}
@@ -53,7 +77,21 @@ function scenePanel(t,region,owner,art,opener,mode,stage){const m=modal(mode==="
  else {p.textContent=t.before;const b=button(t.action,()=>{s=data(owner);e=s.entries[region]||{visits:1,kind:0};if(e.kind)return;e.kind=1;s.entries[region]=e;if(!persist(owner,s)){status.textContent="The browser couldn't save that kindness just now. Please try again.";return}p.textContent=t.after;b.remove();if(opener?.isConnected)opener.textContent="Remember your little kindness";status.textContent="There is no score or reward to chase. Your kindness is part of your own journey.";});m.d.append(b)}
  m.d.append(status);m.show();
 }
-function scene({region,title,owner,stage,controls,art}){if(isFrame)return;activeOwner=owner||"";const t=tales[region];if(!stage||!controls)return;stage.querySelectorAll(":scope > .kindness-glow").forEach(n=>n.remove());const s=data(activeOwner);const changed=arrival(s,region,title);if(changed&&!persist(activeOwner,s))return;if(!t||t.place!==title)return;
+function wonderLayer(stage,w,focused=false){
+ const layer=make("span",undefined,"return-wonder");layer.setAttribute("aria-hidden","true");layer.dataset.kind=w.kind;if(focused)layer.dataset.focused="";
+ for(const [k,v] of [["--wx",w.x+"%"],["--wy",w.y+"%"],["--ww",w.w+"%"],["--wh",w.h+"%"],["--wonder-color",w.color]])layer.style.setProperty(k,v);
+ const coords=w.kind==="water"?[[18,14,20],[32,24,25],[21,36,13],[51,48,32],[33,58,26],[44,72,37],[14,86,22]]:w.kind==="flies"?[[15,38,9],[27,18,12],[43,58,8],[62,27,15],[77,46,9],[35,77,16]]:w.kind==="mist"?[[10,28,72],[23,48,75],[8,67,58]]:[[15,14,15],[33,29,18],[55,17,16],[21,58,22],[47,72,18],[66,46,17]];
+ if(w.kind!=="bow")coords.forEach(([x,y,size],i)=>{const n=make("i");n.style.setProperty("--px",x+"%");n.style.setProperty("--py",y+"%");n.style.setProperty("--size",size+"%");n.style.setProperty("--delay",(-i*1.13)+"s");layer.append(n);});
+ stage.append(layer);return layer;
+}
+function openReturnWonder(w,art,opener){
+ const m=modal(w.title,opener);if(!m)return;
+ const box=make("div",undefined,"kindness-scene"),im=make("img");im.src=art;im.alt=w.place;box.append(im);wonderLayer(box,w,true);
+ m.d.append(box,make("p",w.text),make("p","Stay a little while if you like. This moment will be here whenever you return.","kindness-note"));m.show();
+}
+function scene({region,title,owner,stage,controls,art}){if(isFrame)return;activeOwner=owner||"";const t=tales[region];if(!stage||!controls)return;stage.querySelectorAll(":scope > .kindness-glow,:scope > .return-wonder").forEach(n=>n.remove());const s=data(activeOwner);const changed=arrival(s,region,title);if(changed&&!persist(activeOwner,s))return;
+ const w=returnWonders[region];if(w?.place===title&&s.wonders[region]>=2){wonderLayer(stage,w);if(!controls.querySelector(".return-wonder-action")){const b=button(w.action,()=>openReturnWonder(w,art,b));b.classList.add("return-wonder-action");controls.append(b)}}
+ if(!t||t.place!==title)return;
  const e=s.entries[region]||{visits:1,kind:0},player=activeOwner;
  const add=(label,mode)=>{const b=button(label,()=>scenePanel(t,region,player,art,b,mode,stage));b.classList.add("kindness-action");controls.append(b);return b};
  if(e.visits>=2){glow(stage,t);add("Notice the changing light","wonder")}
