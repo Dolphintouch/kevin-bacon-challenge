@@ -31,7 +31,7 @@
     const dialog = el("dialog", "lt-weather-dialog");
     if (typeof dialog.showModal !== "function") return;
     dialog.setAttribute("aria-labelledby", "lt-weather-heading");
-    const top = el("header", "lt-weather-heading-row");
+    const top = el("div", "lt-weather-heading-row");
     const heading = el("h2", "", config.name);
     heading.id = "lt-weather-heading";
     const close = makeButton("Back to the trail", "lt-weather-action");
@@ -46,7 +46,7 @@
     atmosphere.dataset.kind = config.kind;
     atmosphere.append(el("div", "lt-weather-layer lt-weather-primary"), el("div", "lt-weather-layer lt-weather-secondary"));
     canvas.append(image, atmosphere);
-    const actions = el("footer", "lt-weather-actions");
+    const actions = el("div", "lt-weather-actions");
     const status = el("p", "lt-weather-status", "");
     status.setAttribute("role", "status");
     status.setAttribute("aria-live", "polite");
