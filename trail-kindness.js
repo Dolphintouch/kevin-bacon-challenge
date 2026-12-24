@@ -11,11 +11,11 @@ const tales={
 };
 // A second visit opens a quiet scene. No clock, score, currency or quest gate.
 const returnWonders={
- au:{place:"Moonwater Headland Lookout",title:"A silver ribbon on the sea",action:"Watch the moonlight on the water",text:"The little waves catch the moon one by one. For a while, they seem to make a ribbon of silver all the way to the horizon.",kind:"water",x:46,y:58,w:22,h:42,color:"#b7d9ff"},
+ au:{place:"Moonwater Headland Lookout",title:"A silver ribbon on the sea",action:"Watch the moonlight on the water",text:"The little waves catch the moon one by one. For a while, they seem to make a ribbon of silver all the way to the horizon.",kind:"water",x:31,y:63,w:18,h:38,color:"#b7d9ff"},
  uk:{place:"Moonbow Lookout",title:"Where the waterfall meets the evening",action:"Watch for a little moonbow",text:"A faint band of colour begins to appear in the waterfall spray. The evening light turns the mist into a tiny rainbow, then lets it go.",kind:"bow",x:64,y:47,w:27,h:40,color:"#d5d3ff"},
  us:{place:"Willowglass Pool",title:"A little gathering of fireflies",action:"Sit quietly by the willowglass pool",text:"As the water settles, tiny lights wander out among the reeds. They gather and drift apart, as though the pool has borrowed a handful of stars.",kind:"flies",x:52,y:69,w:41,h:30,color:"#ffe6a1"},
  de:{place:"Lanternwood Millstream",title:"Lanternlight in the autumn leaves",action:"Watch the lanternlit leaves",text:"A little breeze runs through the copper canopy. Warm fragments of lanternlight drift across the leaves and the old path before the woods settle again.",kind:"leaves",x:35,y:40,w:56,h:53,color:"#ffd39a"},
- nl:{place:"Silverwater Garden",title:"A garden of reflected stars",action:"Watch the silver reflections",text:"The water in the garden is barely moving. For a moment, the moon catches the tiniest ripples and the canal seems to hold a garden of stars.",kind:"water",x:58,y:69,w:42,h:32,color:"#d3e6fc"},
+ nl:{place:"Silverwater Garden",title:"A garden of reflected stars",action:"Watch the silver reflections",text:"The water in the garden is barely moving. For a moment, the moon catches the tiniest ripples and the canal seems to hold a garden of stars.",kind:"water",x:35,y:66,w:30,h:39,color:"#d3e6fc"},
  sc:{place:"Stonewake Crossing",title:"A veil of light beneath the bridge",action:"Watch the moonlit mist",text:"The old stone arch stands quietly above the loch. A sliver of pale mist slips beneath it, catching the moonlight before fading over the water.",kind:"mist",x:70,y:54,w:39,h:28,color:"#d9d0ff"}
 };
 const isFrame=new URLSearchParams(location.search).has("book-chapter");
@@ -59,6 +59,7 @@ const style=make("style",undefined);style.textContent=`
 .return-wonder[data-kind="bow"]{background:radial-gradient(ellipse at 50% 82%,transparent 47%,#9bafff00 51%,#b8b3ff60 53%,#aaddd961 55%,#ffddab61 57%,#f9aab451 59%,transparent 64%);filter:blur(2px);mask-image:radial-gradient(ellipse at 58% 43%,#000 24%,transparent 78%);animation:return-bow 10s ease-in-out infinite}
 .return-wonder[data-kind="mist"] i{height:19%;width:var(--size);left:var(--px);top:var(--py);background:radial-gradient(ellipse,var(--wonder-color) 0,transparent 70%);filter:blur(5px);animation:return-mist 11s ease-in-out infinite;animation-delay:var(--delay)}
 .return-wonder[data-focused]{opacity:1}
+.kindness-dialog .return-wonder-scene{aspect-ratio:3/2;max-height:none;width:min(100%,63dvh);margin-inline:auto}
 .return-wonder-action{border-color:#c8ad78!important;color:#f9e4ad!important}
 @keyframes return-shimmer{0%,100%{opacity:.1;scale:.62 1}35%{opacity:.66;scale:1 1}65%{opacity:.27;scale:.78 1}}
 @keyframes return-firefly{0%,100%{opacity:.1;transform:translate(0,0)}25%{opacity:.75;transform:translate(3px,-6px)}50%{opacity:.18;transform:translate(9px,-3px)}75%{opacity:.63;transform:translate(-4px,-7px)}}
@@ -86,7 +87,7 @@ function wonderLayer(stage,w,focused=false){
 }
 function openReturnWonder(w,art,opener){
  const m=modal(w.title,opener);if(!m)return;
- const box=make("div",undefined,"kindness-scene"),im=make("img");im.src=art;im.alt=w.place;box.append(im);wonderLayer(box,w,true);
+ const box=make("div",undefined,"kindness-scene return-wonder-scene"),im=make("img");im.src=art;im.alt=w.place;box.append(im);wonderLayer(box,w,true);
  m.d.append(box,make("p",w.text),make("p","Stay a little while if you like. This moment will be here whenever you return.","kindness-note"));m.show();
 }
 function scene({region,title,owner,stage,controls,art}){if(isFrame)return;activeOwner=owner||"";const t=tales[region];if(!stage||!controls)return;stage.querySelectorAll(":scope > .kindness-glow,:scope > .return-wonder").forEach(n=>n.remove());const s=data(activeOwner);const changed=arrival(s,region,title);if(changed&&!persist(activeOwner,s))return;
