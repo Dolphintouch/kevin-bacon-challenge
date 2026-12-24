@@ -22,7 +22,7 @@ function goalLine(natureText,clueText,europe){
 function mount(){
  const regional=!!q("level"),level=regional?q("level"):q("play"),stage=q("scene"),toolbar=regional?q("tools"):level?.querySelector(".tools"),root=document.documentElement;
  if(!level||!stage||!toolbar||root.dataset.trailReadingFrame||new URLSearchParams(location.search).has("book-chapter"))return;
- const title=regional?level.querySelector(":scope > .row"):q("sceneName"),actions=q(regional?"markers":"actions"),navMedia=matchMedia("(min-width:620px) and (orientation:landscape), (min-width:720px) and (orientation:portrait)");
+ const title=regional?level.querySelector(":scope > .row"):q("sceneName"),actions=q(regional?"markers":"actions"),navMedia=matchMedia("(min-width:620px) and (orientation:landscape), (min-width:320px) and (orientation:portrait)");
  const btn=(s,fn)=>{let b=document.createElement("button");b.type="button";b.textContent=s;b.onclick=fn;return b};
  let preference=null,active=false,section="paths",page=0,groups={},moves=[],frame=0,lastSignature="";
  try{const p=sessionStorage.getItem("trail-regional-fit");if(p==="yes"||p==="no")preference=p}catch{}
@@ -55,7 +55,7 @@ function mount(){
   const ar=getComputedStyle(stage).aspectRatio.split("/").map(Number);
   const ratio=ar.length===2&&ar.every(Number.isFinite)&&ar[1]>0?ar[0]/ar[1]:1.5;
   const w=Math.max(80,level.clientWidth-14),low=Math.min(145,Math.max(92,Math.floor(height*.18)));
-  const art=Math.floor(Math.max(45,Math.min(height-low-5,w/ratio))),controls=Math.floor(Math.max(90,Math.min(220,height-art-5)));
+  const art=Math.floor(Math.max(45,Math.min(height-low-5,w/ratio))),controls=Math.floor(Math.max(90,Math.min(w<=650?300:220,height-art-5)));
   root.style.setProperty("--compact-trail-h",art+"px");root.style.setProperty("--compact-control-h",controls+"px");
   stage.style.setProperty("--compact-scene-w",Math.floor(art*ratio)+"px");
  }

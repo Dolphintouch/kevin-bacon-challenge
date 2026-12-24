@@ -4,7 +4,7 @@
 function mount(){
  const q=id=>document.getElementById(id),root=document.documentElement,home=q("painted-home"),inner=q("painted-inner"),stage=q("painted-stage"),foot=q("painted-foot"),side=q("painted-side"),bar=document.querySelector(".trail-toolbar"),dialog=q("painted-dialog");
  if(!home||!inner||!stage||!foot||!side||!bar||root.dataset.trailReadingFrame||new URLSearchParams(location.search).has("book-chapter"))return;
- const supported=matchMedia("(orientation:landscape) and (min-width:620px), (orientation:portrait) and (min-width:720px)");
+ const supported=matchMedia("(orientation:landscape) and (min-width:620px), (orientation:portrait) and (min-width:320px)");
  const button=(text,fn)=>{const b=document.createElement("button");b.type="button";b.className="quiet";b.textContent=text;b.onclick=fn;return b};
  let choice=null,frame=0,page=0,lastNodes=[],previous=[],pages=[],section="paths",moved=[],isLayout=false;
  try{const v=sessionStorage.getItem("trail-viewport-mode");if(v==="yes"||v==="no")choice=v;}catch{}
@@ -30,11 +30,11 @@ function mount(){
  function show(){if(!active()||section!=="paths"||!pages.length){clear();return}const visible=new Set(pages[page]||pages[0]);for(const n of previous)hide(n,!visible.has(n));pager.hidden=pages.length<2;prev.disabled=page===0;next.disabled=page+1>=pages.length;count.textContent=(page+1)+" / "+pages.length}
  // Keep as much artwork as possible: fixed short controls; use spare height for them if art is width-limited.
  function measure(){const view=window.visualViewport?.height??innerHeight;const start=dialog?.open?inner.getBoundingClientRect().top:Math.max(inner.getBoundingClientRect().top,bar.getBoundingClientRect().bottom);
-  const h=Math.max(180,Math.floor(view-start-9)),w=Math.max(80,inner.clientWidth),low=Math.min(145,Math.max(92,Math.floor(h*.18))),art=Math.floor(Math.max(45,Math.min(h-low-5,w/1.5))),control=Math.floor(Math.max(90,Math.min(220,h-art-5)));
+  const h=Math.max(180,Math.floor(view-start-9)),w=Math.max(80,inner.clientWidth),low=Math.min(145,Math.max(92,Math.floor(h*.18))),art=Math.floor(Math.max(45,Math.min(h-low-5,w/1.5))),control=Math.floor(Math.max(90,Math.min(w<=650?300:220,h-art-5)));
   root.style.setProperty("--fit-art-h",art+"px");root.style.setProperty("--fit-art-w",Math.floor(art*1.5)+"px");root.style.setProperty("--fit-control-h",control+"px");
  }
  function reflow(){frame=0;if(!active()){clear();return;}take();measure();
-  const description=q("painted-help").textContent.trim(),note=q("painted-note").textContent.trim();if(info.textContent!==description)info.textContent=description;if(feedback.textContent!==note)feedback.textContent=note;feedback.hidden=!note||section==="notes";
+  const description=q("painted-help").textContent.trim(),note=q("painted-note").textContent.trim();if(info.textContent!==description)info.textContent=description;info.hidden=section==="notes";if(feedback.textContent!==note)feedback.textContent=note;feedback.hidden=!note||section==="notes";
   if(section!=="paths"){clear();return}
   const nodes=all();if(nodes.length!==lastNodes.length||nodes.some((n,i)=>n!==lastNodes[i]))page=0;lastNodes=nodes;
   for(const n of nodes)hide(n,false);pager.hidden=false;

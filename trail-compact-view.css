@@ -61,3 +61,16 @@ html[data-compact-region] #compact-trail-side .compact-feedback{grid-area:feedba
 html[data-compact-region] #compact-pane #markers,html[data-compact-region] #compact-pane #actions{grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:.22rem}
 html[data-compact-region] #compact-pane #markers button,html[data-compact-region] #compact-pane #actions button{min-height:40px;padding:.22rem .35rem;font-size:.8rem}
 @media(max-width:650px){html[data-compact-region] #compact-pane #markers,html[data-compact-region] #compact-pane #actions{grid-template-columns:repeat(2,minmax(0,1fr))}html[data-compact-region] .compact-goal{font-size:.67rem}}
+
+/* Keep all paths readable and the pager out of the path-button width on narrow phones. */
+html[data-compact-region] #compact-pane :is(#markers,#actions){grid-auto-rows:max-content}
+html[data-compact-region] #compact-pane :is(#markers,#actions) button{height:auto;white-space:normal}
+@media(max-width:650px) and (orientation:portrait){
+ html[data-compact-region] #compact-trail-side{
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-rows:auto auto minmax(0,1fr) auto;
+  grid-template-areas:"tabs pager" "goal goal" "body body" "feedback feedback";
+ }
+ html[data-compact-region] .compact-tabs button,html[data-compact-region] .compact-page-nav button{min-height:40px;padding:.15rem .28rem;font-size:.71rem}
+ html[data-compact-region] #compact-pane :is(#markers,#actions){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
