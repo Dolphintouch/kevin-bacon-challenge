@@ -334,8 +334,7 @@ function mount(ctx) {
  document.body.append(shop);
  const visitor=words("dialog",null,"trail-cache-shop trail-personal-hide");visitor.setAttribute("aria-labelledby","trail-personal-hide-title"+suffix);
  document.body.append(visitor);
- let owner="",tab=0,shelfKey="treasures",shelfPage=0,opener,hideOpener,at="",foot,markers;
- const shelfSize=2;
+ let owner="",tab=0,opener,hideOpener,at="",foot,markers;
  const get=()=>read(ctx.shop());
  const update=()=>{if((at||at===0)&&foot&&markers){if(ctx.retailOnly)renderPersonal(at,foot,markers);else renderScene(at,foot,markers)}updatePurse();};
  function openShop(e,initialTab=0){
@@ -373,7 +372,7 @@ function mount(ctx) {
  function renderPicnicShelf(data,credit,items){
   if(storeRegion!=="au"||ctx.retailOnly)return;
   body.append(words("p","Optional supplies for a creek or sunset picnic. They don’t affect your energy or progress."));
-  const shelf=words("div",null,"trail-shop-shelf pam-paged-shelf");
+  const shelf=words("div",null,"trail-shop-shelf pam-scroll-shelf");
   for(const [key,item] of items){
    const owned=data.provisions[key],card=words("article",null,"trail-shop-wares"),art=words("span",null,"shop-art"),img=words("img",null,"trail-ware-render");
    img.src=item.image;img.alt="";art.append(img);
@@ -397,20 +396,12 @@ function mount(ctx) {
    {key:"hides",label:"Cache hides",items:wares.filter(([,item])=>item.kind==="hide")},
    {key:"swag",label:"Swag for your own hides",items:wares.filter(([,item])=>item.kind==="swag"&&!item.region)}
   ].filter(g=>g.items.length);
-  const group=groups.find(g=>g.key===shelfKey)||groups[0];shelfKey=group.key;
-  const pages=Math.max(1,Math.ceil(group.items.length/shelfSize));shelfPage=Math.min(shelfPage,pages-1);
-  const navigation=words("div",null,"pam-shelf-navigation");
-  const label=words("label","Choose a shelf"),select=words("select");select.setAttribute("aria-label","Choose a shop shelf");
-  for(const g of groups){const option=words("option",g.label+" · "+g.items.length+" items");option.value=g.key;select.append(option)}
-  select.value=shelfKey;select.addEventListener("change",()=>{shelfKey=select.value;shelfPage=0;renderShop();body.querySelector("select")?.focus({preventScroll:true})});label.append(select);
-  const controls=words("div",null,"pam-shelf-pages"),prev=btn("‹",()=>{shelfPage--;renderShop();body.querySelector(".pam-shelf-pages button:not(:disabled)")?.focus({preventScroll:true})},"quiet"),next=btn("›",()=>{shelfPage++;renderShop();body.querySelector(".pam-shelf-pages button:not(:disabled)")?.focus({preventScroll:true})},"quiet");
-  prev.setAttribute("aria-label","Previous shelf page");next.setAttribute("aria-label","Next shelf page");prev.disabled=shelfPage===0;next.disabled=shelfPage===pages-1;
-  controls.append(prev,words("strong",(shelfPage+1)+" / "+pages),next);
-  navigation.append(label,controls);body.append(navigation);
-  const items=group.items.slice(shelfPage*shelfSize,(shelfPage+1)*shelfSize);
-  if(group.key==="picnic"){renderPicnicShelf(data,credit,items);return;}
-  const shelf=words("div",null,"trail-shop-shelf pam-paged-shelf");
-  for(const [key,item] of items){
+  body.append(words("p","Scroll down to browse every shelf. There’s no need to change menus.","pam-shelf-intro"));
+  for(const group of groups){
+   body.append(words("h3",group.label,"pam-shelf-heading"));
+   if(group.key==="picnic"){renderPicnicShelf(data,credit,group.items);continue;}
+   const shelf=words("div",null,"trail-shop-shelf pam-scroll-shelf");
+   for(const [key,item] of group.items){
     const kind=item.kind;
     const card=words("article",null,"trail-shop-wares");
     const h=words("h4",item.name),p=words("p",item.detail),owned=kind==="hide"&&data.hides.some(d=>d.kind===key);
@@ -422,8 +413,10 @@ function mount(ctx) {
     if(item.region)card.append(words("small","Keep it in your pouch or pack it into a personal hide."));
     if(count)card.append(words("small",count+" in your Hide supplies pocket"));
     shelf.append(card);
+   }
+   body.append(shelf);
   }
-  body.append(shelf);
+  const end=btn("Back to the trail",()=>shop.close(),"quiet pam-shelf-back");body.append(end);
  }
  function contentInfo(item){return item.from==="shop"?shopItems[item.id]:ctx.describe(item.id);}
  function openContents(list,h,editable){
