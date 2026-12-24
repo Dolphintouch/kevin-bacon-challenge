@@ -33,16 +33,16 @@ const MAP={
 const DOOR={id:"home-door",x:339,y:500};
 const SIDE_DOOR={id:"side-door",x:1590,y:392};
 const HOMES={
- pam:{seatPose:[1120,740,245],title:"Pam’s Woodland Cottage",outside:"Pam’s woodland cottage",meal:"a little sandwich and wattle-blossom tea",gift:"Wattle Heart",giftDetail:"A tiny linen heart, hand-sewn with golden wattle blossoms and gum leaves. A reminder that a little rest can be a wonder too."},
- hazel:{seatPose:[1250,654,226],title:"Hazel’s Treetop Hideaway",outside:"Hazel’s treehouse",meal:"a little nut-and-berry cake and warm herbal tea",gift:"Hazel’s Brass Acorn",giftDetail:"A tiny hand-crafted brass acorn, a home keepsake from Hazel’s cosy treehouse and a reminder to find joy in the little things."},
- clover:{seatPose:[1230,654,226],title:"Clover’s Riverside Cabin",outside:"Clover’s riverside cabin",meal:"a little berry pie and a mug of warm tea",gift:"Clover’s River Stone Pendant",giftDetail:"A smooth little river stone wrapped in fine wire by hand, a keepsake from Clover’s riverside cabin and a reminder to enjoy life at the river’s gentle pace."},
- bramble:{seatPose:[1250,654,226],title:"Captain Bramble’s Moonlit Roost",outside:"Captain Bramble’s moonlit roost",meal:"a little scone and a warm cup of berry tea",gift:"Bramble’s Moon Compass",giftDetail:"A tiny handmade brass crescent moon compass charm from Captain Bramble’s peaceful roost, for dreamers who love the night sky."}
+ pam:{seatPose:[1259,629,330],giftPose:[484,522,64],title:"Pam’s Woodland Cottage",outside:"Pam’s woodland cottage",meal:"a little sandwich and wattle-blossom tea",gift:"Wattle Heart",giftDetail:"A tiny linen heart, hand-sewn with golden wattle blossoms and gum leaves. A reminder that a little rest can be a wonder too."},
+ hazel:{seatPose:[1237,648,310],giftPose:[524,520,62],title:"Hazel’s Treetop Hideaway",outside:"Hazel’s treehouse",meal:"a little nut-and-berry cake and warm herbal tea",gift:"Hazel’s Brass Acorn",giftDetail:"A tiny hand-crafted brass acorn, a home keepsake from Hazel’s cosy treehouse and a reminder to find joy in the little things."},
+ clover:{seatPose:[1238,640,310],giftPose:[510,523,65],title:"Clover’s Riverside Cabin",outside:"Clover’s riverside cabin",meal:"a little berry pie and a mug of warm tea",gift:"Clover’s River Stone Pendant",giftDetail:"A smooth little river stone wrapped in fine wire by hand, a keepsake from Clover’s riverside cabin and a reminder to enjoy life at the river’s gentle pace."},
+ bramble:{seatPose:[1250,640,300],giftPose:[485,523,63],title:"Captain Bramble’s Moonlit Roost",outside:"Captain Bramble’s moonlit roost",meal:"a little scone and a warm cup of berry tea",gift:"Bramble’s Moon Compass",giftDetail:"A tiny handmade brass crescent moon compass charm from Captain Bramble’s peaceful roost, for dreamers who love the night sky."}
 };
 const ROOM={
  spawn:[224,650],
  floor:[[30,610],[113,570],[330,570],[360,592],[600,575],[795,550],[1178,555],[1178,717],[1648,717],[1648,915],[24,915]],
  exit:{id:"home-exit",x:224,y:584,name:"The door to the woodland"},
- seat:{id:"home-seat",x:1135,y:735,name:"The little dining table",spriteX:1120,spriteY:740},
+ seat:{id:"home-seat",x:1267,y:735,name:"The little dining table"},
  gift:{id:"home-gift",x:500,y:606,name:"A little handmade keepsake",artX:566,artY:391}
 };
 const SIDES={
@@ -116,7 +116,7 @@ const homeArt={},outdoorArt={},seatedArt={},giftArt={},sideArt={};
 const imageFor=(cache,id,url)=>{if(!cache[id]){const im=new Image();im.src=url;cache[id]=im}return cache[id]};
 const homeImage=()=>imageFor(homeArt,state.character,"wander-home-"+state.character+".webp");
 const outdoorImage=()=>{const im=state.character==="pam"?background:imageFor(outdoorArt,state.character,"wander-"+state.character+"-exterior.webp");return im.complete&&im.naturalWidth?im:background};
-const seatedImage=()=>imageFor(seatedArt,state.character,"wander-seated-"+state.character+".webp");
+const seatedImage=()=>imageFor(seatedArt,state.character,state.character==="pam"?"wander-seated-pam-v2.webp":"wander-seated-"+state.character+".webp");
 const giftImage=()=>imageFor(giftArt,state.character,"wander-gift-"+state.character+".webp");
 const sideImage=()=>imageFor(sideArt,state.character,"wander-explore-"+state.character+".webp");
 const sheets=Object.fromEntries(CHARACTERS.map(c=>{const im=new Image();im.src="wander-"+c.id+".svg";return [c.id,im]}));
@@ -178,8 +178,8 @@ canvas.addEventListener("pointerdown",e=>{
  const target={x:camera.x+((e.clientX-r.left)/r.width*canvas.width-t.ox)/t.sx,y:camera.y+((e.clientY-r.top)/r.height*canvas.height-t.oy)/t.sy};
  if(inHome()){
   if(target.x>100&&target.x<345&&target.y>150&&target.y<640){if(dist(state,ROOM.exit)<85)leaveHome();else stroll(ROOM.exit)}
-  else if(target.x>1150&&target.x<1648&&target.y>395&&target.y<735){if(dist(state,ROOM.seat)<100&&!seated)sit();else if(!seated)stroll(ROOM.seat)}
-  else if(target.x>350&&target.x<610&&target.y>315&&target.y<620){if(state.homeRested[state.character]&&dist(state,ROOM.gift)<105){if(seated)stand();homeGift()}else stroll(ROOM.gift)}
+  else if(target.x>1150&&target.x<1648&&target.y>395&&target.y<775){if(dist(state,ROOM.seat)<100&&!seated)sit();else if(!seated)stroll(ROOM.seat)}
+  else if((Math.abs(target.x-home().giftPose[0])<80&&target.y>=home().giftPose[1]-home().giftPose[2]-35&&target.y<=home().giftPose[1]+35)||(target.x>350&&target.x<610&&target.y>315&&target.y<620)){if(state.homeRested[state.character]&&dist(state,ROOM.gift)<105){if(seated)stand();homeGift()}else stroll(ROOM.gift)}
   else stroll(target)
  }else if(inSide()){
   if(target.y>810&&Math.abs(target.x-SIDE.exit.x)<160){if(dist(state,SIDE.exit)<=90)leaveSide();else stroll(SIDE.exit)}
@@ -291,11 +291,11 @@ function drawHome(now,moving){
  if(room.complete&&room.naturalWidth)ctx.drawImage(room,0,0,W,H);else{ctx.fillStyle="#49382a";ctx.fillRect(0,0,W,H);ctx.fillStyle="#ffdfae";ctx.font="28px Georgia";ctx.fillText("Opening the cottage…",60,84)}
  glowMarker(ROOM.exit.x,ROOM.exit.y-10,now);if(!seated)glowMarker(ROOM.seat.x,ROOM.seat.y-10,now);
  if(state.homeRested[state.character]&&!state.homeGifts[state.character]){
-  const gift=giftImage();if(gift.complete&&gift.naturalWidth){const h=58,w=h*gift.naturalWidth/gift.naturalHeight;ctx.drawImage(gift,ROOM.gift.artX-w/2,ROOM.gift.artY-h,w,h)}
-  glowMarker(ROOM.gift.artX,ROOM.gift.artY-10,now);
+  const gift=giftImage(),[gx,gy,h]=home().giftPose;if(gift.complete&&gift.naturalWidth){const w=h*gift.naturalWidth/gift.naturalHeight;ctx.drawImage(gift,gx-w/2,gy-h,w,h)}
+  glowMarker(gx,gy-h-4,now);
  }
- const im=sheets[state.character],size=195+state.y/H*31;
- if(!seated||state.character==="pam"){ctx.save();ctx.globalAlpha=.35;ctx.fillStyle="#3b1d13";ctx.beginPath();ctx.ellipse(state.x,state.y+1,size*.23,size*.07,0,0,Math.PI*2);ctx.fill();ctx.restore()}
+ const im=sheets[state.character],size=270+state.y/H*31;
+ if(!seated){ctx.save();ctx.globalAlpha=.35;ctx.fillStyle="#3b1d13";ctx.beginPath();ctx.ellipse(state.x,state.y+1,size*.23,size*.07,0,0,Math.PI*2);ctx.fill();ctx.restore()}
  const sitting=seated?seatedImage():null;
  if(sitting?.complete&&sitting.naturalWidth){
   const [x,y,h]=home().seatPose,w=h*sitting.naturalWidth/sitting.naturalHeight;
