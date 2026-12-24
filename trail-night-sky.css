@@ -1,0 +1,51 @@
+/* Night Sky Journal — a small, optional illustrated field book. */
+button.skyj-scene-action{border-color:#bc9c62!important;color:#ffe7b8!important;background:linear-gradient(150deg,#1d3151,#2b3855)!important;text-shadow:0 1px 2px #061121}
+button.skyj-scene-action::before{content:"✧";margin-inline-end:.45em;color:#fbdc91}
+dialog.skyj-dialog{
+ --skyj-ink:#382d28;--skyj-gold:#9f7748;color:var(--skyj-ink);background:radial-gradient(ellipse at 18% 0%,#fff8e5 0%,transparent 52%),linear-gradient(113deg,#ead8b6,#f9ecd0 52%,#e9d8b5);border:1px solid #a68b5c;border-radius:17px;box-shadow:0 23px 85px #030819bf,inset 0 0 20px #a7875740;
+ box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(56rem,calc(100vw - 1rem));max-width:calc(100vw - 1rem);max-height:calc(100dvh - 1rem);overflow:auto;overscroll-behavior:contain;padding:clamp(.75rem,2.6vw,1.2rem);font:400 1rem/1.42 Georgia,serif;
+}
+dialog.skyj-dialog::backdrop{background:#070d22d8}
+.skyj-dialog header.skyj-head{position:static!important;display:flex;justify-content:space-between;align-items:center;gap:.7rem;margin:0 0 .5rem;padding:0 0 .5rem;border:0;border-bottom:1px solid #a8895d84;background:none;color:#3a3029;box-shadow:none}
+.skyj-dialog h2,.skyj-dialog h3{color:#3b3029;margin:0;text-shadow:none;line-height:1.16;font-family:Georgia,serif}
+.skyj-dialog h2{font-size:clamp(1.4rem,4.25vw,2.1rem);font-weight:700}
+.skyj-dialog h3{font-size:clamp(1.34rem,3.3vw,1.88rem);font-weight:normal}
+.skyj-dialog p{color:var(--skyj-ink);margin:.4rem 0;line-height:1.45}
+.skyj-dialog .skyj-kicker,.skyj-dialog .skyj-season{font:700 .77rem/1.35 system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#71512e;margin:.3rem 0 .25rem}
+.skyj-dialog .skyj-intro{font-style:italic;color:#695541;margin:.35rem 0 .65rem}
+.skyj-dialog .skyj-spread{min-width:0;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(.65rem,2.6vw,1.2rem);align-items:start}
+.skyj-dialog .skyj-chart{min-width:0;width:100%;box-sizing:border-box;margin:0;border-radius:.55rem;overflow:hidden;border:1px solid #987b52;background:#111d38;box-shadow:0 4px 9px #483a2b34,inset 0 0 9px #111c36}
+.skyj-dialog .skyj-chart svg{display:block;width:100%;height:auto;aspect-ratio:5/3;background-color:#131e3b;background-image:linear-gradient(#10203e16,#10203e19),url("trail-night-sky-wash.png");background-size:cover;background-position:center}
+.skyj-dialog .skyj-chart figcaption{font:500 .7rem/1.35 system-ui,sans-serif;text-align:center;color:#ead9b1;background:#222b3b;padding:.35rem .4rem}
+.skyj-chart .skyj-halo{opacity:.12}
+.skyj-chart .skyj-star-core{stroke:#fffaf1;stroke-width:.6}
+.skyj-chart .skyj-lines{opacity:0;fill:none;stroke:#f4dfad;stroke-width:1.25;stroke-linecap:round;stroke-dasharray:3.3 3;transition:opacity .6s ease}
+.skyj-chart .skyj-star-labels{opacity:0;fill:#fff4d8;font:600 13px system-ui,sans-serif;paint-order:stroke;stroke:#17213b;stroke-width:3;transition:opacity .6s ease}
+.skyj-chart[data-traced="true"] .skyj-lines,.skyj-chart[data-traced="true"] .skyj-star-labels{opacity:1}
+.skyj-dialog .skyj-notes{min-width:0;padding:.1rem .1rem .35rem}
+.skyj-dialog .skyj-type{margin:.15rem 0 .55rem;font-style:italic;color:#73573e;font-size:.92rem}
+.skyj-dialog .skyj-copy{font-size:clamp(.91rem,2.4vw,1.05rem)}
+.skyj-dialog .skyj-guide{font-style:italic;font-size:.88rem;color:#6c5038;border-top:1px solid #b0936469;padding-top:.45rem}
+.skyj-dialog .skyj-source{font:500 .72rem/1.35 system-ui,sans-serif;color:#6e583f;margin-top:.5rem;overflow-wrap:anywhere}
+.skyj-dialog a{color:#705032;text-decoration:underline;text-underline-offset:.12em}
+.skyj-dialog .skyj-button{appearance:none;min-height:44px;min-width:44px;box-sizing:border-box;border:1px solid #9c8359;border-radius:.48rem;padding:.45rem .7rem;background:#26384b;color:#fff2d1;font:650 .84rem/1.25 system-ui,sans-serif;box-shadow:none;text-shadow:none;white-space:normal;cursor:pointer}
+.skyj-dialog .skyj-button:hover:not(:disabled){background:#374b61}
+.skyj-dialog .skyj-button.skyj-primary{color:#30291e;background:linear-gradient(125deg,#efcc8b,#e5bc78);border-color:#a47d47}
+.skyj-dialog .skyj-button.skyj-primary:hover:not(:disabled){background:#f4d399}
+.skyj-dialog .skyj-button[aria-pressed="true"]{border-color:#b08b50;color:#ffe5a5}
+.skyj-dialog .skyj-button:disabled{opacity:.58;cursor:default}
+.skyj-dialog .skyj-close{flex:0 0 auto}
+.skyj-dialog :is(button,a,select):focus-visible{outline:3px solid #a37e49;outline-offset:2px}
+.skyj-dialog .skyj-controls,.skyj-dialog .skyj-book-nav{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.45rem;margin:.65rem 0 .35rem}
+.skyj-dialog .skyj-controls .skyj-button{flex:1 1 auto}
+.skyj-dialog .skyj-status,.skyj-dialog .skyj-journal-status{font:500 .78rem/1.35 system-ui,sans-serif;color:#775c41;text-align:center;margin:.35rem 0 .15rem}
+.skyj-dialog .skyj-page{min-width:0;margin:.75rem 0 .15rem}
+.skyj-dialog .skyj-book-nav{justify-content:space-between;padding-bottom:.55rem;border-bottom:1px solid #b49b716b}
+.skyj-dialog .skyj-country{display:flex;gap:.28rem;align-items:center;color:#6a5034;font:650 .75rem/1.1 system-ui,sans-serif;min-width:0}
+.skyj-dialog .skyj-country select{appearance:auto;min-height:44px;max-width:100%;color:#382d28;background:#faebcf;border:1px solid #aa8f5e;border-radius:.45rem;padding:.28rem;font:650 .85rem/1.1 system-ui,sans-serif}
+.skyj-dialog .skyj-empty{display:grid;place-items:center;text-align:center;padding:clamp(1.2rem,4.4vw,2.4rem) clamp(.6rem,3vw,1.1rem);min-height:10rem;box-sizing:border-box;border:1px solid #b29b72;border-radius:.6rem;background:linear-gradient(145deg,#fff9e5,#ead7b1);box-shadow:inset 0 1px 13px #a18e652a}
+.skyj-dialog .skyj-empty-star{font:400 2.7rem/1.15 Georgia,serif;color:#9a7746}
+.skyj-dialog .skyj-empty p{max-width:29rem;color:#664f38}
+@media(max-width:640px) and (orientation:portrait){.skyj-dialog .skyj-spread{grid-template-columns:minmax(0,1fr);gap:.5rem}.skyj-dialog .skyj-chart{max-width:min(100%,31rem);margin-inline:auto}.skyj-dialog .skyj-book-nav{justify-content:center}.skyj-dialog .skyj-book-nav .skyj-country{order:-1;width:100%;justify-content:center}.skyj-dialog .skyj-book-nav .skyj-button{flex:1}.skyj-dialog .skyj-controls{gap:.3rem}.skyj-dialog .skyj-controls .skyj-button{font-size:.79rem}.skyj-dialog .skyj-type{margin-bottom:.25rem}}
+@media(max-height:540px) and (orientation:landscape){dialog.skyj-dialog{padding:.5rem .8rem}.skyj-dialog .skyj-head{margin-bottom:.2rem;padding-bottom:.2rem}.skyj-dialog .skyj-chart{max-width:min(100%,calc(51dvh * 5 / 3));margin-inline:auto}.skyj-dialog h2{font-size:1.24rem}.skyj-dialog h3{font-size:1.2rem}.skyj-dialog p{margin:.2rem 0}.skyj-dialog .skyj-copy{font-size:.88rem}.skyj-dialog .skyj-guide{padding-top:.18rem;font-size:.79rem}.skyj-dialog .skyj-book-nav,.skyj-dialog .skyj-controls{margin:.25rem 0}.skyj-dialog .skyj-page{margin-top:.3rem}}
+@media(prefers-reduced-motion:reduce){.skyj-chart .skyj-lines,.skyj-chart .skyj-star-labels{transition:none}}

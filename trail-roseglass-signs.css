@@ -8,3 +8,5 @@ button.roseglass-map-link img{width:25px;height:36px;object-fit:contain;display:
 @media(prefers-reduced-motion:reduce){button.roseglass-scene-sign{transition:none}}
 
 .map a.pin .roseglass-pin-bloom{position:absolute;right:-.32em;top:-.34em;font-size:.72em;line-height:1;color:#ffc3da;background:#48283f;border:1px solid #ffd2ea;padding:.14em;border-radius:50%;box-shadow:0 1px 4px #221b30;pointer-events:none}
+
+.little-wonders-guide{margin:.4rem 0;padding:.25rem .6rem;border:1px solid #bd9abc70;border-radius:.5rem;color:#f7e2c9;font-size:.84rem;background:#292d43}.little-wonders-guide summary{cursor:pointer;min-height:36px;align-content:center;color:#ffe0b7;font-weight:600}.little-wonders-guide ul{margin:.15rem 0 .45rem;padding-left:1.25rem;line-height:1.45}.little-wonders-guide li{margin:.2rem 0}.little-wonders-guide summary:focus-visible{outline:2px solid #ffd7a8}

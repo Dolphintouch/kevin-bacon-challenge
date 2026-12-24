@@ -90,7 +90,10 @@ function openReturnWonder(w,art,opener){
  const box=make("div",undefined,"kindness-scene return-wonder-scene"),im=make("img");im.src=art;im.alt=w.place;box.append(im);wonderLayer(box,w,true);
  m.d.append(box,make("p",w.text),make("p","Stay a little while if you like. This moment will be here whenever you return.","kindness-note"));m.show();
 }
-function scene({region,title,owner,stage,controls,art}){if(isFrame)return;activeOwner=owner||"";const t=tales[region];if(!stage||!controls)return;stage.querySelectorAll(":scope > .kindness-glow,:scope > .return-wonder").forEach(n=>n.remove());const s=data(activeOwner);const changed=arrival(s,region,title);if(changed&&!persist(activeOwner,s))return;
+function scene({region,title,owner,stage,controls,art}){if(isFrame)return;activeOwner=owner||"";const t=tales[region];if(!stage||!controls)return;
+ const sceneInfo={region,title,owner:activeOwner,stage,controls,art};
+ for(const feature of ["TrailMicroWorlds","TrailNightSky","TrailWeatherWonders"]){try{window[feature]?.scene?.(sceneInfo)}catch(error){console.warn("An optional trail wonder could not open.",feature,error)}}
+ stage.querySelectorAll(":scope > .kindness-glow,:scope > .return-wonder").forEach(n=>n.remove());const s=data(activeOwner);const changed=arrival(s,region,title);if(changed&&!persist(activeOwner,s))return;
  const w=returnWonders[region];if(w?.place===title&&s.wonders[region]>=2){wonderLayer(stage,w);if(!controls.querySelector(".return-wonder-action")){const b=button(w.action,()=>openReturnWonder(w,art,b));b.classList.add("return-wonder-action");controls.append(b)}}
  if(!t||t.place!==title)return;
  const e=s.entries[region]||{visits:1,kind:0},player=activeOwner;
@@ -104,7 +107,17 @@ function openLetters(owner=defaultOwner(),opener){const m=modal("Trail letters",
  function draw(){if(!entries.length){paper.replaceChildren(make("h3","A pocket for little letters"),make("p","As you explore new places and leave small acts of kindness, notes may find their way into your backpack. Nothing is timed or missable."));nav.hidden=true;return}const e=entries[Math.min(entries.length-1,Math.max(0,at))];paper.replaceChildren(make("h3",e.title),make("p",e.place,"kindness-note"),make("p","Dear explorer,"),make("p",e.body),make("p","With warm wishes, "+e.from,"letter-signature"));count.textContent=(at+1)+" / "+entries.length;previous.disabled=at===0;next.disabled=at===entries.length-1}draw();m.show();
 }
 function packButton(){const n=letters(defaultOwner()).length,label=n?"Trail letters · "+n:"Trail letters";for(const nav of document.querySelectorAll(".pack-pocket-tabs")){let b=nav.querySelector("[data-kindness-letters]");if(!b){b=button(label,()=>openLetters(defaultOwner(),b));b.dataset.kindnessLetters="";nav.append(b)}else if(b.textContent!==label)b.textContent=label;}}
-function install(){packButton();const obs=new MutationObserver(packButton);obs.observe(document.body,{childList:true,subtree:true})}
+function additionalBooks(){
+ for(const pocket of document.querySelectorAll(".book-pocket")){
+  if(pocket.querySelector(".trail-new-journal-buttons"))continue;
+  const row=make("div",undefined,"trail-new-journal-buttons");
+  const add=(name,module)=>{if(!window[module]?.open)return;const b=button(name,()=>window[module].open(defaultOwner(),b));row.append(b)};
+  add("✧ Night Sky Journal","TrailNightSky");
+  add("⌕ Tiny Worlds Notebook","TrailMicroWorlds");
+  if(row.childElementCount)pocket.append(row);
+ }
+}
+function install(){const refresh=()=>{packButton();additionalBooks()};refresh();const obs=new MutationObserver(refresh);obs.observe(document.body,{childList:true,subtree:true})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",install,{once:true});else install();
 window.TrailKindness={scene,openLetters};
 })();

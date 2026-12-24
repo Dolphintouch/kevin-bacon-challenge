@@ -495,7 +495,7 @@ function pack(source){
  sheet("Your trail backpack",source);
  dialogBody.append(el("div",null,"pack-paper"));
  const options=el("div",null,"actions");
- options.append(btn("Trail letters",e=>window.TrailKindness?.openLetters(player,e.currentTarget)));
+ options.append(btn("Trail letters",e=>window.TrailKindness?.openLetters(player,e.currentTarget)));if(window.TrailNightSky?.open)options.append(btn("Night Sky Journal",e=>window.TrailNightSky.open(player,e.currentTarget)));if(window.TrailMicroWorlds?.open)options.append(btn("Tiny Worlds Notebook",e=>window.TrailMicroWorlds.open(player,e.currentTarget)));
  options.append(btn("Use brass magnifying glass",()=>{details.addEventListener("close",()=>equipPreviewMagnifier(q("pack")),{once:true});close();}));
  options.append(btn("Open Field Journal",e=>window.TrailBookChapters?window.TrailBookChapters.open("field",key,e.currentTarget):journal(source)),btn("Open Scrapbook",e=>album(e.currentTarget)),btn("Open Mythical Journal",e=>window.TrailBookChapters?.open("mythical",key,e.currentTarget)));
  const travellers=el("section",null,"trail-traveller-pack");dialogBody.append(travellers);window.TrailTravellingTags?.renderBackpack(travellers);

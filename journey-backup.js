@@ -4,14 +4,16 @@ const EXACT=new Set(["dolphintouch-little-wonders-v1","dolphintouch-little-wonde
 const PREFIX=["dolphintouch-little-wonders-expedition:","dolphintouch-mistwood-v1:","dolphintouch-american-v1:","dolphintouch-europe-preview-v1:","dolphintouch-trail-camera-v1:","dolphintouch-trail-entrance-stop-v1:","dolphintouch-trail-pack-style-v1:","dolphintouch-trail-backpack-charms-v1:","dolphintouch-trail-patches-v1:","dolphintouch-trail-earned-access-v1:","dolphintouch-creek-bank-letterbox-v1:","dolphintouch-firefly-exposure-v1:","dolphintouch-moonwater-photo-memory-v1:","dolphintouch:au:ant-picnic:v1:","dolphintouch-between-maps-v1:","dolphintouch-sleigh-catch-best-v1:","dolphintouch-sleigh-presents-v1:","dolphintouch-christmas-goodies-v1:","dolphintouch-seasonal-travellers-v1:","dolphintouch-permanent-travellers-v1:","dolphintouch-trail-sharing-receipts-v1:","dolphintouch-trail-share-visit-v1:","moonwater-jigsaw-v1:"];
 const SECRETS=["dolphintouch-community-kevin-v1:","dolphintouch-trail-sharing-key-v1:"];
 const MAPS=[["Australia",["dolphintouch-little-wonders-v1","dolphintouch-little-wonders-expedition","dolphintouch-little-wonders-unnamed-backup"]],["England",["dolphintouch-mistwood-v1:"]],["Germany",["dolphintouch-europe-preview-v1:de:"]],["United States",["dolphintouch-american-v1:"]],["Netherlands",["dolphintouch-europe-preview-v1:nl:"]],["Scotland",["dolphintouch-europe-preview-v1:sc:"]],["Woodland Wander",["dolphintouch-woodland-wander-v1:"]]];
-PREFIX.push("dolphintouch-woodland-wander-v1:","dolphintouch-little-kindness-v1:");
+const newJournalPrefixes=["dolphintouch-mythical-journal-v1:","dolphintouch-night-sky-v1:","dolphintouch-micro-worlds-v1:"];
+PREFIX.push("dolphintouch-woodland-wander-v1:","dolphintouch-little-kindness-v1:",...newJournalPrefixes);
 const secret=k=>SECRETS.some(p=>k.startsWith(p));
 const allowed=k=>typeof k==="string"&&k.length<=512&&!/[\u0000-\u001f\u007f]/.test(k)&&(EXACT.has(k)||PREFIX.some(p=>k.startsWith(p))||secret(k));
 const read=k=>{try{return JSON.parse(k)}catch{return null}};
 function snapshot(storage,includeSecrets=true){const pairs=[];for(let i=0;i<storage.length;i++){const k=storage.key(i);if(!allowed(k)||(!includeSecrets&&secret(k)))continue;const value=storage.getItem(k);if(typeof value==="string")pairs.push([k,value]);}return pairs.sort((a,b)=>a[0].localeCompare(b[0]));}
-function pack(records,includeSecrets=true,date=new Date().toISOString()){return {format:FORMAT,version:VERSION,savedAt:date,includesSharingKeys:includeSecrets,records};}
+function pack(records,includeSecrets=true,date=new Date().toISOString()){return {format:FORMAT,version:VERSION,savedAt:date,includesSharingKeys:includeSecrets,journalPrefixes:newJournalPrefixes.slice(),records};}
 function validate(obj){
  if(!obj||obj.format!==FORMAT||obj.version!==VERSION||!Array.isArray(obj.records)||obj.records.length>MAX_RECORDS||typeof obj.savedAt!=="string"||!Number.isFinite(Date.parse(obj.savedAt))||typeof obj.includesSharingKeys!=="boolean")throw Error("This is not a whole-adventure backup from this game, or it uses an unsupported version.");
+ if(obj.journalPrefixes!==undefined&&(!Array.isArray(obj.journalPrefixes)||obj.journalPrefixes.some(p=>typeof p!=="string"||!newJournalPrefixes.includes(p))))throw Error("The backup has an unsupported journal format.");
  const used=new Set();let size=0;
  for(const p of obj.records){if(!Array.isArray(p)||p.length!==2||!allowed(p[0])||typeof p[1]!=="string"||used.has(p[0])||(!obj.includesSharingKeys&&secret(p[0])))throw Error("The backup contains an invalid or duplicate game record. No changes made.");const [k,v]=p;used.add(k);size+=(k.length+v.length)*2;if(size>MAX)throw Error("The file is too large to restore safely.");
   if(secret(k)){const parsed=k.startsWith(SECRETS[1])?read(v):v;if(typeof parsed!=="string"||!(/^[a-f0-9]{64}$/.test(parsed)))throw Error("The backup has an invalid sharing key.");}
@@ -26,6 +28,9 @@ function same(a,b){return a.length===b.length&&a.every((p,i)=>p[0]===b[i][0]&&p[
 function apply(storage,obj,expected){validate(obj);const before=snapshot(storage,true);if(expected&&!same(before,expected))throw Error("Your current game changed since the safety copy. Download a fresh safety copy before trying again.");
  // When no sharing keys were included, preserve the existing private identities.
  const target=new Map(obj.records);if(!obj.includesSharingKeys)for(const p of before)if(secret(p[0]))target.set(...p);
+ // Older backup files could not contain these journals. Preserve current records
+ // only when that backup doesn't support the relevant prefix; an included record still wins.
+ for(const [k,v] of before){const prefix=newJournalPrefixes.find(p=>k.startsWith(p));if(prefix&&!target.has(k)&&!(Array.isArray(obj.journalPrefixes)&&obj.journalPrefixes.includes(prefix)))target.set(k,v);}
  const previous=new Map(before),remove=[...previous].filter(([k,v])=>target.get(k)!==v).map(([k])=>k);
  try{for(const k of remove)storage.removeItem(k);for(const [k,v] of target)if(storage.getItem(k)!==v)storage.setItem(k,v);
   if(!same(snapshot(storage,true),[...target].sort((a,b)=>a[0].localeCompare(b[0]))))throw Error("Verification did not match.");

@@ -1,0 +1,67 @@
+/* Scoped to weather viewer only; the scene art and trail hotspot positions never change. */
+.lt-weather-launch{border:1px solid #b5aa83;border-radius:10px;background:#273348;color:#fff1ce;padding:.65rem .9rem;font:inherit;cursor:pointer}
+.lt-weather-launch:hover,.lt-weather-launch:focus-visible{background:#3b4862;outline:2px solid #ebd5a1;outline-offset:2px}
+.lt-weather-dialog{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(94vw,990px);max-width:94vw;max-height:94dvh;padding:clamp(10px,2vw,22px);border:1px solid #b9a47e;border-radius:16px;background:#172435;color:#f4ead3;overflow:auto}
+.lt-weather-dialog::backdrop{background:rgba(8,13,25,.87);backdrop-filter:blur(3px)}
+.lt-weather-heading-row,.lt-weather-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.lt-weather-heading-row h2{font-family:Georgia,serif;color:#fbe0a6;font-size:clamp(1.2rem,3vw,1.75rem);margin:0}
+.lt-weather-canvas{position:relative;isolation:isolate;margin:.7rem auto;max-width:100%;width:fit-content;border-radius:10px;overflow:hidden;line-height:0;background:#152133}
+.lt-weather-art{display:block;max-width:100%;width:auto;height:auto;max-height:min(61dvh,690px);object-fit:contain}
+.lt-weather-atmosphere,.lt-weather-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lt-weather-layer{opacity:0}
+.lt-weather-description,.lt-weather-status{margin:0.45rem 0;font-size:clamp(.8rem,2vw,1rem);line-height:1.4}
+.lt-weather-status{flex:1 1 10rem;color:#d1daca}
+.lt-weather-action{font:inherit;border:1px solid #8d96ad;border-radius:8px;padding:.55rem .8rem;background:#29364c;color:#f4ead3;cursor:pointer}
+.lt-weather-action:focus-visible{outline:2px solid #ebd5a1;outline-offset:2px}
+.lt-weather-action:disabled{opacity:.45;cursor:default}
+.lt-weather-atmosphere[data-kind=shower] .lt-weather-primary{
+ background:linear-gradient(135deg,rgba(129,159,187,.21),rgba(68,99,134,.09) 66%,transparent);
+}
+.lt-weather-atmosphere[data-kind=shower] .lt-weather-secondary{
+ inset:-15% -10%;background:repeating-linear-gradient(109deg,transparent 0 15px,rgba(209,226,250,.22) 16px 16.5px,transparent 17px 28px);
+ mask-image:linear-gradient(90deg,transparent,#000 20% 80%,transparent);filter:blur(.55px)
+}
+.lt-weather-playing[data-kind=shower] .lt-weather-primary{animation:lt-weather-pulse 7.5s ease-in-out both}
+.lt-weather-playing[data-kind=shower] .lt-weather-secondary{animation:lt-weather-rain 7.5s ease-in-out both}
+.lt-weather-atmosphere[data-kind=clouds] .lt-weather-primary{
+ inset:-10% -25% 52%;background:radial-gradient(ellipse at 45% 23%,rgba(93,99,138,.68),rgba(93,99,138,.36) 28%,transparent 68%);
+ filter:blur(13px)
+}
+.lt-weather-playing[data-kind=clouds] .lt-weather-primary{animation:lt-weather-clouds 7.5s ease-in-out both}
+.lt-weather-atmosphere[data-kind=shade] .lt-weather-primary{
+ background:linear-gradient(110deg,transparent 8%,rgba(14,25,48,.40) 26%,rgba(18,26,55,.24) 62%,transparent 81%);
+ width:120%;left:-55%;mix-blend-mode:multiply
+}
+.lt-weather-playing[data-kind=shade] .lt-weather-primary{animation:lt-weather-shade 7.5s ease-in-out both}
+.lt-weather-atmosphere[data-kind=light] .lt-weather-primary{
+ background:conic-gradient(from 112deg at 24% -8%,transparent 0deg,rgba(255,205,133,.19) 10deg,transparent 19deg,rgba(255,220,146,.16) 27deg,transparent 35deg);
+ filter:blur(9px);mix-blend-mode:screen;mask-image:linear-gradient(#000 5%,#000 50%,transparent 96%)
+}
+.lt-weather-atmosphere[data-kind=light] .lt-weather-secondary{
+ background:radial-gradient(ellipse at 24% 78%,rgba(255,199,109,.20),transparent 38%);mix-blend-mode:screen
+}
+.lt-weather-playing[data-kind=light] .lt-weather-layer{animation:lt-weather-glow 7.5s ease-in-out both}
+.lt-weather-atmosphere[data-kind=rainbow] .lt-weather-primary{
+ background:radial-gradient(ellipse 43% 72% at 33% 94%,transparent 86%,rgba(165,117,223,.13) 88%,rgba(106,143,224,.16) 89.5%,rgba(123,211,168,.15) 91%,rgba(255,217,145,.18) 93%,rgba(255,165,161,.15) 94.8%,transparent 97%);
+ mask-image:linear-gradient(#000 0%,#000 20%,transparent 55%);filter:blur(1px);mix-blend-mode:screen
+}
+.lt-weather-playing[data-kind=rainbow] .lt-weather-primary{animation:lt-weather-rainbow 7.5s ease-in-out both}
+.lt-weather-atmosphere[data-kind=mist] .lt-weather-primary{
+ background:radial-gradient(ellipse 60% 14% at 35% 48%,rgba(198,213,224,.55),transparent 95%),radial-gradient(ellipse 65% 16% at 80% 66%,rgba(187,203,219,.45),transparent 94%);filter:blur(5px)
+}
+.lt-weather-atmosphere[data-kind=mist] .lt-weather-secondary{
+ background:radial-gradient(ellipse 75% 10% at 72% 56%,rgba(189,220,233,.33),transparent 92%);filter:blur(7px)
+}
+.lt-weather-playing[data-kind=mist] .lt-weather-layer{animation:lt-weather-mist 7.5s ease-in-out both}
+.lt-weather-playing[data-kind=mist] .lt-weather-secondary{animation-direction:reverse}
+.lt-weather-still[data-kind=rainbow] .lt-weather-primary{opacity:.82}
+.lt-weather-still[data-kind=shower] .lt-weather-primary,.lt-weather-still[data-kind=clouds] .lt-weather-primary,.lt-weather-still[data-kind=shade] .lt-weather-primary,.lt-weather-still[data-kind=light] .lt-weather-primary,.lt-weather-still[data-kind=mist] .lt-weather-primary{opacity:.35}
+@keyframes lt-weather-pulse{0%,100%{opacity:0}25%,55%{opacity:.9}}
+@keyframes lt-weather-rain{0%{opacity:0;transform:translate(-2%,-5%)}26%,48%{opacity:.5}100%{opacity:0;transform:translate(2%,5%)}}
+@keyframes lt-weather-clouds{0%{opacity:.8;transform:translateX(-20%)}35%{opacity:.8}100%{opacity:0;transform:translateX(42%)}}
+@keyframes lt-weather-shade{0%{opacity:0;transform:translateX(0)}40%{opacity:.9}90%,100%{opacity:0;transform:translateX(95%)}}
+@keyframes lt-weather-glow{0%,100%{opacity:0}40%,68%{opacity:.92}}
+@keyframes lt-weather-rainbow{0%{opacity:0}48%,100%{opacity:.82}}
+@keyframes lt-weather-mist{0%{opacity:.85;transform:translateX(-7%)}45%{opacity:.75}100%{opacity:0;transform:translateX(12%)}}
+@media(prefers-reduced-motion:reduce){.lt-weather-atmosphere *{animation:none!important;transform:none!important}}
+@media(max-height:550px){.lt-weather-art{max-height:51dvh}.lt-weather-dialog{padding:8px}.lt-weather-description,.lt-weather-status{font-size:.8rem}}
