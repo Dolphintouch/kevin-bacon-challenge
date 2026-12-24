@@ -163,7 +163,7 @@ function refreshCards(){
 }
 function begin(){
  if(selected!==state.character){storePosition();const p=positionFor(selected,state.positions[selected]);state.zone=p.zone;state.x=p.x;state.y=p.y}
- state.character=selected;seated=false;outdoorImage();homeImage();seatedImage();giftImage();sideImage();playing=true;dirty=true;preserve();q("choose").hidden=true;q("play").hidden=false;q("who").textContent="Exploring as "+character().name;notice(inHome()?"Welcome back to "+home().title+".":inSide()?"Welcome back to "+side().title+".":character().line);lastNear="";path=[];keys.clear();touch.clear();resetCamera();resize();updateStatus();canvas.focus({preventScroll:true});if(!frame){previous=0;frame=requestAnimationFrame(loop)}
+ state.character=selected;seated=false;outdoorImage();homeImage();seatedImage();giftImage();sideImage();playing=true;dirty=true;preserve();q("choose").hidden=true;q("play").hidden=false;q("who").textContent="Exploring as "+character().name;notice(inHome()?"Welcome back to "+home().title+".":inSide()?"Welcome back to "+side().title+".":character().line);lastNear=null;path=[];keys.clear();touch.clear();resetCamera();resize();updateStatus();canvas.focus({preventScroll:true});if(!frame){previous=0;frame=requestAnimationFrame(loop)}
 }
 function selection(){playing=false;seated=false;path=[];keys.clear();touch.clear();preserve();cancelAnimationFrame(frame);frame=0;pauseMusic();selected=state.character;q("play").hidden=true;q("choose").hidden=false;refreshCards();}
 q("start").onclick=begin;q("change").onclick=selection;
@@ -230,36 +230,36 @@ canvas.addEventListener("pointerdown",e=>{
 });
 function enterHome(){
  if(indoors()||held()||!walkable(state.x,state.y,outsideMap())||dist(state,door())>88)return;
- state.zone="home";state.x=roomMap().spawn[0];state.y=roomMap().spawn[1];seated=false;path=[];keys.clear();touch.clear();lastNear="";direction="down";homeImage();giftImage();
+ state.zone="home";state.x=roomMap().spawn[0];state.y=roomMap().spawn[1];seated=false;path=[];keys.clear();touch.clear();lastNear=null;direction="down";homeImage();giftImage();
  dirty=true;preserve();resetCamera();updateStatus();notice("Welcome to "+home().title+". Walk over to the table when you feel like tea.");canvas.focus({preventScroll:true});
 }
 function leaveHome(){
  if(!inHome()||held()||dist(state,roomMap().exit)>100)return;
- state.zone="outdoor";state.x=door().x;state.y=door().y;seated=false;path=[];keys.clear();touch.clear();lastNear="";direction="down";
+ state.zone="outdoor";state.x=door().x;state.y=door().y;seated=false;path=[];keys.clear();touch.clear();lastNear=null;direction="down";
  dirty=true;preserve();resetCamera();updateStatus();notice("Back on your trail.");canvas.focus({preventScroll:true});
 }
 function sit(){
  if(!inHome()||held()||dist(state,roomMap().seat)>105)return;
- state.x=roomMap().seat.x;state.y=roomMap().seat.y;seated=true;path=[];keys.clear();touch.clear();lastNear="";state.homeRested[state.character]=true;dirty=true;preserve();seatedImage();
+ state.x=roomMap().seat.x;state.y=roomMap().seat.y;seated=true;path=[];keys.clear();touch.clear();lastNear=null;state.homeRested[state.character]=true;dirty=true;preserve();seatedImage();
  updateStatus();notice(character().name+" pauses for "+home().meal+". Enjoy a peaceful moment. A little handmade keepsake has caught your eye.");canvas.focus({preventScroll:true});
 }
-function stand(){if(!seated)return;seated=false;lastNear="";updateStatus();notice("Whenever you’re ready, there’s more to explore.");}
+function stand(){if(!seated)return;seated=false;lastNear=null;updateStatus();notice("Whenever you’re ready, there’s more to explore.");}
 function homeGift(){
  if(!inHome()||held()||!state.homeRested[state.character]||dist(state,roomMap().gift)>110)return;
  const h=home(),id=state.character,g=state.homeGifts[id];
  details(h.gift,g?"✓ This special handmade keepsake is already yours. "+h.giftDetail:h.giftDetail,"wander-gift-"+id+".webp",g?null:{label:"Keep this special memory",run:()=>{
  if(!state.homeGifts[id]){state.homeGifts[id]=true;dirty=true;preserve()}
- q("detail").close();lastNear="";updateStatus();notice(h.gift+" saved with your Woodland Wander home keepsakes. Your three trail finds are unchanged.");canvas.focus({preventScroll:true});
+ q("detail").close();lastNear=null;updateStatus();notice(h.gift+" saved with your Woodland Wander home keepsakes. Your three trail finds are unchanged.");canvas.focus({preventScroll:true});
  }});
 }
 function enterSide(){
  if(indoors()||held()||dist(state,sideDoor())>88)return;
- state.zone="side";state.x=SIDE.spawn[0];state.y=SIDE.spawn[1];seated=false;path=[];keys.clear();touch.clear();lastNear="";direction="up";sideImage();
+ state.zone="side";state.x=SIDE.spawn[0];state.y=SIDE.spawn[1];seated=false;path=[];keys.clear();touch.clear();lastNear=null;direction="up";sideImage();
  dirty=true;preserve();resetCamera();updateStatus();notice("Welcome to "+side().title+". Look for a little wonder along the path.");canvas.focus({preventScroll:true});
 }
 function leaveSide(){
  if(!inSide()||held()||dist(state,SIDE.exit)>105)return;
- state.zone="outdoor";state.x=sideDoor().x;state.y=sideDoor().y;path=[];keys.clear();touch.clear();lastNear="";direction="down";
+ state.zone="outdoor";state.x=sideDoor().x;state.y=sideDoor().y;path=[];keys.clear();touch.clear();lastNear=null;direction="down";
  dirty=true;preserve();resetCamera();updateStatus();notice("Back on your trail.");canvas.focus({preventScroll:true});
 }
 function sideFind(){
@@ -267,7 +267,7 @@ function sideFind(){
  const info=side(),id=state.character,found=state.sideFinds[id];
  details(info.find,found?"✓ This little memory is already recorded. "+info.copy:info.copy,"wander-explore-"+id+".webp",found?null:{label:"Remember this little wonder",run:()=>{
  if(!state.sideFinds[id]){state.sideFinds[id]=true;dirty=true;preserve()}
- q("detail").close();lastNear="";updateStatus();notice(info.find+" recorded in your Woodland Wander memories.");canvas.focus({preventScroll:true});
+ q("detail").close();lastNear=null;updateStatus();notice(info.find+" recorded in your Woodland Wander memories.");canvas.focus({preventScroll:true});
  }});
 }
 q("sideAction").onclick=()=>{
@@ -301,7 +301,7 @@ function updateWalk(dt){
  const ok=move(dx,dy,dt);if(!ok){path=[];notice("The way becomes narrow. Tap another part of the path.")}return ok
 }
 function closest(){const targets=inHome()?[roomMap().exit,roomMap().seat,...(state.homeRested[state.character]?[roomMap().gift]:[])]:inSide()?[SIDE.exit,SIDE.find]:[...outsideMap().finds.filter(f=>!progress().finds.includes(f.id)),outsideMap().cache,outsideMap().bench,{...door(),name:home().outside},{...sideDoor(),name:side().short}];return targets.filter(Boolean).map(t=>({t,d:dist(state,t)})).sort((a,b)=>a.d-b.d)[0]}
-let lastNear="";
+let lastNear=null;
 function updateStatus(){
  q("findCount").textContent=progress().finds.length+" / "+outsideMap().finds.length+(state.character==="pam"?" keepsakes":" local keepsakes");q("stamp").hidden=!progress().signed;
  q("stamp").textContent=state.character==="pam"?"✓ Cache signed":"✓ Local cache signed";
