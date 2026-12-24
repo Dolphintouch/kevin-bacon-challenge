@@ -58,6 +58,15 @@ const SIDES={
  clover:{title:"Clover’s Hidden Riverside Nook",short:"Riverside nook",find:"River-glass Memory",marker:[835,284],copy:"A little blue river-glass stone glimmers on a rock beside the flowing water. Pause in this sheltered nook and remember its quiet beauty."},
  bramble:{title:"Captain Bramble’s Moonlit Lookout",short:"Moonlit lookout",find:"Golden Feather Memory",marker:[935,260],copy:"A little golden feather rests by the telescope. The stars look close enough to touch from this moonlit perch. Take a gentle memory of the night sky with you."}
 };
+const ABILITIES=window.WoodlandAbilities||{};
+const abilityFor=id=>ABILITIES[id];
+const DISPLAY={
+ pam:[[484,522,64],[662,516,75],[1095,292,64]],
+ hazel:[[967,377,65],[855,380,83],[1050,381,78]],
+ clover:[[1195,379,62],[1090,385,82],[1260,385,78]],
+ bramble:[[1141,474,60],[1068,477,73],[1213,477,70]]
+};
+const DISPLAY_NAMES={pam:"Little wattle birdhouse",hazel:"Acorn-shaped pottery jar",clover:"River shell on a wooden stand",bramble:"Little constellation plaque"};
 const SIDE={spawn:[835,850],floor:[[650,915],[1000,915],[1120,810],[1250,700],[1250,535],[970,430],[680,430],[450,535],[450,700],[580,810]],exit:{id:"side-exit",name:"Path back to the woodland",x:835,y:865},find:{id:"side-find",name:"A quiet hidden wonder",x:835,y:455}};
 function insidePolygon(x,y,poly){let hit=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [xi,yi]=poly[i],[xj,yj]=poly[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)hit=!hit}return hit}
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
@@ -105,7 +114,7 @@ function route(from,to,map=MAP){
  return list;
 }
 // Also used by the geometry unit test without a DOM or saved data.
-window.WoodlandGeometry=Object.freeze({map:MAP,room:ROOM,door:DOOR,homes:HOMES,side:SIDE,sideDoor:SIDE_DOOR,sides:SIDES,mapFor,roomFor,doorFor,sideDoorFor,homeFor,walkable,route});
+window.WoodlandGeometry=Object.freeze({map:MAP,room:ROOM,door:DOOR,homes:HOMES,side:SIDE,sideDoor:SIDE_DOOR,sides:SIDES,mapFor,roomFor,doorFor,sideDoorFor,homeFor,abilityFor,walkable,route});
 if(typeof document==="undefined")return;
 const load=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch{return null}};
 const owner=()=>String(load("dolphintouch-little-wonders-expedition")?.player||"").trim().replace(/\s+/g," ").slice(0,40).toLowerCase();
@@ -113,10 +122,10 @@ const slot="dolphintouch-woodland-wander-v1:"+encodeURIComponent(owner()),raw=lo
 const ids=new Set(MAP.finds.map(f=>f.id)),validCharacter=id=>CHARACTERS.some(c=>c.id===id);
 const characterIds=CHARACTERS.map(c=>c.id),flags=key=>Object.fromEntries(CHARACTERS.map(c=>[c.id,raw[key]?.[c.id]===true]));
 const initialCharacter=validCharacter(raw.character)?raw.character:"pam";
-const zoneFor=z=>z==="home"?"home":z==="side"?"side":"outdoor";
-const mapIn=(id,zone)=>zone==="home"?roomFor(id):zone==="side"?SIDE:mapFor(id);
+const zoneFor=z=>z==="home"?"home":z==="side"?"side":z==="ability"?"ability":"outdoor";
+const mapIn=(id,zone)=>zone==="home"?roomFor(id):zone==="side"?SIDE:zone==="ability"&&abilityFor(id)?abilityFor(id).map:mapFor(id);
 function positionFor(id,p,legacy=false){
- const zone=zoneFor(p?.zone),map=mapIn(id,zone);
+ const zone=p?.zone==="ability"&&!abilityFor(id)?"outdoor":zoneFor(p?.zone),map=mapIn(id,zone);
  // Old shared-world coordinates only belong to Pam. Secret side scenes have not moved.
  const canReuse=(!legacy||id==="pam"||zone==="side")&&Number.isFinite(p?.x)&&Number.isFinite(p?.y)&&walkable(p.x,p.y,map);
  return {zone,x:canReuse?p.x:map.spawn[0],y:canReuse?p.y:map.spawn[1]};
@@ -127,23 +136,37 @@ const localProgress=Object.fromEntries(characterIds.filter(c=>c!=="pam").map(id=
 }));
 const positions=Object.fromEntries(characterIds.map(id=>[id,raw.worldVersion===2&&raw.positions?.[id]?positionFor(id,raw.positions[id]):id===initialCharacter?positionFor(id,raw,raw.worldVersion!==2):positionFor(id,null)]));
 const initial=raw.worldVersion===2?positionFor(initialCharacter,raw):positions[initialCharacter];
-const state={worldVersion:2,character:initialCharacter,x:initial.x,y:initial.y,zone:initial.zone,finds:[...new Set(Array.isArray(raw.finds)?raw.finds.filter(f=>ids.has(f)):[])],signed:raw.signed===true,signedAt:Number.isFinite(raw.signedAt)?raw.signedAt:0,homeRested:flags("homeRested"),homeGifts:flags("homeGifts"),sideFinds:flags("sideFinds"),worldProgress:localProgress,positions};
-const inHome=()=>state.zone==="home",inSide=()=>state.zone==="side",indoors=()=>inHome()||inSide();
-const outsideMap=()=>mapFor(state.character),roomMap=()=>roomFor(state.character),door=()=>doorFor(state.character),sideDoor=()=>sideDoorFor(state.character);
-const world=()=>mapIn(state.character,state.zone),home=()=>homeFor(state.character),side=()=>SIDES[state.character],progress=()=>state.character==="pam"?state:state.worldProgress[state.character];
+const pairFlags=key=>Object.fromEntries(characterIds.map(id=>[id,Object.fromEntries(characterIds.filter(host=>host!==id).map(host=>[host,raw[key]?.[id]?.[host]===true]))]));
+const displays=Object.fromEntries(characterIds.map(id=>[id,{home:raw.displays?.[id]?.home===true,ability:raw.displays?.[id]?.ability===true,friend:characterIds.includes(raw.displays?.[id]?.friend)&&raw.displays?.[id]?.friend!==id?raw.displays[id].friend:null}]));
+const state={worldVersion:2,abilityFinds:flags("abilityFinds"),friendTea:pairFlags("friendTea"),friendClues:pairFlags("friendClues"),friendGifts:pairFlags("friendGifts"),displays,character:initialCharacter,x:initial.x,y:initial.y,zone:initial.zone,finds:[...new Set(Array.isArray(raw.finds)?raw.finds.filter(f=>ids.has(f)):[])],signed:raw.signed===true,signedAt:Number.isFinite(raw.signedAt)?raw.signedAt:0,homeRested:flags("homeRested"),homeGifts:flags("homeGifts"),sideFinds:flags("sideFinds"),worldProgress:localProgress,positions};
+let visitHost=null,visitOrigin=null;
+const worldId=()=>visitHost||state.character,visiting=()=>!!visitHost;
+const inHome=()=>state.zone==="home",inSide=()=>state.zone==="side",inAbility=()=>state.zone==="ability",indoors=()=>inHome()||inSide()||inAbility();
+const ability=()=>abilityFor(state.character),abilityEntry=()=>ability()?.entry;
+const charBy=id=>CHARACTERS.find(c=>c.id===id)||CHARACTERS[0];
+const hostName=()=>charBy(worldId()).name;
+const guestApproach={pam:[1090,778],hazel:[590,740],clover:[560,716],bramble:[750,835]};
+const visitTeaSpot=()=>({...roomMap().seat,x:guestApproach[worldId()][0],y:guestApproach[worldId()][1],id:"visit-tea",name:"Tea with "+hostName()});
+const pair=(key)=>state[key][state.character][visitHost];
+const setPair=(key)=>{state[key][state.character][visitHost]=true;dirty=true;preserve()};
+const finishedFriends=id=>Object.values(state.friendGifts[id]).filter(Boolean).length;
+const outsideMap=()=>mapFor(worldId()),roomMap=()=>roomFor(worldId()),door=()=>doorFor(worldId()),sideDoor=()=>sideDoorFor(worldId());
+const world=()=>mapIn(worldId(),state.zone),home=()=>homeFor(worldId()),side=()=>SIDES[state.character],progress=()=>state.character==="pam"?state:state.worldProgress[state.character];
 const worldName=()=>outsideMap().title||"Lanternwood";
-const storePosition=()=>{state.positions[state.character]={zone:state.zone,x:state.x,y:state.y}};
+const storePosition=()=>{if(visiting())return;state.positions[state.character]={zone:state.zone,x:state.x,y:state.y}};
 let saved=!!raw.character,playing=false,selected=state.character,dirty=false,lastSave=0;
-function preserve(){storePosition();try{localStorage.setItem(slot,JSON.stringify(state));saved=true;dirty=false}catch{q("notice").textContent="Your browser couldn't save this mini-game visit. Your main game is untouched."}}
+function preserve(){storePosition();try{localStorage.setItem(slot,JSON.stringify(visiting()?{...state,...visitOrigin}:state));saved=true;dirty=false}catch{q("notice").textContent="Your browser couldn't save this mini-game visit. Your main game is untouched."}}
 function character(){return CHARACTERS.find(c=>c.id===state.character)||CHARACTERS[0]}
 const background=new Image();background.src="wander-woodland.svg";
 // New home art is loaded only for the selected character and reused for later visits.
-const homeArt={},outdoorArt={},seatedArt={},giftArt={},sideArt={};
+const homeArt={},outdoorArt={},seatedArt={},giftArt={},sideArt={},abilityArt={},displayArt={};
 const imageFor=(cache,id,url)=>{if(!cache[id]){const im=new Image();im.src=url;cache[id]=im}return cache[id]};
-const homeImage=()=>imageFor(homeArt,state.character,UNIQUE[state.character]?.roomArt||"wander-home-"+state.character+".webp");
-const outdoorImage=()=>state.character==="pam"?background:imageFor(outdoorArt,state.character,UNIQUE[state.character]?.worldArt||"wander-"+state.character+"-exterior.webp");
-const seatedImage=()=>imageFor(seatedArt,state.character,home().seatedArt||"wander-seated-"+state.character+".webp");
-const giftImage=()=>imageFor(giftArt,state.character,"wander-gift-"+state.character+".webp");
+const homeImage=()=>imageFor(homeArt,worldId(),UNIQUE[worldId()]?.roomArt||"wander-home-"+worldId()+".webp");
+const outdoorImage=()=>worldId()==="pam"?background:imageFor(outdoorArt,worldId(),UNIQUE[worldId()]?.worldArt||"wander-"+worldId()+"-exterior.webp");
+const seatedImage=(id=state.character)=>imageFor(seatedArt,id,homeFor(id).seatedArt||"wander-seated-"+id+".webp");
+const giftImage=(id=worldId())=>imageFor(giftArt,id,"wander-gift-"+id+".webp");
+const abilityImage=()=>imageFor(abilityArt,state.character,ability().art);
+const decorationImage=(id,type)=>imageFor(displayArt,id+":"+type,"friendship-"+type+"-"+id+".webp");
 const sideImage=()=>imageFor(sideArt,state.character,"wander-explore-"+state.character+".webp");
 const sheets=Object.fromEntries(CHARACTERS.map(c=>{const im=new Image();im.src="wander-"+c.id+".svg";return [c.id,im]}));
 const itemArt=Object.fromEntries([...MAP.finds,...Object.values(UNIQUE).flatMap(c=>c.map.finds||[])].filter(f=>f.art).map(f=>{const im=new Image();im.src=f.art;return [f.id,im]}));
@@ -163,9 +186,9 @@ function refreshCards(){
 }
 function begin(){
  if(selected!==state.character){storePosition();const p=positionFor(selected,state.positions[selected]);state.zone=p.zone;state.x=p.x;state.y=p.y}
- state.character=selected;seated=false;outdoorImage();homeImage();seatedImage();giftImage();sideImage();playing=true;dirty=true;preserve();q("choose").hidden=true;q("play").hidden=false;q("who").textContent="Exploring as "+character().name;notice(inHome()?"Welcome back to "+home().title+".":inSide()?"Welcome back to "+side().title+".":character().line);lastNear=null;path=[];keys.clear();touch.clear();resetCamera();resize();updateStatus();canvas.focus({preventScroll:true});if(!frame){previous=0;frame=requestAnimationFrame(loop)}
+ state.character=selected;seated=false;outdoorImage();homeImage();seatedImage();giftImage();sideImage();playing=true;dirty=true;preserve();q("choose").hidden=true;q("play").hidden=false;q("who").textContent="Exploring as "+character().name;notice(inHome()?"Welcome back to "+home().title+".":inSide()?"Welcome back to "+side().title+".":inAbility()?"Welcome back to "+ability().title+".":character().line);lastNear=null;path=[];keys.clear();touch.clear();resetCamera();resize();updateStatus();canvas.focus({preventScroll:true});if(!frame){previous=0;frame=requestAnimationFrame(loop)}
 }
-function selection(){playing=false;seated=false;path=[];keys.clear();touch.clear();preserve();cancelAnimationFrame(frame);frame=0;pauseMusic();selected=state.character;q("play").hidden=true;q("choose").hidden=false;refreshCards();}
+function selection(){if(visiting())endVisit(false);playing=false;seated=false;path=[];keys.clear();touch.clear();preserve();cancelAnimationFrame(frame);frame=0;pauseMusic();selected=state.character;q("play").hidden=true;q("choose").hidden=false;refreshCards();}
 q("start").onclick=begin;q("change").onclick=selection;
 function resize(){
  if(!playing)return;const r=canvas.getBoundingClientRect(),pixel=Math.min(2,devicePixelRatio||1);
@@ -197,8 +220,8 @@ function sceneTransform(){if(!indoors())return {sx:canvas.width/camera.w,sy:canv
 function stroll(target){
  if(seated)stand();
  path=route(state,target,world());
- if(!path.length){notice(inHome()?"Walk along the open floor, around the furniture.":inSide()?"Stay within the safe trail or clearing.":"Stay on the woodland path. Stay within the visible safe trail.");return false}
- notice(inHome()?"Strolling around the room.":inSide()?"Strolling through "+side().short.toLowerCase()+".":"Strolling along the path.");return true;
+ if(!path.length){notice(inHome()?"Walk along the open floor, around the furniture.":(inSide()||inAbility())?"Stay within the safe trail or clearing.":"Stay on the woodland path. Stay within the visible safe trail.");return false}
+ notice(inHome()?"Strolling around the room.":inSide()?"Strolling through "+side().short.toLowerCase()+".":inAbility()?"Exploring "+ability().title+".":"Strolling along the path.");return true;
 }
 function isHit(p,t,defaultRadius=68){
  if(t.hit){const [l,top,r,bottom]=t.hit;return p.x>=l&&p.x<=r&&p.y>=top&&p.y<=bottom}
@@ -208,8 +231,19 @@ function approach(t,action,r=85){if(dist(state,t)<=r){if(seated)stand();action?.
 canvas.addEventListener("pointerdown",e=>{
  if(!playing||held())return;const r=canvas.getBoundingClientRect(),t=sceneTransform();
  const target={x:camera.x+((e.clientX-r.left)/r.width*canvas.width-t.ox)/t.sx,y:camera.y+((e.clientY-r.top)/r.height*canvas.height-t.oy)/t.sy};
- if(inHome()){
+ if(inAbility()){
+  const m=ability().map;
+  if(isHit(target,m.exit,95))approach(m.exit,leaveAbility,95);
+  else if(isHit(target,m.find,100))approach(m.find,abilityFind,98);
+  else stroll(target);
+ }else if(inHome()){
   const room=roomMap();
+  if(visiting()){
+   if(isHit(target,room.exit,95))approach(room.exit,leaveHome,85);
+   else if(isHit(target,room.seat,100))approach(visitTeaSpot(),visitTea,85);
+   else stroll(target);
+   canvas.focus({preventScroll:true});return;
+  }
   if(isHit(target,room.exit,95))approach(room.exit,leaveHome,85);
   else if(state.homeRested[state.character]&&isHit(target,room.gift,80))approach(room.gift,homeGift,105);
   else if(isHit(target,room.seat,95)){if(!seated)approach(room.seat,sit,100)}
@@ -220,6 +254,13 @@ canvas.addEventListener("pointerdown",e=>{
   else stroll(target)
  }else{
   const map=outsideMap(),d=door(),sd=sideDoor(),found=progress().finds;
+  if(visiting()){
+   if(isHit(target,d,95))approach(d,enterHome,80);
+   else if(isHit(target,map.bench,90))approach(map.bench,visitMemory,85);
+   else stroll(target);
+   canvas.focus({preventScroll:true});return;
+  }
+  if(abilityEntry()&&isHit(target,abilityEntry(),45)){approach(abilityEntry(),enterAbility,78);canvas.focus({preventScroll:true});return;}
   const other=[...map.finds.filter(f=>!found.includes(f.id)),map.cache,map.bench].filter(Boolean).find(f=>isHit(target,f,55));
   if(isHit(target,sd,83))approach(sd,enterSide,72);
   else if(isHit(target,d,90))approach(d,enterHome,72);
@@ -231,21 +272,22 @@ canvas.addEventListener("pointerdown",e=>{
 function enterHome(){
  if(indoors()||held()||!walkable(state.x,state.y,outsideMap())||dist(state,door())>88)return;
  state.zone="home";state.x=roomMap().spawn[0];state.y=roomMap().spawn[1];seated=false;path=[];keys.clear();touch.clear();lastNear=null;direction="down";homeImage();giftImage();
- dirty=true;preserve();resetCamera();updateStatus();notice("Welcome to "+home().title+". Walk over to the table when you feel like tea.");canvas.focus({preventScroll:true});
+ dirty=true;preserve();resetCamera();updateStatus();notice(visiting()?"Welcome! "+hostName()+" is waiting for you at the table.":"Welcome to "+home().title+". Walk over to the table when you feel like tea.");canvas.focus({preventScroll:true});
 }
 function leaveHome(){
  if(!inHome()||held()||dist(state,roomMap().exit)>100)return;
  state.zone="outdoor";state.x=door().x;state.y=door().y;seated=false;path=[];keys.clear();touch.clear();lastNear=null;direction="down";
- dirty=true;preserve();resetCamera();updateStatus();notice("Back on your trail.");canvas.focus({preventScroll:true});
+ dirty=true;preserve();resetCamera();updateStatus();notice(visiting()?"Back outside "+hostName()+"’s home.":"Back on your trail.");canvas.focus({preventScroll:true});
 }
 function sit(){
+ if(visiting()){visitTea();return;}
  if(!inHome()||held()||dist(state,roomMap().seat)>105)return;
  state.x=roomMap().seat.x;state.y=roomMap().seat.y;seated=true;path=[];keys.clear();touch.clear();lastNear=null;state.homeRested[state.character]=true;dirty=true;preserve();seatedImage();
  updateStatus();notice(character().name+" pauses for "+home().meal+". Enjoy a peaceful moment. A little handmade keepsake has caught your eye.");canvas.focus({preventScroll:true});
 }
 function stand(){if(!seated)return;seated=false;lastNear=null;updateStatus();notice("Whenever you’re ready, there’s more to explore.");}
 function homeGift(){
- if(!inHome()||held()||!state.homeRested[state.character]||dist(state,roomMap().gift)>110)return;
+ if(visiting()||!inHome()||held()||!state.homeRested[state.character]||dist(state,roomMap().gift)>110)return;
  const h=home(),id=state.character,g=state.homeGifts[id];
  details(h.gift,g?"✓ This special handmade keepsake is already yours. "+h.giftDetail:h.giftDetail,"wander-gift-"+id+".webp",g?null:{label:"Keep this special memory",run:()=>{
  if(!state.homeGifts[id]){state.homeGifts[id]=true;dirty=true;preserve()}
@@ -271,17 +313,108 @@ function sideFind(){
  }});
 }
 q("sideAction").onclick=()=>{
- if(held()||inHome())return;
+ if(held()||inHome()||inAbility()||visiting())return;
  if(inSide()){if(dist(state,SIDE.exit)<=90)leaveSide();else{stroll(SIDE.exit);notice("Walking back to the woodland path. Choose ‘Back to woodland’ when you arrive.")}}
  else if(dist(state,sideDoor())<=72)enterSide();else{stroll(sideDoor());notice("Walking towards "+side().short.toLowerCase()+". Choose ‘Explore’ at the fork.")}
  canvas.focus({preventScroll:true});
 };
 q("homeAction").onclick=()=>{
- if(held()||inSide())return;
+ if(held()||inSide()||inAbility())return;
  if(inHome()){if(dist(state,roomMap().exit)<=85)leaveHome();else{stroll(roomMap().exit);notice("Walking towards the door. Choose ‘Back to woodland’ when you arrive.")}}
  else if(dist(state,door())<=72)enterHome();else {stroll(door());notice("Walking towards "+home().outside+". Choose ‘Enter home’ at the door.")}
  canvas.focus({preventScroll:true});
 };
+// The new optional adventures share the same saved explorer record, never alter main trail finds.
+function transition(zone,x,y,copy){
+ state.zone=zone;state.x=x;state.y=y;seated=false;path=[];keys.clear();touch.clear();lastNear=null;direction="down";
+ dirty=true;preserve();resetCamera();updateStatus();notice(copy);canvas.focus({preventScroll:true});
+}
+function enterAbility(){
+ if(visiting()||indoors()||held()||!abilityEntry()||dist(state,abilityEntry())>90)return;
+ const a=ability();abilityImage();transition("ability",...a.map.spawn,a.intro);
+}
+function leaveAbility(){
+ if(!inAbility()||held()||dist(state,ability().map.exit)>110)return;
+ const e=abilityEntry();transition("outdoor",e.x,e.y,"You’re back on your own trail.");
+}
+function abilityFind(){
+ if(!inAbility()||held()||dist(state,ability().map.find)>110)return;
+ const id=state.character,a=ability(),found=state.abilityFinds[id];
+ details(a.map.find.name,(found?"✓ Already discovered. ":"")+a.detail+(found?"":" A handmade "+DISPLAY_NAMES[id].toLowerCase()+" is yours to display at home."),a.art,found?null:{label:"Remember this wonder",run:()=>{
+  state.abilityFinds[id]=true;dirty=true;preserve();q("detail").close();lastNear=null;updateStatus();notice("New keepsake earned! Visit your home to display it.");
+ }});
+}
+q("abilityAction").onclick=()=>{
+ if(held()||visiting()||!ability()||inHome()||inSide())return;
+ if(inAbility()){const e=ability().map.exit;if(dist(state,e)<=100)leaveAbility();else{stroll(e);notice("Walk to the entrance and choose Return to trail.");}}
+ else if(dist(state,abilityEntry())<=78)enterAbility();else{stroll(abilityEntry());notice("Follow the path to the place where "+character().name+" can use their special talent.");}
+ canvas.focus({preventScroll:true});
+};
+function drawDecorations(){
+ const id=worldId(),d=state.displays[id],slots=DISPLAY[id];
+ const choices=[d.home&&state.homeGifts[id]?["gift",id]:null,d.ability&&state.abilityFinds[id]?["display",id]:null,d.friend&&state.friendGifts[id][d.friend]?["gift",d.friend]:null];
+ choices.forEach((entry,i)=>{
+  if(!entry)return;const im=decorationImage(entry[1],entry[0]),[x,y,h]=slots[i];if(!im.complete||!im.naturalWidth)return;
+  const w=h*im.naturalWidth/im.naturalHeight;
+  ctx.save();ctx.globalAlpha=.26;ctx.fillStyle="#241510";ctx.beginPath();ctx.ellipse(x,y,w*.48,5,0,0,Math.PI*2);ctx.fill();ctx.restore();
+  ctx.drawImage(im,x-w/2,y-h,w,h);
+ });
+}
+function optionCard(body,title,copy,art,label,action){
+ const card=document.createElement("section");card.className="friend-card";
+ if(art){const img=document.createElement("img");img.src=art;img.alt=title;card.append(img)}
+ const content=document.createElement("div"),heading=document.createElement("h3"),p=document.createElement("p"),button=document.createElement("button");
+ heading.textContent=title;p.textContent=copy;button.type="button";button.textContent=label;button.onclick=action;content.append(heading,p,button);card.append(content);body.append(card);
+}
+function openDecorate(){
+ if(!inHome()||visiting()||held())return;
+ details("Make your home your own","Choose which of your collected treasures to display on the furniture. Nothing is lost when you put it away.",null,null);
+ const body=q("detailBody"),id=state.character,d=state.displays[id],toggle=(key,value)=>{d[key]=value;dirty=true;preserve();q("detail").close();lastNear=null;updateStatus();openDecorate()};
+ if(state.homeGifts[id])optionCard(body,home().gift,"Your handmade home keepsake.","friendship-gift-"+id+".webp",d.home?"Put away":"Display in the room",()=>toggle("home",!d.home));
+ else optionCard(body,"Your home keepsake","Have tea and find your home’s little gift first.",null,"Back to home",()=>q("detail").close());
+ if(state.abilityFinds[id])optionCard(body,DISPLAY_NAMES[id],"A personal treasure from your special adventure.","friendship-display-"+id+".webp",d.ability?"Put away":"Display in the room",()=>toggle("ability",!d.ability));
+ else optionCard(body,"Special adventure treasure","Discover your special talent on your own outdoor trail.",null,"Back to home",()=>q("detail").close());
+ for(const host of characterIds.filter(c=>state.friendGifts[id][c]))optionCard(body,homeFor(host).gift,"A gift from "+charBy(host).name+". Choose one friendship gift for the third display spot.","friendship-gift-"+host+".webp",d.friend===host?"Put away":"Display friendship gift",()=>toggle("friend",d.friend===host?null:host));
+ if(!finishedFriends(id))optionCard(body,"Friendship gifts","Visit a friend, have tea and share a memory.",null,"Back to home",()=>q("detail").close());
+}
+q("decorate").onclick=openDecorate;
+function startVisit(host){
+ if(visiting()||!validCharacter(host)||host===state.character)return;
+ if(q("detail").open)q("detail").close();
+ storePosition();visitOrigin={zone:state.zone,x:state.x,y:state.y};visitHost=host;outdoorImage();homeImage();seatedImage(host);
+ transition("outdoor",...outsideMap().spawn,"You’ve arrived in "+hostName()+"’s world! Walk to their door for tea.");
+}
+function endVisit(show=true){
+ if(!visiting())return;const p=visitOrigin;visitHost=null;visitOrigin=null;
+ if(show)transition(p.zone,p.x,p.y,"Welcome back to your own world. Your discoveries are safe.");
+ else{state.zone=p.zone;state.x=p.x;state.y=p.y;seated=false;path=[];keys.clear();touch.clear();lastNear=null;}
+}
+function openFriends(){
+ if(held())return;
+ if(visiting()){endVisit();return}
+ const id=state.character,n=finishedFriends(id);
+ details("A circle of woodland friends",n===3?"All three friendship gifts gathered! Your friends have shared their favourite quiet corners with you. Return any time, or read the little letter below.":"Travel as "+character().name+" to another friend’s own world. Have tea and share a tiny discovery to exchange a special gift. "+n+" of 3 friendship gifts collected.",null,null);
+ const body=q("detailBody");
+ for(const host of characterIds.filter(x=>x!==id)){
+  const h=homeFor(host);optionCard(body,charBy(host).name,(state.friendGifts[id][host]?"✓ Friendship gift collected. ":"")+h.title,UNIQUE[host]?.roomArt||"wander-home-pam.webp","Visit "+charBy(host).name,()=>startVisit(host));
+ }
+ if(n===3)optionCard(body,"The Friendship Circle","Your four worlds are joined by kindness. Read the little letter from your friends.",null,"Read the friendship letter",()=>{q("detail").close();details("A little letter from your friends","Dear "+character().name+", thank you for visiting our homes and taking time to notice our favourite corners. There is a little piece of each of us in the treasures you carry. No matter which path you take, there is always a warm welcome waiting. With love, your woodland friends.",null,null)});
+}
+q("friends").onclick=openFriends;
+q("visitActivity").onclick=()=>{if(!visiting()||held())return;if(inHome())approach(visitTeaSpot(),visitTea,85);else approach(outsideMap().bench,visitMemory,85);canvas.focus({preventScroll:true});};
+function visitTea(){
+ if(!visiting()||!inHome()||held()||dist(state,visitTeaSpot())>105)return;
+ const host=visitHost,h=home(),name=hostName(),gift=pair("friendGifts"),found=pair("friendClues"),hadTea=pair("friendTea");
+ if(gift){details("Tea with "+name,"The kettle is always warm for you. Your friendship gift is already safe at your own home. Enjoy the company and stay as long as you like.",null,null);return}
+ if(found){details("A gift from "+name,"You tell "+name+" about the lovely spot you noticed. They smile and give you "+h.gift+". In return, you leave a handwritten memory of their home. A kindness shared, not a treasure taken away.","friendship-gift-"+host+".webp",{label:"Exchange gifts",run:()=>{setPair("friendGifts");q("detail").close();lastNear=null;updateStatus();notice("Friendship gift saved! Display it when you return home.");}});return}
+ details("Tea with "+name,name+" offers "+h.meal+". While you chat, they tell you about "+outsideMap().bench.name+". Would you visit that spot and bring back a memory of something beautiful?",UNIQUE[host]?.roomArt||"wander-home-pam.webp",{label:hadTea?"Continue our little adventure":"Share tea and a story",run:()=>{setPair("friendTea");q("detail").close();lastNear=null;updateStatus();notice("Walk outside to the quiet seat, remember the view and come back to share it.");}});
+}
+function visitMemory(){
+ if(!visiting()||inHome()||held()||dist(state,outsideMap().bench)>100)return;
+ const b=outsideMap().bench;
+ if(!pair("friendTea")){details(b.name,"A lovely quiet spot. Visit "+hostName()+" at home for tea to hear its story.",detailArt(b),null);return}
+ details(b.name,b.detail+(pair("friendClues")?" Your memory is saved.":" Remember it for your friend."),detailArt(b),pair("friendClues")?null:{label:"Remember this place for my friend",run:()=>{setPair("friendClues");q("detail").close();lastNear=null;updateStatus();notice("Return to "+hostName()+"’s home to share your memory.");}});
+}
 function moveStep(d,dt){const v={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]}[d];if(v)move(v[0],v[1],dt)}
 function move(dx,dy,dt){
  const m=Math.hypot(dx,dy);if(!m)return false;if(seated)stand();dx/=m;dy/=m;
@@ -300,7 +433,8 @@ function updateWalk(dt){
  if(d<=SPEED*dt){if(walkable(p.x,p.y,world())){state.x=p.x;state.y=p.y;dirty=true}path.shift();return true}
  const ok=move(dx,dy,dt);if(!ok){path=[];notice("The way becomes narrow. Tap another part of the path.")}return ok
 }
-function closest(){const targets=inHome()?[roomMap().exit,roomMap().seat,...(state.homeRested[state.character]?[roomMap().gift]:[])]:inSide()?[SIDE.exit,SIDE.find]:[...outsideMap().finds.filter(f=>!progress().finds.includes(f.id)),outsideMap().cache,outsideMap().bench,{...door(),name:home().outside},{...sideDoor(),name:side().short}];return targets.filter(Boolean).map(t=>({t,d:dist(state,t)})).sort((a,b)=>a.d-b.d)[0]}
+function closest(){
+ const targets=visiting()?(inHome()?[roomMap().exit,visitTeaSpot()]:[{...door(),name:home().outside},{...outsideMap().bench,id:"visit-memory",name:"A memory for "+hostName()}]):inAbility()?[ability().map.exit,ability().map.find]:inHome()?[roomMap().exit,roomMap().seat,...(state.homeRested[state.character]?[roomMap().gift]:[])]:inSide()?[SIDE.exit,SIDE.find]:[...outsideMap().finds.filter(f=>!progress().finds.includes(f.id)),outsideMap().cache,outsideMap().bench,{...door(),name:home().outside},{...sideDoor(),name:side().short},abilityEntry()];return targets.filter(Boolean).map(t=>({t,d:dist(state,t)})).sort((a,b)=>a.d-b.d)[0]}
 let lastNear=null;
 function updateStatus(){
  q("findCount").textContent=progress().finds.length+" / "+outsideMap().finds.length+(state.character==="pam"?" keepsakes":" local keepsakes");q("stamp").hidden=!progress().signed;
@@ -308,19 +442,27 @@ function updateStatus(){
  q("legacyProgress").hidden=state.character==="pam"||(!state.finds.length&&!state.signed);
  q("legacyProgress").textContent="Original trail: "+state.finds.length+" / 3"+(state.signed?" · ✓ Signed":"");
  const gifts=Object.values(state.homeGifts).filter(Boolean).length;
- q("homeGiftCount").hidden=!gifts&&!indoors();q("homeGiftCount").textContent="Home keepsakes: "+gifts+" / 4";
- const memories=Object.values(state.sideFinds).filter(Boolean).length;q("sideFindCount").hidden=!memories&&!inSide();q("sideFindCount").textContent="Secret spots: "+memories+" / 4";
+ q("homeGiftCount").hidden=!gifts&&!inHome();q("homeGiftCount").textContent="Home keepsakes: "+gifts+" / 4";
+ const memories=Object.values(state.sideFinds).filter(Boolean).length;q("sideFindCount").hidden=!memories&&!inSide();q("sideFindCount").textContent="Secret spots: "+memories+" / 4";q("abilityCount").hidden=!inAbility()&&!Object.values(state.abilityFinds).some(Boolean);q("abilityCount").textContent="Talents: "+Object.values(state.abilityFinds).filter(Boolean).length+" / 4";
  const area=outsideMap().landmarks.map(a=>({a,d:dist(a,state)})).sort((a,b)=>a.d-b.d)[0];
  q("world").setAttribute("aria-label",inHome()?home().title+". Walk along the floor, use arrow keys or WASD, tap a path, and press E or Inspect near the door, table or keepsake.":inSide()?side().title+". Walk the clear trail, tap to walk, and press E or Inspect near a discovery.":worldName()+". Move with arrow keys or WASD, tap a path, and press E or Inspect near a discovery.");
  q("location").textContent=inHome()?home().title:inSide()?side().title:area?.a===outsideMap().landmarks[0]?home().outside:area?.a.name||worldName();
  q("homeAction").hidden=inSide();q("sideAction").hidden=inHome();q("homeAction").textContent=inHome()?"Walk to door":"Visit home";q("sideAction").textContent=inSide()?"Walk to exit":"Explore "+side().short.toLowerCase();
+ q("abilityAction").hidden=visiting()||inHome()||inSide()||!ability();
+ q("abilityAction").textContent=inAbility()?"Walk to ability exit":ability()?.action||"Special ability";
+ q("decorate").hidden=!inHome()||visiting();q("visitActivity").hidden=!visiting();q("visitActivity").textContent=inHome()?"Walk to tea table":"Walk to quiet spot";
+ q("friends").textContent=visiting()?"Return to my own world":"Visit friends";
+ q("homeAction").hidden=inSide()||inAbility();
+ q("sideAction").hidden=inHome()||inAbility()||visiting();
+ if(inAbility()){q("legacyProgress").hidden=true;q("homeGiftCount").hidden=true;q("sideFindCount").hidden=true;q("location").textContent=ability().title;q("world").setAttribute("aria-label",ability().title+". Walk along the safe path or choose Inspect near the discovery.");}
+ if(visiting()){q("location").textContent=inHome()?home().title:"Visiting "+hostName()+" · "+worldName();q("findCount").textContent="Friendship visits: "+finishedFriends(state.character)+" / 3";q("stamp").hidden=true;q("legacyProgress").hidden=true;q("homeGiftCount").hidden=true;q("sideFindCount").hidden=true;q("abilityCount").hidden=true;}
  const close=closest();near=seated?roomMap().seat:close&&close.d<=(indoors()?100:72)?close.t:null;const next=(seated?"seated:":"")+(near?.id||"");
  if(next!==lastNear){
   lastNear=next;q("inspect").disabled=!near;
-  q("inspect").textContent=seated?"Stand up":near?.id==="side-door"?"Explore":near?.id==="side-exit"?"Back to woodland":near?.id==="side-find"?(state.sideFinds[state.character]?"View memory":"Inspect wonder"):near?.id==="home-door"?"Enter home":near?.id==="home-exit"?"Back to woodland":near?.id==="home-seat"?"Sit for a bite and tea":near?.id==="home-gift"?(state.homeGifts[state.character]?"View keepsake":"Inspect keepsake"):near?.id==="cache"?(progress().signed?"Read logbook":"Inspect cache"):near?.id==="bench"?"Sit quietly":"Inspect nearby";
-  q("nearby").textContent=seated?character().name+" is enjoying a little rest.":near?"Nearby: "+(near.id==="home-gift"?home().gift:near.id==="side-find"?side().find:near.name):inHome()?"Walk towards the table or door.":inSide()?"Follow the quiet path and look for a little wonder.":"Look for a little glint along the path."
+  q("inspect").textContent=seated?"Stand up":near?.id==="ability-entry"?ability().action:near?.id==="ability-exit"?"Return to trail":near?.id==="ability-find"?(state.abilityFinds[state.character]?"View discovery":"Inspect discovery"):near?.id==="visit-tea"?(pair("friendGifts")?"Share tea":pair("friendClues")?"Exchange gifts":"Share tea"):near?.id==="visit-memory"?"Remember this place":near?.id==="side-door"?"Explore":near?.id==="side-exit"?"Back to woodland":near?.id==="side-find"?(state.sideFinds[state.character]?"View memory":"Inspect wonder"):near?.id==="home-door"?"Enter home":near?.id==="home-exit"?"Back to woodland":near?.id==="home-seat"?"Sit for a bite and tea":near?.id==="home-gift"?(state.homeGifts[state.character]?"View keepsake":"Inspect keepsake"):near?.id==="cache"?(progress().signed?"Read logbook":"Inspect cache"):near?.id==="bench"?"Sit quietly":"Inspect nearby";
+  q("nearby").textContent=seated?character().name+" is enjoying a little rest.":near?"Nearby: "+(near.id==="home-gift"?home().gift:near.id==="side-find"?side().find:near.name):inHome()?"Walk towards the table or door.":inAbility()?"Follow the path to the little discovery.":inSide()?"Follow the quiet path and look for a little wonder.":"Look for a little glint along the path."
  }
- q("hint").textContent=inHome()?seated?"Stay as long as you like.":state.homeRested[state.character]?(state.homeGifts[state.character]?"Enjoy your cosy home.":"A little handmade gift awaits in your home."):"Take a seat for a bite and a drink.":inSide()?(state.sideFinds[state.character]?"Your memory is saved. Stay as long as you like.":"Follow the path to discover a little wonder."):near?.id==="side-door"?"A new path awaits. Explore your character’s secret spot.":near?.id==="home-door"?"A welcoming little home. Open the door if you like.":progress().signed?"Wander at your own pace.":progress().finds.length===outsideMap().finds.length?"Three keepsakes found! Look for "+outsideMap().cache.name+".":near?"You’re close enough to inspect.":"Follow the path and watch for little golden glints.";
+ q("hint").textContent=visiting()?(inHome()?"Share a peaceful cup of tea with "+hostName()+".":pair("friendTea")&&!pair("friendClues")?"Follow the trail to "+outsideMap().bench.name+".":"Visit the welcoming little home."):inAbility()?(state.abilityFinds[state.character]?"Your special discovery is saved.":"Explore using "+character().name+"’s special talent."):inHome()?seated?"Stay as long as you like.":state.homeRested[state.character]?(state.homeGifts[state.character]?"Enjoy your cosy home.":"A little handmade gift awaits in your home."):"Take a seat for a bite and a drink.":inSide()?(state.sideFinds[state.character]?"Your memory is saved. Stay as long as you like.":"Follow the path to discover a little wonder."):near?.id==="side-door"?"A new path awaits. Explore your character’s secret spot.":near?.id==="home-door"?"A welcoming little home. Open the door if you like.":progress().signed?"Wander at your own pace.":progress().finds.length===outsideMap().finds.length?"Three keepsakes found! Look for "+outsideMap().cache.name+".":near?"You’re close enough to inspect.":"Follow the path and watch for little golden glints.";
 }
 const sprites={down:[0,1],up:[2,3],left:[4,5],right:[6,7]};
 const flies=Array.from({length:25},(_,i)=>({x:((i*137+42)%W),y:((i*97+85)%H),phase:i*.83,size:1+(i%3)*.45}));
@@ -331,10 +473,15 @@ function drawHome(now,moving){
  ctx.setTransform(t.sx,0,0,t.sy,t.ox,t.oy);const room=homeImage();
  if(room.complete&&room.naturalWidth)ctx.drawImage(room,0,0,W,H);else{ctx.fillStyle="#49382a";ctx.fillRect(0,0,W,H);ctx.fillStyle="#ffdfae";ctx.font="28px Georgia";ctx.fillText("Opening the cottage…",60,84)}
  const exit=roomMap().exit,seat=roomMap().seat,giftSpot=roomMap().gift;
- glowMarker(exit.artX??exit.x,(exit.artY??exit.y)-10,now);if(!seated)glowMarker(seat.artX??seat.x,(seat.artY??seat.y)-10,now);
- if(state.homeRested[state.character]&&!state.homeGifts[state.character]){
+ glowMarker(exit.artX??exit.x,(exit.artY??exit.y)-10,now);if(!seated){const mark=visiting()?visitTeaSpot():seat;glowMarker(mark.artX??mark.x,(mark.artY??mark.y)-10,now);}
+ if(!visiting()&&state.homeRested[state.character]&&!state.homeGifts[state.character]){
   const gift=giftImage(),h=giftSpot.artH||58;if(gift.complete&&gift.naturalWidth){const w=h*gift.naturalWidth/gift.naturalHeight;ctx.drawImage(gift,giftSpot.artX-w/2,giftSpot.artY-h,w,h)}
   glowMarker(giftSpot.artX,giftSpot.artY-h*.5,now);
+ }
+ drawDecorations(now);
+ if(visiting()){
+  const host=seatedImage(visitHost);
+  if(host.complete&&host.naturalWidth){const [x,y,h]=home().seatPose,w=h*host.naturalWidth/host.naturalHeight;ctx.drawImage(host,x-w/2,y-h,w,h);}
  }
  const im=sheets[state.character],size=(home().standingSize||195)+state.y/H*31;
  if(!seated){ctx.save();ctx.globalAlpha=.35;ctx.fillStyle="#3b1d13";ctx.beginPath();ctx.ellipse(state.x,state.y+1,size*.23,size*.07,0,0,Math.PI*2);ctx.fill();ctx.restore()}
@@ -351,33 +498,37 @@ function drawHome(now,moving){
 }
 function drawSide(now,moving){
  const t=sceneTransform();ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle="#172633";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.setTransform(t.sx,0,0,t.sy,t.ox,t.oy);
- const scene=sideImage();if(scene.complete&&scene.naturalWidth)ctx.drawImage(scene,0,0,W,H);else{ctx.fillStyle="#394b42";ctx.fillRect(0,0,W,H);ctx.fillStyle="#ffdfae";ctx.font="28px Georgia";ctx.fillText("Opening the little trail…",60,84)}
- glowMarker(SIDE.exit.x,SIDE.exit.y-10,now);if(!state.sideFinds[state.character])glowMarker(side().marker[0],side().marker[1],now);
+ const scene=inAbility()?abilityImage():sideImage();if(scene.complete&&scene.naturalWidth)ctx.drawImage(scene,0,0,W,H);else{ctx.fillStyle="#394b42";ctx.fillRect(0,0,W,H);ctx.fillStyle="#ffdfae";ctx.font="28px Georgia";ctx.fillText("Opening the little trail…",60,84)}
+ if(inAbility()){const m=ability().map;glowMarker(m.exit.x,m.exit.y-10,now);if(!state.abilityFinds[state.character])glowMarker(m.find.artX??m.find.x,m.find.artY??m.find.y,now)}
+ else{glowMarker(SIDE.exit.x,SIDE.exit.y-10,now);if(!state.sideFinds[state.character])glowMarker(side().marker[0],side().marker[1],now);}
  const im=sheets[state.character],size=115+state.y/H*17;
  ctx.save();ctx.globalAlpha=.43;ctx.fillStyle="#101519";ctx.beginPath();ctx.ellipse(state.x,state.y+1,size*.22,size*.073,0,0,Math.PI*2);ctx.fill();ctx.restore();
  if(im?.complete&&im.naturalWidth){const poses=sprites[direction],pose=poses[moving&&Math.floor(walkPhase*7)%2?1:0],cell=im.naturalWidth/4,cH=im.naturalHeight/2,bob=moving&&!reduced.matches?Math.abs(Math.sin(walkPhase*7*Math.PI))*1.8:0;ctx.drawImage(im,(pose%4)*cell,Math.floor(pose/4)*cH,cell,cH,state.x-size/2,state.y-size*.94-bob,size,size)}
  drawPath();
 }
 function draw(now,moving){
- if(inHome()){drawHome(now,moving);return}if(inSide()){drawSide(now,moving);return}
+ if(inHome()){drawHome(now,moving);return}if(inSide()||inAbility()){drawSide(now,moving);return}
  const background=outdoorImage();
  const sx=canvas.width/camera.w,sy=canvas.height/camera.h;ctx.setTransform(sx,0,0,sy,-camera.x*sx,-camera.y*sy);ctx.clearRect(camera.x,camera.y,camera.w,camera.h);
  if(background.complete&&background.naturalWidth)ctx.drawImage(background,0,0,W,H);else{ctx.fillStyle="#243b39";ctx.fillRect(0,0,W,H)}
  for(const f of flies){const x=f.x+(!reduced.matches?Math.sin(now*.0007+f.phase)*9:0),y=f.y+(!reduced.matches?Math.cos(now*.0005+f.phase)*7:0);ctx.save();ctx.globalAlpha=.25+.35*(.5+.5*Math.sin(now*.002+f.phase));ctx.shadowBlur=5;ctx.shadowColor="#ffdc70";ctx.fillStyle="#ffe49e";ctx.beginPath();ctx.arc(x,y,f.size,0,Math.PI*2);ctx.fill();ctx.restore()}
- glowMarker(door().artX??door().x,(door().artY??door().y)-10,now);glowMarker(sideDoor().artX??sideDoor().x,(sideDoor().artY??sideDoor().y)-10,now);
- for(const f of outsideMap().finds)if(!progress().finds.includes(f.id)){
+ glowMarker(door().artX??door().x,(door().artY??door().y)-10,now);
+ if(visiting()){const b=outsideMap().bench;if(pair("friendTea")&&!pair("friendClues"))glowMarker(b.artX??b.x,b.artY??b.y,now);}
+ else{glowMarker(sideDoor().artX??sideDoor().x,(sideDoor().artY??sideDoor().y)-10,now);const a=abilityEntry();if(a)glowMarker(a.artX??a.x,a.artY??a.y,now);}
+
+ for(const f of outsideMap().finds)if(!visiting()&&!progress().finds.includes(f.id)){
   const pulse=reduced.matches?.7:.65+.35*Math.sin(now*.003+f.x),im=itemArt[f.id],x=f.artX??f.x,y=f.artY??f.y;ctx.save();ctx.globalAlpha=.65;ctx.shadowColor="#ffd978";ctx.shadowBlur=10*pulse;
   ctx.fillStyle="#ffe6a0";ctx.beginPath();ctx.arc(x,y-7,3.5+pulse,0,Math.PI*2);ctx.fill();ctx.restore();
   if(im?.complete&&im.naturalWidth&&!f.baked){const h=f.artH||18,w=h*im.naturalWidth/im.naturalHeight;ctx.drawImage(im,x-w/2,y-h,w,h)}
  }
- if(!progress().signed){ctx.save();ctx.fillStyle="#ffe098";ctx.globalAlpha=.65+.3*Math.sin(now*.002);ctx.shadowColor="#ffdc91";ctx.shadowBlur=10;ctx.beginPath();ctx.arc(outsideMap().cache.artX??outsideMap().cache.x,(outsideMap().cache.artY??outsideMap().cache.y)-9,4,0,Math.PI*2);ctx.fill();ctx.restore()}
+ if(!visiting()&&!progress().signed){ctx.save();ctx.fillStyle="#ffe098";ctx.globalAlpha=.65+.3*Math.sin(now*.002);ctx.shadowColor="#ffdc91";ctx.shadowBlur=10;ctx.beginPath();ctx.arc(outsideMap().cache.artX??outsideMap().cache.x,(outsideMap().cache.artY??outsideMap().cache.y)-9,4,0,Math.PI*2);ctx.fill();ctx.restore()}
  const im=sheets[state.character],size=(outsideMap().spriteSize||109)+state.y/H*13;ctx.save();ctx.globalAlpha=.46;ctx.fillStyle="#101519";ctx.beginPath();ctx.ellipse(state.x,state.y+1,size*.22,size*.073,0,0,Math.PI*2);ctx.fill();ctx.restore();
  if(im?.complete&&im.naturalWidth){
   const poses=sprites[direction],pose=poses[moving&&Math.floor(walkPhase*7)%2?1:0],cell=im.naturalWidth/4,cH=im.naturalHeight/2;
   const bob=moving&&!reduced.matches?Math.abs(Math.sin(walkPhase*7*Math.PI))*1.8:0;
   ctx.drawImage(im,(pose%4)*cell,Math.floor(pose/4)*cH,cell,cH,state.x-size/2,state.y-size*.94-bob,size,size);
  }
- if(state.character==="pam"&&state.x>535&&state.x<937&&state.y>414&&state.y<520&&background.complete&&background.naturalWidth){
+ if(worldId()==="pam"&&state.x>535&&state.x<937&&state.y>414&&state.y<520&&background.complete&&background.naturalWidth){
   ctx.save();ctx.beginPath();
   for(const polygon of [
    [[557,487],[579,480],[590,582],[566,587]],
@@ -405,19 +556,19 @@ function details(title,copy,art,action){
 }
 function detailArt(t){
  if(t.art)return t.art;
- if(!t.crop)return UNIQUE[state.character]?.worldArt||null;
+ if(!t.crop)return UNIQUE[worldId()]?.worldArt||"wander-woodland.svg";
  const image=outdoorImage();
- if(!image.complete||!image.naturalWidth)return UNIQUE[state.character]?.worldArt||null;
+ if(!image.complete||!image.naturalWidth)return UNIQUE[worldId()]?.worldArt||"wander-woodland.svg";
  try{
   const c=document.createElement("canvas"),[x,y,w,h]=t.crop;c.width=Math.min(600,w*2);c.height=Math.round(c.width*h/w);
   c.getContext("2d").drawImage(image,x,y,w,h,0,0,c.width,c.height);
   return c.toDataURL("image/webp",.92)
- }catch{return UNIQUE[state.character]?.worldArt||null}
+ }catch{return UNIQUE[worldId()]?.worldArt||"wander-woodland.svg"}
 }
 function inspect(){
  if(!near||held())return;const t=near;
  if(seated){stand();return}
- if(t.id==="side-door"){enterSide();return}if(t.id==="side-exit"){leaveSide();return}if(t.id==="side-find"){sideFind();return}if(t.id==="home-door"){enterHome();return}if(t.id==="home-exit"){leaveHome();return}if(t.id==="home-seat"){sit();return}if(t.id==="home-gift"){homeGift();return}
+ if(t.id==="ability-entry"){enterAbility();return}if(t.id==="ability-exit"){leaveAbility();return}if(t.id==="ability-find"){abilityFind();return}if(t.id==="visit-tea"){visitTea();return}if(t.id==="visit-memory"){visitMemory();return}if(t.id==="side-door"){enterSide();return}if(t.id==="side-exit"){leaveSide();return}if(t.id==="side-find"){sideFind();return}if(t.id==="home-door"){enterHome();return}if(t.id==="home-exit"){leaveHome();return}if(t.id==="home-seat"){sit();return}if(t.id==="home-gift"){homeGift();return}
  if(t.id==="bench"){details(t.name,t.detail,detailArt(t),null);return}
  if(t.id==="cache"){
   if(progress().signed){details(t.name,"✓ Your logbook is signed. You earned "+(outsideMap().stampName||"the Woodland Wanderer stamp")+"! Keep exploring whenever you like.",t.art||"trail-first-cache-open.webp",null);return}
@@ -431,10 +582,10 @@ function inspect(){
 q("inspect").onclick=inspect;q("detailClose").onclick=()=>q("detail").close();q("detail").addEventListener("close",()=>{keys.clear();touch.clear();updateStatus();canvas.focus({preventScroll:true})});
 q("map").onclick=()=>{
  path=[];keys.clear();touch.clear();q("mapDialog").showModal();const map=q("overview"),mc=map.getContext("2d");map.width=W;map.height=H;
- const background=inHome()?homeImage():inSide()?sideImage():outdoorImage();q("mapTitle").textContent=inHome()?home().title+" · room map":inSide()?side().title+" · trail map":worldName()+" · trail map";
- q("mapNote").textContent=inHome()?(roomMap().mapNote||"Follow the open floor to the door, table or a special keepsake. The gift appears after a rest."):inSide()?"Follow the quiet path towards the little wonder. The entrance takes you back to your trail.":(outsideMap().mapNote||"Follow the woodland path to the bridge and clearing. Gold lights mark the three keepsakes you still need and the ways to your home and secret trail.");
+ const background=inHome()?homeImage():inSide()?sideImage():inAbility()?abilityImage():outdoorImage();q("mapTitle").textContent=inHome()?home().title+" · room map":inSide()?side().title+" · trail map":inAbility()?ability().title+" · trail map":worldName()+" · trail map";
+ q("mapNote").textContent=visiting()?"Walk to the home for tea or visit the quiet seat to remember the place for your friend.":inAbility()?"Follow the illuminated path to your special discovery, then return to the entrance.":inHome()?(roomMap().mapNote||"Follow the open floor to the door, table or a special keepsake. The gift appears after a rest."):inSide()?"Follow the quiet path towards the little wonder. The entrance takes you back to your trail.":(outsideMap().mapNote||"Follow the woodland path to the bridge and clearing. Gold lights mark the three keepsakes you still need and the ways to your home and secret trail.");
  if(background.complete&&background.naturalWidth)mc.drawImage(background,0,0,W,H);
- const points=inHome()?[roomMap().exit,roomMap().seat,...(state.homeRested[state.character]&&!state.homeGifts[state.character]?[roomMap().gift]:[])]:inSide()?[SIDE.exit,...(!state.sideFinds[state.character]?[SIDE.find]:[])]:[...outsideMap().finds.filter(f=>!progress().finds.includes(f.id)),door(),sideDoor(),outsideMap().cache].filter(Boolean);
+ const points=visiting()?(inHome()?[roomMap().exit,visitTeaSpot()]:[door(),outsideMap().bench]):inAbility()?[ability().map.exit,ability().map.find]:inHome()?[roomMap().exit,roomMap().seat,...(state.homeRested[state.character]&&!state.homeGifts[state.character]?[roomMap().gift]:[])]:inSide()?[SIDE.exit,...(!state.sideFinds[state.character]?[SIDE.find]:[])]:[...outsideMap().finds.filter(f=>!progress().finds.includes(f.id)),door(),sideDoor(),abilityEntry(),outsideMap().cache].filter(Boolean);
  mc.fillStyle="#ffe1a0";for(const f of points){mc.beginPath();mc.arc(f.artX??f.x,f.artY??f.y,9,0,Math.PI*2);mc.fill()}
  mc.fillStyle="#8df0ce";mc.strokeStyle="#153d36";mc.lineWidth=3;mc.beginPath();mc.arc(state.x,state.y,14,0,Math.PI*2);mc.fill();mc.stroke();
  mc.font="bold 21px system-ui";mc.fillText("You are here",state.x+18,state.y-16);
