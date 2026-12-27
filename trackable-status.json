@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-24",
+  "checked": "2026-12-28",
   "travellers": [
     {
       "id": "1",
@@ -58,12 +58,12 @@
       "subtitle": "The Music Connection",
       "ref": "TBBD912",
       "state": "travelling",
-      "place": "South Carolina, USA",
-      "note": "Visited 20/20 Cachesight Exit 71 with Beastee, who still has Kevin.",
-      "date": "2026-12-19",
-      "lat": 33.9,
-      "lon": -80.9,
-      "log": "TL28AQ9BK"
+      "place": "Augusta, Georgia, USA",
+      "note": "Visited the 2KH Visits Richmond Co., GA event with Beastee. Beastee reports the event hosts had met Kevin Bacon and his wife; Kevin #5 remains in Beastee’s care.",
+      "date": "2026-12-26",
+      "lat": 33.5,
+      "lon": -82,
+      "log": "TL28C816D"
     },
     {
       "id": "6",
