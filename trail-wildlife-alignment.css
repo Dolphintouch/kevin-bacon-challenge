@@ -1,0 +1,13 @@
+/* A clear tap target remains centred on its subject; the tiny glint is beside it. */
+#hotspots button.trail-aligned-marker,#spots button.trail-aligned-marker,
+.painted-stage .painted-marker.trail-aligned-marker{
+  width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+  background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;
+  padding:0!important;overflow:visible;z-index:4;position:absolute;
+}
+#hotspots button.trail-aligned-marker:is(:hover,:focus-visible),#spots button.trail-aligned-marker:is(:hover,:focus-visible),
+.painted-stage .painted-marker.trail-aligned-marker:is(:hover,:focus-visible){border-color:#fff0bcab!important;outline-offset:1px}
+.trail-aligned-glint{position:absolute;left:75%;top:68%;font:600 .85rem/1 system-ui;color:#fff2c2;pointer-events:none;text-shadow:0 1px 3px #07141b,0 0 6px #0c1821;white-space:nowrap}
+[data-logged="true"] .trail-aligned-glint,[data-kind="found"] .trail-aligned-glint{color:#d1f7df}
+#spots img.trail-aligned-sprite{position:absolute;display:block;pointer-events:none;z-index:2;max-width:none;max-height:none;height:auto;transform:translate(-50%,-50%);filter:saturate(.9) drop-shadow(0 1px 1px #13241c8c)}
+.trail-nature55-layer img{min-width:15px}

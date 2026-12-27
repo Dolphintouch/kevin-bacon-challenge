@@ -148,7 +148,7 @@
 <link rel="stylesheet" href="trail-wayfinding.css?v=first-trail-1">
 <link rel="stylesheet" href="mistwood-grounded-wildlife.css?v=gentle-2-habitat-1">
 <script src="trail-map-music.js?v=quiet-transitions-1" defer></script>
-<link rel="stylesheet" href="trail-micro-worlds.css?v=three-1"><script src="trail-micro-worlds.js?v=three-2"></script><link rel="stylesheet" href="trail-night-sky.css?v=three-1"><script src="trail-night-sky.js?v=three-1"></script><link rel="stylesheet" href="trail-weather-wonders.css?v=three-1"><script src="trail-weather-wonders.js?v=controls-2"></script><link rel="stylesheet" href="trail-extra-books.css?v=1"><script src="trail-kindness.js?v=three-wonders-2"></script><link rel="stylesheet" href="trail-roseglass-signs.css?v=three-1"><script src="trail-roseglass-signs.js?v=three-1"></script><body class="regional"><header><div class="shell"><a href="trail-of-little-wonders.html">← The Trail of Little Wonders</a><span class="badge">✧ Map II · A British woodland adventure</span></div></header>
+<link rel="stylesheet" href="trail-micro-worlds.css?v=three-1"><script src="trail-micro-worlds.js?v=three-2"></script><link rel="stylesheet" href="trail-night-sky.css?v=three-1"><script src="trail-night-sky.js?v=three-1"></script><link rel="stylesheet" href="trail-weather-wonders.css?v=three-1"><script src="trail-weather-wonders.js?v=controls-2"></script><link rel="stylesheet" href="trail-extra-books.css?v=1"><script src="trail-kindness.js?v=three-wonders-2"></script><link rel="stylesheet" href="trail-roseglass-signs.css?v=three-1"><script src="trail-roseglass-signs.js?v=three-1"></script><script src="trail-wildlife-alignment.js?v=1"></script><link rel="stylesheet" href="trail-wildlife-alignment.css?v=1"><body class="regional"><header><div class="shell"><a href="trail-of-little-wonders.html">← The Trail of Little Wonders</a><span class="badge">✧ Map II · A British woodland adventure</span></div></header>
 <main class="shell">
 <div class="row"><div><span class="eyebrow">Beyond the Moonlight Chest</span><h1>The Mistwood Expedition</h1></div><span id="count" class="badge" hidden></span></div>
 <p class="intro">Cross into a magical landscape inspired by England’s Lake District. Follow a beck through oakwoods and up into the fells. Solve three cache locks and discover the British wildlife and plants along the way.</p>
@@ -317,7 +317,7 @@ function paintMistwoodAnimal(spots,{art,file,width,x,y,index}){
  animal.className="mistwood-trail-animal mistwood-art-"+art+(art==="peregrine"?" regional-falcon":"");
  animal.src=file||whisperArt(art);animal.alt="";animal.draggable=false;animal.setAttribute("aria-hidden","true");
  animal.dataset.mistwoodArt=String(index);
- animal.style.setProperty("--animal-x",x+"%");animal.style.setProperty("--animal-y",y+"%");animal.style.setProperty("--animal-size",width+"%");
+ animal.style.setProperty("--animal-x",x+"%");animal.style.setProperty("--animal-y",y+"%");animal.style.setProperty("--animal-size","max("+width+"%, "+(width<4?15:22)+"px)");
  spots.append(animal);
 }
 function mistwoodForeground(spots,type){
@@ -327,16 +327,16 @@ function mistwoodForeground(spots,type){
 function drawNature(){
  if(current<0)return;
  const options=by("natureOptions"),hints=by("natureHints"),spots=by("spots");options.replaceChildren();
- spots.querySelectorAll(".nature,.mistwood-trail-animal,.mistwood-vole-foreground").forEach(p=>p.remove());
+ spots.querySelectorAll(".nature,.mistwood-trail-animal,.mistwood-vole-foreground,.trail-aligned-sprite").forEach(p=>p.remove());
  const points=walkScenes[current][fallsStop].nature||{};
  nature[current].forEach(([spot,,,name],j)=>{
-  if(!points[j])return;const [x,y]=points[j],found=saves.nature[current].includes(j);
+  if(!points[j])return;points[j]=window.TrailWildlifeAlignment.point("uk",current+"-"+j,points[j]);const [x,y]=points[j],found=saves.nature[current].includes(j);
   const falcon=current===2&&j===0;
   if(falcon)paintMistwoodAnimal(spots,{art:"peregrine",file:"mistwood-peregrine-flight.webp",width:6.7,x,y,index:j});
   const pin=btn("✦",()=>peekNature(j));pin.className="hotspot nature";if(current===1&&fallsStop==="shelf"&&j===3)pin.classList.add("glass-shelf-fungus-marker");
   if(current===2&&j===0){pin.classList.add("falcon-spot");pin.title="Look at the falcon out over the valley";}pin.dataset.logged=found;pin.dataset.walkNature=j;pin.dataset.required=String(requiredFinds[current].includes(j));pin.dataset.grade=String(current+1);
   const markerLabel=found?"Revisit "+name:"Look closely: "+spot;
-  const wildlife=visibleMistwoodWildlife(current,j);
+  const wildlife=visibleMistwoodWildlife(current,j);const extra=window.TrailWildlifeAlignment.sprite("uk",current+"-"+j);if(extra)window.TrailWildlifeAlignment.place(spots,extra,j);
   if(wildlife||falcon){
    if(!falcon)pin.classList.add("whisper-wildlife");
    const glint=document.createElement("span");glint.className="whisper-glint";glint.setAttribute("aria-hidden","true");glint.textContent=found?"✓":"✦";
@@ -344,6 +344,7 @@ function drawNature(){
    if(wildlife&&!wildlife.painted)paintMistwoodAnimal(spots,{art:wildlife.art,width:wildlife.width,x,y,index:j});
    pin.append(glint);
   }
+  if(nature[current][j][5]==="Wildlife"&&!wildlife&&!falcon)window.TrailWildlifeAlignment.mark(pin,found?"✓":"✦");
   pin.setAttribute("aria-label",markerLabel);
   if(!pin.title)pin.title=markerLabel;
   pin.style.setProperty("--x",x+"%");pin.style.setProperty("--y",y+"%");spots.append(pin);
@@ -378,7 +379,7 @@ function peekNature(j){
  const extra=extraEncounters[area][j-6];
  const moving=extra?.[1]||(/frog|turtle|tadpole/i.test(name)?"swim":/squirrel|mouse|woodlouse|hare/i.test(name)?"run":"fly");
  const cue=extra?.[0]||(j===0?["dipper","red-squirrel","peregrine"][area]:null);
- moveWildlife({stage:by("scene"),x,y,mode:moving,cue,name,sprite:area===2&&j===0?by("scene").querySelector(".regional-falcon"):null,stillHere:()=>{
+ moveWildlife({stage:by("scene"),x,y,mode:moving,cue,name,sprite:area===2&&j===0?by("scene").querySelector(".regional-falcon"):by("spots").querySelector('[data-aligned-art="'+j+'"]'),stillHere:()=>{
   if(t!==scouting)return false;pending=-1;return area===current&&!by("diary").open;
  },finish:()=>showNatureReadout(j)});
 }

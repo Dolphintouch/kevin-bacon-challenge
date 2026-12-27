@@ -772,7 +772,7 @@ body:has(dialog[open]){overflow:hidden}
 <link rel="stylesheet" href="trail-wayfinding.css?v=first-trail-1">
 <link rel="stylesheet" href="trail-rockpool.css?v=painted-1">
 <script src="trail-rockpool.js?v=painted-1"></script>
-<link rel="stylesheet" href="trail-viewport-fit.css?v=art-first-2"><script src="trail-viewport-fit.js?v=art-first-2" defer></script><link rel="stylesheet" href="trail-scene-menus.css?v=1"><script src="trail-scene-menus.js?v=1" defer></script><script src="trail-map-music.js?v=quiet-transitions-1" defer></script><style>.trail-free-note{display:inline-block;font-size:.82em;color:#f8dcab;font-weight:600;margin-top:.4em}</style><link rel="stylesheet" href="trail-micro-worlds.css?v=three-1"><script src="trail-micro-worlds.js?v=three-2"></script><link rel="stylesheet" href="trail-night-sky.css?v=three-1"><script src="trail-night-sky.js?v=three-1"></script><link rel="stylesheet" href="trail-weather-wonders.css?v=three-1"><script src="trail-weather-wonders.js?v=controls-2"></script><link rel="stylesheet" href="trail-extra-books.css?v=1"><script src="trail-kindness.js?v=three-wonders-2"></script><link rel="stylesheet" href="trail-roseglass-signs.css?v=three-1"><script src="trail-roseglass-signs.js?v=three-1"></script></head>
+<link rel="stylesheet" href="trail-viewport-fit.css?v=art-first-2"><script src="trail-viewport-fit.js?v=art-first-2" defer></script><link rel="stylesheet" href="trail-scene-menus.css?v=1"><script src="trail-scene-menus.js?v=1" defer></script><script src="trail-map-music.js?v=quiet-transitions-1" defer></script><style>.trail-free-note{display:inline-block;font-size:.82em;color:#f8dcab;font-weight:600;margin-top:.4em}</style><link rel="stylesheet" href="trail-micro-worlds.css?v=three-1"><script src="trail-micro-worlds.js?v=three-2"></script><link rel="stylesheet" href="trail-night-sky.css?v=three-1"><script src="trail-night-sky.js?v=three-1"></script><link rel="stylesheet" href="trail-weather-wonders.css?v=three-1"><script src="trail-weather-wonders.js?v=controls-2"></script><link rel="stylesheet" href="trail-extra-books.css?v=1"><script src="trail-kindness.js?v=three-wonders-2"></script><link rel="stylesheet" href="trail-roseglass-signs.css?v=three-1"><script src="trail-roseglass-signs.js?v=three-1"></script><script src="trail-wildlife-alignment.js?v=1"></script><link rel="stylesheet" href="trail-wildlife-alignment.css?v=1"></head>
 <body><header><a href="./">Dolphintouch · Kevin Bacon Challenge</a><span class="badge">Moonlight expedition</span></header>
 <main><section class="hero trail-entrance" id="trail-entrance" aria-labelledby="entrance-title">
  <img class="trail-entrance-picture" src="moonlight-painted-glade-owl.webp" width="1440" height="960" fetchpriority="high" alt="A glowing path through moonlit ghost gums, with a barn owl above the ferns.">
@@ -1121,6 +1121,7 @@ const natureBook=[
  const viewByNature={4:"coast-shelf",5:"coast-pools",6:"wood-bank",7:"wood-bridge",8:"ridge-track",9:"ridge-ledge",12:"wood-bank",13:"ridge-track",14:"ridge-ledge"};
 for(const [i,key] of Object.entries(viewByNature))natureBook[i].view=key;
 for(const rec of window.MoonwaterSnorkel?.marine||[])natureBook.push(rec);
+natureBook.forEach((rec,i)=>{[rec.x,rec.y]=window.TrailWildlifeAlignment.point("au","n-"+i,[rec.x,rec.y]);});
 const naturePlace={glade:"Firefly Glade",crossing:"Where the Paths Meet",coast:"Moonwater Coast",wood:"Lanternwood",ridge:"Starlight Ridge",moonheart:"Moonheart Grove"};
 let jacketTimer=0,journalFocus=null,bookFilter="all",bookPage=0,bookDestination=0,bookNotePage=0,bookNoteLast=0;
 const leaves=[
@@ -2827,7 +2828,7 @@ const painted=(()=>{
  function showNature(i,marker){
   const rec=natureBook[i];
   encounter(aussieMotion("nature",i,rec),marker,rec.x,rec.y,stage.querySelector('[data-nature-sprite="'+i+'"]'),rec.name,()=>openSighting("nature",i,()=>{
-   if(marker){marker.dataset.logged="true";marker.textContent="✓";marker.setAttribute("aria-label","Revisit "+rec.name)}
+   if(marker){marker.dataset.logged="true";marker.textContent="✓";if(rec.kind==="Wildlife"&&!marker.classList.contains("whale-flipper-spot"))window.TrailWildlifeAlignment.mark(marker,"✓");marker.setAttribute("aria-label","Revisit "+rec.name)}
    const here=natureBook.map((q,j)=>!q.secret&&(q.view||q.where)===(rec.view||rec.where)?j:-1).filter(j=>j>=0);el("nature-summary").textContent="Nature clues · "+here.filter(j=>state.nature.includes(j)).length+"/"+here.length+" logged here";
    note.textContent=rec.name+" added to your nature journal.";wildlifeMeter(rec.where);
   }));
@@ -2839,13 +2840,13 @@ const painted=(()=>{
   const set=natureBook.map((rec,i)=>[rec,i]).filter(([rec])=>!rec.secret&&(rec.view||rec.where)===key);
   el("nature-summary").textContent="Nature clues · "+set.filter(([,i])=>state.nature.includes(i)).length+"/"+set.length+" logged here";
   for(const [rec,i] of set){
-   if(rec.art){const a=element("img","");a.className="nature-creature";a.dataset.natureSprite=i;a.src="moonlight-nature-"+rec.art+".webp";a.alt="";a.setAttribute("aria-hidden","true");a.style.left=rec.x+"%";a.style.top=rec.y+"%";a.style.width=rec.size+"%";if(i===kangarooIndex)a.classList.add("roo-sighting");stage.appendChild(a);}
+   if(rec.art){const a=element("img","");a.className="nature-creature";a.dataset.natureSprite=i;a.src="moonlight-nature-"+rec.art+".webp";a.alt="";a.setAttribute("aria-hidden","true");a.style.left=rec.x+"%";a.style.top=rec.y+"%";a.style.width="max("+rec.size+"%, 22px)";if(i===kangarooIndex)a.classList.add("roo-sighting");stage.appendChild(a);}
    const isWhale=key==="coast-reef-whale"&&rec.name==="Humpback whale";
    const named=state.nature.includes(i),markerLabel=named?"Revisit "+rec.name:isWhale?"Observe the humpback whale":rec.hint;
-   const b=makeMarker(markerLabel,"nature",isWhale?21:i===kangarooIndex?89:rec.x,isWhale?48:rec.y,()=>showNature(i,b));
+   const b=makeMarker(markerLabel,"nature",isWhale?21:rec.x,isWhale?48:rec.y,()=>showNature(i,b));
    if(isWhale){b.classList.add("whale-flipper-spot");control("Observe the humpback whale",false,()=>showNature(i,b));}
    if(rec.name==="Curtain of light")b.classList.add("aurora-find-spot");
-   b.textContent=named?"✓":"✦";b.dataset.logged=String(named);if(rec.art)b.classList.add("animal-hit");if(i===kangarooIndex)b.classList.add("roo-spot");
+   b.textContent=named?"✓":"✦";b.dataset.logged=String(named);if(rec.art)b.classList.add("animal-hit");if(i===kangarooIndex)b.classList.add("roo-spot");if(rec.kind==="Wildlife"&&!isWhale)window.TrailWildlifeAlignment.mark(b,named?"✓":"✦");
    const access=button(rec.hint,()=>showNature(i,b));access.className="quiet";clues.appendChild(access);
    b.addEventListener("click",()=>{el("nature-summary").textContent="Nature clues · "+set.filter(([,j])=>state.nature.includes(j)).length+"/"+set.length+" logged here"});
   }
@@ -3085,7 +3086,7 @@ const painted=(()=>{
     if(encounterPending)return;
     encounter(aussieMotion("wild",j,fauna[j]),pin,x,y,null,fauna[j].name,record);
    };
-   const pin=makeMarker(label,"observe",x,y,watch);pin.classList.add("animal-hit");control(label,false,watch);
+   const pin=makeMarker(label,"observe",x,y,watch);pin.classList.add("animal-hit");window.TrailWildlifeAlignment.mark(pin,state.wild.includes(j)?"✓":"✦");control(label,false,watch);
   }
   if(at==="coast-shore"){
    const label="Follow the exposed sand to the cove";

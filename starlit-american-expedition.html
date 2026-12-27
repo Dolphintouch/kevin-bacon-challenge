@@ -144,7 +144,7 @@
 </style>
 <link rel="stylesheet" href="trail-wayfinding.css?v=first-trail-1">
 <script src="trail-map-music.js?v=quiet-transitions-1" defer></script>
-<link rel="stylesheet" href="trail-micro-worlds.css?v=three-1"><script src="trail-micro-worlds.js?v=three-2"></script><link rel="stylesheet" href="trail-night-sky.css?v=three-1"><script src="trail-night-sky.js?v=three-1"></script><link rel="stylesheet" href="trail-weather-wonders.css?v=three-1"><script src="trail-weather-wonders.js?v=controls-2"></script><link rel="stylesheet" href="trail-extra-books.css?v=1"><script src="trail-kindness.js?v=three-wonders-2"></script><link rel="stylesheet" href="trail-roseglass-signs.css?v=three-1"><script src="trail-roseglass-signs.js?v=three-1"></script><body class="regional"><header><div class="shell"><a href="mistwood-expedition.html?v=55-trail-finds">← The Mistwood Expedition</a><span class="badge">✧ Map IV · An American adventure</span></div></header>
+<link rel="stylesheet" href="trail-micro-worlds.css?v=three-1"><script src="trail-micro-worlds.js?v=three-2"></script><link rel="stylesheet" href="trail-night-sky.css?v=three-1"><script src="trail-night-sky.js?v=three-1"></script><link rel="stylesheet" href="trail-weather-wonders.css?v=three-1"><script src="trail-weather-wonders.js?v=controls-2"></script><link rel="stylesheet" href="trail-extra-books.css?v=1"><script src="trail-kindness.js?v=three-wonders-2"></script><link rel="stylesheet" href="trail-roseglass-signs.css?v=three-1"><script src="trail-roseglass-signs.js?v=three-1"></script><script src="trail-wildlife-alignment.js?v=1"></script><link rel="stylesheet" href="trail-wildlife-alignment.css?v=1"><body class="regional"><header><div class="shell"><a href="mistwood-expedition.html?v=55-trail-finds">← The Mistwood Expedition</a><span class="badge">✧ Map IV · An American adventure</span></div></header>
 <main class="shell">
 <div class="row"><div><span class="eyebrow">Beyond the Mistwood cache</span><h1>Kevin’s Starlit American Trail</h1></div><span id="count" class="badge" hidden></span></div>
 <p class="intro">Follow three fictional hides from a moonlit Georgia riverbank through the Carolina Sandhills to a Virginia river bluff. Solve the cache locks and collect three postcards and keep a nature journal along the way.</p>
@@ -285,11 +285,12 @@ function enter(i,focus=true,stop=0,persist=true){
 function drawNature(){
  if(current<0)return;
  const options=by("natureOptions"),hints=by("natureHints"),spots=by("spots");options.replaceChildren();
- spots.querySelectorAll(".nature").forEach(p=>p.remove());
+ spots.querySelectorAll(".nature,.trail-aligned-sprite").forEach(p=>p.remove());
  const points=fieldRoutes[current].spots[trailStop].nature||{};
  nature[current].forEach(([spot,,,name],j)=>{
-  if(!points[j])return;const [x,y]=points[j],found=saves.nature[current].includes(j);
+  if(!points[j])return;points[j]=window.TrailWildlifeAlignment.point("us",current+"-"+j,points[j]);const [x,y]=points[j],found=saves.nature[current].includes(j);
   const pin=btn("✦",()=>peekNature(j));pin.className="hotspot nature";pin.dataset.logged=found;pin.dataset.walkNature=j;pin.dataset.required=String(requiredFinds[current].includes(j));pin.dataset.grade=String(current+1);
+  if(nature[current][j][5]==="Wildlife"){window.TrailWildlifeAlignment.place(spots,window.TrailWildlifeAlignment.sprite("us",current+"-"+j),j);window.TrailWildlifeAlignment.mark(pin,found?"✓":"✦");}
   pin.setAttribute("aria-label",found?"Revisit "+name:"Look closely: "+spot);
   pin.style.setProperty("--x",x+"%");pin.style.setProperty("--y",y+"%");spots.append(pin);
   options.append(btn("Look near "+spot,()=>peekNature(j)));
@@ -304,7 +305,7 @@ function peekNature(j){
  if(pending===j)return;const area=current,t=++scouting;pending=j;
  const moving=/slider|turtle/i.test(name)?"turtle":/whitetail|jewelwing|dragonfly|beetle/i.test(name)?"insect":/frog/i.test(name)?"swim":/lizard|mouse/i.test(name)?"run":"fly";
  const cue=j===0?["blue-heron","red-cockaded-woodpecker","bald-eagle"][area]:null;
- const sighting={stage:by("scene"),x,y,mode:moving,cue,name,stillHere:()=>{
+ const sighting={stage:by("scene"),x,y,mode:moving,cue,name,sprite:by("spots").querySelector('[data-aligned-art="'+j+'"]'),stillHere:()=>{
   if(t!==scouting)return false;pending=-1;return area===current&&!by("diary").open;
  },finish:()=>showNatureReadout(j)};
  moveWildlife(sighting);

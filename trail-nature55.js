@@ -5,14 +5,15 @@ for(const [key,rows] of Object.entries(additions)){
  const cfg=window.TrailExpansionData?.[key];if(!cfg||cfg.scenes.length!==rows.length)continue;
  rows.forEach((extra,i)=>{const ids=new Set(cfg.scenes[i].finds.map(f=>f.id));cfg.scenes[i].finds.push(...extra.filter(f=>!ids.has(f.id)));});
 }
+window.TrailWildlifeAlignment?.europe(window.TrailExpansionData);
 window.TrailNature55=Object.freeze({render(host,finds,options={}){
  if(!host)return;host.querySelector(':scope > .trail-nature55-layer')?.remove();
  if(!Array.isArray(finds))return;
  const layer=document.createElement('div');layer.className='trail-nature55-layer';layer.setAttribute('aria-hidden','true');
  layer.style.cssText='position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1';
  for(const f of finds){const a=f.sceneArt;if(!a)continue;const im=document.createElement('img');
- im.src=a.file;im.alt='';im.draggable=false;
- im.style.cssText='position:absolute;pointer-events:none;left:'+a.xy[0]+'%;top:'+a.xy[1]+'%;width:'+a.width+'%;height:auto;max-width:none;transform:translate(-50%,-50%);filter:brightness(.88) saturate(.92) drop-shadow(0 1px 1px #0005)';
+ im.src=a.file;im.alt='';im.draggable=false;im.dataset.alignedArt=f.id;
+ im.style.cssText='position:absolute;pointer-events:none;left:'+a.xy[0]+'%;top:'+a.xy[1]+'%;width:max('+a.width+'%, '+(a.width<4?15:22)+'px);height:auto;max-width:none;transform:translate(-50%,-50%);filter:brightness(.98) saturate(.96) drop-shadow(0 1px 1px #0005)';
  layer.append(im)}
  if(layer.children.length)host.append(layer);
 }});})();

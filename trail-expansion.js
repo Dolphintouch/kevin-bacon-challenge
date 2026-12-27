@@ -216,7 +216,7 @@ function draw(move=false){
  }
  for(const found of f.finds){
   const logged=data.seen.includes(found.id);
-  const marker=point((logged?"Recorded: ":"Look closely: ")+found.name,logged?"✓":"✦",found.xy,logged?"found":"nature",source=>sighting(found,source));marker.dataset.expFind=found.id;marker.dataset.pointType="nature";
+  const marker=point((logged?"Recorded: ":"Look closely: ")+found.name,logged?"✓":"✦",found.xy,logged?"found":"nature",source=>sighting(found,source));marker.dataset.expFind=found.id;marker.dataset.pointType="nature";if(found.type==="Wildlife")window.TrailWildlifeAlignment?.mark(marker,logged?"✓":"✦");
  }
  const l=levelAt();
  if(l.n>0&&scene===l.scene){
@@ -327,7 +327,7 @@ function sighting(f,source){
  motion?.cancel(stage);
  const stillHere=()=>scene===place&&key===country&&!document.querySelector("dialog[open]")&&(!source||source.isConnected);
  const open=()=>expansionJournal.openSighting(place,j,source);
- if(f.type==="Wildlife"&&Array.isArray(f.xy)&&motion){motion.play({stage,x:f.xy[0],y:f.xy[1],name:f.name,stillHere,finish:open});return;}
+ if(f.type==="Wildlife"&&Array.isArray(f.xy)&&motion){motion.play({stage,x:f.xy[0],y:f.xy[1],name:f.name,sprite:[...stage.querySelectorAll(".trail-nature55-layer img")].find(im=>im.dataset.alignedArt===f.id),stillHere,finish:open});return;}
  open();
 }
 function journal(source,missing=false){
