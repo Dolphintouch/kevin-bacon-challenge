@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#18283a">
+<title>Field Books · The Trail of Little Wonders</title>
+<link rel="stylesheet" href="field-books.css?v=1">
+<script src="herb-field-data.js?v=1" defer></script><script src="crystal-field-data.js?v=1" defer></script><script src="field-books.js?v=1" defer></script>
+<script src="/kevin-bacon-challenge/visitor-count.js" defer></script>
+</head>
+<body>
+<header class="mast"><a href="world-trail-atlas.html">← World Trail Atlas</a><span>DOLPHINTOUCH · THE TRAIL OF LITTLE WONDERS</span><a id="return" href="world-trail-atlas.html">Main adventure</a></header>
+<main class="wrap">
+ <section class="intro">
+  <p class="eyebrow">Optional field journeys</p><h1 id="title">Field Books</h1>
+  <p id="subtitle">Take a quiet detour through the painted trails. Search for small wonders, record them and reveal a watercolour in your own journal.</p>
+  <div class="book-switch" role="group" aria-label="Choose a field book">
+   <button type="button" id="herbs" class="book-choice"><img src="moonlight-painted-coast-banksia-rise.webp" alt=""><span><strong>Herbalist’s Field Book</strong><small>60 plants · historical traditions</small></span></button>
+   <button type="button" id="crystals" class="book-choice"><img src="moonlight-painted-ridge-ledge.webp" alt=""><span><strong>Crystal &amp; Mineral Field Book</strong><small>60 specimens · earth histories</small></span></button>
+  </div>
+  <p class="disclaimer" id="cover-disclaimer"></p>
+ </section>
+ <section class="panel">
+  <div class="toolbar"><div><label for="country">Choose a country</label><select id="country"></select></div><div class="totals"><span id="region-count" class="counter"></span><span id="world-count" class="muted"></span></div><button id="open-journal" class="gold" type="button">Open the field book</button></div>
+  <div class="stage" id="stage">
+   <img id="background" class="background" alt="" src="moonlight-painted-wood-hollow.webp"><div class="shade"></div><div class="scene-label" id="scene-name"></div><div class="specimen-layer" id="markers"></div>
+  </div>
+  <p id="caption" class="scene-caption">Look closely at the painted specimens beside the pathway.</p>
+  <div class="toolbar route"><button id="previous" type="button">↶ Earlier spot</button><span id="where" role="status"></span><button id="next" type="button" class="gold">Follow the path ↑</button></div>
+  <details class="cluebox"><summary>Little hints on this path</summary><div id="hint-list" class="hint-grid"></div></details>
+  <p id="status" class="status" role="status"></p>
+ </section>
+ <footer><p>Illustrated educational field journeys: these plants and specimens are shown in imagined scenes, not exact wild locations. No real plants or rocks are collected. Your discoveries are saved in this browser under the active explorer identity.</p><a href="journey-backup.html?v=naturalist-1">Back up my journey</a></footer>
+</main>
+<dialog id="entry" class="paper-dialog" aria-labelledby="entry-title">
+ <header class="dialoghead"><div><span id="entry-kicker" class="eyebrow">Field discovery</span><h2 id="entry-title"></h2></div><button id="close-entry" type="button">Return</button></header>
+ <div class="spread"><div class="paper-image" id="paper-image"><div class="paper-frame"><img id="sketch" class="sketch" alt=""><img id="painting" class="painting" alt="" hidden><span id="brush" class="brush" hidden aria-hidden="true"></span></div><div class="paper-caption" id="art-caption">Illustration for the game, not a field identification guide.</div></div>
+ <div class="paper-text"><p id="scientific" class="scientific"></p><h3 id="habitat-title">Where it belongs</h3><p id="habitat"></p>
+  <section id="locked-history" class="locked-history"><h3>A story waiting to be revealed</h3><p>Record the discovery, then paint it with your brush to unlock its history.</p></section>
+  <section id="history-panel" hidden><h3 id="history-title">Historical traditions</h3><p id="history"></p><p id="note"></p><p><a id="source" target="_blank" rel="noopener noreferrer">Read the source</a></p></section>
+  <p id="entry-disclaimer" class="fine"></p><div class="entry-actions"><button id="record" class="gold" type="button">Record this find</button><button id="paint" class="gold" type="button" hidden>Paint this find</button><button id="replay" type="button" hidden>Replay the brush</button></div><p id="entry-status" class="status" role="status"></p>
+ </div></div>
+ <nav class="entry-paging" id="entry-paging" hidden aria-label="Journal pages"><button id="entry-prev" type="button">‹ Previous page</button><span id="entry-page"></span><button id="entry-next" type="button">Next page ›</button></nav>
+</dialog>
+<dialog id="journal" class="journal-dialog" aria-labelledby="journal-title">
+ <header class="dialoghead"><div><span class="eyebrow">Your field journal</span><h2 id="journal-title">Field Book</h2></div><button id="close-journal" type="button">Back to the path</button></header>
+ <section id="journal-cover" class="journal-cover"><div class="leather"><img src="moonlight-leather-journal.webp" alt="An aged leather-bound field journal"><div class="cover-title"><p>DOLPHINTOUCH NATURALIST SERIES</p><h3 id="cover-book-name"></h3><span>Collected observations · In six chapters</span></div></div><button type="button" id="untie" class="gold">Untie &amp; open journal</button><p id="cover-reminder" class="journal-notice"></p></section>
+ <section id="journal-contents" class="folio-contents" hidden><div class="folio-heading"><span>Naturalist folio</span><span id="series-label"></span></div><h3>Contents · Six country chapters</h3>
+ <p id="journal-disclaimer" class="journal-notice"></p><div class="contents-table-wrap" id="contents-index"><table class="contents-table"><thead><tr><th>Leaf series</th><th>Country chapter</th><th>Found</th><th>Painted</th></tr></thead><tbody id="chapters"></tbody></table></div>
+ <section id="chapter-leaf" hidden><div class="journal-summary" id="journal-summary"></div><table class="leaf-table"><thead><tr><th>Folio</th><th>Field observation</th><th>Entry</th></tr></thead><tbody id="journal-list"></tbody></table><nav class="entry-paging" aria-label="Contents leaf pages"><button id="chapter-prev" type="button">‹ Previous leaf</button><span id="chapter-page"></span><button id="chapter-next" type="button">Next leaf ›</button></nav><button id="back-to-contents" type="button">‹ Contents table</button><p class="folio-note">Open any recorded discovery to read or paint it again. Unrecorded entries are hidden until found on the trail.</p></section><button id="back-to-cover" type="button">‹ Front cover</button></section>
+</dialog>
+</body></html>
