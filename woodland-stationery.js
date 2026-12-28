@@ -29,7 +29,7 @@ const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className
 const button=(copy,fn,cls)=>{const b=el("button",cls,copy);b.type="button";b.addEventListener("click",fn);return b};
 const link=(copy,url)=>{const a=el("a","",copy);a.href=url;return a};
 const files={ink:"https://dolphintouch.github.io/fox-wisdom-oracle/woodland-stationery-ink-saving.pdf",paint:"https://dolphintouch.github.io/fox-wisdom-oracle/woodland-stationery-watercolour.pdf"};
-const image=(p,kind)=>{const i=el("img");i.src="stationery/"+kind+"-"+p.n+".webp";i.alt=(kind==="ink"?"Ink-saving artwork":"Watercolour artwork")+" · "+p.title;return i};
+const image=(p,kind)=>{const i=el("img");i.src="stationery/"+kind+"-"+p.n+".webp";i.alt=(kind==="ink"?"Colour your own artwork":"Watercolour artwork")+" · "+p.title;return i};
 const backdrop=document.createElement("dialog");backdrop.className="woodland-stationery-dialog";backdrop.id="woodland-stationery-dialog";backdrop.setAttribute("aria-labelledby","woodland-stationery-heading");
 let previous=null,active=null,activeOwner="";
 function build(){
@@ -49,10 +49,10 @@ function display(newly){
  header.append(h,button("Close",()=>backdrop.close(),"stationery-close"));
  const info=el("p","woodland-stationery-info",newly?"A real printable treasure for your stationery collection. Print either version, free for personal use and gifting, not resale.":"Found at "+p.scene+". Print either version or download the artwork. Free for personal use and gifting, not resale.");
  const grid=el("div","stationery-pair");
- for(const [kind,name] of [["paint","Watercolour print"],["ink","Ink-saving version"]]){
-  const fig=el("figure"),cap=el("figcaption","",name);const download=link("Download "+(kind==="ink"?"ink-saving":"watercolour"),"stationery/"+kind+"-"+p.n+".webp");
+ for(const [kind,name] of [["paint","Watercolour print"],["ink","Colour your own"]]){
+  const fig=el("figure"),cap=el("figcaption","",name);const download=link("Download "+(kind==="ink"?"colour your own":"watercolour"),"stationery/"+kind+"-"+p.n+".webp");
   download.download="Dolphintouch-stationery-"+p.n+"-"+kind+".webp";
-  fig.append(image(p,kind),cap,button("Print "+(kind==="ink"?"ink-saving":"watercolour"),()=>printOne(kind)),download);
+  fig.append(image(p,kind),cap,button("Print "+(kind==="ink"?"colour your own":"watercolour"),()=>printOne(kind)),download);
   grid.append(fig);
  }
  const extra=el("details","woodland-stationery-backs");
@@ -60,7 +60,7 @@ function display(newly){
  if(hasBack){
   extra.append(el("summary","","Matching reusable postcard backs"));
   const backs=el("div","stationery-pair");
-  for(const [kind,name] of [["paint","Watercolour postcard back"],["ink","Ink-saving postcard back"]]){
+  for(const [kind,name] of [["paint","Watercolour postcard back"],["ink","Colour your own postcard back"]]){
    const fig=el("figure"),cap=el("figcaption","",name),back=image({n:7,title:"Reusable postcard back"},kind);
    const download=link("Download "+name.toLowerCase(),"stationery/"+kind+"-7.webp");
    download.download="Dolphintouch-postcard-back-"+kind+".webp";
@@ -69,7 +69,7 @@ function display(newly){
   extra.append(el("p","","Print this back as often as you need, or find it on page 7 of either free complete PDF below."),backs);
  }
  const footer=el("nav","woodland-stationery-links");footer.setAttribute("aria-label","Art collections");
- footer.append(link("My woodland stationery","woodland-stationery.html"),link("Free ink-saving PDF",files.ink),link("Free watercolour PDF",files.paint));
+ footer.append(link("My woodland stationery","woodland-stationery.html"),link("Free colour-your-own PDF",files.ink),link("Free watercolour PDF",files.paint));
  const printPage=el("article","woodland-stationery-print");printPage.hidden=true;
  backdrop.replaceChildren(header,info,grid,...(hasBack?[extra]:[]),footer,printPage);
 }
@@ -111,8 +111,13 @@ function renderGallery(host){
  const progress=document.querySelector("#stationery-count");if(progress)progress.textContent=have.size+" of 6 collected";
  for(const p of pieces){
   const found=have.has(p.id),card=el("article","stationery-gallery-card"+(found?" earned":""));
-  const cover=found?image(p,"paint"):el("div","stationery-gallery-blank","✦");const h=el("h2","",p.country+" · "+p.title);
-  card.append(cover,h);
+  const preview=el("div","stationery-gallery-previews");preview.setAttribute("aria-label","Artwork previews");
+  for(const [kind,label] of [["paint","Watercolour"],["ink","Colour your own"]]){
+   const fig=el("figure");const im=image(p,kind);im.loading="lazy";fig.append(im,el("figcaption","",label));preview.append(fig);
+  }
+  const badge=el("span","stationery-preview-badge",found?"Collected":"Preview · Still hidden");
+  const h=el("h2","",p.country+" · "+p.title);
+  card.append(badge,preview,h);
   if(found)card.append(el("p","","Found at "+p.scene+"."),button("Open my stationery pair",e=>view(p,e.currentTarget)));
   else card.append(el("p","","Still hidden. "+p.hint),link("Explore "+p.country,p.route));
   host.append(card);
