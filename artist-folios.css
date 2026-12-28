@@ -1,0 +1,45 @@
+.artist-folio-token{position:absolute!important;z-index:7;left:var(--folio-x);top:var(--folio-y);transform:translate(-50%,-50%);width:44px;height:44px;min-width:44px;min-height:44px;display:grid!important;place-items:center;padding:0!important;border:0!important;border-radius:4px;background:transparent!important;box-shadow:none!important;pointer-events:auto}
+.artist-folio-token img{width:clamp(25px,4vw,35px)!important;height:auto!important;min-height:0!important;max-height:none!important;object-fit:contain!important;display:block;pointer-events:none;filter:brightness(.9) saturate(.85) drop-shadow(1px 2px 1px #131a1999)}
+.artist-folio-token:focus-visible,.artist-folio-token:hover{outline:2px dashed #f7d895!important;outline-offset:1px}
+.artist-folio-dialog,.artist-gallery-page{--folio-paper:#eee0ba;--folio-ink:#332e29;--folio-gold:#ffe2aa}
+.artist-folio-dialog *,.artist-gallery-page *{box-sizing:border-box}
+.artist-folio-dialog{width:min(750px,calc(100% - 1rem));max-height:calc(100dvh - 1rem);overflow:auto;background:radial-gradient(ellipse at 45% 0,#fff4d1,#dac49b);color:var(--folio-ink);color-scheme:light;padding:clamp(.65rem,2vw,1.15rem);border:1px solid #9e7d49;border-radius:.5rem;box-shadow:0 10px 30px #0a1218a0}
+.artist-folio-dialog::backdrop{background:#101820d9}
+.artist-folio-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}.artist-folio-head h2{font:600 clamp(1.35rem,4vw,2rem) Georgia,serif;color:var(--folio-ink);margin:0}
+.artist-folio-dialog button,.artist-gallery-page button{background:#365147;color:#fff0d1;padding:.4rem .65rem;min-height:44px;font:650 1rem system-ui;border:1px solid #876c46;border-radius:.32rem;cursor:pointer}
+.artist-folio-dialog button:focus-visible,.artist-gallery-page button:focus-visible,.artist-gallery-page a:focus-visible{outline:3px solid #328b85;outline-offset:3px}
+.artist-folio-info{margin:.65rem 0;font-size:.95rem}
+.artist-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.artist-pair figure{padding:.45rem;border:1px solid #af8b54;background:#fff7dc;text-align:center;margin:0}
+.artist-pair figure img{width:100%;height:auto;max-height:55vh;object-fit:contain;display:block}
+.artist-pair figcaption{font:650 1rem Georgia,serif;margin:.4rem 0}
+.artist-folio-links{display:flex;gap:.5rem 1rem;flex-wrap:wrap;padding:.9rem 0 .25rem}
+.artist-folio-links a{color:#29584c;min-height:44px;display:inline-flex;align-items:center}
+.artist-folio-print[hidden]{display:none!important}
+.artist-folio-print{display:none}
+.artist-gallery-page{background:radial-gradient(ellipse at 50% 0,#30413a,#172327 69%);color:#f9eed6;margin:0;font:1rem/1.5 system-ui,sans-serif}
+.gallery-wrap{width:min(950px,calc(100% - 1.4rem));margin:auto}
+.gallery-nav{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;padding:.6rem 0;border-bottom:1px solid #997d52}
+.artist-gallery-page a{color:var(--folio-gold);text-underline-offset:.2em;min-height:44px;display:inline-flex;align-items:center}
+.gallery-intro{text-align:center;padding:1.2rem 0}.gallery-intro h1{font:600 clamp(1.9rem,4.5vw,3.35rem) Georgia,serif;color:var(--folio-gold);margin:.5rem 0}.gallery-intro p{max-width:55ch;margin:.3rem auto}.gallery-intro p:first-child{font-size:.7rem;letter-spacing:.12em}
+#folio-count{color:#f8d69f;font:650 1.08rem Georgia,serif;margin-top:.7rem}
+#artist-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.artist-gallery-card{padding:.62rem;background:#263635;border:1px solid #997b4d;border-radius:.5rem;display:flex;flex-direction:column;gap:.35rem}
+.artist-gallery-card.earned{background:#eee2c3;color:#43382d;border-color:#f0c77c}
+.artist-gallery-card>img,.artist-gallery-blank{width:100%;height:auto;aspect-ratio:5/6;object-fit:contain;border:1px solid #a98752;background:#1a2629;border-radius:.2rem}
+.artist-gallery-blank{display:grid;place-items:center;font-size:2.1rem;color:#b69964;background:radial-gradient(ellipse,#405044,#1f2a2b)}
+.artist-gallery-card h2{font:600 1.17rem Georgia,serif;margin:.15rem 0}
+.artist-gallery-card p{font:.9rem/1.45 system-ui,sans-serif;margin:0}
+.artist-gallery-card button{margin-top:auto}
+.artist-gallery-page footer{padding:1.2rem 0;font-size:.86rem}
+@media(max-width:600px){#artist-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.artist-gallery-card h2{font-size:1rem}.artist-pair{grid-template-columns:minmax(0,1fr)}.artist-pair figure img{max-height:65vh}}
+@media print{
+ @page{size:A4 portrait;margin:10mm}
+ body:has(.artist-folio-dialog[open] .artist-folio-print:not([hidden]))>*:not(.artist-folio-dialog){display:none!important}
+ .artist-folio-dialog[open]{position:static!important;max-width:none!important;width:100%!important;height:auto!important;max-height:none!important;margin:0;padding:0;background:white!important;color:#40362b;box-shadow:none;border:0;overflow:visible}
+ .artist-folio-dialog[open]::backdrop{background:transparent}
+ .artist-folio-dialog:has(.artist-folio-print:not([hidden]))>:not(.artist-folio-print){display:none!important}
+ .artist-folio-print:not([hidden]){display:block!important;text-align:center;print-color-adjust:exact;-webkit-print-color-adjust:exact;break-inside:avoid}
+ .artist-folio-print img{display:block;width:auto;max-width:100%;height:auto;max-height:258mm;margin:auto;object-fit:contain}
+ .artist-folio-print p{font:10pt Georgia,serif;margin:2mm 0}
+}
