@@ -76,6 +76,39 @@ window.MythicalLore={
         64,
         53
       ]
+    ],
+    [
+      "Fisher’s Ghost",
+      "A pale figure in a broad hat sits by the old crossing.",
+      "Campbelltown’s ghost story tells of a reported apparition beside a creek in 1826. The city keeps the legend alive through its festival. Our vision is fictional, not a portrait of a real person.",
+      "https://www.campbelltown.nsw.gov.au/Things-to-Do/Events-in-Campbelltown/Annual-Events/Fishers-Ghost/History-of-the-Festival/The-Legend-of-Fishers-Ghost",
+      "Campbelltown City Council",
+      [
+        13,
+        49
+      ]
+    ],
+    [
+      "Tantanoola Tiger",
+      "A lean wolf-like shadow pauses on the grassy bank.",
+      "South Australia’s Tantanoola became famous for sightings of a mysterious 'tiger' in the 1890s. The animal displayed there was identified as a wolf; the story became part of local folklore, not evidence of a native tiger.",
+      "https://www.wattlerange.sa.gov.au/tourism/tourism/Towns/tantanoola/tantanoola-hotel-and-tantanoola-tiger",
+      "Wattle Range Council",
+      [
+        53,
+        61
+      ]
+    ],
+    [
+      "Nullarbor Nymph",
+      "A solitary figure with windswept hair and pale clothes appears beyond the saltbush.",
+      "Early 1970s stories of a mysterious woman said to roam with kangaroos brought publicity to Eucla. The National Archives preserves a newspaper report; our nymph is an imagined figure, not a claim the stories were true.",
+      "https://www.naa.gov.au/visit-us/events-and-exhibitions/ghost-town-stories-ruins/eucla",
+      "National Archives of Australia",
+      [
+        78,
+        55
+      ]
     ]
   ],
   "uk": [
@@ -155,6 +188,39 @@ window.MythicalLore={
         77,
         44
       ]
+    ],
+    [
+      "Lambton Worm",
+      "A long coiling shape glimmers beside the riverbank.",
+      "County Durham folklore tells of the fearsome Lambton Worm, a serpent-like creature linked with the River Wear. Many versions have been told over generations.",
+      "https://reed-ne.webspace.durham.ac.uk/?page_id=39",
+      "Durham University folklore archive",
+      [
+        24,
+        61
+      ]
+    ],
+    [
+      "Green Man",
+      "A calm face seems to rise from the oak leaves.",
+      "Faces surrounded by foliage appear in historic carvings and have become associated with the modern name Green Man. Their meanings and origins vary; no single ancient explanation has been established.",
+      "https://blogs.loc.gov/folklife/2023/10/green-man-connections-the-foliate-head/",
+      "Library of Congress",
+      [
+        45,
+        35
+      ]
+    ],
+    [
+      "Boggart",
+      "A small, shaggy figure peers out from the rocks.",
+      "Northern English stories depict boggarts in many forms, including troublesome spirits. Manchester’s Boggart Hole Clough preserves a local name and storytelling tradition.",
+      "https://www.folklore-society.com/event/the-suburban-boggart-the-survival-and-revival-of-a-manchester-monster/",
+      "The Folklore Society",
+      [
+        80,
+        58
+      ]
     ]
   ],
   "us": [
@@ -233,6 +299,39 @@ window.MythicalLore={
       [
         76,
         55
+      ]
+    ],
+    [
+      "Bigfoot",
+      "A tall shaggy figure steps between the trunks.",
+      "Bigfoot is one of North America’s best-known modern cryptid stories. Reported sightings inspire popular culture, but are not scientific evidence of an undiscovered species.",
+      "https://statemuseum.arizona.edu/online-exhibit/curators-choice/tracking-legend-bigfoot",
+      "Arizona State Museum",
+      [
+        25,
+        54
+      ]
+    ],
+    [
+      "Flatwoods Monster",
+      "A strange green silhouette with a red hood stands in the clearing.",
+      "In 1952, witnesses near Flatwoods, West Virginia, reported seeing a startling figure. The local museum preserves the resulting community legend.",
+      "https://braxtonwv.org/the-flatwoods-monster/visit-the-museum/",
+      "Flatwoods Monster Museum",
+      [
+        51,
+        54
+      ]
+    ],
+    [
+      "Michigan Dogman",
+      "An upright wolf-like creature watches the edge of the pine hollow.",
+      "Michigan’s Dogman is a modern regional legend popularised by radio in 1987. In stories it is described as combining canine and human features.",
+      "https://kalamazoomuseum.org/education/online-activities/michigan-mythical-mysteries-michigan-dogman",
+      "Kalamazoo Valley Museum",
+      [
+        76,
+        61
       ]
     ]
   ],
@@ -496,6 +595,39 @@ window.MythicalLore={
         73,
         42
       ]
+    ],
+    [
+      "Heinzelmännchen",
+      "A tiny worker carries a broom near the cottage.",
+      "Cologne’s legend tells of little helpers who finished the townspeople’s work in secret at night. The city's Heinzelmännchen fountain celebrates the story.",
+      "https://www.stadt-koeln.de/leben-in-koeln/freizeit-natur-sport/brunnen/heinzelmaenchen-brunnen",
+      "City of Cologne",
+      [
+        80,
+        53
+      ]
+    ],
+    [
+      "Frau Holle",
+      "A silver-haired woman shakes a pillow, sending feathers like snow into the air.",
+      "In a Grimm fairy tale, Frau Holle shakes a feather bed and snow falls on earth. Her name is especially associated with the Hessian landscape and its storytelling heritage.",
+      "https://tourismus.hessisch-lichtenau.de/tourismus/museen/holleum/",
+      "Holleum: Frau Holle Museum",
+      [
+        53,
+        54
+      ]
+    ],
+    [
+      "Rübezahl",
+      "A bearded mountain wanderer leans on a wooden staff.",
+      "Rübezahl is a shape-changing spirit from the Giant Mountains, now in Poland and Czechia. German-speaking communities carried the stories to new homes, including Marktoberdorf, where a museum preserves the heritage.",
+      "https://www.touristik-marktoberdorf.de/en/aktivitaeten/museen/riesengebirgsmuseum",
+      "Giant Mountains Museum",
+      [
+        22,
+        54
+      ]
     ]
   ],
   "nl": [
@@ -574,6 +706,39 @@ window.MythicalLore={
       [
         26,
         40
+      ]
+    ],
+    [
+      "Osschaart",
+      "A strange, water-dark hound-like form emerges from the reeds.",
+      "In Zeeland, Osschaart was a troublesome spirit said to appear in multiple animal and human forms. Stories about water spirits sometimes warned children away from dangerous waterways. This is one imagined form.",
+      "https://zoeken.collectiezeeland.nl/verhalen/boemannen-en-bloedkarossen",
+      "Collectie Zeeland: water spirits",
+      [
+        24,
+        61
+      ]
+    ],
+    [
+      "Alven",
+      "A delicate winged spirit drifts near the willow, leaves tangled in her hair.",
+      "Zeeland’s stories describe alven or elves who could bewilder travellers and cause them to lose their way after dark. Some stories give them wings. Our fairy is a gentle interpretation of this varied tradition.",
+      "https://zoeken.collectiezeeland.nl/detail.php?id=327449436",
+      "Collectie Zeeland: Alven",
+      [
+        78,
+        40
+      ]
+    ],
+    [
+      "Giant of De Lange Heul",
+      "An enormous figure carries a heavy sack of sand.",
+      "A folk tale from the Gooi tells of a giant carrying sand, linked to the landscape at De Lange Heul. The legend imaginatively explains the sandy ridge.",
+      "https://onh.nl/verhaal/de-reus-op-de-lange-heul",
+      "Oneindig Noord-Holland",
+      [
+        56,
+        56
       ]
     ]
   ],
@@ -654,6 +819,97 @@ window.MythicalLore={
         57,
         69
       ]
+    ],
+    [
+      "Cailleach",
+      "An ancient silver-haired woman stands among the heather with her staff.",
+      "Gaelic folklore has many accounts of the Cailleach. Scottish tales often associate her with winter weather and landscape-shaping; her stories vary from place to place.",
+      "https://blog.historicenvironment.scot/2025/12/cailleach-scotland-ice-queen/",
+      "Historic Environment Scotland",
+      [
+        76,
+        53
+      ]
+    ],
+    [
+      "Cat-Sìth",
+      "A large black cat with a little white chest patch sits near a stone.",
+      "In Scottish and Irish folklore the fairy cat is often described as much larger than an ordinary cat. Regional stories tell of its mysterious powers, with varied customs and explanations.",
+      "https://folklorescotland.com/cat-sith/",
+      "Folklore Scotland: Cat-Sìth",
+      [
+        58,
+        61
+      ]
+    ],
+    [
+      "Cù-Sìth",
+      "A shaggy moss-green fairy hound pauses beside the loch.",
+      "The fairy hound appears in Gaelic and other regional folklore. Scottish stories describe a large green-coated hound with an uncanny howl. This vision is imagined, not a real animal identification.",
+      "https://folklorescotland.com/cu-sith-%EF%BF%BC/",
+      "Folklore Scotland: Cù-Sìth",
+      [
+        25,
+        55
+      ]
     ]
-  ]
+  ],
+  "newTrails": {
+    "au": {
+      "place": "Roseglass Bush Crossing",
+      "intro": "A weathered crossing leads to the quiet scrub. The fading light gathers more stories from the Australian bush."
+    },
+    "uk": {
+      "place": "Roseglass Hollow of Leaves",
+      "intro": "Follow the beck into a hidden wooded hollow where old roots and stones seem to remember the local tales."
+    },
+    "us": {
+      "place": "Roseglass Pine Hollow",
+      "intro": "Leave the marsh behind for a pine hollow, where modern American legends take shape in shadow."
+    },
+    "de": {
+      "place": "Roseglass Snow Cottage",
+      "intro": "A snowy woodland track winds past a cottage, carrying old fairy tales into the dusk."
+    },
+    "nl": {
+      "place": "Roseglass Willow Dike",
+      "intro": "At the canal, a willow leans over still water and the dike holds stories of a changing landscape."
+    },
+    "sc": {
+      "place": "Roseglass Stone Bothy",
+      "intro": "Beyond the heather lies a little stone bothy. Mist from the loch carries Highland stories."
+    }
+  },
+  "extraWidths": {
+    "au": [
+      21,
+      27,
+      24
+    ],
+    "uk": [
+      29,
+      20,
+      19
+    ],
+    "us": [
+      27,
+      24,
+      25
+    ],
+    "de": [
+      17,
+      26,
+      26
+    ],
+    "nl": [
+      25,
+      19,
+      30
+    ],
+    "sc": [
+      22,
+      20,
+      29
+    ]
+  }
 };

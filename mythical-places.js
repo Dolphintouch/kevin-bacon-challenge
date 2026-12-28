@@ -26,12 +26,13 @@ const european=r=>["de","nl","sc"].includes(r);
 const access=r=>r==="au"||european(r)||unlocked[r]===true;
 const lore=window.MythicalLore||{};
 const plans={
- au:[[0,1,2],[3,4],[5],[6]],
- uk:[[0,1,2],[3,4],[5,6]],
- us:[[0,1,2],[3,4],[5,6]],
- de:[[0,1,2],[3,4],[5,6]],nl:[[0,1,2],[3,4],[5,6]],sc:[[0,1,2],[3],[4,5,6]]
+ au:[[0,1,2],[3,4],[5],[6],[7,8,9]],
+ uk:[[0,1,2],[3,4],[5,6],[7,8,9]],
+ us:[[0,1,2],[3,4],[5,6],[7,8,9]],
+ de:[[0,1,2],[3,4],[5,6],[7,8,9]],nl:[[0,1,2],[3,4],[5,6],[7,8,9]],sc:[[0,1,2],[3],[4,5,6],[7,8,9]]
 };
 const scenePlan=plans[current],totalPerCountry=scenePlan.flat().length;
+const extraPath=(r,at)=>plans[r]?.[at]?.[0]===7;
 const sceneFor=(r,i)=>plans[r].findIndex(path=>path.includes(i));
 const entry=(r,i)=>Array.isArray(lore[r]?.[i])&&typeof lore[r][i][0]==="string"?lore[r][i]:null;
 const legs=[null,"second","third","fourth"];
@@ -40,13 +41,13 @@ const pathFallback={
  uk:[null,"Roseglass Sea Arch","Roseglass Moor"],
  us:[null,"Gloaming Lake","Moonlit Marsh"]
 };
-const place=(r,path)=>path===0?regions[r].title:lore[legs[path]]?.[r]?.place||lore[legs[path]]?.[r]?.title||pathFallback[r][path];
-const introduction=(r,path)=>path===0?lore.intros?.[r]||regions[r].intro:lore[legs[path]]?.[r]?.intro||"Follow the next path to see what else lives in the stories of this place.";
+const place=(r,path)=>extraPath(r,path)?lore.newTrails?.[r]?.place||"Roseglass Story Hollow":path===0?regions[r].title:lore[legs[path]]?.[r]?.place||lore[legs[path]]?.[r]?.title||pathFallback[r][path];
+const introduction=(r,path)=>extraPath(r,path)?lore.newTrails?.[r]?.intro||"Look for three more visions.":path===0?lore.intros?.[r]||regions[r].intro:lore[legs[path]]?.[r]?.intro||"Follow the next path to see what else lives in the stories of this place.";
 const fallbackXY=[[23,55],[51,55],[78,55],[31,55],[70,55],[35,56],[68,51]];
 const coordinate=(row,i)=>Array.isArray(row?.[5])&&row[5].length>=2&&row[5].slice(0,2).every(Number.isFinite)?row[5]:fallbackXY[i];
 function fromStore(){
  const s=read(key), finds={},painted={};
- for(const r of Object.keys(regions))finds[r]=[...new Set(Array.isArray(s?.finds?.[r])?s.finds[r].filter(j=>Number.isInteger(j)&&j>=0&&j<totalPerCountry):[])];
+ for(const r of Object.keys(regions))finds[r]=[...new Set(Array.isArray(s?.finds?.[r])?s.finds[r].filter(j=>Number.isInteger(j)&&plans[r].flat().includes(j)):[])];
  for(const r of Object.keys(regions))painted[r]=[...new Set((Array.isArray(s?.painted?.[r])?s.painted[r]:[]).filter(i=>finds[r].includes(i)))];
  return {glasses:s?.glasses===true,finds,painted};
 }
@@ -72,7 +73,7 @@ function link(el,url,label){
 }
 const make=(t,text,cls)=>{const e=document.createElement(t);if(text)e.textContent=text;if(cls)e.className=cls;return e;};
 const button=(text,f)=>{const e=make("button",text);e.type="button";e.onclick=f;return e;};
-const idFor=(r,kind,at=0)=>european(r)?"mythical-"+r+"-landscape-"+at+".webp":"mythical-"+r+"-"+(at>0?(at+1)+"-":"")+kind+".webp";
+const idFor=(r,kind,at=0)=>extraPath(r,at)?"mythical-"+r+"-extra-landscape.webp":european(r)?"mythical-"+r+"-landscape-"+at+".webp":"mythical-"+r+"-"+(at>0?(at+1)+"-":"")+kind+".webp";
 const pathButtons=scenePlan.map((_,i)=>{
  const b=button(place(current,i),()=>follow(i));b.dataset.path=String(i);
  b.setAttribute("aria-label","Path "+(i+1)+": "+place(current,i));q("rose-paths").append(b);return b;
@@ -127,7 +128,8 @@ function glimpses(){
  wait.className="rose-wait quiet";controls.append(wait);
  const reduced=motion.matches;
  let cursor=0,timer,fade,held=false,finished=false,available=false,pin,action;
- plate.hidden=false;plate.src=idFor(current,"revealed",path);const dreamVision=european(current);plate.classList.toggle("rose-dream-vision",dreamVision);
+ plate.hidden=false;plate.src=idFor(current,"revealed",path);const spriteVision=extraPath(current,path),dreamVision=european(current)&&!spriteVision,vision=dreamVision||spriteVision;
+ plate.classList.toggle("rose-dream-vision",dreamVision);plate.classList.toggle("rose-sprite-vision",spriteVision);
  function hide(){
   fade?.cancel();fade=null;plate.style.opacity="0";
   pin?.remove();pin=null;
@@ -143,8 +145,8 @@ function glimpses(){
   hide();held=manual||reduced;
   const i=order[cursor++%order.length],row=entry(current,i),[x,y]=coordinate(row,i);
   const custom=lore.masks?.[current]?.[i];
-  const [rx,ry]=Array.isArray(custom)&&custom.length>=2&&custom.slice(0,2).every(n=>Number.isFinite(n)&&n>=3&&n<=48)?custom:maskXY[current][i];
-  if(dreamVision){plate.src=paintingArt(current,i);plate.style.setProperty("--vision-x",x+"%");plate.style.setProperty("--vision-y",y+"%");}
+  const [rx,ry]=Array.isArray(custom)&&custom.length>=2&&custom.slice(0,2).every(n=>Number.isFinite(n)&&n>=3&&n<=48)?custom:maskXY[current][i]||[13,18];
+  if(vision){plate.src=paintingArt(current,i);plate.style.setProperty("--vision-x",x+"%");plate.style.setProperty("--vision-y",y+"%");if(spriteVision)plate.style.setProperty("--vision-width",(lore.extraWidths?.[current]?.[i-7]||24)+"%");}
   plate.style.setProperty("--shadow-x",x+"%");plate.style.setProperty("--shadow-y",y+"%");
   plate.style.setProperty("--shadow-w",rx+"%");plate.style.setProperty("--shadow-h",ry+"%");
   pin=button("",e=>openSighting(i,e.currentTarget));pin.className="rose-pin rose-shadow-tip";
@@ -154,12 +156,12 @@ function glimpses(){
   action?.remove();action=button("",e=>openSighting(i,e.currentTarget));
   action.dataset.creature=String(i);syncSpot(action,i);controls.append(action);
   if(available){
-   if(reduced)plate.style.opacity=dreamVision?".86":".56";
+   if(reduced)plate.style.opacity=vision?".86":".56";
    else if(held){
-    plate.style.opacity=dreamVision?".88":".62";
-    fade=plate.animate?.([{opacity:0},{opacity:dreamVision ? .88 : .62}],{duration:1150,easing:"ease-out"});
+    plate.style.opacity=vision?".88":".62";
+    fade=plate.animate?.([{opacity:0},{opacity:vision ? .88 : .62}],{duration:1150,easing:"ease-out"});
    }else{
-    fade=plate.animate?.([{opacity:0},{opacity:dreamVision ? .85 : .61,offset:.39},{opacity:dreamVision ? .76 : .53,offset:.71},{opacity:0}],
+    fade=plate.animate?.([{opacity:0},{opacity:vision ? .85 : .61,offset:.39},{opacity:vision ? .76 : .53,offset:.71},{opacity:0}],
      {duration:6200,easing:"ease-in-out",fill:"both"});
    }
   }
@@ -181,7 +183,7 @@ function glimpses(){
  plate.decode().then(()=>{
   if(finished)return;
   available=true;
-  if(held)plate.style.opacity=dreamVision?".88":".62";
+  if(held)plate.style.opacity=vision?".88":".62";
   else if(!action)later(2250);
  },()=>{
   if(!finished&&!held&&!action)later(2250);
@@ -203,7 +205,7 @@ function paint(){
  picture.src=idFor(current,"plain",path);
  picture.alt=lens?"A softly rose-tinted illustration of "+place(current,path)+".":place(current,path)+" at dusk.";
  q("rose-markers").replaceChildren();q("sighting-controls").replaceChildren();
- if(lens){if(european(current))for(const i of scenePlan[path]){const pre=new Image();pre.src=paintingArt(current,i);}currentGlimpses=glimpses();return;}
+ if(lens){if(european(current)||extraPath(current,path))for(const i of scenePlan[path]){const pre=new Image();pre.src=paintingArt(current,i);}currentGlimpses=glimpses();return;}
  if(!state.glasses&&path===0){
   const pin=button("",take);
   const glasses=make("img");glasses.src="mythical-rose-glasses.webp";glasses.alt="";pin.append(glasses);

@@ -113,3 +113,6 @@ dialog{width:min(43rem,calc(100% - 1.35rem));max-height:calc(100dvh - 1.3rem);ov
 
 /* New Roseglass visions: a softly edged apparition, not a pasted wildlife sticker. */
 #rose-glimpse.rose-dream-vision{inset:auto;left:var(--vision-x,50%);top:var(--vision-y,50%);width:25%;height:auto;aspect-ratio:1;object-fit:cover;transform:translate(-50%,-50%);border-radius:50%;mask-image:radial-gradient(ellipse,#000 25%,#000c 44%,#0005 65%,transparent 76%);-webkit-mask-image:radial-gradient(ellipse,#000 25%,#000c 44%,#0005 65%,transparent 76%);filter:saturate(.83) brightness(.94) sepia(.12);mix-blend-mode:screen;pointer-events:none}
+
+/* New paths use separate transparent painted figures exactly at their encounter coordinates. */
+#rose-glimpse.rose-sprite-vision{inset:auto;left:var(--vision-x,50%);top:var(--vision-y,50%);width:var(--vision-width,24%);height:auto;aspect-ratio:1;object-fit:contain;transform:translate(-50%,-50%);border-radius:0;mask-image:none;-webkit-mask-image:none;filter:drop-shadow(0 3px 6px #281b306b) saturate(.92);mix-blend-mode:normal;pointer-events:none}
