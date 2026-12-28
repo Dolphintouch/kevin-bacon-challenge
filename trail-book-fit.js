@@ -21,9 +21,9 @@
   if(!d?.open)return;
   let s=states.get(d);
   if(!s){
-   s={d,leafSel,prevSel,nextSel,countSel,part:0,layouts:[],saved:new Map(),nodes:[],size:"",keys:""};
+   s={d,leafSel,prevSel,nextSel,countSel,part:0,layouts:[],saved:new Map(),labels:new Map(),nodes:[],size:"",keys:""};
    states.set(d,s);
-   d.addEventListener("close",()=>{s.part=0;restore(s);showAll(s);s.nodes=[];});
+   d.addEventListener("close",()=>{s.part=0;restore(s);restoreLabels(s);showAll(s);s.nodes=[];});
    if(sel.includes("#overlay")){
     const nav=document.createElement("nav");nav.className="folio-fit-controls";nav.setAttribute("aria-label","Turn field journal pages");
     nav.innerHTML='<button type="button" class="folio-fit-prev quiet">‹ Previous page</button><output class="folio-fit-status" aria-live="polite"></output><button type="button" class="folio-fit-next quiet">Next page ›</button>';
@@ -39,6 +39,20 @@
   for(const [b,disabled] of s.saved)b.disabled=disabled;
   s.saved.clear();
  }
+ // A physical spread can be split into several mobile pages. Do not leave
+ // chapter/back-cover labels on buttons that actually turn a subpage.
+ function fitLabel(s,button,active,label){
+  if(!button)return;
+  let old=s.labels.get(button);
+  if(!active){
+   if(old&&button.textContent===old.written&&button.textContent!==old.original)button.textContent=old.original;
+   s.labels.delete(button);return;
+  }
+  if(!old||button.textContent!==old.written)old={original:button.textContent,written:label};
+  s.labels.set(button,old);
+  if(button.textContent!==label)button.textContent=label;
+ }
+ function restoreLabels(s){for(const b of [...s.labels.keys()])fitLabel(s,b,false,"");}
  function units(leaf){
   const rows=[];
   function scan(parent,wrappers){
@@ -136,6 +150,8 @@
    if(b)b.disabled=s.part===0;
    if(n)n.disabled=s.part+1>=s.steps;
   }
+  fitLabel(s,b,s.part>0,"‹ Previous page");
+  fitLabel(s,n,s.part+1<s.steps,"Next page ›");
   for(const [button,canTurn] of [[b,s.part>0],[n,s.part+1<s.steps]]){
    if(button?.disabled&&canTurn){s.saved.set(button,true);button.disabled=false;}
   }
