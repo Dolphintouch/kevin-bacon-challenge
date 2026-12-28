@@ -1,0 +1,49 @@
+.woodland-stationery-token{position:absolute!important;z-index:7;left:var(--stationery-x);top:var(--stationery-y);transform:translate(-50%,-50%);width:44px;height:44px;min-width:44px;min-height:44px;display:grid!important;place-items:center;padding:0!important;border:0!important;border-radius:4px;background:transparent!important;box-shadow:none!important;pointer-events:auto}
+.woodland-stationery-token img{width:clamp(25px,4vw,35px)!important;height:auto!important;min-height:0!important;max-height:none!important;object-fit:contain!important;display:block;pointer-events:none;filter:brightness(.9) saturate(.85) drop-shadow(1px 2px 1px #131a1999)}
+.woodland-stationery-token:focus-visible,.woodland-stationery-token:hover{outline:2px dashed #f7d895!important;outline-offset:1px}
+.woodland-stationery-dialog,.stationery-gallery-page{--stationery-paper:#eee0ba;--stationery-ink:#332e29;--stationery-gold:#ffe2aa}
+.woodland-stationery-dialog *,.stationery-gallery-page *{box-sizing:border-box}
+.woodland-stationery-dialog{width:min(750px,calc(100% - 1rem));max-height:calc(100dvh - 1rem);overflow:auto;background:radial-gradient(ellipse at 45% 0,#fff4d1,#dac49b);color:var(--stationery-ink);color-scheme:light;padding:clamp(.65rem,2vw,1.15rem);border:1px solid #9e7d49;border-radius:.5rem;box-shadow:0 10px 30px #0a1218a0}
+.woodland-stationery-dialog::backdrop{background:#101820d9}
+.woodland-stationery-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}.woodland-stationery-head h2{font:600 clamp(1.35rem,4vw,2rem) Georgia,serif;color:var(--stationery-ink);margin:0}
+.woodland-stationery-dialog button,.stationery-gallery-page button{background:#365147;color:#fff0d1;padding:.4rem .65rem;min-height:44px;font:650 1rem system-ui;border:1px solid #876c46;border-radius:.32rem;cursor:pointer}
+.woodland-stationery-dialog button:focus-visible,.stationery-gallery-page button:focus-visible,.stationery-gallery-page a:focus-visible{outline:3px solid #328b85;outline-offset:3px}
+.woodland-stationery-info{margin:.65rem 0;font-size:.95rem}
+.stationery-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.stationery-pair figure{padding:.45rem;border:1px solid #af8b54;background:#fff7dc;text-align:center;margin:0}
+.stationery-pair figure img{width:100%;height:auto;max-height:55vh;object-fit:contain;display:block}
+.stationery-pair figcaption{font:650 1rem Georgia,serif;margin:.4rem 0}
+.woodland-stationery-links{display:flex;gap:.5rem 1rem;flex-wrap:wrap;padding:.9rem 0 .25rem}
+.woodland-stationery-links a{color:#29584c;min-height:44px;display:inline-flex;align-items:center}
+.woodland-stationery-print[hidden]{display:none!important}
+.woodland-stationery-print{display:none}
+.stationery-gallery-page{background:radial-gradient(ellipse at 50% 0,#30413a,#172327 69%);color:#f9eed6;margin:0;font:1rem/1.5 system-ui,sans-serif}
+.stationery-wrap{width:min(950px,calc(100% - 1.4rem));margin:auto}
+.stationery-nav{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;padding:.6rem 0;border-bottom:1px solid #997d52}
+.stationery-gallery-page a{color:var(--stationery-gold);text-underline-offset:.2em;min-height:44px;display:inline-flex;align-items:center}
+.stationery-intro{text-align:center;padding:1.2rem 0}.stationery-intro h1{font:600 clamp(1.9rem,4.5vw,3.35rem) Georgia,serif;color:var(--stationery-gold);margin:.5rem 0}.stationery-intro p{max-width:55ch;margin:.3rem auto}.stationery-intro p:first-child{font-size:.7rem;letter-spacing:.12em}
+#stationery-count{color:#f8d69f;font:650 1.08rem Georgia,serif;margin-top:.7rem}
+#stationery-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.stationery-gallery-card{padding:.62rem;background:#263635;border:1px solid #997b4d;border-radius:.5rem;display:flex;flex-direction:column;gap:.35rem}
+.stationery-gallery-card.earned{background:#eee2c3;color:#43382d;border-color:#f0c77c}
+.stationery-gallery-card>img,.stationery-gallery-blank{width:100%;height:auto;aspect-ratio:5/6;object-fit:contain;border:1px solid #a98752;background:#1a2629;border-radius:.2rem}
+.stationery-gallery-blank{display:grid;place-items:center;font-size:2.1rem;color:#b69964;background:radial-gradient(ellipse,#405044,#1f2a2b)}
+.stationery-gallery-card h2{font:600 1.17rem Georgia,serif;margin:.15rem 0}
+.stationery-gallery-card p{font:.9rem/1.45 system-ui,sans-serif;margin:0}
+.stationery-gallery-card button{margin-top:auto}
+.stationery-gallery-page footer{padding:1.2rem 0;font-size:.86rem}
+@media(max-width:600px){#stationery-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.stationery-gallery-card h2{font-size:1rem}.stationery-pair{grid-template-columns:minmax(0,1fr)}.stationery-pair figure img{max-height:65vh}}
+@media print{
+ @page{size:A4 portrait;margin:10mm}
+ body:has(.woodland-stationery-dialog[open] .woodland-stationery-print:not([hidden]))>*:not(.woodland-stationery-dialog){display:none!important}
+ .woodland-stationery-dialog[open]{position:static!important;max-width:none!important;width:100%!important;height:auto!important;max-height:none!important;margin:0;padding:0;background:white!important;color:#40362b;box-shadow:none;border:0;overflow:visible}
+ .woodland-stationery-dialog[open]::backdrop{background:transparent}
+ .woodland-stationery-dialog:has(.woodland-stationery-print:not([hidden]))>:not(.woodland-stationery-print){display:none!important}
+ .woodland-stationery-print:not([hidden]){display:block!important;text-align:center;print-color-adjust:exact;-webkit-print-color-adjust:exact;break-inside:avoid}
+ .woodland-stationery-print img{display:block;width:auto;max-width:100%;height:auto;max-height:277mm;margin:auto;object-fit:contain}
+ .woodland-stationery-print p{font:10pt Georgia,serif;margin:2mm 0}
+}
+
+.stationery-pair figure a{display:block;padding:.7rem .2rem;color:#285748;min-height:44px;text-decoration:underline;font-weight:600}
+
+.woodland-stationery-backs{margin:.85rem 0 .2rem;padding:.5rem;border:1px solid #af8b54;border-radius:.35rem;background:#fff5d8}.woodland-stationery-backs summary{min-height:44px;display:list-item;cursor:pointer;font-weight:650;padding:.6rem .3rem;color:#29584c}.woodland-stationery-backs p{font-size:.9rem;margin:.4rem 0 .8rem}
