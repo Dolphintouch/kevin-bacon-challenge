@@ -773,7 +773,7 @@ body:has(dialog[open]){overflow:hidden}
 <link rel="stylesheet" href="trail-rockpool.css?v=painted-1">
 <script src="trail-rockpool.js?v=painted-1"></script>
 <link rel="stylesheet" href="trail-viewport-fit.css?v=art-first-2"><script src="trail-viewport-fit.js?v=art-first-2" defer></script><link rel="stylesheet" href="trail-scene-menus.css?v=1"><script src="trail-scene-menus.js?v=1" defer></script><script src="trail-map-music.js?v=quiet-transitions-1" defer></script><style>.trail-free-note{display:inline-block;font-size:.82em;color:#f8dcab;font-weight:600;margin-top:.4em}</style><link rel="stylesheet" href="trail-micro-worlds.css?v=three-1"><script src="trail-micro-worlds.js?v=three-2"></script><link rel="stylesheet" href="trail-night-sky.css?v=three-1"><script src="trail-night-sky.js?v=three-1"></script><link rel="stylesheet" href="trail-weather-wonders.css?v=three-1"><script src="trail-weather-wonders.js?v=controls-2"></script><link rel="stylesheet" href="trail-extra-books.css?v=1"><script src="trail-kindness.js?v=three-wonders-2"></script><link rel="stylesheet" href="trail-roseglass-signs.css?v=three-1"><script src="trail-roseglass-signs.js?v=three-1"></script><script src="trail-wildlife-alignment.js?v=1"></script><link rel="stylesheet" href="trail-wildlife-alignment.css?v=1"><script src="/kevin-bacon-challenge/visitor-count.js" defer></script>
-</head>
+<link rel="stylesheet" href="trail-living-world.css?v=living-1"><script src="trail-living-world.js?v=living-1"></script></head>
 <body><header><a href="./">Dolphintouch · Kevin Bacon Challenge</a><span class="badge">Moonlight expedition</span></header>
 <main><section class="hero trail-entrance" id="trail-entrance" aria-labelledby="entrance-title">
  <img class="trail-entrance-picture" src="moonlight-painted-glade-owl.webp" width="1440" height="960" fetchpriority="high" alt="A glowing path through moonlit ghost gums, with a barn owl above the ferns.">
@@ -3219,6 +3219,7 @@ const painted=(()=>{
    stage.append(motes);
   }
   if(document.documentElement.dataset.trailEntrance==="entered")window.TrailKindness?.scene({region:"au",title:n.title,owner:state.player,stage,controls:foot,art:img.getAttribute("src")});
+  if(document.documentElement.dataset.trailEntrance==="entered")window.TrailLivingWorld?.scene({region:"au",title:n.title,owner:state.player,stage,controls:foot,art:img.getAttribute("src")});
   if(focus){stage.tabIndex=-1;stage.focus({preventScroll:true});if(stage.getBoundingClientRect().bottom<innerHeight*.22)stage.scrollIntoView({block:"start"});}
  }
  stage.addEventListener("trail-optics-configure",event=>{
@@ -3331,4 +3332,4 @@ if(welcomeView&&window.TrailShopkeeperMotion){
 <script src="trail-playtest.js?v=shared-chapters-1" data-map="au" defer></script>
 <script src="trail-shared-gear.js?v=1" defer></script>
 <script src="trail-backpack-music.js?v=quiet-transitions-1" defer></script>
-<script src="field-book-entry.js?v=1" defer></script></body></html>
+<script src="field-book-entry.js?v=study-album-1" defer></script></body></html>

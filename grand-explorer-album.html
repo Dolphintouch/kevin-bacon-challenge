@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172226">
+<meta name="description" content="A private illustrated album for the six Trails of Little Wonders.">
+<title>Grand Explorer’s Album · Dolphintouch</title>
+<link rel="stylesheet" href="grand-explorer-album.css?v=1">
+<script defer src="trail-exp-netherlands.js?v=magical-places-1"></script>
+<script defer src="trail-exp-germany.js?v=magical-places-1"></script>
+<script defer src="trail-exp-scotland.js?v=stonewake-close-1"></script>
+<script defer src="trail-full-countries.js?v=full-trails-1"></script>
+<script defer src="trail-nature55.js?v=aligned-1"></script>
+<script defer src="mythical-lore.js?v=ten-roseglass-1"></script>
+<script defer src="herb-field-data.js?v=1"></script>
+<script defer src="crystal-field-data.js?v=1"></script>
+<script defer src="grand-explorer-album.js?v=1"></script>
+<script src="/kevin-bacon-challenge/visitor-count.js" defer></script>
+</head>
+<body>
+<div id="album">
+<header class="mast shell"><a href="world-trail-atlas.html">← World Trail Atlas</a><span>Dolphintouch · The Trail of Little Wonders</span><a href="study.html">Naturalist’s Study →</a></header>
+<main class="shell">
+ <section class="introduction" aria-labelledby="albumTitle">
+  <p class="kicker">The Explorer’s Cabinet · Vol. I</p>
+  <h1 id="albumTitle">Grand Explorer’s Album</h1>
+  <p>A world map of the little wonders you’ve found. Finish a country’s four books to earn a certificate and its illustrated keepsake.</p>
+  <div id="overall" class="overall" aria-live="polite"></div>
+ </section>
+ <div class="atlas-sheet" aria-label="Map of the six game trails">
+  <div class="map globe"><img src="world-trail-globe.svg" width="960" height="430" alt=""><span class="map-caption">Around the world</span><div id="worldPins"></div></div>
+  <div class="map europe"><img src="world-trail-europe.svg" width="330" height="320" alt=""><span class="map-caption">Europe, up close</span><div id="europePins"></div></div>
+ </div>
+ <section class="countries" aria-labelledby="stampTitle">
+  <div class="stampsHeading"><h2 id="stampTitle">Country stamps</h2><p>A gold stamp marks a completed country.</p></div>
+  <div id="stamps" class="stamps"></div>
+ </section>
+ <section id="country" class="country-page paper" aria-labelledby="countryTitle">
+ </section>
+ <noscript><p class="notice">Enable JavaScript to read the discoveries saved in this browser.</p></noscript>
+</main>
+<footer class="shell footer"><p>Records stay in this browser. Nothing is shared by opening this album.</p><p>This illustrated map is part of a fictional game, not a route guide. Coastlines from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p></footer>
+</div>
+<dialog id="awardDialog" class="award-dialog" aria-labelledby="awardTitle">
+ <div class="award-controls"><h2 id="awardTitle">Explorer award</h2><button id="closeAward" type="button">Close</button></div>
+ <div id="awardPrint"></div>
+ <div class="award-actions">
+  <label id="personalise" hidden><input type="checkbox" id="showName"> Include my explorer name on this copy</label>
+  <button type="button" id="printAward">Print or save as PDF</button>
+ </div>
+</dialog>
+</body>
+</html>

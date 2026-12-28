@@ -232,6 +232,7 @@ function draw(move=false){
  if(window.TrailMagnifier?.isReady())action("Use magnifying glass","⌕",source=>useMagnifier(source),null,"visit");
  if(completedTrail())action("View your "+cfg.country+" explorer certificate","✦",source=>certificate(source),null,"visit");
  window.TrailKindness?.scene({region:key,title:f.name,owner:player,stage:q("scene"),controls:q("actions"),art:q("art").getAttribute("src")});
+ window.TrailLivingWorld?.scene({region:key,title:f.name,owner:player,stage:q("scene"),controls:q("actions"),art:q("art").getAttribute("src")});
  drawTheme();
  stats();fitTrail();
  if(move){q("sceneName").focus({preventScroll:true});q("sceneName").scrollIntoView({block:"nearest"});}
