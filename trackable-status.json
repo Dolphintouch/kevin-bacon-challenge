@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-28",
+  "checked": "2026-12-30",
   "travellers": [
     {
       "id": "1",
@@ -71,12 +71,12 @@
       "subtitle": "The Germany traveller",
       "ref": "TBBD910",
       "state": "travelling",
-      "place": "Dümmer See, Lower Saxony, Germany",
-      "note": "Visited seven caches around Dümmer See, including Olgahafen and two lookout towers, with gerd9999. Still in their care.",
-      "date": "2026-12-22",
-      "lat": 52.5,
-      "lon": 8.35,
-      "log": "TL28BB11Q"
+      "place": "Oker Reservoir, Harz, Lower Saxony, Germany",
+      "note": "Visited Weisswasserbrücke Okertalsperre, Mopped-Pause #02 and Okertalsperre with gerd9999. Last logged at the Oker Reservoir; still in their care.",
+      "date": "2026-12-29",
+      "lat": 51.9,
+      "lon": 10.5,
+      "log": "TL28D0RG0"
     },
     {
       "id": "N",
