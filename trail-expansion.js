@@ -396,7 +396,7 @@ function cache(source,keep=false){
    const label=el("label","Explorer name");label.htmlFor=input.id;
    const sign=el("button","Sign the logbook","primary");sign.type="submit";
    book.append(el("h3","The latch clicks open"),el("p","A folded log and "+cfg.reward+" are tucked inside."),form);form.append(label,input,sign);
-   form.onsubmit=e=>{e.preventDefault();const sig=input.value.trim().slice(0,40);if(!sig)return;data.signature=sig;store();stats();cache(source);};
+   form.onsubmit=e=>{e.preventDefault();const sig=input.value.trim().slice(0,40);if(!sig)return;data.signature=sig;store();draw(false);cache(source);};
    dialogBody.append(book);
   },"primary");tryLock.disabled=sequence.length!==cfg.answer.length;
   tools.append(btn("Clear",()=>{sequence=[];cache(source,true)}),tryLock,btn("Hint",()=>{reply.textContent=cfg.hint}));
@@ -438,7 +438,7 @@ function extendedCache(l,source,chosen=[],unlocked=false){
  const form=el("form"),input=el("input");input.maxLength=40;input.required=true;input.id="full-cache-signature";input.value=player;input.autocomplete="off";
  const label=el("label","Explorer name");label.htmlFor=input.id;const sign=el("button","Sign the logbook","primary");sign.type="submit";
  card.append(el("h3","The latch opens"),el("p","Inside is a logbook and "+l.reward+". Sign your name to remember the find."),form);form.append(label,input,sign);
- form.onsubmit=e=>{e.preventDefault();const signature=input.value.trim().slice(0,40);if(!signature)return;data.levelLogs??={};data.levelLogs[l.id]={signature,when:Date.now()};store();stats();extendedCache(l,source);};
+ form.onsubmit=e=>{e.preventDefault();const signature=input.value.trim().slice(0,40);if(!signature)return;data.levelLogs??={};data.levelLogs[l.id]={signature,when:Date.now()};store();draw(false);extendedCache(l,source);};
 }
 function keepsakes(source){
  sheet("Your trail keepsakes",source);
