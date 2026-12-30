@@ -31,6 +31,15 @@ const plans={
  us:[[0,1,2],[3,4],[5,6],[7,8,9]],
  de:[[0,1,2],[3,4],[5,6],[7,8,9]],nl:[[0,1,2],[3,4],[5,6],[7,8,9]],sc:[[0,1,2],[3],[4,5,6],[7,8,9]]
 };
+const mythicalDifficulty={
+ au:{label:"Gentle",ms:6200,alpha:1,rest:1,hideShortcut:false},
+ uk:{label:"Curious",ms:5700,alpha:.97,rest:1.06,hideShortcut:false},
+ us:{label:"Searching",ms:5100,alpha:.94,rest:1.12,hideShortcut:true},
+ de:{label:"Tricky",ms:4600,alpha:.91,rest:1.18,hideShortcut:true},
+ nl:{label:"Elusive",ms:4000,alpha:.88,rest:1.24,hideShortcut:true},
+ sc:{label:"Most elusive",ms:3500,alpha:.85,rest:1.30,hideShortcut:true}
+};
+const hunt=mythicalDifficulty[current];
 const scenePlan=plans[current],totalPerCountry=scenePlan.flat().length;
 const extraPath=(r,at)=>plans[r]?.[at]?.[0]===7;
 const sceneFor=(r,i)=>plans[r].findIndex(path=>path.includes(i));
@@ -86,7 +95,7 @@ function counts(){
 }
 function showPath(){
  const label=place(current,path);
- str("region-label",config.country+" · Path "+(path+1)+" of "+scenePlan.length);
+ str("region-label",config.country+" · Path "+(path+1)+" of "+scenePlan.length+" · "+hunt.label);
  str("scene-title",label);str("scene-intro",introduction(current,path));document.title=label+" · Roseglass Trails";
  pathButtons.forEach((b,i)=>b.setAttribute("aria-current",i===path?"location":"false"));
  onward.hidden=path===scenePlan.length-1;backPath.hidden=path===0;
@@ -124,7 +133,7 @@ function glimpses(){
  const plate=q("rose-glimpse"),anchors=q("rose-markers"),controls=q("sighting-controls");
  const order=(path===0?[1,0,2]:[...scenePlan[path]].reverse()).filter(i=>entry(current,i));
  if(!order.length)return null;
- const wait=button("Wait for another glimpse",()=>show(true));
+ const wait=button(current==="au"?"Wait for another glimpse":"Show a hint · hold the glimpse",()=>show(true));
  wait.className="rose-wait quiet";controls.append(wait);
  const reduced=motion.matches;
  let cursor=0,timer,fade,held=false,finished=false,available=false,pin,action;
@@ -154,15 +163,15 @@ function glimpses(){
   pin.style.setProperty("--x",Math.min(92,Math.max(8,x))+"%");pin.style.setProperty("--y",Math.max(12,Math.min(88,y+7))+"%");
   anchors.append(pin);
   action?.remove();action=button("",e=>openSighting(i,e.currentTarget));
-  action.dataset.creature=String(i);syncSpot(action,i);controls.append(action);
+  action.dataset.creature=String(i);syncSpot(action,i);action.hidden=hunt.hideShortcut&&!held;controls.append(action);
   if(available){
    if(reduced)plate.style.opacity=vision?".86":".56";
    else if(held){
     plate.style.opacity=vision?".88":".62";
     fade=plate.animate?.([{opacity:0},{opacity:vision ? .88 : .62}],{duration:1150,easing:"ease-out"});
    }else{
-    fade=plate.animate?.([{opacity:0},{opacity:vision ? .85 : .61,offset:.39},{opacity:vision ? .76 : .53,offset:.71},{opacity:0}],
-     {duration:6200,easing:"ease-in-out",fill:"both"});
+    fade=plate.animate?.([{opacity:0},{opacity:(vision ? .85 : .61)*hunt.alpha,offset:.39},{opacity:(vision ? .76 : .53)*hunt.alpha,offset:.71},{opacity:0}],
+     {duration:hunt.ms,easing:"ease-in-out",fill:"both"});
    }
   }
   if(manual)str("rose-status","A shadow pauses. Choose Look closer whenever you’re ready.");
@@ -170,8 +179,8 @@ function glimpses(){
    if(journal.open||detail.open||document.activeElement===action||document.activeElement===pin){
     plate.style.opacity=available?".45":"0";fade?.cancel();fade=null;held=true;return;
    }
-   hide();later([1200,2350,1700][cursor%3]);
-  },6300);
+   hide();if(hunt.hideShortcut)action?.remove();later(Math.round([1200,2350,1700][cursor%3]*hunt.rest));
+  },hunt.ms+100);
  }
  function visibility(){
   if(document.hidden){
@@ -225,7 +234,7 @@ q("pick").onclick=take;
 q("wear").onclick=()=>{
  if(!state.glasses)return;
  lens=!lens;paint();
- str("rose-status",lens?"Take your time. A shadow might pass through the scene.":"You’re looking at the ordinary trail again.");
+ str("rose-status",lens?(current==="au"?"Take your time. A shadow might pass through the scene.":"Glimpses are shorter here. Use Show a hint if you need more time."):"You’re looking at the ordinary trail again.");
 };
 const journal=q("mythical-journal"), detail=q("mythical-sighting");
 const paintingArt=(r,i)=>"mythical-"+r+"-watercolor-"+i+".webp";
@@ -265,17 +274,25 @@ function portrait(r,row,i){
  frame.append(pic);return frame;
 }
 
+const printTreasureUrl=(r,i)=>Object.hasOwn(regions,r)&&Number.isInteger(i)&&i>=0&&i<10?"https://dolphintouch.github.io/fox-wisdom-oracle/mythical-creatures.html?country="+encodeURIComponent(r)+"&creature="+i:null;
+function showPrintTreasure(r,i,saved,fresh=false){
+ const section=q("myth-print-treasure"),url=printTreasureUrl(r,i);
+ section.hidden=!saved||!url;
+ if(section.hidden)return;
+ str("myth-print-title",fresh?"✧ Surprise! A printable treasure!":"✧ Your printable treasure");
+ link(q("myth-print-link"),url,"Open your printable treasure");
+}
 function openSighting(i,opener){
  const row=entry(current,i);
  if(!lens||sceneFor(current,i)!==path||!row)return;
  encounter=i;focusBack=opener;q("sighting-portrait").replaceChildren(portrait(current,row,i));str("sighting-title",row[0]);str("sighting-description",row[1]);str("sighting-lore",row[2]);link(q("sighting-source"),row[3],row[4]);
  const saved=state.finds[current].includes(i);
  q("sighting-save").disabled=saved;str("sighting-save",saved?"✓ Logged in the Mythical Journal":"Log in the Mythical Journal");str("sighting-feedback","");
- updateSightingPaint();detail.showModal();
+ showPrintTreasure(current,i,saved);updateSightingPaint();detail.showModal();
 }
 detail.addEventListener("close",()=>{if(focusBack?.isConnected)focusBack.focus({preventScroll:true});encounter=-1;});
 q("sighting-save").onclick=()=>{
- const i=encounter, wasPin=focusBack?.classList.contains("rose-pin");
+ const i=encounter, wasPin=focusBack?.classList.contains("rose-pin"), firstDiscovery=!state.finds[current].includes(i);
  if(!lens||!detail.open||sceneFor(current,i)!==path||!entry(current,i))return;
  const error=persist(s=>{if(!s.finds[current].includes(i))s.finds[current].push(i)});
  if(error){str("sighting-feedback",error);return}
@@ -283,7 +300,7 @@ q("sighting-save").onclick=()=>{
  const pin=q("rose-markers").querySelector('[data-creature="'+i+'"]'), row=q("sighting-controls").querySelector('[data-creature="'+i+'"]');
  syncSpot(pin,i);syncSpot(row,i);
  focusBack=wasPin?pin:row;
- str("sighting-feedback","Added to your separate Mythical Journal.");q("sighting-save").disabled=true;str("sighting-save","✓ Logged in the Mythical Journal");updateSightingPaint();
+ str("sighting-feedback","Added to your separate Mythical Journal.");q("sighting-save").disabled=true;str("sighting-save","✓ Logged in the Mythical Journal");showPrintTreasure(current,i,true,firstDiscovery);updateSightingPaint();
  detail.querySelector('form button').focus({preventScroll:true});
 };
 function storytellers(r){
@@ -344,7 +361,7 @@ function pageCard(r,i,index){
   const actions=make("div",null,"actions myth-paint-card");
   const brush=button(paintLabel(r,i),e=>openPainting(r,i,e.currentTarget));brush.dataset.mythPaint=r+":"+i;
   brush.setAttribute("aria-label",paintLabel(r,i)+" · "+row[0]);actions.append(brush);
-  const linkSource=make("a");link(linkSource,row[3],row[4]);actions.append(linkSource);card.append(actions);
+  const linkSource=make("a");link(linkSource,row[3],row[4]);actions.append(linkSource);const treasure=printTreasureUrl(r,i);if(treasure){const a=make("a",null,"myth-treasure-link");link(a,treasure,"✧ Printable treasure");a.setAttribute("aria-label","Printable treasure for "+row[0]);actions.append(a);}card.append(actions);
  }else{
   card.classList.add("myth-folio-empty");
   card.append(make("span","✧","myth-empty-mark"),make("p","This page is waiting. Put on the rose glasses and log your next sighting to fill it."));
