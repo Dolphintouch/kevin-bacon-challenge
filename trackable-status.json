@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "travellers": [
     {
       "id": "1",
@@ -71,12 +71,12 @@
       "subtitle": "The Germany traveller",
       "ref": "TBBD910",
       "state": "travelling",
-      "place": "Oker Reservoir, Harz, Lower Saxony, Germany",
-      "note": "Visited Weisswasserbrücke Okertalsperre, Mopped-Pause #02 and Okertalsperre with gerd9999. Last logged at the Oker Reservoir; still in their care.",
-      "date": "2026-12-29",
-      "lat": 51.9,
-      "lon": 10.5,
-      "log": "TL28D0RG0"
+      "place": "Saxony-Anhalt, Germany",
+      "note": "Visited caches in the Sonntagsspaziergang series, Am Katzsohlteich and Mopped-Pause #06 with gerd9999 on 30 December. Last logged at Mopped-Pause #06; still in their care.",
+      "date": "2026-12-30",
+      "lat": 52,
+      "lon": 11.5,
+      "log": "TL28DBJJN"
     },
     {
       "id": "N",
@@ -96,13 +96,13 @@
       "name": "Wings of Kindness",
       "subtitle": "The dove-and-rainbow traveller",
       "ref": "TB9XH5B",
-      "state": "cache",
-      "place": "Fly HVB · Queensland, Australia",
-      "note": "GazaCasa dropped it off at Fly HVB.",
-      "date": "2026-12-18",
-      "lat": -22,
-      "lon": 144,
-      "log": "TL28ACVH9"
+      "state": "travelling",
+      "place": "Queensland, Australia · Gold Coast reported",
+      "note": "78Mel retrieved Wings of Kindness from Fly HVB and reports taking it to the Gold Coast. No Gold Coast cache drop has been logged; 78Mel remains the current holder.",
+      "date": "2026-12-30",
+      "lat": -28,
+      "lon": 153.4,
+      "log": "TL28D865E"
     }
   ]
 }
