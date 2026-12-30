@@ -101,3 +101,5 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #4fc2
  .printable{width:100%;max-width:178mm;margin:0 auto;border:double 5px #926b38;box-shadow:none;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
  .printable .award-landscape{max-height:133mm}
 }
+
+.award-buttons a{display:inline-flex;align-items:center;min-height:44px;padding:.51rem .8rem;border:1px solid #765634;border-radius:.35rem;background:#325447;color:#fff0d7;font-weight:650;text-decoration:none}.award-buttons a:hover{background:#274236;color:#fff0d7}

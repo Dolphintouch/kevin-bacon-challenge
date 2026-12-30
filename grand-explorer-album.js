@@ -40,7 +40,8 @@ function snapshot(store,source={}){
   const tally={nature:nature[id],mythical:validLore?ints(mythical.finds?.[id],10):null,
    herbs:matches(field.found,arr(source.DolphintouchHerbs?.[id]).map(f=>f?.id),10),
    crystals:matches(field.found,arr(source.DolphintouchCrystals?.[id]).map(f=>f?.id),10)};
-  return [id,{tally,count:books.reduce((n,[k])=>n+(tally[k]??0),0),complete:books.every(([k,,n])=>tally[k]===n),unavailable:books.some(([k])=>tally[k]===null)}];
+  const bonus={herbs:matches(field.found,arr(source.DolphintouchHerbsVol2?.[id]).map(f=>f?.id),10),crystals:matches(field.found,arr(source.DolphintouchCrystalsVol2?.[id]).map(f=>f?.id),10)};
+  return [id,{tally,bonus,count:books.reduce((n,[k])=>n+(tally[k]??0),0),complete:books.every(([k,,n])=>tally[k]===n),unavailable:books.some(([k])=>tally[k]===null)}];
  }));
  return {name:clean(main.player)||clean(euro),all};
 }
@@ -76,7 +77,7 @@ function controls(){
   }
  }
  const values=Object.values(data.all);
- $("overall").replaceChildren(mk("span","",values.filter(x=>x.complete).length+" of 6 country stamps earned"),mk("span","",values.reduce((n,x)=>n+x.count,0)+" of 510 discoveries logged"));
+ $("overall").replaceChildren(mk("span","",values.filter(x=>x.complete).length+" of 6 country stamps earned"),mk("span","",values.reduce((n,x)=>n+x.count,0)+" of 510 original discoveries logged"),mk("span","",values.reduce((n,x)=>n+(x.bonus?.herbs??0)+(x.bonus?.crystals??0),0)+" of 120 optional Volume II discoveries"));
 }
 function country(){
  const r=regionBy(selected),rec=data.all[r.id],fig=mk("figure","country-illustration"),caption=mk("figcaption"),body=mk("div","book-spread");
@@ -91,11 +92,13 @@ function country(){
   counts.append(row);
  }
  body.append(counts);
+ if(rec.bonus?.herbs!==null&&rec.bonus?.crystals!==null){const extra=mk("div","awards");extra.append(mk("h3","","Volume II · Further naturalist discoveries"),mk("p","",rec.bonus.herbs+" / 10 extra herbs · "+rec.bonus.crystals+" / 10 extra minerals"+(rec.bonus.herbs===10&&rec.bonus.crystals===10?" · Complete ✧":"")));const actions=mk("div","award-buttons");actions.append(link("Herbalist Volume II","field-books.html?region="+r.id+"&book=herbs&volume=2"),link("Mineral Volume II","field-books.html?region="+r.id+"&book=crystals&volume=2"));extra.append(actions,mk("p","","These optional discoveries do not change your original certificate or country stamp."));body.append(extra);}
+
  const awards=mk("div","awards");awards.append(mk("h3","",rec.complete?"Your explorer awards":"The country’s keepsake"));
  if(rec.complete){
   const actions=mk("div","award-buttons");
   actions.append(button("View certificate",e=>openAward("certificate",e.currentTarget)),button("View illustrated keepsake",e=>openAward("keepsake",e.currentTarget)));
-  awards.append(mk("p","","All four books are complete. Your certificate and illustrated keepsake are ready."),actions);
+  awards.append(mk("p","","All four original books are complete. Your certificate and illustrated keepsake are ready."),actions);
  }else awards.append(mk("p","",rec.unavailable?"Some book data couldn’t load. Your saved discoveries are safe. Reopen the album to check again.":"Log all 85 discoveries to earn this country’s certificate and illustrated keepsake."));
  body.append(awards);$("country").replaceChildren(fig,body);
 }
@@ -117,7 +120,7 @@ function award(){
  const page=mk("article","printable"),pic=art(r);pic.className="award-landscape";
  page.append(mk("p","kicker","Dolphintouch · The Trail of Little Wonders"),mk("span","seal",r.num),mk("h3","",cert?"Certificate of Exploration":r.title),mk("p","award-country",cert?r.name:"A keepsake from "+r.name));
  if(personal)page.append(mk("p","award-person",cert?"Presented to "+personal:"From the travels of "+personal));
- if(cert)page.append(mk("p","award-line","For completing all four field books on this trail."));
+ if(cert)page.append(mk("p","award-line","For completing the four original field books on this trail."));
  page.append(pic);if(!cert)page.append(mk("p","award-line",r.motto+"."));
  const totals=mk("p","award-totals");for(const [,name,n] of books)totals.append(mk("span","",n+" "+name.toLowerCase()));
  page.append(totals,mk("p","award-credit","Grand Explorer’s Album · 85 discoveries recorded · Dolphintouch"));$("awardPrint").replaceChildren(page);
