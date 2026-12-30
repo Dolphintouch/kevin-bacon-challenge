@@ -2,3 +2,5 @@
 
 /* Constrain the grid track before sizing the artwork: never crop tall plates. */
 .plate{grid-template:minmax(0,1fr)/minmax(0,1fr)}.plate img,.plate-tile,.sky-plate svg{min-width:0;min-height:0}
+
+.wildlife-print-link{display:inline-flex;min-height:44px;align-items:center;color:#fff1cd;padding:.55rem .8rem;border:1px solid #d6b77a;border-radius:.5rem;background:#2a4739;text-decoration:none;font-weight:650}.wildlife-print-link:hover{background:#385c49;color:#fff5d8}
