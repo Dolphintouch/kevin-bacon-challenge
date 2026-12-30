@@ -202,7 +202,7 @@ function draw(move=false){
  if(f.magic){const [x,y,w,h]=f.magic.water;glow.style.setProperty("--mx",x+"%");glow.style.setProperty("--my",y+"%");glow.style.setProperty("--mw",w+"%");glow.style.setProperty("--mh",h+"%");}
  if(activeMoment)glow.dataset.moment=activeMoment;
  window.TrailRegionalShops?.render({region:key,area:0,stop:scene,spots:q("hotspots"),controls:q("actions"),player});
- if(scene===0){action(f.onward||"Follow the trail","↑",()=>nav(1),f.onwardXY,"on");action("✿ Roseglass Trail · Discover the legends","✿",()=>location.assign("mythical-places.html?region="+key+"&v=six-roseglass-1"));const pos={de:[88,84],nl:[60,82],sc:[12,84]}[key];if(pos)window.TrailRoseglassSigns?.mark(q("hotspots"),key,...pos);}
+ if(scene===0){action(f.onward||"Follow the trail","↑",()=>nav(1),f.onwardXY,"on");action("✿ Roseglass Trail · Discover the legends","✿",()=>location.assign("mythical-places.html?region="+key+"&v=six-roseglass-1"));const pos={de:[88,58],nl:[60,82],sc:[12,62]}[key];if(pos)window.TrailRoseglassSigns?.mark(q("hotspots"),key,...pos);}
  else {const back=f.backTo??0;action("Back to "+cfg.scenes[back].name,"↶",()=>nav(back),f.returnXY,"back");}
  if(scene>0&&f.onward&&cfg.scenes[f.onwardTo??scene+1]){const target=f.onwardTo??scene+1,allowed=canEnter(target);action(allowed?f.onward:"Explore onward · previous cache needed",allowed?"↑":"◇",()=>{if(allowed)nav(target);else{const prior=levelList().find(l=>l.n<levelAt(target).n&&!levelSigned(l));stat("First sign "+prior.name+". You can return to it using the local map.");}},f.onwardXY,allowed?"on":"clue");}
  if(f.side&&!f.magic)action("Sit beside the millstream","✦",()=>stat("The lantern dances in the water as the gentle stream slips past."));
@@ -517,6 +517,25 @@ function pack(source){
   dialogBody.append(f,el("p","You can keep playing without naming this save. Naming opens a separate explorer slot."));
  }
 }
+// On narrow illustrated scenes, adjacent 44px hit areas can overlap. Keep the
+// authored art and marker centers in place; route a genuine pointer click to
+// the nearest overlapping center. Keyboard and programmatic clicks are unchanged.
+q("scene").addEventListener("click",e=>{
+ if(!e.isTrusted||!e.detail||!(e.target instanceof Element))return;
+ const root=q("scene"),target=e.target.closest("button"),selector="#hotspots button, :scope > button.artist-folio-token";
+ const eligible=[...root.querySelectorAll(selector)];
+ if(!target||!eligible.includes(target))return;
+ const candidates=eligible.filter(b=>{
+  if(b.disabled||b.hidden||b.closest("[hidden]"))return false;
+  const style=getComputedStyle(b),r=b.getBoundingClientRect();
+  return style.visibility==="visible"&&style.display!=="none"&&style.pointerEvents!=="none"&&r.width>0&&r.height>0&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
+ }).map(b=>{const r=b.getBoundingClientRect();return {b,d:(e.clientX-r.left-r.width/2)**2+(e.clientY-r.top-r.height/2)**2}});
+ if(candidates.length<2)return;
+ const original=candidates.find(c=>c.b===target);
+ if(!original)return;
+ const nearest=candidates.reduce((a,b)=>b.d<a.d?b:a,original);
+ if(nearest.b!==target&&nearest.d+1<original.d){e.preventDefault();e.stopImmediatePropagation();nearest.b.click();}
+},true);
 q("map").onclick=e=>mapOpen(e.currentTarget);
 q("gps").onclick=e=>gpsOpen(e.currentTarget);
 q("journal").onclick=e=>journal(e.currentTarget);

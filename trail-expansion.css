@@ -127,3 +127,6 @@ dialog::backdrop{background:#101424da;backdrop-filter:blur(3px)}
 @keyframes magical-shimmer{0%,100%{background-position:0 0;opacity:.45}50%{background-position:100% 6%;opacity:.9}}
 @keyframes magical-breathe{0%,100%{opacity:.25}50%{opacity:.85}}
 @media(prefers-reduced-motion:reduce){#glow:is([data-moment=moonfall],[data-moment=silverwater],[data-moment=moonbow])::before,#glow:is([data-moment=moonfall],[data-moment=silverwater],[data-moment=moonbow])::after{animation:none!important;opacity:.4}}
+
+/* Keep real nature discoveries clickable even when a decorative Roseglass sign overlaps on narrow screens. */
+#hotspots button[data-exp-find]{z-index:5}
