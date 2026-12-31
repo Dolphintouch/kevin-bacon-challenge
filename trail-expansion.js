@@ -233,6 +233,7 @@ function draw(move=false){
  if(completedTrail())action("View your "+cfg.country+" explorer certificate","✦",source=>certificate(source),null,"visit");
  window.TrailKindness?.scene({region:key,title:f.name,owner:player,stage:q("scene"),controls:q("actions"),art:q("art").getAttribute("src")});
  window.TrailLivingWorld?.scene({region:key,title:f.name,owner:player,stage:q("scene"),controls:q("actions"),art:q("art").getAttribute("src")});
+ window.TrailSignatureWonders?.scene({region:key,title:f.name,owner:player,stage:q("scene"),controls:q("actions"),art:q("art").getAttribute("src")});
  window.TrailArtistFolios?.scene({region:key,title:f.name,owner:player,stage:q("scene"),controls:q("actions"),art:q("art").getAttribute("src")});
  window.TrailWoodlandStationery?.scene({region:key,title:f.name,owner:player,stage:q("scene"),controls:q("actions"),art:q("art").getAttribute("src")});
  drawTheme();

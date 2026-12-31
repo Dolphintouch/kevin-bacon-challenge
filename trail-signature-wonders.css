@@ -1,0 +1,56 @@
+/* Quiet cinematic nature moments; never cover gameplay controls or change their geometry. */
+.ww-glimmer{position:absolute!important;right:2.2%;top:2.2%;z-index:8;display:grid;place-items:center;min-width:44px;min-height:44px;width:clamp(44px,4vw,62px);height:clamp(44px,4vw,62px);padding:0!important;border-radius:50%!important;border:1px solid #f2dca0a0!important;background:radial-gradient(circle,#c3a25b37,#182c266e 58%,#162726b3)!important;color:#fff0be!important;font-size:clamp(22px,3vw,34px)!important;line-height:1;box-shadow:0 0 17px #f2c8775c,inset 0 0 10px #ffdc8d29;animation:ww-glimmer 5s ease-in-out infinite;cursor:pointer;touch-action:manipulation}
+@keyframes ww-glimmer{0%,100%{box-shadow:0 0 10px #f4d58d54}50%{box-shadow:0 0 24px 7px #f4d58d74}}
+.ww-glimmer:hover,.ww-glimmer:focus-visible{outline:3px solid #fff2bd;outline-offset:3px}
+.ww-dialog{box-sizing:border-box;width:min(94vw,1080px);max-width:94vw;max-height:92dvh;padding:0!important;margin:auto;border:1px solid #b29965!important;border-radius:20px!important;background:#122b29!important;color:#fff3dc!important;box-shadow:0 20px 70px #000b;overflow:auto!important;font-family:Georgia,'Times New Roman',serif!important}
+.ww-dialog::backdrop{background:#071617d9;backdrop-filter:blur(4px)}
+.ww-dialog *, .ww-dialog *::before,.ww-dialog *::after{box-sizing:border-box}
+.ww-header{position:sticky;top:0;z-index:3;background:#102825f5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px;border-bottom:1px solid #ad966b6b}
+.ww-header h2{font:600 clamp(22px,3vw,34px)/1.07 Georgia,serif;margin:0;color:#f7e7b8;text-align:left}
+.ww-content{padding:12px clamp(12px,2.4vw,24px) 22px}
+.ww-kicker{color:#dbc99b!important;font:600 14px/1.45 Georgia,serif;letter-spacing:.035em;margin:0 0 9px}
+.ww-scene{position:relative;isolation:isolate;overflow:hidden;border:1px solid #c8ae6f90;border-radius:12px;background:#0c1a20;line-height:0}
+.ww-art{display:block!important;object-fit:contain!important;width:100%!important;height:auto!important;max-width:none!important;max-height:none!important;filter:none;transform:none}
+.ww-scene>.ww-art{filter:brightness(.79) saturate(.85);transition:filter 2.2s ease;aspect-ratio:auto}
+.ww-scene.ww-revealed>.ww-art{filter:brightness(1.04) saturate(1.13)}
+.ww-touch{position:absolute;z-index:2;transform:translate(-50%,-50%);border:1px solid #f5d591;border-radius:100%;font:600 29px Georgia,serif;min-width:52px;min-height:52px;background:#263b31a0;color:#fff0be;text-shadow:0 0 6px #fff3ae;box-shadow:0 0 30px #ffdc72bd;animation:ww-glimmer 3s ease infinite}
+.ww-effects{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 2s ease}
+.ww-revealed .ww-effects{opacity:1}
+.ww-effects i{position:absolute;display:block;left:var(--x);top:var(--y);pointer-events:none}
+.ww-firefly i,.ww-river i{height:var(--size);width:var(--size);border-radius:50%;background:#ffedaa;box-shadow:0 0 7px 3px #ffe791a7;animation:ww-flight 7s var(--d) ease-in-out infinite}
+.ww-river i{background:#e8ffb0;box-shadow:0 0 6px 3px #d7ff8c99}
+@keyframes ww-flight{0%,100%{opacity:.15;transform:translate(0,0)}30%{opacity:.95}62%{opacity:.27;transform:translate(var(--dx),-25px)}80%{opacity:.82}}
+.ww-tide i{left:-12%;width:124%;top:calc(61% + var(--i)*7%);height:14%;border-radius:50%;background:radial-gradient(ellipse at 45% 22%,#79f7ff58,transparent 65%);mix-blend-mode:screen;animation:ww-wave 6s var(--d) ease-in-out infinite}
+@keyframes ww-wave{0%,100%{opacity:.22;transform:translateY(-7%) scaleX(.88)}45%{opacity:.9;transform:translateY(12%) scaleX(1.03)}}
+.ww-sun i,.ww-dawn i{top:-25%;left:calc(28% + var(--i)*9%);width:16%;height:112%;transform:rotate(29deg);transform-origin:top;background:linear-gradient(180deg,#ffe5a445,transparent 82%);filter:blur(7px);mix-blend-mode:screen;animation:ww-breathe 8s var(--d) ease-in-out infinite}
+.ww-dawn i{top:35%;height:48%;width:30%;transform:rotate(0deg);background:radial-gradient(ellipse,#ffd8a83d,transparent 65%)}
+@keyframes ww-breathe{0%,100%{opacity:.28}50%{opacity:.9}}
+.ww-leaves i{top:-6%;width:8px;height:15px;border-radius:95% 5% 95% 8%;background:linear-gradient(130deg,#e6ae43,#9b502e);box-shadow:0 0 4px #f4a15e55;animation:ww-fall 12s var(--d) linear infinite}
+@keyframes ww-fall{0%{transform:translate(0,-15px) rotate(10deg);opacity:0}12%{opacity:.7}82%{opacity:.65}100%{transform:translate(var(--dx),440px) rotate(290deg);opacity:0}}
+.ww-aurora i{top:5%;left:calc(12% + var(--i)*8%);width:77%;height:43%;border-radius:30% 60% 60% 45%;background:radial-gradient(ellipse,#86ffc232,transparent 65%);mix-blend-mode:screen;filter:blur(10px);animation:ww-aurora 9s var(--d) ease-in-out infinite}
+.ww-aurora i:nth-child(2){background:radial-gradient(ellipse,#d1a0ff50,transparent 61%)}
+@keyframes ww-aurora{0%,100%{transform:translateX(-3%) skewX(-7deg);opacity:.3}50%{transform:translateX(4%) skewX(11deg);opacity:.95}}
+.ww-hint,.ww-story{font:400 clamp(16px,2vw,20px)/1.5 Georgia,serif;color:#f4ecda;margin:12px 0}
+.ww-story{color:#ffedb5}
+.ww-live,.ww-credit{font:400 13px/1.4 Georgia,serif;color:#d3cbb8;margin:8px 0}
+.ww-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ww-dialog button{cursor:pointer;touch-action:manipulation}
+.ww-close,.ww-secondary,.ww-primary{font:600 16px/1.2 Georgia,serif;padding:12px 16px;border:1px solid #bca270;border-radius:9px;background:#24433c;color:#fff2cf;min-height:44px}
+.ww-primary{background:linear-gradient(135deg,#f1dfaa,#ca9d55);color:#1f2922}
+.ww-dialog button:focus-visible{outline:3px solid #fff2c2;outline-offset:2px}
+.ww-dialog [hidden]{display:none!important}
+.ww-journal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:12px 0 18px}
+.ww-card{border:1px solid #b9a47766;border-radius:12px;overflow:hidden;background:#1e3733}
+.ww-card>.ww-art,.ww-unseen{aspect-ratio:3/2;object-fit:cover!important;width:100%;height:auto}
+.ww-unseen{display:grid;place-items:center;background:radial-gradient(ellipse,#53776c66,#1c3835);font-size:36px;color:#d8bc7b}
+.ww-card-body{padding:13px}.ww-card h3{font:600 19px/1.2 Georgia,serif;margin:4px 0;color:#ffe5ac}.ww-card p{margin:4px 0 8px}
+@media(max-width:520px){.ww-dialog{width:96vw;max-width:96vw;border-radius:13px!important}.ww-header{padding:12px}.ww-content{padding:10px}.ww-actions{gap:7px}.ww-actions button{flex:1 1 45%;padding:11px 8px}.ww-glimmer{width:44px;height:44px}.ww-touch{min-width:48px;min-height:48px}}
+@media(prefers-reduced-motion:reduce){.ww-glimmer,.ww-touch,.ww-effects i{animation:none!important}.ww-scene>.ww-art,.ww-effects{transition:none!important}}
+/* Regional hosts style every header; keep the illustrated window independent. */
+dialog.ww-dialog > header.ww-header{position:sticky!important;top:0!important;z-index:3!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;padding:13px 18px!important;margin:0!important;background:#102825f5!important;border-bottom:1px solid #ad966b6b!important;min-height:unset!important}
+dialog.ww-dialog > header.ww-header > h2{padding:0!important;margin:0!important;min-width:0;line-height:1.1!important;text-align:left!important}
+dialog.ww-dialog{width:min(94vw,1440px)!important}
+.ww-scene{width:min(100%,calc(66dvh * var(--ww-ratio,1.5)));margin-inline:auto}
+.ww-scene > .ww-art{width:100%!important}
+@media(max-width:520px){dialog.ww-dialog{width:96vw!important;max-width:96vw!important}dialog.ww-dialog > header.ww-header{padding:12px!important}}
+dialog.ww-dialog > header.ww-header{width:100%!important;max-width:none!important}
