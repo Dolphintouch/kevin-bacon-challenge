@@ -136,7 +136,7 @@ window.TrailJournal=function({title,atlas,places,records,isLogged,onLog,where,fa
    }else card.querySelector("img")?.remove();
    left.append(artPanel);
    const location=where(e.area,e.j);if(location)card.append(tag("span",location.title,"tj-kicker"));
-   const actions=tag("div",null,"tj-entry-actions");
+   const actions=tag("div",null,"tj-entry-actions");if(e.rec[5]==="Wildlife"){const real=window.TrailReality?.button(e.rec[3]);if(real)actions.append(real);}
    if(pos<0){actions.append(button("Log this find",()=>{if(!isLogged(e.area,e.j))onLog(e.area,e.j);if(isLogged(e.area,e.j))change("entry",e,false)},"tj-log"))}
    else {const stamp=tag("p","Recorded in your journal.","tj-stamp");stamp.setAttribute("role","status");actions.append(stamp,button(watercolours.has(e.key)?"Replay the brush":"Paint this find",()=>change("painting",e,false),"tj-log"));const prize=rewardLabel(e.area,e.j);if(prize)actions.append(tag("p",prize,"tj-stamp"))}
    card.append(actions);right.append(card);

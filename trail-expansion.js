@@ -216,7 +216,7 @@ function draw(move=false){
  }
  for(const found of f.finds){
   const logged=data.seen.includes(found.id);
-  const marker=point((logged?"Recorded: ":"Look closely: ")+found.name,logged?"✓":"✦",found.xy,logged?"found":"nature",source=>sighting(found,source));marker.dataset.expFind=found.id;marker.dataset.pointType="nature";if(found.type==="Wildlife")window.TrailWildlifeAlignment?.mark(marker,logged?"✓":"✦");
+  const marker=point((logged?"Recorded: ":"Look closely: ")+found.name,logged?"✓":"✦",found.xy,logged?"found":"nature",source=>sighting(found,source));marker.dataset.expFind=found.id;marker.dataset.pointType="nature";if(found.type==="Wildlife")marker.dataset.realWildlife=found.name;if(found.type==="Wildlife")window.TrailWildlifeAlignment?.mark(marker,logged?"✓":"✦");
  }
  const l=levelAt();
  if(l.n>0&&scene===l.scene){

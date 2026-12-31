@@ -1,11 +1,12 @@
 "use strict";
 (() => {
   const au = document.querySelector("#painted-stage");
-  const scene = au || document.querySelector("#level #scene");
-  const toolbar = document.querySelector(au ? ".trail-toolbar" : "#tools");
-  const picture = scene?.querySelector(au ? "#painted-img" : "#picture");
-  const pins = scene?.querySelector(au ? "#painted-beacons" : "#spots");
-  const caption = scene?.querySelector(au ? "#painted-badge" : "#fallsPlace");
+  const expansion = !au && document.querySelector("#play #art");
+  const scene = au || document.querySelector(expansion ? "#play #scene" : "#level #scene");
+  const toolbar = document.querySelector(au ? ".trail-toolbar" : expansion ? "#play .tools" : "#tools");
+  const picture = scene?.querySelector(au ? "#painted-img" : expansion ? "#art" : "#picture");
+  const pins = scene?.querySelector(au ? "#painted-beacons" : expansion ? "#hotspots" : "#spots");
+  const caption = expansion ? document.querySelector("#sceneName") : scene?.querySelector(au ? "#painted-badge" : "#fallsPlace");
   const inScene = document.querySelector(au ? ".painted-last" : ".regional-foot");
   if (!picture || !toolbar || !pins || !HTMLDialogElement.prototype.showModal) return;
 
@@ -45,7 +46,7 @@
   const close = button("Lower binoculars", () => dialog.close());
   bar.append(heading, close);
   const place = el("p", "trail-optics-place");
-  const help = el("p", "trail-optics-help", "Drag or swipe to scan. Use the arrow keys or direction buttons to look around. Zoom in for a closer look.");
+  const help = el("p", "trail-optics-help", "Drag or swipe to scan. Use the arrow keys or direction buttons to look around. Centre an animal to reveal its real-world photo reference.");
   help.id = "trail-optics-help";
   const optic = el("div", "trail-optics-window");
   optic.tabIndex = 0;
@@ -71,7 +72,7 @@
   zoom.setAttribute("role", "group"); zoom.setAttribute("aria-label", "Magnification");
   const strength = el("output", "trail-optics-strength");
   const steps = [1.4, 2, 2.8];
-  let source, targets, fx, fy, step, opener, activePointer, lastReport = "";
+  let source, targets, fx, fy, step, opener, activePointer, lastReport = "", realTarget = null;
   let opticsFrame = 0, lastFrame = 0;
   let encounter, stopEncounter, stopSea;
   let takingWhalePhoto=false;
@@ -108,7 +109,8 @@
   const higher = button("+", () => magnify(1), "Zoom in");
   zoom.append(lower, strength, higher, button("Centre", () => {fx = fy = .5; render();}, "Centre the binocular view"));
   controls.append(pan, zoom);
-  dialog.append(bar, place, optic, controls, replay, whalePhoto, report, help);
+  const photoLook=button("See the real animal",()=>{if(realTarget)window.TrailReality?.open(realTarget,photoLook)},null,"trail-reality-button");photoLook.hidden=true;
+  dialog.append(bar, place, optic, controls, replay, whalePhoto, report, photoLook, help);
   document.body.append(dialog);
 
   // Only copy markers the original scene actually displays. Never invoke their game handlers.
@@ -137,7 +139,7 @@
       const x = (r.left + r.width * .5 - bounds.left - scene.clientLeft) / width;
       const y = (r.top + r.height * .5 - bounds.top - scene.clientTop) / height;
       const label = pin.getAttribute("aria-label") || pin.title;
-      return x >= 0 && x <= 1 && y >= 0 && y <= 1 && label ? [{x, y, symbol, label}] : [];
+      return x >= 0 && x <= 1 && y >= 0 && y <= 1 && label ? [{x, y, symbol, label, realName:pin.dataset.realWildlife}] : [];
     });
     return {width, height, box, url: picture.currentSrc || picture.src};
   }
@@ -199,6 +201,9 @@
       return mark;
     }));
     const note = nearest ? "In view: " + nearest.label : "Scan for a little glint, or look more closely at the landscape.";
+    realTarget = encounter?.sea ? "Humpback whale" : nearest?.realName || null;
+    photoLook.hidden = !realTarget || !window.TrailReality?.has(realTarget);
+    if(!photoLook.hidden)photoLook.textContent="See the real animal · "+realTarget;
     if (!encounter && note !== lastReport) {lastReport = note; report.textContent = note;}
     strength.textContent = zoomSteps()[step] + "×";
     lower.disabled = step === 0; higher.disabled = step === zoomSteps().length - 1;
@@ -237,7 +242,7 @@
   scene.addEventListener("trail-optics-raise", event => {
     if (!dialog.open) raise(event.detail?.opener);
   });
-  toolbar.querySelector(au ? "#map-jump" : "#regionalGpsOpen")
+  toolbar.querySelector(au ? "#map-jump" : expansion ? "#gps" : "#regionalGpsOpen")
     ?.after(button("Binoculars", event => raise(event.currentTarget), null, au ? "quiet trail-optics-open" : "trail-optics-open"));
   inScene?.prepend(button("Binoculars", event => raise(event.currentTarget), null, au ? "quiet trail-optics-local" : "trail-optics-local"));
 
@@ -247,7 +252,7 @@
     for (const b of tools) b.disabled = !ready;
   }
   const observer = new MutationObserver(updateTool);
-  const wrap = au ? document.querySelector("#painted-trail") : document.querySelector("#level");
+  const wrap = au ? document.querySelector("#painted-trail") : document.querySelector(expansion?"#play":"#level");
   if (wrap) observer.observe(wrap, {attributes: true, attributeFilter: ["hidden"]});
   observer.observe(picture, {attributes: true, attributeFilter: ["src"]});
   updateTool();
@@ -272,7 +277,7 @@
   });
   for (const name of ["pointerup", "pointercancel", "lostpointercapture"]) optic.addEventListener(name, () => {activePointer = null;});
   dialog.addEventListener("close", () => {
-    activePointer = null;
+    activePointer = null;realTarget=null;photoLook.hidden=true;
     stopEncounter?.();stopEncounter = encounter = null;encounterLayer.replaceChildren();replay.hidden = true;
     cancelAnimationFrame(opticsFrame); opticsFrame = 0;
     takingWhalePhoto=false;whalePhoto.disabled=false;replay.disabled=false;whalePhoto.hidden=true;
