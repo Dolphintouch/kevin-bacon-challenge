@@ -45,12 +45,13 @@
       "subtitle": "The UK traveller",
       "ref": "TBBD90Z",
       "state": "travelling",
-      "place": "Blackpool, England",
-      "note": "Spotted at Mini Me by the Sea.",
-      "date": "2026-12-07",
-      "lat": 54,
-      "lon": -3,
-      "log": "TL288QC71"
+      "place": "Kendal, Cumbria, England",
+      "note": "Rachael (RTM1974) shared photographs confirming Kevin #4 visited the Farewell to 2026 event (GCC143M) on 30 December. The official visit log has not yet been supplied; last previously verified location log was Blackpool.",
+      "date": "2026-12-30",
+      "lat": 54.3,
+      "lon": -2.7,
+      "reported": true,
+      "diary": "kevin-4.html#kendal-farewell-2026"
     },
     {
       "id": "5",
