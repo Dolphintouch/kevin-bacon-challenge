@@ -87,6 +87,7 @@
   q("history-panel").hidden=!done;q("locked-history").hidden=done;q("record").hidden=saved;q("paint").hidden=!saved||done;q("replay").hidden=!done;
   q("record").disabled=false;q("paint").disabled=false;q("replay").disabled=false;
   const print=q("entry-printable"),printRegion=entryFromJournal?chapter:region,isExtra=volumeTwo(book,printRegion).some(f=>f.id===id);print.hidden=!saved;if(saved){const page=book==="herbs"?(isExtra?"herb-field-books-vol2.html":"herb-field-books.html"):(isExtra?"crystal-journal-printables-vol2.html":"crystal-journal-printables.html");print.href="https://dolphintouch.github.io/fox-wisdom-oracle/"+page+"?country="+encodeURIComponent(printRegion)+"&entry="+encodeURIComponent(id)}else print.removeAttribute("href");
+  const real=q("entry-real-photo");real.hidden=!saved||!window.TrailReality?.has(id);real.textContent=book==="herbs"?"🔭 See the real plant":"🔭 See the real mineral";real.onclick=()=>{if(found(id))window.TrailReality?.open(id,real,{country:printRegion});};
   q("entry-kicker").textContent=done?"Painted & recorded":saved?"Recorded · ready for your brush":"Field discovery";
   q("entry-status").textContent=done?"Watercolour saved beside this journal page.":saved?"Saved in your field book.":"You have found a new illustrated "+cfg.short+".";
   const list=entries(book,chapter).filter(x=>found(x.id)),p=list.findIndex(x=>x.id===id);
