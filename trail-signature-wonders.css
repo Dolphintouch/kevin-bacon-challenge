@@ -54,3 +54,11 @@ dialog.ww-dialog{width:min(94vw,1440px)!important}
 .ww-scene > .ww-art{width:100%!important}
 @media(max-width:520px){dialog.ww-dialog{width:96vw!important;max-width:96vw!important}dialog.ww-dialog > header.ww-header{padding:12px!important}}
 dialog.ww-dialog > header.ww-header{width:100%!important;max-width:none!important}
+/* The hillside boulder and deer have neighbouring targets on very small phones.
+   Prioritise the animal centre, leaving the rock's own centre accessible. */
+@media(max-width:360px){#hotspots button[data-exp-find="red-deer"]{z-index:7!important}}
+@media(max-width:360px){
+ #scene:has(> .ww-glimmer[data-wonder="aurora"]) > .ww-glimmer{right:auto;left:2.2%}
+ #hotspots button[data-exp-find="n55-sc-0-boulder"]{margin-top:-19px}
+ #hotspots button[data-exp-find="n55-sc-0-boulder"]::after{content:"";position:absolute;left:50%;top:58%;height:16px;border-left:1px solid #fff1b5b0;pointer-events:none}
+}
