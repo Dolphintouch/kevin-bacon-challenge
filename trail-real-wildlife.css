@@ -19,3 +19,5 @@
 .trail-reality-more{font-size:.91rem;margin:.55rem 0}
 .trail-reality a{color:#ffda8a;text-decoration:underline}
 @media(max-width:430px){.trail-reality-head{align-items:flex-start}.trail-reality h2{font-size:1.5rem}.trail-reality-glass{height:clamp(155px,65vw,280px)}}
+
+.trail-reality-save,.trail-reality-open-book{margin:.6rem auto .15rem;display:block}.trail-reality-save:disabled{opacity:.78;cursor:default}.trail-reality-open-book[hidden]{display:none}.trail-reality-saved{font-size:.87rem;color:#f6e6b2}.trail-reality-album-credit{font-size:.8rem;line-height:1.4;overflow-wrap:anywhere;display:block}.trail-reality-album-credit a{color:inherit;text-decoration:underline}.trail-camera-real-reference>img{object-fit:contain!important;transform:none!important}.trail-film-print .trail-camera-real-reference>img{object-fit:contain!important}

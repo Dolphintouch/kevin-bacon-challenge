@@ -56,7 +56,7 @@ function stats(){
  if(!cfg)return;
  const l=levelAt(),found=l.required.filter(id=>data.seen.includes(id)).length,read=l.clueIndices.filter(i=>data.clues.includes(i)).length,levels=levelList();
  q("progress").textContent=(levels.length>1?"Level "+(l.n+1)+"/"+levels.length+" · ":"")+found+"/"+l.required.length+" required nature finds · "+read+"/"+l.clueIndices.length+" clues"+(levelSigned(l)?" · ✓ Cache logged":"")+(data.magic?.signature?" · ✓ Hidden sanctuary logged":"")+" · "+levels.filter(x=>levelSigned(x)).length+"/"+levels.length+" main caches";
- q("scrapbook").textContent="▧ Scrapbook · "+data.photos.length;
+ q("scrapbook").textContent="▧ Scrapbook · "+(data.photos.length+(window.TrailReality?.photos(key)?.length||0));
 }
 function sheet(title,source){
  q("overlayTitle").textContent=title;dialogBody.replaceChildren();window.TrailBookChapters?.hideNativeTabs(details);
@@ -462,8 +462,10 @@ function album(source){
  if(window.TrailBookChapters){window.TrailBookChapters.open("scrapbook",key,source);return;}
  sheet("Scrapbook",source);
  const paper=el("div",null,"paper album");
- if(!data.photos.length)paper.append(el("p","No trail photos yet."));
+ const refs=window.TrailReality?.photos(key)||[];
+ if(!data.photos.length&&!refs.length)paper.append(el("p","No trail photos yet."));
  const list=el("ul",null,"cozy-list");
+ for(const p of refs){const li=el("li",null,"card");li.append(picture(p.file,p.alt),el("h3",p.caption),window.TrailReality.credit(p.realKey));list.append(li);}
  for(const p of [...data.photos].reverse()){
   const f=cfg.scenes[p.at],li=el("li",null,"card");
   li.append(picture(f.art,f.alt),el("h3",f.name));
@@ -570,18 +572,21 @@ function openCamera(source){
   const row=el("div",null,"actions");
   const zoom=el("input");zoom.type="range";zoom.min="1";zoom.max="3";zoom.step=".25";zoom.value=String(snapshot.zoom);zoom.setAttribute("aria-label","Camera zoom");
   const label=el("span",snapshot.zoom+"×");
-  const refresh=()=>{shotImage.style.transform="scale("+snapshot.zoom+")";shotImage.style.transformOrigin=snapshot.x+"% "+snapshot.y+"%";label.textContent=snapshot.zoom+"×";};
+  const refHint=el("p","Zoom and centre a wildlife glint for a real reference photograph, or take a painted scene photo.");
+  const shutterBtn=btn("Press shutter",shutter,"action-next");
+  const refresh=()=>{shotImage.style.transform="scale("+snapshot.zoom+")";shotImage.style.transformOrigin=snapshot.x+"% "+snapshot.y+"%";label.textContent=snapshot.zoom+"×";snapshot.realTarget=window.TrailReality?.targetAt(q("scene"),snapshot.zoom,snapshot.x,snapshot.y);shutterBtn.textContent=snapshot.realTarget?"Press shutter · "+snapshot.realTarget:"Press shutter";refHint.textContent=snapshot.realTarget?"Wildlife in focus. Capture a credited real reference photograph of "+snapshot.realTarget+".":"Zoom and centre a wildlife glint for a real reference photograph, or take a painted scene photo.";};
   zoom.oninput=()=>{snapshot.zoom=Number(zoom.value);if(snapshot.zoom===1)snapshot.x=snapshot.y=50;refresh()};
   const aim=(dx,dy)=>{if(snapshot.zoom===1)return;snapshot.x=Math.max(0,Math.min(100,snapshot.x+dx));snapshot.y=Math.max(0,Math.min(100,snapshot.y+dy));refresh()};
   const arrows=el("div",null,"actions");
   for(const [icon,name,x,y] of [["←","Aim left",-15,0],["↑","Aim up",0,-15],["↓","Aim down",0,15],["→","Aim right",15,0]]){const b=btn(icon,()=>aim(x,y));b.setAttribute("aria-label",name);arrows.append(b)}
   row.append(el("span","Zoom"),zoom,label);
-  dialogBody.append(frame,el("p",snapshot.name),row,arrows,btn("Press shutter",shutter,"action-next"),btn("View camera back",back));
+  dialogBody.append(frame,el("p",snapshot.name),row,arrows,refHint,shutterBtn,btn("View camera back",back));refresh();
  }
  function shutter(){
   if(snapshot.country!==key||snapshot.at!==scene){close();return;}
   snapshot.moment=snapshot.moment||photoMoment();
   try{if(get("dolphintouch-camera-shutter-muted-v1")!==true){const click=new Audio("trail-camera-shutter.mp3?v=1");click.volume=.35;click.play().catch(()=>{})}}catch{}
+  if(snapshot.realTarget){const target=snapshot.realTarget;close();window.TrailReality.open(target,source,{capture:true,country:key});return;}
   header("Your trail photo");
   dialogBody.append(artwork(),el("p",snapshot.name),el("p","Would you like to keep this print in your scrapbook?"),btn("Place photo in scrapbook",keep,"action-next"),btn("Discard photo",close));
  }
@@ -593,6 +598,7 @@ function openCamera(source){
  back();
 }
 q("photo").onclick=e=>openCamera(e.currentTarget);
+document.addEventListener("trail-real-photo-saved",()=>{if(cfg)stats();});
 const countries=q("country");
 for(const id of order){
  if(!all[id])continue;

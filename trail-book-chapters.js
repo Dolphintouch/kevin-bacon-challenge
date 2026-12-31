@@ -34,7 +34,7 @@
  function chapterHref(book,key,edge="start"){
   const page=chapters.find(c=>c[0]===key)[2];
   if(book==="mythical")return "mythical-places.html?region=au&chapter="+key+"&from=book-pocket&journal=open&v=six-roseglass-1";
-  if(book==="scrapbook"||book==="film")return "trail-of-little-wonders.html?book-chapter=scrapbook&reading-region="+(book==="film"?key:"au")+(book==="film"?"&reading-mode=film":"")+"&v=full-trails-1";
+  if(book==="scrapbook"||book==="film")return "trail-of-little-wonders.html?book-chapter=scrapbook&reading-region="+key+(book==="film"?"&reading-mode=film":"")+"&v=full-trails-1";
   return page+"?book-chapter=field&reading-region="+key+"&book-edge="+edge+(page==="little-wonders-expansion.html"?"&trail="+key:"")+"&v=full-trails-1";
  }
  let reader,screen,loading,dividerArea,headTitle,chapterSelect,focusBack,timer,bookKind,keyAt,dividerOpen,loadToken;
@@ -95,7 +95,7 @@
   initReader();bookKind=book;
   if(!reader.open)focusBack=source||document.activeElement;
   headTitle.textContent=titles[book];
-  showChapter(book==="film"&&keys.includes(key)?key:"au");
+  showChapter((book==="film"||book==="scrapbook")&&keys.includes(key)?key:"au");
   if(!reader.open)reader.showModal();
  }
  function hasTurn(direction){return frameMode&&params.get("book-chapter")==="field"&&Boolean(keys[keys.indexOf(mapKey)+direction]);}
