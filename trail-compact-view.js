@@ -50,12 +50,14 @@ function mount(){
   if(active)schedule();
  }
  function measure(){
-  const h=window.visualViewport?.height||innerHeight,rect=title.getBoundingClientRect(),height=Math.max(180,Math.floor(h-rect.bottom-16));
+  const h=window.visualViewport?.height||innerHeight;
   // The whole image is above the controls, bounded by its actual authored aspect ratio.
   const ar=getComputedStyle(stage).aspectRatio.split("/").map(Number);
   const ratio=ar.length===2&&ar.every(Number.isFinite)&&ar[1]>0?ar[0]/ar[1]:1.5;
-  const w=Math.max(80,level.clientWidth-14),low=Math.min(145,Math.max(92,Math.floor(height*.18)));
-  const art=Math.floor(Math.max(45,Math.min(height-low-5,w/ratio))),controls=Math.floor(Math.max(90,Math.min(w<=650?300:220,height-art-5)));
+  const w=Math.max(80,level.clientWidth-10);
+  // Scenery, not tool rows, determines the size. Use the available width and preserve
+  // original proportions. Normal page scrolling exposes the lower edge if needed.
+  const art=Math.floor(Math.max(45,Math.min(w/ratio,h*1.18))),controls=Math.floor(w<=650?Math.max(180,Math.min(265,h*.27)):Math.max(145,Math.min(200,h*.22)));
   root.style.setProperty("--compact-trail-h",art+"px");root.style.setProperty("--compact-control-h",controls+"px");
   stage.style.setProperty("--compact-scene-w",Math.floor(art*ratio)+"px");
  }

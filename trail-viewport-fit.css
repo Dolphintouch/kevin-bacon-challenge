@@ -46,3 +46,7 @@ html[data-trail-fit="yes"] #painted-fit-pane #painted-foot>button{height:auto;wh
  html[data-trail-fit="yes"] #painted-fit-tabs button,html[data-trail-fit="yes"] #painted-fit-pages button{padding:.15rem .28rem;font-size:.71rem;min-height:40px}
  html[data-trail-fit="yes"] #painted-fit-pane #painted-foot{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Keep the scene's 3:2 geometry and the action panel below, instead of side gutters. */
+html[data-trail-fit="yes"] :is(#painted-home,#painted-mount) #painted-stage{width:min(100%,var(--fit-art-w,100%));max-width:none}
+html[data-trail-fit="yes"] :is(#painted-home,#painted-mount) #painted-side{width:100%;max-width:var(--fit-art-w,100%);justify-self:center}

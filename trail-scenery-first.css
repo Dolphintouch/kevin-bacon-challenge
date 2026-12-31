@@ -1,0 +1,39 @@
+/* The forest is the interface. Five quiet controls, and one real disclosure menu. */
+[data-scenery-toolbar="yes"]{position:sticky!important;top:0!important;z-index:22!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,min(18.3vw,9rem)));justify-content:center;align-items:center;gap:clamp(.18rem,.5vw,.45rem)!important;padding:.25rem!important;margin:0 0 .22rem!important;border:1px solid #bfab8d65!important;border-radius:.58rem!important;background:#17243aee!important;overflow:visible!important;box-shadow:0 3px 10px #09112155!important;backdrop-filter:blur(8px)}
+[data-scenery-toolbar="yes"]>[data-scenery-slot]{min-width:0!important;max-width:100%;width:100%;min-height:44px!important;padding:.3rem .4rem!important;display:flex!important;align-items:center;justify-content:center;gap:.18rem!important;white-space:normal!important;text-align:center;font:650 clamp(.73rem,1.05vw,.92rem)/1.12 system-ui,sans-serif!important;touch-action:manipulation;border:1px solid #c09f687a;border-radius:.5rem;color:#fff1d2;background:linear-gradient(165deg,#35405a,#202b40);box-shadow:inset 0 1px #f9d7a32b}
+[data-scenery-toolbar="yes"]>[data-scenery-slot][hidden]{display:none!important}
+[data-scenery-toolbar="yes"]>[data-scenery-slot="map"]{grid-column:1;grid-row:1}
+[data-scenery-toolbar="yes"]>[data-scenery-slot="binoculars"]{grid-column:2;grid-row:1}
+[data-scenery-toolbar="yes"]>[data-scenery-slot="camera"]{grid-column:3;grid-row:1;background:linear-gradient(150deg,#735936,#3b3629);border-color:#d2aa70}
+[data-scenery-toolbar="yes"]>[data-scenery-slot="camera"]::before{content:"";display:block;flex:none;width:1.25rem;height:1.1rem;background:url("trail-camera-brass.webp") center/contain no-repeat;margin:0!important}
+[data-scenery-toolbar="yes"]>[data-scenery-slot="pack"]{grid-column:4;grid-row:1}
+[data-scenery-toolbar="yes"]>[data-scenery-slot="menu"]{grid-column:5;grid-row:1;background:linear-gradient(165deg,#493b5c,#2a2940)}
+[data-scenery-toolbar="yes"]>[data-scenery-slot="menu"]::before{content:"☰";display:inline-block;background:none;font-size:1rem;line-height:1;margin:0!important;color:#ffe6b8}
+[data-scenery-toolbar="yes"]>[data-scenery-slot]:focus-visible{outline:3px solid #ffe7a2;outline-offset:2px}
+[data-scenery-toolbar="yes"]>.scenery-menu-panel{position:absolute!important;z-index:25!important;top:100%!important;right:.3rem!important;left:auto!important;width:min(30rem,calc(100vw - 1rem))!important;max-height:75dvh;overflow:auto!important;overscroll-behavior:contain;display:none!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem!important;padding:.55rem!important;margin:0!important;border:1px solid #c8b18a;border-radius:.7rem;background:#1b2840fa!important;box-shadow:0 .8rem 2rem #080d1cb7!important}
+[data-scenery-toolbar="yes"]>.scenery-menu-panel.scenery-is-open{display:grid!important}
+[data-scenery-toolbar="yes"]>.scenery-menu-panel[hidden]{display:none!important}
+[data-scenery-toolbar="yes"]>.scenery-menu-panel>[hidden]{display:none!important}
+[data-scenery-toolbar="yes"]>.scenery-menu-panel>:is(button,a){min-width:0;min-height:44px!important;padding:.45rem .55rem!important;white-space:normal!important;line-height:1.25!important;text-align:center;justify-content:center;font-size:.88rem!important}
+[data-scenery-toolbar="yes"]>.scenery-menu-panel>.scenic-menu{grid-column:1/-1;display:block}
+[data-scenery-toolbar="yes"]>.scenery-menu-panel>.scenic-menu[hidden]{display:none!important}
+[data-scenery-toolbar="yes"]>.scenery-menu-panel .scenic-menu-panel{position:static!important;width:100%;max-width:100%;max-height:42dvh;box-shadow:none;margin:.25rem 0}
+[data-scenery-toolbar="yes"]>.scenery-menu-panel .scenic-menu-toggle{min-height:44px;justify-content:space-between}
+.scenery-camera-dialog{width:min(30rem,calc(100% - 1.2rem));max-height:85dvh;overflow:auto;margin:auto;padding:1rem;border:1px solid #ddbb80;border-radius:1rem;background:#172b39;color:#f9eddb;font:1rem/1.6 system-ui,sans-serif}
+.scenery-camera-dialog::backdrop{background:#09121cd9}.scenery-camera-dialog h2{margin:0 0 .5rem;color:#ffe0a5;font:700 1.5rem Georgia,serif}.scenery-camera-dialog button{min-height:44px;padding:.55rem 1rem;color:#1b2633;background:#efd198;border:1px solid #e9ca8d;border-radius:.5rem;font-weight:700}
+@media(max-width:540px){
+ [data-scenery-toolbar="yes"]{grid-template-columns:repeat(5,minmax(0,1fr));gap:.18rem!important;padding:.2rem!important}
+ [data-scenery-toolbar="yes"]>[data-scenery-slot]{flex-direction:column;padding:.15rem .13rem!important;gap:.06rem!important;font-size:clamp(.61rem,2.45vw,.76rem)!important;min-height:47px!important}
+ [data-scenery-toolbar="yes"]>[data-scenery-slot]::before{margin:0!important;width:1rem;height:1rem}
+ [data-scenery-toolbar="yes"]>[data-scenery-slot="camera"]::before{width:1.2rem}
+}
+@media(prefers-reduced-motion:reduce){[data-scenery-toolbar="yes"]{scroll-behavior:auto}}
+/* Override old narrow regional 4-shortcut grid; all five actual hit targets stay ≥44px. */
+html[data-compact-region] #tools[data-scenery-toolbar="yes"],html[data-compact-region] #play>.tools[data-scenery-toolbar="yes"],html[data-trail-fit="yes"] .trail-toolbar[data-scenery-toolbar="yes"]{grid-template-columns:repeat(5,minmax(0,min(18.3vw,9rem)))!important;grid-auto-flow:row!important}
+@media(max-width:540px){
+ html[data-compact-region] #tools[data-scenery-toolbar="yes"],html[data-compact-region] #play>.tools[data-scenery-toolbar="yes"],html[data-trail-fit="yes"] .trail-toolbar[data-scenery-toolbar="yes"]{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+}
+[data-scenery-toolbar="yes"]>[data-scenery-slot="camera"]::before{content:""!important;background:url("trail-camera-brass.webp") center/contain no-repeat!important;display:block!important}
+[data-scenery-toolbar="yes"]>[data-scenery-slot="menu"]::before{content:"☰"!important;background:none!important}
+[data-scenery-toolbar="yes"]>.scenery-menu-panel>.trail-first-pam-nudge{grid-column:1/-1;width:100%;margin:.1rem 0;padding:.45rem;align-self:start;min-height:0;height:auto;display:block}
+[data-scenery-toolbar="yes"]>.scenery-menu-panel>.trail-first-pam-nudge button{margin:.3rem 0 0}

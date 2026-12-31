@@ -29,8 +29,14 @@ function mount(){
  function clear(){for(const n of all())hide(n,false);pager.hidden=true;pages=[];}
  function show(){if(!active()||section!=="paths"||!pages.length){clear();return}const visible=new Set(pages[page]||pages[0]);for(const n of previous)hide(n,!visible.has(n));pager.hidden=pages.length<2;prev.disabled=page===0;next.disabled=page+1>=pages.length;count.textContent=(page+1)+" / "+pages.length}
  // Keep as much artwork as possible: fixed short controls; use spare height for them if art is width-limited.
- function measure(){const view=window.visualViewport?.height??innerHeight;const start=dialog?.open?inner.getBoundingClientRect().top:Math.max(inner.getBoundingClientRect().top,bar.getBoundingClientRect().bottom);
-  const h=Math.max(180,Math.floor(view-start-9)),w=Math.max(80,inner.clientWidth),low=Math.min(145,Math.max(92,Math.floor(h*.18))),art=Math.floor(Math.max(45,Math.min(h-low-5,w/1.5))),control=Math.floor(Math.max(90,Math.min(w<=650?300:220,h-art-5)));
+ function measure(){const view=window.visualViewport?.height??innerHeight,w=Math.max(80,inner.clientWidth);
+  // The artwork keeps its whole 3:2 composition. A landscape player may scroll a little
+  // to see the bottom edge and controls, instead of shrinking the painting into gutters.
+  // The original full-screen dialogue still uses the compact bounded art size.
+  const start=dialog?.open?inner.getBoundingClientRect().top:0;
+  const available=Math.max(180,view-start-12);
+  const art=Math.floor(Math.max(45,Math.min(w/1.5,dialog?.open?available*.76:view*1.18)));
+  const control=Math.floor(w<=650?Math.max(180,Math.min(265,view*.27)):Math.max(145,Math.min(200,view*.22)));
   root.style.setProperty("--fit-art-h",art+"px");root.style.setProperty("--fit-art-w",Math.floor(art*1.5)+"px");root.style.setProperty("--fit-control-h",control+"px");
  }
  function reflow(){frame=0;if(!active()){clear();return;}take();measure();

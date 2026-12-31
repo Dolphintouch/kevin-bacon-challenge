@@ -74,3 +74,8 @@ html[data-compact-region] #compact-pane :is(#markers,#actions) button{height:aut
  html[data-compact-region] .compact-tabs button,html[data-compact-region] .compact-page-nav button{min-height:40px;padding:.15rem .28rem;font-size:.71rem}
  html[data-compact-region] #compact-pane :is(#markers,#actions){grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Scenery-first upgrade: full illustrated width with a gently scrollable page. */
+html[data-compact-region] #level>#scene,html[data-compact-region] #play>#scene{width:min(100%,var(--compact-scene-w,100%))!important;max-width:none!important;max-height:var(--compact-trail-h,100dvh)!important;margin:0 auto;align-self:center}
+html[data-compact-region] #play #art{height:auto;width:100%;aspect-ratio:3/2;object-fit:cover}
+html[data-compact-region] #compact-trail-side{width:100%;max-width:var(--compact-scene-w,100%);margin:0 auto;justify-self:center}
