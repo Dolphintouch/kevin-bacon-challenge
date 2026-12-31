@@ -1,0 +1,75 @@
+/* Fossil observations are in-place illustrated objects, not floating icons. */
+:is(#painted-stage,#scene) > .fj-fossil{
+ position:absolute!important;left:clamp(22px,var(--x),calc(100% - 22px));top:clamp(22px,var(--y),calc(100% - 22px));z-index:6;
+ display:grid;place-items:center;width:clamp(44px,var(--piece),92px);height:clamp(44px,10%,70px);
+ min-width:44px;min-height:44px;transform:translate(-50%,-50%);touch-action:manipulation;
+ padding:0!important;margin:0!important;border:1px solid transparent!important;
+ border-radius:34%!important;background:transparent!important;box-shadow:none!important;
+ cursor:pointer;pointer-events:auto;color:#fff0b6;isolation:isolate;
+}
+:is(#painted-stage,#scene)>.fj-fossil .fj-sprite{
+ position:relative!important;display:block;width:88%!important;height:83%!important;
+ max-width:none!important;max-height:none!important;object-fit:contain!important;
+ object-position:center!important;border-radius:0!important;pointer-events:none;
+ transform:rotate(var(--tilt)) scaleY(.80);filter:var(--tint) drop-shadow(1px 2px 1px #111d20cc);
+ transform-origin:center center;
+}
+:is(#painted-stage,#scene)>.fj-fossil .fj-mark{
+ position:absolute;bottom:2px;right:1px;display:grid;place-items:center;min-width:16px;min-height:16px;
+ line-height:1;font:bold 12px/1 Georgia,serif;background:#253d36d9;border:1px solid #ead2a37d;
+ border-radius:50%;color:#ffdf9d;text-shadow:0 1px 2px #0f1d1a;pointer-events:none;
+}
+:is(#painted-stage,#scene)>.fj-fossil.fj-found .fj-mark{color:#c9efd1;border-color:#b3d9b579}
+:is(#painted-stage,#scene)>.fj-fossil:hover,:is(#painted-stage,#scene)>.fj-fossil:focus-visible{
+ outline:2px solid #ffefb2;outline-offset:2px;background:#efd4a119!important
+}
+.fj-dialog{
+ width:min(94vw,900px)!important;max-width:94vw!important;height:auto!important;max-height:92dvh!important;
+ padding:0!important;margin:auto!important;color:#382b1c!important;background:#f6ebd5!important;
+ border:2px solid #c4a271!important;border-radius:15px!important;overflow:auto!important;box-shadow:0 14px 50px #000a!important;
+ font-family:Georgia,"Times New Roman",serif!important;font-size:16px!important;line-height:1.48!important;
+}
+.fj-dialog::backdrop{background:#0b191acc!important;backdrop-filter:blur(3px)}
+.fj-dialog .fj-header{position:sticky!important;top:0;z-index:3;display:flex!important;align-items:center;justify-content:space-between;gap:10px;margin:0!important;padding:12px 18px!important;background:linear-gradient(115deg,#3d4737,#2c392e)!important;color:#fff2d6!important;border-bottom:1px solid #a6a179!important}
+.fj-header h2{font:700 clamp(19px,3.7vw,27px)/1.1 Georgia,serif!important;min-width:0;color:#fff1d2!important;margin:0!important}
+.fj-dialog .fj-content{background:radial-gradient(ellipse at 10% 10%,#fff8e9,transparent 65%),linear-gradient(#f5ead5,#ead8b6);padding:14px 18px 20px!important;color:#382b1c!important;overflow-wrap:anywhere}
+.fj-dialog .fj-kicker{font-size:.78rem!important;letter-spacing:.09em!important;text-transform:uppercase;color:#6e603f!important;font-weight:bold!important;margin:0 0 .4rem!important}
+.fj-dialog .fj-intro{border-bottom:1px solid #ad967368;margin:.4rem 0 1rem;padding-bottom:.9rem;font-size:.98rem}
+.fj-dialog .fj-spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-width:0;gap:20px;align-items:start;background:#fffaf0aa;border:1px solid #bca37e;border-radius:12px;padding:15px;box-shadow:inset 0 0 0 3px #d0b68f21}
+.fj-dialog .fj-plate{min-width:0;padding:5px;display:grid;justify-items:center;gap:7px}
+.fj-dialog .fj-image{display:block;width:100%;height:auto;max-height:min(45dvh,320px);object-fit:contain;border:1px solid #a8946b8f;border-radius:7px;background:#fffdf8;box-shadow:0 3px 10px #816c4940}
+.fj-dialog .fj-caption{font-size:12px!important;color:#766146!important;text-align:center;line-height:1.35;margin:5px 0!important;font-style:italic}
+.fj-dialog .fj-latin{margin:.1rem 0 .5rem!important;font-style:italic;font-size:.97rem;color:#705235!important}
+.fj-dialog h3,.fj-dialog h4{color:#463826!important;line-height:1.18;margin:.65rem 0 .28rem!important;text-align:left}
+.fj-dialog h3{font-size:1.28rem!important}
+.fj-dialog h4{font-size:1rem!important}
+.fj-dialog .fj-notes p{margin:.3rem 0 .55rem!important;font-size:.94rem!important;color:#443725!important}
+.fj-dialog .fj-facts{display:grid;grid-template-columns:minmax(5.5rem,35%) 1fr;gap:0;margin:.6rem 0 1rem!important;border:1px solid #ad94708c;border-radius:8px;overflow:hidden}
+.fj-dialog .fj-facts dt,.fj-dialog .fj-facts dd{font-size:.84rem!important;margin:0!important;padding:.45rem .55rem;line-height:1.29;border-bottom:1px solid #bca78270}
+.fj-dialog .fj-facts dt{font-weight:bold;color:#564e38;background:#d6d2aa6e}
+.fj-dialog .fj-facts dd{color:#483b29;background:#fff9e9}
+.fj-dialog .fj-facts :nth-last-child(-n+2){border-bottom:0}
+.fj-dialog .fj-source{display:inline-block;color:#385c4d!important;text-decoration:underline!important;padding:.45rem .1rem!important;font-size:.88rem!important;font-weight:bold}
+.fj-dialog .fj-safe{margin:.9rem 0!important;padding:.7rem 1rem;border:1px solid #a79a72;border-radius:8px;background:#e0dfbca0;color:#47583c!important;font-size:.88rem!important;line-height:1.37}
+.fj-dialog .fj-live{min-height:1em;color:#375840!important;font-weight:bold;font-size:.9rem!important;margin:.8rem 0 .35rem!important}
+.fj-dialog .fj-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:.4rem}
+.fj-dialog button{font:600 .92rem/1.15 Georgia,serif!important;min-height:44px!important;min-width:44px!important;border-radius:9px!important;padding:9px 13px!important;white-space:normal!important;cursor:pointer;touch-action:manipulation}
+.fj-dialog .fj-primary{background:linear-gradient(#5c7350,#344c3b)!important;color:#fff4dc!important;border:1px solid #344a36!important;box-shadow:0 3px 7px #606b492e!important}
+.fj-dialog .fj-primary:disabled{background:#dde3c5!important;color:#3d553b!important;opacity:1!important;cursor:default}
+.fj-dialog .fj-secondary{background:#fff9ec!important;color:#3a4634!important;border:1px solid #8e9c72!important;box-shadow:none!important}
+.fj-dialog .fj-close{background:#f8ebcc!important;color:#3c4937!important;border:1px solid #cbab75!important;box-shadow:none!important}
+.fj-dialog .fj-country{padding:.7rem 0;border-top:1px solid #bca37e77}
+.fj-dialog .fj-country:first-of-type{border-top:0}
+.fj-dialog .fj-region-title{color:#596444!important;font-size:1.19rem!important;font-weight:bold!important;margin:.25rem 0 .7rem!important}
+.fj-dialog .fj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.fj-dialog .fj-card{display:grid;grid-template-columns:minmax(76px,32%) 1fr;gap:8px;align-items:start;min-width:0;padding:9px;background:#fff9eabf;border:1px solid #c4af88;border-radius:10px}
+.fj-dialog .fj-thumb{width:100%;height:clamp(68px,11vw,120px);background:#fffdf7;object-fit:contain;border:1px solid #cbb38d8c;border-radius:5px}
+.fj-dialog .fj-card-body{min-width:0}
+.fj-dialog .fj-card-body .fj-kicker{font-size:.68rem!important;margin:0 0 .2rem!important}
+.fj-dialog .fj-card-body h4{margin:0 0 .32rem!important}
+.fj-dialog .fj-card-body p{font-size:.8rem!important;line-height:1.3;margin:.2rem 0 .5rem!important}
+.fj-dialog .fj-unseen{height:clamp(68px,11vw,120px);display:grid;place-items:center;font-size:2.4rem;color:#9c9274;border-radius:7px;border:1px dashed #b6a17c;background:radial-gradient(#f8edd0,#e4d5af)}
+.fj-dialog .fj-recorded .fj-image{animation:fjPaint .7s ease-out}
+@keyframes fjPaint{0%{filter:saturate(.35) brightness(1.07);opacity:.6}100%{filter:none;opacity:1}}
+@media(max-width:650px){.fj-dialog{width:96vw!important;max-width:96vw!important}.fj-dialog .fj-content{padding:12px!important}.fj-dialog .fj-header{padding:10px 13px!important}.fj-dialog .fj-spread{grid-template-columns:1fr;gap:9px;padding:10px}.fj-dialog .fj-image{max-height:28dvh}.fj-dialog .fj-grid{grid-template-columns:1fr}.fj-dialog .fj-card{grid-template-columns:minmax(70px,26%) 1fr}.fj-dialog .fj-actions button{flex:1 1 45%}.fj-dialog .fj-facts{grid-template-columns:minmax(5rem,35%) 1fr}}
+@media(prefers-reduced-motion:reduce){.fj-dialog .fj-recorded .fj-image{animation:none}}
