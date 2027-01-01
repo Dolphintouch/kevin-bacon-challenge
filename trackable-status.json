@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "travellers": [
     {
       "id": "1",
@@ -59,12 +59,12 @@
       "subtitle": "The Music Connection",
       "ref": "TBBD912",
       "state": "travelling",
-      "place": "Augusta, Georgia, USA",
-      "note": "Visited the 2KH Visits Richmond Co., GA event with Beastee. Beastee reports the event hosts had met Kevin Bacon and his wife; Kevin #5 remains in Beastee’s care.",
-      "date": "2026-12-26",
-      "lat": 33.5,
-      "lon": -82,
-      "log": "TL28C816D"
+      "place": "Virginia, USA",
+      "note": "Beastee took Kevin #5 to Exit 121 P&G in North Carolina and Certainly Very Sneaky in Virginia on 1 January. The trip included movie and music connections, including Ava Gardner in North Carolina and Virginia musicians. Both were visits, not drops; Kevin remains in Beastee’s care.",
+      "date": "2027-01-01",
+      "lat": 37.5,
+      "lon": -79,
+      "log": "TL28E3HCN"
     },
     {
       "id": "6",
