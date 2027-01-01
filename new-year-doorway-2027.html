@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#152a29"><meta name="description" content="Discover four tiny wonders and open a magical New Year's doorway. A free adventure from Dolphintouch."><title>The Enchanted New Year's Doorway · Dolphintouch</title>
+<style>
+:root{color-scheme:dark;--cream:#fff2d9;--gold:#ffdc9f;--sage:#bfe1b6;--green:#193730;--line:#bd9d613f;--ink:#e2e9e0;font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-width:0;background:radial-gradient(ellipse at top,#3f3159 0%,#172b2c 40%,#071d20 100%);color:var(--ink)}
+a{color:var(--gold)}button,input,a{font:inherit}button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #fff2a5;outline-offset:4px}
+button{cursor:pointer}button:hover{filter:brightness(1.15)}[hidden]{display:none!important}
+.top{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.8rem max(1rem,calc((100vw - 1120px)/2));border-bottom:1px solid #d7bf7460;background:#112b28dd;font-size:.9rem;flex-wrap:wrap}.brand{font:600 1.05rem Georgia,serif;color:var(--gold)}.back{font-size:.9rem;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.18em}
+main{width:min(100%,1160px);margin:auto;padding:clamp(.55rem,2vw,1.25rem)}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:.7rem;flex-wrap:wrap;margin:.4rem .3rem .65rem}
+.kicker{display:block;font-size:.75rem;font-weight:700;color:var(--gold);letter-spacing:.17em;text-transform:uppercase}
+h1,h2,h3{font:normal 1.65rem/1.1 Georgia,serif;color:var(--cream);margin:.15rem 0}h1{font-size:clamp(1.75rem,5vw,3.1rem)}
+.count{color:var(--gold);border:1px solid #c4ab6e;display:flex;align-items:center;gap:.5rem;border-radius:999px;padding:.35rem .75rem;font-weight:600;font-size:.85rem}
+.gems{font-size:1.1rem;letter-spacing:.09em;text-shadow:0 0 12px #f2bc64}.gems span{opacity:.28}.gems span.done{opacity:1;color:#ffeaa5}
+.experience{border:1px solid #bd9d6166;border-radius:1.1rem;overflow:hidden;box-shadow:0 12px 44px #0009;background:#112b28}
+.scene{position:relative;width:100%;aspect-ratio:3/2;overflow:hidden;background:#293b39;isolation:isolate}
+.scene img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:contain}
+#reveal-art{opacity:0;transition:opacity 1.7s ease;z-index:1}
+.scene.open #reveal-art{opacity:1}.scene.open .look{display:none}
+.sparks{position:absolute;inset:0;pointer-events:none;z-index:2}
+.sparks i{position:absolute;width:5px;height:5px;background:#fff0a3;box-shadow:0 0 10px 4px #ffe18d80;border-radius:50%;animation:drift 5.5s var(--delay) infinite alternate ease-in-out;opacity:.65}
+@keyframes drift{0%{transform:translate(-5px,4px);opacity:.15}50%{opacity:.9}100%{transform:translate(14px,-22px);opacity:.4}}
+.look{position:absolute;z-index:3;left:var(--x);top:var(--y);transform:translate(-50%,-50%);min-width:44px;min-height:44px;width:clamp(44px,11vw,66px);height:clamp(44px,11vw,66px);border:1.5px solid #f7dfae;border-radius:50%;background:#14222540;color:var(--cream);padding:0;display:grid;place-content:center;font-size:1.25rem;text-shadow:0 0 8px gold;box-shadow:0 0 12px #ffd272a0}
+.look:hover{background:#5a482f8f}.look .spot{animation:shine 3.2s infinite alternate;line-height:1}.look.found{border-color:#bde9a9;background:#214332b5;color:#dcffcf;box-shadow:0 0 16px #c5e8a380}.look.found .spot{animation:none}
+@keyframes shine{from{opacity:.5;text-shadow:0 0 5px gold}to{opacity:1;text-shadow:0 0 12px #fff6af,0 0 20px #f8b249}}
+.look.portal{width:clamp(44px,11vw,70px);height:clamp(44px,11vw,70px);border-style:dashed;background:#50455c95}.look.portal.ready{background:#d0a761bb;color:#182820;box-shadow:0 0 20px #fff2b9,0 0 40px #ffca62;border-style:solid}
+.scene-caption{position:absolute;left:0;bottom:0;z-index:2;padding:.2rem .7rem;background:#0b1f21db;font-size:.7rem;color:#fff6dd;border-top-right-radius:.5rem}
+.controls{padding:clamp(.8rem,2.2vw,1.3rem);display:grid;gap:.65rem}
+.controls p{margin:0}.statusline{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}.prompt{font:1.35rem/1.2 Georgia,serif;color:var(--cream)}#story{max-width:70ch}
+.clue{border-left:3px solid #e1be76;padding-left:.65rem;color:#f4e5bf}
+.hint-button,.step,.gold,.plain{padding:.65rem .8rem;border-radius:.55rem;border:1px solid #9b9b7e;background:#233e38;color:var(--cream);min-height:44px;font-weight:600;line-height:1.25;display:inline-flex;justify-content:center;align-items:center;text-decoration:none;text-align:center}.hint-button{font-size:.9rem}
+.discovery-list{display:flex;gap:.4rem;flex-wrap:wrap}.step{font-size:.85rem;font-weight:500;flex:1 1 120px}.step.found{background:#314d36;border-color:#a1c28c;color:#d8f5c9}.step[disabled]{cursor:default;opacity:.8}
+.gold{background:linear-gradient(120deg,#ffdb9b,#efca96);border-color:#ffebbf;color:#152b24;font-weight:750}.plain{background:transparent}.reward{padding:.7rem .9rem;border:1px solid #ecce8e99;border-radius:.8rem;background:linear-gradient(140deg,#2e5140,#2d3550);display:grid;gap:.65rem}.reward h2{font-size:clamp(1.45rem,4vw,2.1rem)}.reward-actions{display:flex;gap:.6rem;flex-wrap:wrap}.reward-actions>*{flex:1 1 210px}
+details{font-size:.88rem}summary{cursor:pointer;color:var(--sage);min-height:44px;display:flex;align-items:center}#ledger{padding:0;margin:.35rem 0 .6rem;list-style:none;display:grid;gap:.35rem}#ledger li{padding:.4rem .6rem;border-left:2px solid #a3c99d;color:#e6efd8;background:#132c28;border-radius:.2rem}
+footer{text-align:center;font-size:.78rem;color:#bfcdc6;padding:1rem .5rem}footer p{margin:.35rem 0}footer a{color:#e2d6b7}
+@media(min-width:850px){.scene{aspect-ratio:3/2}.scene img{object-fit:contain}.controls{grid-template-columns:minmax(0,1fr) minmax(14rem, .55fr);gap:.7rem 1.25rem}.statusline,.reward,.clue,details{grid-column:1/-1}#story{grid-column:1}.discovery-list{grid-column:2;grid-row:2/4}.look{width:56px;height:56px}.look.portal{width:65px;height:65px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.sparks i{opacity:.6}}
+</style></head><body>
+<div class="top"><span class="brand">✧ Dolphintouch</span><a class="back" href="trail-of-little-wonders.html#painted-trail">↶ Return to the Trail of Little Wonders</a></div>
+<main><header><div><span class="kicker">A hidden New Year adventure · 2027</span><h1>The Enchanted New Year's Doorway</h1></div><div class="count" aria-label="Discovery progress"><span id="count">0 / 4</span><span class="gems" id="gems" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span><span>✦</span></span></div></header>
+<section class="experience" aria-label="Search the enchanted scene">
+<div class="scene" id="scene">
+<img id="wood-art" src="newyear-doorway-wood.webp" width="1536" height="1024" alt="A painterly woodland glade with a golden arch, a blue butterfly, a bird, a curled fern and a sparkling dewdrop.">
+<img id="reveal-art" src="newyear-doorway-sunrise.webp" width="1536" height="1024" alt="A radiant dawn over a natural sanctuary, with golden mist and waterfalls." aria-hidden="true">
+<div class="sparks" aria-hidden="true"><i style="left:34%;top:22%;--delay:-1s"></i><i style="left:47%;top:35%;--delay:-4s"></i><i style="left:56%;top:50%;--delay:-3s"></i><i style="left:63%;top:71%;--delay:-4.5s"></i><i style="left:29%;top:68%;--delay:-2s"></i><i style="left:82%;top:57%;--delay:-.8s"></i><i style="left:12%;top:43%;--delay:-3s"></i><i style="left:52%;top:20%;--delay:-2s"></i><i style="left:45%;top:80%;--delay:-4.2s"></i></div>
+<button class="look" data-find="dew" style="--x:25%;--y:34%" aria-label="Inspect the glint beside the stone"><span class="spot" aria-hidden="true">✧</span></button>
+<button class="look" data-find="butterfly" style="--x:26%;--y:70%" aria-label="Inspect the glint among the flowers"><span class="spot" aria-hidden="true">✧</span></button>
+<button class="look" data-find="bird" style="--x:76%;--y:29%" aria-label="Inspect the glint on the branch"><span class="spot" aria-hidden="true">✧</span></button>
+<button class="look" data-find="fern" style="--x:86%;--y:72%" aria-label="Inspect the glint among the ferns"><span class="spot" aria-hidden="true">✧</span></button>
+<button class="look portal" id="portal" style="--x:50%;--y:52%" aria-label="Try the enchanted doorway"><span aria-hidden="true">✦</span></button>
+<span class="scene-caption">Original AI-assisted illustration</span></div>
+<div class="controls">
+<div class="statusline"><h2 class="prompt" id="prompt">The forest holds four little wonders…</h2><button type="button" class="hint-button" id="hint">? A little hint</button></div>
+<p id="story" role="status" aria-live="polite">Follow the golden glints in the painting. Each reveals a moment of kindness. Find all four, then touch the ancient doorway to welcome 2027.</p>
+<div class="clue" id="clue" hidden></div>
+<div class="discovery-list" id="discovery-list" aria-label="Alternate discovery buttons"><button type="button" class="step" data-find="dew">Look beside the stone</button><button type="button" class="step" data-find="butterfly">Look among flowers</button><button type="button" class="step" data-find="bird">Look up at the branch</button><button type="button" class="step" data-find="fern">Look among ferns</button><button type="button" class="step" id="open-below">Try the doorway</button></div>
+<div id="reward" class="reward" hidden tabindex="-1">
+<span class="kicker">✧ A gift from Dolphintouch</span><h2>Every small kindness opens a new doorway.</h2><p>You have discovered all four little wonders and welcomed the dawn of 2027. Your next adventure begins beyond the screen: 27 little acts for nature, animals and each other. May you find magic in the smallest things.</p><div class="reward-actions"><a class="gold" href="https://dolphintouch.github.io/fox-wisdom-oracle/kindness-2027.html">Open your free 27 Acts of Kindness journal</a><a class="plain" href="trail-of-little-wonders.html#painted-trail">Return to the main trail</a></div></div>
+<details id="memory"><summary>My four little wonders</summary><ul id="ledger"><li>No wonders recorded yet. Your discoveries appear here.</li></ul></details>
+<div class="statusline"><small>Find only with your eyes; the forest’s treasures stay in nature. When local storage is enabled, progress on this little adventure stays in this browser only.</small><button type="button" class="plain" id="replay" hidden>Explore again</button></div>
+</div></section>
+<footer><p>Free, optional adventure · No account required · No real-world location · © 2027 Dolphintouch</p><p><a href="https://dolphintouch.github.io/fox-wisdom-oracle/calendars-2027.html">Free 2027 calendars</a> · <a href="https://dolphintouch.github.io/fox-wisdom-oracle/collection.html">More from Dolphintouch</a></p></footer></main>
+<script>
+(()=>{
+'use strict';
+const KEY='dolphintouch.newyear.doorway.2027.v1';
+const discoveries={
+dew:{name:'Dewdrop of hope',clue:'Look for a gleam on a mossy stone.',message:'A tiny drop of water catches the morning light. Wonder begins when we slow down.',act:'Notice one small thing in nature today.'},
+butterfly:{name:'Butterfly of care',clue:'Look among the violet flowers.',message:'A butterfly rests among the blossoms. Let it rest peacefully in its own little world.',act:'Choose a locally suitable flowering plant to help pollinators.'},
+bird:{name:'Song of kindness',clue:'Look up into the tree branches.',message:'A small bird sings above the path. There is room for every voice in the woodland.',act:'Listen to a bird without disturbing it, and share a kind word with someone.'},
+fern:{name:'Fern of renewal',clue:'Look low among the emerald ferns.',message:'A new fern frond unfurls quietly. Growth takes time, and that is part of its beauty.',act:'Pick up safe litter with adult help if needed, or reuse something you already have.'}
+};
+const ids=Object.keys(discoveries);let seen=new Set(),opened=false,storageWorking=true;
+try{const old=JSON.parse(localStorage.getItem(KEY)||'{}');if(Array.isArray(old.seen))seen=new Set(old.seen.filter(i=>ids.includes(i)));opened=old.opened===true&&seen.size===ids.length}catch{storageWorking=false}
+const $=id=>document.getElementById(id);const scene=$('scene'),story=$('story'),prompt=$('prompt'),clue=$('clue'),reward=$('reward');
+function save(){try{localStorage.setItem(KEY,JSON.stringify({seen:[...seen],opened}))}catch{storageWorking=false}}
+function sync(){
+ $('count').textContent=seen.size+' / '+ids.length;
+ [...$('gems').children].forEach((g,i)=>g.classList.toggle('done',i<seen.size));
+ document.querySelectorAll('[data-find]').forEach(b=>{const id=b.dataset.find,found=seen.has(id);b.classList.toggle('found',found);if(b.classList.contains('look')){b.querySelector('.spot').textContent=found?'✓':'✧';b.setAttribute('aria-label',(found?'Revisit ':'Discover ')+discoveries[id].name)}else{if(!b.dataset.orig)b.dataset.orig=b.textContent;b.textContent=(found?'✓ ':'')+b.dataset.orig;}});
+ const ready=seen.size===ids.length;
+ $('portal').classList.toggle('ready',ready);$('portal').setAttribute('aria-label',ready?'Open the enchanted doorway':'Try the enchanted doorway');$('open-below').textContent=ready?'Open the enchanted doorway':'Try the doorway';
+ $('ledger').replaceChildren();if(seen.size===0){const li=document.createElement('li');li.textContent='No wonders recorded yet. Your discoveries appear here.';$('ledger').append(li)}
+ seen.forEach(id=>{const li=document.createElement('li'),d=discoveries[id];li.textContent=d.name+' — '+d.act;$('ledger').append(li)});
+ scene.classList.toggle('open',opened);$('reveal-art').setAttribute('aria-hidden',String(!opened));$('wood-art').setAttribute('aria-hidden',String(opened));reward.hidden=!opened;$('hint').hidden=opened;$('discovery-list').hidden=opened;$('replay').hidden=!opened;clue.hidden=true;
+ if(opened){prompt.textContent='The first sunrise awaits';story.textContent='You opened the doorway. Enjoy the enchanted sanctuary; your free gift awaits just below.';}
+ else if(ready){prompt.textContent='The doorway is glowing…';story.textContent='All four wonders are found. Touch the bright arch at the centre to discover your surprise.';}
+ else if(seen.size>0){prompt.textContent='Little wonders are waiting';story.textContent='Find '+(ids.length-seen.size)+' more '+(ids.length-seen.size===1?'wonder':'wonders')+' in the forest.';}
+ if(!storageWorking)$('memory').querySelector('summary').textContent='My four little wonders · this session only';
+}
+function discover(id){
+ if(opened||!discoveries[id])return;
+ const d=discoveries[id];seen.add(id);save();sync();
+ prompt.textContent=d.name;story.textContent=d.message+' '+d.act+(seen.size===ids.length?' All four wonders found! The doorway is ready.':'');
+}
+function door(){
+ if(opened)return;
+ if(seen.size!==ids.length){prompt.textContent='The doorway is still asleep';story.textContent='Find '+(ids.length-seen.size)+' more '+(ids.length-seen.size===1?'wonder':'wonders')+' in the glade. A little kindness will wake its magic.';return}
+ opened=true;save();sync();reward.focus({preventScroll:true});requestAnimationFrame(()=>reward.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}))
+}
+ document.querySelectorAll('[data-find]').forEach(b=>b.addEventListener('click',()=>discover(b.dataset.find)));
+ $('portal').addEventListener('click',door);$('open-below').addEventListener('click',door);
+ $('hint').addEventListener('click',()=>{const next=ids.find(id=>!seen.has(id));clue.hidden=false;clue.textContent=next?discoveries[next].clue:'Touch the golden arch at the centre, or use the named doorway button below.'});
+ $('replay').addEventListener('click',()=>{seen.clear();opened=false;save();sync();prompt.textContent='The forest holds four little wonders…';story.textContent='Follow the golden glints in the painting. Each reveals a moment of kindness. Find all four, then touch the ancient doorway to welcome 2027.';scene.scrollIntoView({block:'start',behavior:'auto'});document.querySelector('.look').focus({preventScroll:true})});
+ sync();
+})();
+</script></body></html>
